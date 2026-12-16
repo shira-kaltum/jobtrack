@@ -5,12 +5,10 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import HomePage from './pages/HomePage.jsx'
-import ApplicationDetail from './pages/ApplicationDetail.jsx'
+import ApplicationPage from './pages/ApplicationPage.jsx'
 import NewApplication from './pages/NewApplication.jsx'
 import PasteUpdate from './pages/PasteUpdate.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
-
-const favorite = { icon: 'heart', label: 'שמירה במועדפים', tone: 'primary' }
 
 export default function App() {
   return (
@@ -32,7 +30,7 @@ export default function App() {
       />
       <Route
         path="/applications/:id"
-        element={<AppLayout title="פרטי מועמדות" action={favorite}><ApplicationDetail /></AppLayout>}
+        element={<AppLayout navbar={false}><ApplicationPage /></AppLayout>}
       />
       <Route path="/update" element={<AppLayout title="זיהוי ועדכון"><PasteUpdate /></AppLayout>} />
       <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />

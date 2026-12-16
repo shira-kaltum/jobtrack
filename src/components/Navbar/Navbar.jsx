@@ -27,7 +27,7 @@ export default function Navbar({ title, showBack = true, backTo = '/home', actio
     <header className="navbar">
       <div className="navbar-slot">
         {showBack && (
-          <button type="button" className="navbar-button" onClick={handleBack} aria-label="חזרה">
+          <button type="button" className="navbar-button glass" onClick={handleBack} aria-label="חזרה">
             <Icon name="chevronRight" strokeWidth={2} />
           </button>
         )}
@@ -39,7 +39,7 @@ export default function Navbar({ title, showBack = true, backTo = '/home', actio
         {action && (
           <button
             type="button"
-            className={`navbar-button ${action.tone === 'primary' ? 'is-primary' : ''}`}
+            className={`navbar-button glass ${action.tone === 'primary' ? 'is-primary' : ''}`}
             onClick={action.onClick}
             aria-label={action.label}
           >

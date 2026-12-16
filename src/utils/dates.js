@@ -27,6 +27,22 @@ export function timeOf(date) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
+// '12.11'
+export function shortDate(date) {
+  const d = new Date(date)
+  return `${d.getDate()}.${d.getMonth() + 1}`
+}
+
+// '12.11.2026'
+export function fullDate(date) {
+  return `${shortDate(date)}.${new Date(date).getFullYear()}`
+}
+
+// Whole days from `date` until today (0 = today)
+export function daysSince(date, now = new Date()) {
+  return Math.max(0, daysBetween(date, now))
+}
+
 // "היום", "אתמול", "לפני יומיים", "לפני שבוע", "לפני 4 שבועות", …
 export function timeAgo(date, now = new Date()) {
   const days = daysBetween(date, now)
