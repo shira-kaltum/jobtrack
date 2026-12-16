@@ -1,38 +1,26 @@
-/* ---------- Progress path: 4 stations on a road ---------- */
+/* ---------- Progress bar: 4 icon circles on a thick rounded bar (first step on the right) ---------- */
 .step-path {
   position: relative;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
 }
 
-/* The road runs from the center of the first station to the center of the last (4 equal columns) */
+/* Light grey bar from the center of the first circle to the center of the last (4 equal columns) */
 .step-path-road {
   position: absolute;
-  top: calc(var(--progress-dot-sm) / 2 - var(--progress-road-sm) / 2);
+  top: calc(var(--touch-target) / 2 - var(--progress-bar) / 2);
   inset-inline: 12.5%;
-  height: var(--progress-road-sm);
+  height: var(--progress-bar);
+  overflow: hidden;
   border-radius: var(--radius-pill);
-  background: var(--color-butter);
+  background: var(--color-disabled-bg);
 }
 
-/* Dashed line along the road (the part still ahead) */
-.step-path-road::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  inset-inline: 0;
-  border-top: var(--border-width-strong) dashed var(--color-text-muted);
-  transform: translateY(-50%);
-}
-
-/* Solid line that fills as you move on. RTL: it grows from the right (physical, as transform-origin has no logical value) */
+/* The completed part: peach → dark pink, grows from the right (RTL start) */
 .step-path-fill {
   position: absolute;
-  top: 50%;
-  inset-inline: 0;
-  height: var(--progress-line);
-  margin-top: calc(var(--progress-line) / -2);
+  inset: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--gradient-progress);
   transform-origin: right center;
   transition: transform var(--motion-duration) var(--motion-ease);
 }
@@ -54,24 +42,41 @@
   text-align: center;
 }
 
+/* Future: grey circle, grey icon */
 .step-path-dot {
-  width: var(--progress-dot-sm);
-  height: var(--progress-dot-sm);
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: var(--border-width-selected) solid var(--color-disabled-bg);
   border-radius: var(--radius-pill);
-  border: var(--border-width-selected) solid var(--color-ink);
-  background: var(--color-bg);
+  background: var(--color-bg-soft);
+  color: var(--color-disabled-text);
   transition: background-color var(--motion-duration) var(--motion-ease),
-    border-color var(--motion-duration) var(--motion-ease);
+    color var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease);
 }
 
+.step-path-dot .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* Done: white circle with a gradient border */
 .step-path-station.is-done .step-path-dot {
-  background: var(--color-ink);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-bg), var(--color-bg)) padding-box,
+    var(--gradient-progress) border-box;
+  color: var(--color-primary);
 }
 
+/* Current: full dark pink, white icon, light pink halo */
 .step-path-station.is-current .step-path-dot {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  box-shadow: 0 0 0 var(--progress-dot-ring) var(--color-bg);
+  color: var(--color-text-inverse);
+  box-shadow: 0 0 0 var(--progress-halo) var(--color-blush);
 }
 
 .step-path-label {
@@ -85,10 +90,9 @@
 }
 
 .step-path-station.is-current .step-path-label {
-  color: var(--color-text);
-  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
 }
-
 /* ---------- The glass panel ---------- */
 .wizard-card {
   margin-top: var(--space-3);
@@ -240,26 +244,13 @@
   }
 }
 
-/* ---------- Desktop (from 1024px): bigger path, panel + live preview ---------- */
+/* ---------- Desktop (from 1024px): panel + live preview ---------- */
 @media (min-width: 1024px) {
   .wizard {
     max-width: var(--wizard-max-width);
     margin: 0 auto;
   }
 
-  .step-path {
-    margin-top: var(--space-2);
-  }
-
-  .step-path-road {
-    top: calc(var(--progress-dot) / 2 - var(--progress-road) / 2);
-    height: var(--progress-road);
-  }
-
-  .step-path-dot {
-    width: var(--progress-dot);
-    height: var(--progress-dot);
-  }
 
   .wizard-layout {
     display: grid;

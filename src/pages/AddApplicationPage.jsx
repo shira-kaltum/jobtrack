@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar/Navbar.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import ApplicationCard from '../components/ApplicationCard/ApplicationCard.jsx'
+import Icon from '../components/Icon.jsx'
 import './AddApplicationPage.css'
 
 // Same as --motion-duration in globals.css
@@ -15,21 +16,25 @@ const MOTION_MS = 300
 const STEPS = [
   {
     label: 'החברה',
+    icon: 'building',
     title: 'באיזו חברה מדובר?',
     required: { company: 'צריך למלא את שם החברה' },
   },
   {
     label: 'תפקיד ומקור',
+    icon: 'briefcase',
     title: 'איזה תפקיד, ומאיפה הגעת אליו?',
     required: { role: 'צריך למלא את התפקיד', appliedDate: 'צריך לבחור תאריך הגשה' },
   },
   {
     label: 'שלב',
+    icon: 'flag',
     title: 'איפה זה עומד עכשיו?',
     required: {},
   },
   {
     label: 'איש קשר',
+    icon: 'phone',
     title: 'יש איש קשר?',
     required: {},
   },
@@ -241,7 +246,9 @@ function StepPath({ current }) {
         const state = i < current ? 'done' : i === current ? 'current' : 'future'
         return (
           <li key={s.label} className={`step-path-station is-${state}`} aria-current={i === current ? 'step' : undefined}>
-            <span className="step-path-dot" aria-hidden="true" />
+            <span className="step-path-dot" aria-hidden="true">
+              <Icon name={s.icon} strokeWidth={1.8} />
+            </span>
             <span className="step-path-label">
               {s.label}
               {state === 'done' && <span className="visually-hidden"> (הושלם)</span>}

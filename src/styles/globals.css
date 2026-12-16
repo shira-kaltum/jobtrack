@@ -126,9 +126,10 @@
   --progress-dot: 28px;
   --progress-dot-sm: 20px;
   --progress-dot-ring: 4px;
-  --progress-road: 16px;
-  --progress-road-sm: 12px;
   --progress-line: 3px;
+  --progress-bar: 12px;          /* thick rounded bar of the add-application steps */
+  --progress-halo: 6px;          /* light pink halo around the current step */
+  --gradient-progress: linear-gradient(to left, var(--color-peach), var(--color-primary)); /* RTL: peach on the right */
   --wizard-max-width: 960px;
 
   /* Update page: the text box looks like the chosen channel */
