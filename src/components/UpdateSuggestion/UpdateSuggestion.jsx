@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { STAGE_LABELS, STAGE_ORDER, stagesFrom } from '../../data/applications.js'
 import { dayLetter, shortDate } from '../../utils/dates.js'
-import { CHANNEL_OPTIONS } from '../ChannelPicker/ChannelPicker.jsx'
+import { CHANNEL_OPTIONS } from '../../data/channels.js'
 import Button from '../Button/Button.jsx'
 import Icon from '../Icon.jsx'
 import './UpdateSuggestion.css'
