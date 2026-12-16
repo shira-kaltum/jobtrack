@@ -14,7 +14,8 @@ function at(days, hour = 9, minute = 0) {
 /**
  * stage: applied (הוגש) | screening (שיחה) | interview (ראיון) | offer (הצעה) | rejected (נדחה)
  * nextEvent (optional): { type: 'interview' | 'screening', at, location }
- * history: oldest first. { date, channel, text, stage? } – stage is set when the update moved the application to a new stage.
+ * history: oldest first. { date, channel, text, stage?, ai? } – stage is set when the update moved the application to a new stage;
+ *   ai: the update was suggested by the AI and approved by the user.
  *   channel: email | whatsapp | phone | note
  * appliedAt and updatedAt are taken from the first and last history entries (see the end of the file).
  */
@@ -34,9 +35,9 @@ const rawApplications = [
     ],
     history: [
       { date: at(-28, 11), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך אתר הקריירה' },
-      { date: at(-16, 14), stage: 'screening', channel: 'phone', text: 'שיחת היכרות עם נועה מהגיוס, 20 דקות' },
-      { date: at(-5, 9), stage: 'interview', channel: 'email', text: 'זומנתי לראיון במשרדים בהרצליה' },
-      { date: at(-1, 16), channel: 'whatsapp', text: 'נועה שלחה פרטי הגעה וחניה לראיון' },
+      { date: at(-16, 14), stage: 'screening', channel: 'phone', text: 'שיחת היכרות עם נועה מהגיוס, 20 דקות', ai: true },
+      { date: at(-5, 9), stage: 'interview', channel: 'email', text: 'זומנתי לראיון במשרדים בהרצליה', ai: true },
+      { date: at(-1, 16), channel: 'whatsapp', text: 'נועה שלחה פרטי הגעה וחניה לראיון', ai: true },
     ],
   },
   {
@@ -51,7 +52,7 @@ const rawApplications = [
     contacts: [{ name: 'איתי כהן', role: 'גיוס' }],
     history: [
       { date: at(-12, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך לינקדאין' },
-      { date: at(-2, 11), stage: 'screening', channel: 'phone', text: 'איתי מהגיוס התקשר, קבענו שיחה טלפונית' },
+      { date: at(-2, 11), stage: 'screening', channel: 'phone', text: 'איתי מהגיוס התקשר, קבענו שיחה טלפונית', ai: true },
     ],
   },
   {
@@ -82,9 +83,9 @@ const rawApplications = [
     history: [
       { date: at(-45, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות בהפניה של חבר' },
       { date: at(-38, 15), stage: 'screening', channel: 'phone', text: 'שיחת סינון טלפונית עם מיכל' },
-      { date: at(-25, 10), stage: 'interview', channel: 'email', text: 'ראיון טכני ראשון' },
+      { date: at(-25, 10), stage: 'interview', channel: 'email', text: 'ראיון טכני ראשון', ai: true },
       { date: at(-10, 13), channel: 'note', text: 'ראיון שני עם ראש הצוות' },
-      { date: at(-3, 9), stage: 'offer', channel: 'email', text: 'התקבלה הצעת עבודה, צריך לענות עד סוף השבוע' },
+      { date: at(-3, 9), stage: 'offer', channel: 'email', text: 'התקבלה הצעת עבודה, צריך לענות עד סוף השבוע', ai: true },
     ],
   },
   {
@@ -99,7 +100,7 @@ const rawApplications = [
     contacts: [{ name: 'יוסי בן דוד', role: 'גיוס' }],
     history: [
       { date: at(-20, 9), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות באתר הדרושים' },
-      { date: at(-5, 15), stage: 'screening', channel: 'whatsapp', text: 'יוסי ביקש לתאם שיחת היכרות בזום' },
+      { date: at(-5, 15), stage: 'screening', channel: 'whatsapp', text: 'יוסי ביקש לתאם שיחת היכרות בזום', ai: true },
     ],
   },
   {
@@ -114,7 +115,7 @@ const rawApplications = [
     history: [
       { date: at(-30, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך חברת השמה' },
       { date: at(-22, 12), stage: 'screening', channel: 'phone', text: 'שיחת היכרות עם דנה' },
-      { date: at(-10, 10), stage: 'rejected', channel: 'email', text: 'החליטו להתקדם עם מועמדים אחרים' },
+      { date: at(-10, 10), stage: 'rejected', channel: 'email', text: 'החליטו להתקדם עם מועמדים אחרים', ai: true },
     ],
   },
 ]
@@ -139,7 +140,7 @@ export function applyUpdate(id, { stage, channel, text, event }) {
 
   app.history = [
     ...app.history,
-    { date: now, channel, text, ...(stageChanged ? { stage } : {}) },
+    { date: now, channel, text, ai: true, ...(stageChanged ? { stage } : {}) },
   ]
   if (stageChanged) app.stage = stage
   if (event) app.nextEvent = event

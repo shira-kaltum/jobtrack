@@ -1,22 +1,21 @@
-/* ---------- Mobile ---------- */
+/* ---------- Mobile: path card, then details card ---------- */
 
-/* Full-bleed: the peach area reaches the screen edges (cancels the layout's side padding) */
-.app-page {
-  margin-inline: calc(var(--space-2) * -1);
-}
-
+/* Glass card with soft color blobs behind the winding path */
 .app-page-hero {
-  padding: 0 var(--space-2) calc(var(--space-4) + var(--space-3));
-  background: var(--color-peach);
+  padding: var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 88% 12%, var(--color-peach) 0, transparent 42%),
+    radial-gradient(circle at 8% 38%, var(--color-lavender) 0, transparent 40%),
+    radial-gradient(circle at 75% 78%, var(--color-blush) 0, transparent 40%),
+    radial-gradient(circle at 18% 95%, var(--color-butter) 0, transparent 38%),
+    var(--glass-bg);
 }
 
-/* The sheet rises over the bottom of the peach area */
 .app-page-sheet {
-  position: relative;
-  margin-top: calc(var(--space-4) * -1);
+  margin-top: var(--space-3);
   padding: var(--space-3) var(--space-2) var(--space-4);
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-  border-bottom: none;
+  border-radius: var(--radius-card);
 }
 
 .app-page-company {
@@ -35,21 +34,26 @@
   color: var(--color-text);
 }
 
-/* Stats bar: days · big stage number · contacts */
+/* Stats bar (glass): days · current stage, big and pink · contacts */
 .app-page-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1.4fr 1fr;
   align-items: center;
   margin: var(--space-3) 0 0;
   padding: var(--space-2) var(--space-1);
+  border: var(--border-width) solid var(--glass-border-color);
   border-radius: var(--radius-card);
-  background: var(--color-butter);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
 }
 
 .app-page-stat {
   display: flex;
-  flex-direction: column-reverse; /* number above the label */
+  flex-direction: column-reverse; /* value above the label */
   align-items: center;
+  gap: var(--space-half);
   text-align: center;
 }
 
@@ -66,8 +70,13 @@
   color: var(--color-text);
 }
 
+.app-page-stat.is-main {
+  padding-inline: var(--space-1);
+  border-inline: var(--border-width) solid var(--color-border);
+}
+
 .app-page-stat.is-main dd {
-  font-size: var(--font-size-big-number);
+  font-size: var(--font-size-display);
   font-weight: var(--font-weight-bold);
   color: var(--color-primary);
 }
@@ -88,58 +97,122 @@
   position: relative;
   width: 100%;
   aspect-ratio: 390 / 400;
+  margin-inline: auto;
 }
 
 .stage-path-svg {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
+/* The whole way: a faint dashed line */
 .stage-path-road {
   fill: none;
-  stroke: var(--color-butter);
-  stroke-width: 50;
+  stroke: var(--color-text-muted);
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
   stroke-linecap: round;
 }
 
+/* The way so far: a thin peach → dark pink line that draws itself in */
 .stage-path-line {
   fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 5;
+  stroke-width: var(--path-line-width);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: stage-path-draw var(--path-draw-duration) var(--motion-ease) var(--motion-duration) forwards;
 }
 
-.stage-path-dot.is-past {
-  fill: var(--color-ink);
+.stage-path-stop-start {
+  stop-color: var(--color-peach);
 }
 
-.stage-path-dot.is-current {
-  fill: var(--color-primary);
-  stroke: var(--color-bg);
-  stroke-width: 4;
+.stage-path-stop-end {
+  stop-color: var(--color-primary);
 }
 
-.stage-path-dot.is-future {
-  fill: var(--color-bg);
-  stroke: var(--color-ink);
-  stroke-width: 2;
+@keyframes stage-path-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.stage-path-dot.is-rejected {
-  fill: var(--color-text-muted);
-  stroke: var(--color-bg);
-  stroke-width: 3;
-}
-
-.stage-path-labels {
+.stage-path-stations {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each station is a point on the path; the circle is centered on it, the label hangs below */
+.stage-path-station {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.stage-path-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: var(--border-width-selected) solid var(--glass-border-color);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-note);
+  color: var(--color-primary);
+  transform: translate(-50%, -50%);
+}
+
+.stage-path-dot .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* Current: full dark pink, white icon, a softly pulsing halo */
+.stage-path-station.is-current .stage-path-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  animation: stage-path-pulse var(--pulse-duration) ease-in-out infinite;
+}
+
+@keyframes stage-path-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 var(--progress-halo) var(--color-blush);
+  }
+
+  50% {
+    box-shadow: 0 0 0 calc(var(--progress-halo) * 2) transparent;
+  }
+}
+
+/* Future: grey */
+.stage-path-station.is-future .stage-path-dot {
+  border-color: var(--color-disabled-bg);
+  background: var(--color-bg-soft);
+  box-shadow: none;
+  color: var(--color-disabled-text);
+}
+
+/* Rejected at this station: grey, as the rejected stage tag */
+.stage-path-station.is-rejected .stage-path-dot {
+  border-color: var(--stage-rejected-bg);
+  background: var(--stage-rejected-bg);
+  color: var(--stage-rejected-text);
+}
+
 .stage-path-label {
   position: absolute;
+  top: calc(var(--touch-target) / 2 + var(--space-1));
+  left: 0;
   padding: var(--space-half) var(--space-2);
   border-radius: var(--radius-pill);
   font-size: var(--font-size-body);
@@ -147,27 +220,39 @@
   white-space: nowrap;
 }
 
-.stage-path-label.is-past {
+.stage-path-station.is-past .stage-path-label {
   background: var(--color-bg);
   color: var(--color-text);
 }
 
-.stage-path-label.is-current {
+.stage-path-station.is-current .stage-path-label {
   background: var(--color-primary);
   color: var(--color-text-inverse);
 }
 
-.stage-path-label.is-future {
+.stage-path-station.is-future .stage-path-label {
   background: var(--glass-bg);
   color: var(--color-text-muted);
 }
 
-.stage-path-label.is-rejected {
+.stage-path-station.is-rejected .stage-path-label {
   background: var(--stage-rejected-bg);
   color: var(--stage-rejected-text);
 }
 
-/* ---------- History ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stage-path-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .stage-path-station.is-current .stage-path-dot {
+    animation: none;
+    box-shadow: 0 0 0 var(--progress-halo) var(--color-blush);
+  }
+}
+
+/* ---------- History: a timeline ---------- */
 .app-history {
   margin-top: var(--space-4);
 }
@@ -190,18 +275,27 @@
 }
 
 .app-history-item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-2) 0;
-  border-bottom: var(--border-width) solid var(--color-border);
 }
 
-.app-history-item:last-child {
-  border-bottom: none;
+/* The thin vertical line from this event's icon down to the next one */
+.app-history-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) + var(--touch-target));
+  bottom: calc(var(--space-2) * -1);
+  inset-inline-start: calc(var(--touch-target) / 2 - var(--border-width-selected) / 2);
+  width: var(--border-width-selected);
+  border-radius: var(--radius-pill);
+  background: var(--color-blush);
 }
 
 .app-history-icon {
+  position: relative;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -228,16 +322,34 @@
 }
 
 .app-history-meta {
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-half) var(--space-1);
+  margin: var(--space-half) 0 0;
   color: var(--color-text-muted);
 }
 
-/* ---------- Desktop (from 1024px): glass cards; 1024–1279 one under the other ---------- */
-@media (min-width: 1024px) {
-  .app-page {
-    margin-inline: 0;
-  }
+/* "הוצע ע״י AI · אושר על ידך" */
+.app-history-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  margin: var(--space-1) 0 0;
+  padding: 0 var(--space-1);
+  min-height: var(--tag-min-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
 
+.app-history-ai .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* ---------- Desktop (from 1024px): 1024–1279 one under the other, path not too tall ---------- */
+@media (min-width: 1024px) {
   .app-page-columns {
     display: flex;
     flex-direction: column;
@@ -247,15 +359,16 @@
   }
 
   .app-page-hero {
-    padding: var(--space-3);
-    border-radius: var(--radius-card);
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+
+  .stage-path {
+    max-width: calc(var(--path-max-height) * 390 / 400);
   }
 
   .app-page-sheet {
     margin-top: 0;
     padding: var(--space-4);
-    border-radius: var(--radius-card);
-    border-bottom: var(--border-width) solid var(--glass-border-color);
   }
 }
 
@@ -272,5 +385,9 @@
   .app-page-hero {
     position: sticky;
     top: var(--space-2);
+  }
+
+  .stage-path {
+    max-width: none;
   }
 }

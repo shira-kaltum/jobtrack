@@ -42,20 +42,17 @@ export default function ApplicationPage() {
     )
   }
 
-  const navbar = <Navbar title={TITLE} action={favoriteAction} />
-
   return (
     <div className="app-page">
-      {isDesktop && navbar}
+      <Navbar title={TITLE} action={favoriteAction} />
 
       <div className="app-page-columns">
-        {/* Peach area with the winding path */}
-        <section className="app-page-hero" aria-label="המסלול של המועמדות">
-          {!isDesktop && navbar}
+        {/* Glass card with soft color blobs and the winding path */}
+        <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
           <StagePath app={app} />
         </section>
 
-        {/* Sheet (mobile) / card (desktop) with the details */}
+        {/* Card with the details */}
         <section className="app-page-sheet glass">
           {/* h2: the Navbar title is the page's h1 */}
           <h2 className="app-page-company">{app.company}</h2>
@@ -67,8 +64,8 @@ export default function ApplicationPage() {
               <dd>{daysSince(app.updatedAt)}</dd>
             </div>
             <div className="app-page-stat is-main">
-              <dt>שלב מתוך {STAGE_ORDER.length}</dt>
-              <dd>{STAGE_ORDER.indexOf(app.stage) + 1}</dd>
+              <dt>שלב נוכחי</dt>
+              <dd>{STAGE_LABELS[app.stage]}</dd>
             </div>
             <div className="app-page-stat">
               <dt>אנשי קשר</dt>
@@ -123,15 +120,25 @@ const STATIONS = [
   { x: 250, y: 250, shift: -75 },
   { x: 70, y: 320, shift: -30 },
 ]
-const PATH = 'M60 60 C 140 30, 260 30, 326 95 C 400 165, 340 225, 250 250 C 170 275, 100 290, 70 320'
+// The path is drawn from one station to the next, so the line can stop at the current station
+const START = 'M60 60'
+const SEGMENTS = ['C 140 30, 260 30, 326 95', 'C 400 165, 340 225, 250 250', 'C 170 275, 100 290, 70 320']
+const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', offer: 'gift' }
 
 function StagePath({ app }) {
-  const reachedAt = (stage) => app.history.find((entry) => entry.stage === stage)?.date
   const isRejected = app.stage === 'rejected'
 
-  // The station where the application is now (if rejected: the last station it reached)
+  // When a stage was reached. A skipped stage (e.g. שיחה → הצעה) counts as reached
+  // on the date of the jump, so every completed station has a date.
+  const reachedAt = (stage) => {
+    const index = STAGE_ORDER.indexOf(stage)
+    return app.history.find((entry) => entry.stage && STAGE_ORDER.indexOf(entry.stage) >= index)?.date
+  }
+  const reachedExactly = (stage) => app.history.find((entry) => entry.stage === stage)?.date
+
+  // The station where the application is now (if rejected: the last station it really reached)
   const currentIndex = isRejected
-    ? TRACK.reduce((last, stage, i) => (reachedAt(stage) ? i : last), 0)
+    ? TRACK.reduce((last, stage, i) => (reachedExactly(stage) ? i : last), 0)
     : TRACK.indexOf(app.stage)
 
   const stations = TRACK.map((stage, i) => {
@@ -144,7 +151,7 @@ function StagePath({ app }) {
       text = date ? `${label} · ${shortDate(date)}` : label
     } else if (i === currentIndex && isRejected) {
       state = 'rejected'
-      text = `נדחה · ${shortDate(reachedAt('rejected'))}`
+      text = `נדחה · ${shortDate(reachedExactly('rejected'))}`
     } else if (i === currentIndex) {
       state = 'current'
       text = `את כאן · ${label}${date ? ` ${shortDate(date)}` : ''}`
@@ -152,36 +159,40 @@ function StagePath({ app }) {
     return { ...STATIONS[i], stage, state, text }
   })
 
+  const fullPath = [START, ...SEGMENTS].join(' ')
+  const donePath = [START, ...SEGMENTS.slice(0, currentIndex)].join(' ')
+
   return (
     <div className="stage-path">
       <svg viewBox="0 0 390 400" className="stage-path-svg" aria-hidden="true">
-        <path className="stage-path-road" d={PATH} />
-        <path className="stage-path-line" d={PATH} />
-        {stations.map((s) => (
-          <circle
-            key={s.stage}
-            className={`stage-path-dot is-${s.state}`}
-            cx={s.x}
-            cy={s.y}
-            r={s.state === 'current' ? 13 : 10}
-          />
-        ))}
+        <defs>
+          <linearGradient id="stage-path-gradient" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="70" y2="320">
+            <stop offset="0" className="stage-path-stop-start" />
+            <stop offset="1" className="stage-path-stop-end" />
+          </linearGradient>
+        </defs>
+        <path className="stage-path-road" d={fullPath} />
+        {currentIndex > 0 && (
+          <path className="stage-path-line" d={donePath} pathLength="1" stroke="url(#stage-path-gradient)" />
+        )}
       </svg>
 
-      <ol className="stage-path-labels">
+      <ol className="stage-path-stations">
         {stations.map((s) => (
           <li
             key={s.stage}
-            className={`stage-path-label is-${s.state}`}
-            // Position under the dot, in % of the SVG box (physical left, the SVG is not mirrored)
-            style={{
-              left: `${(s.x / 390) * 100}%`,
-              top: `${((s.y + 22) / 400) * 100}%`,
-              transform: `translateX(${s.shift}%)`,
-            }}
+            className={`stage-path-station is-${s.state}`}
+            // The station's center, in % of the SVG box (physical left, the SVG is not mirrored)
+            style={{ left: `${(s.x / 390) * 100}%`, top: `${(s.y / 400) * 100}%` }}
             aria-current={s.state === 'current' ? 'step' : undefined}
           >
-            {s.text}
+            <span className="stage-path-dot" aria-hidden="true">
+              <Icon name={STAGE_ICONS[s.stage]} strokeWidth={1.8} />
+            </span>
+            <span className="stage-path-label" style={{ transform: `translateX(${s.shift}%)` }}>
+              {s.text}
+              {s.state === 'past' && <span className="visually-hidden"> (הושלם)</span>}
+            </span>
           </li>
         ))}
       </ol>
@@ -189,7 +200,7 @@ function StagePath({ app }) {
   )
 }
 
-/* ---------- History ---------- */
+/* ---------- History: a timeline ---------- */
 
 function History({ app }) {
   const entries = [...app.history].reverse() // newest first
@@ -208,10 +219,18 @@ function History({ app }) {
               <div className="app-history-body">
                 <p className="app-history-text">{entry.text}</p>
                 <p className="app-history-meta">
-                  {fullDate(entry.date)} · {channel?.label}
+                  <span>
+                    {fullDate(entry.date)} · {channel?.label}
+                  </span>
+                  {entry.stage && <StageTag stage={entry.stage} />}
                 </p>
+                {entry.ai && (
+                  <p className="app-history-ai">
+                    <Icon name="check" strokeWidth={2} />
+                    הוצע ע״י AI · אושר על ידך
+                  </p>
+                )}
               </div>
-              {entry.stage && <StageTag stage={entry.stage} />}
             </li>
           )
         })}
