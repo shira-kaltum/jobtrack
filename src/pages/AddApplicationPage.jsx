@@ -7,6 +7,8 @@ import Navbar from '../components/Navbar/Navbar.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import ApplicationCard from '../components/ApplicationCard/ApplicationCard.jsx'
+import ContactFields from '../components/ContactFields/ContactFields.jsx'
+import { contactErrors } from '../utils/contact.js'
 import Icon from '../components/Icon.jsx'
 import './AddApplicationPage.css'
 
@@ -62,7 +64,7 @@ export default function AddApplicationPage() {
     source: '',
     appliedDate: todayValue(),
     stage: 'applied',
-    contact: '',
+    contact: { name: '', phone: '', email: '' },
   })
   const [errors, setErrors] = useState({})
   const [step, setStep] = useState(0)
@@ -72,7 +74,13 @@ export default function AddApplicationPage() {
 
   // The first field of each step, focused when the step opens
   const firstField = useRef(null)
-  const fieldRefs = { company: useRef(null), role: useRef(null), appliedDate: useRef(null) }
+  const fieldRefs = {
+    company: useRef(null),
+    role: useRef(null),
+    appliedDate: useRef(null),
+    phone: useRef(null),
+    email: useRef(null),
+  }
 
   useEffect(() => () => clearTimeout(leaveTimer.current), [])
 
@@ -86,6 +94,11 @@ export default function AddApplicationPage() {
   const set = (name, value) => {
     setValues((v) => ({ ...v, [name]: value }))
     if (errors[name]) setErrors((err) => ({ ...err, [name]: undefined }))
+  }
+
+  const setContact = (name, value) => {
+    setValues((v) => ({ ...v, contact: { ...v.contact, [name]: value } }))
+    if (errors.contact?.[name]) setErrors((err) => ({ ...err, contact: { ...err.contact, [name]: undefined } }))
   }
 
   const field = (name) => ({
@@ -113,9 +126,11 @@ export default function AddApplicationPage() {
     for (const [name, message] of Object.entries(required)) {
       if (!values[name].trim()) found[name] = message
     }
-    setErrors(found)
+    // The contact is optional, but a filled phone or email must look right
+    const contact = isLast ? contactErrors(values.contact) : {}
+    setErrors({ ...found, contact })
 
-    const firstInvalid = Object.keys(required).find((name) => found[name])
+    const firstInvalid = [...Object.keys(required), 'phone', 'email'].find((name) => found[name] || contact[name])
     if (firstInvalid) {
       fieldRefs[firstInvalid].current?.focus()
       return
@@ -175,13 +190,13 @@ export default function AddApplicationPage() {
       default:
         return (
           <>
-            <FormField
-              label="איש קשר (רצוי)"
-              {...field('contact')}
-              ref={refFor('contact', true)}
-              placeholder="שם, טלפון או מייל"
+            <ContactFields
+              values={values.contact}
+              errors={errors.contact}
+              onChange={setContact}
+              refs={{ name: refFor('name', true), phone: refFor('phone'), email: refFor('email') }}
             />
-            <p className="wizard-hint">אפשר להשאיר ריק ולשמור.</p>
+            <p className="wizard-hint">רצוי, אבל אפשר להשאיר ריק ולשמור.</p>
           </>
         )
     }
@@ -267,7 +282,10 @@ function Preview({ values }) {
   const details = [
     { label: 'מקור', value: values.source },
     { label: 'תאריך הגשה', value: values.appliedDate ? fullDate(values.appliedDate) : '' },
-    { label: 'איש קשר', value: values.contact },
+    {
+      label: 'איש קשר',
+      value: [values.contact.name, values.contact.phone, values.contact.email].map((s) => s.trim()).filter(Boolean).join(' · '),
+    },
   ]
 
   return (

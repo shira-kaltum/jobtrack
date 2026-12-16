@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CHANNELS, getApplication, STAGE_LABELS, STAGE_ORDER, TRACK } from '../data/applications.js'
+import { CHANNELS, getApplication, saveContact, STAGE_LABELS, STAGE_ORDER, TRACK } from '../data/applications.js'
 import { daysSince, fullDate, shortDate } from '../utils/dates.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
@@ -8,6 +8,8 @@ import Button from '../components/Button/Button.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import Icon from '../components/Icon.jsx'
 import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
+import ContactFields from '../components/ContactFields/ContactFields.jsx'
+import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
 const TITLE = 'פרטי מועמדות'
@@ -23,6 +25,7 @@ export default function ApplicationPage() {
   const [updateOpen, setUpdateOpen] = useState(false)
   // The dummy save changes the data in memory; bumping this re-renders the page with it
   const [, setSavedCount] = useState(0)
+  const refresh = () => setSavedCount((n) => n + 1)
 
   const favoriteAction = {
     icon: 'heart',
@@ -92,6 +95,8 @@ export default function ApplicationPage() {
             <Button onClick={() => setUpdateOpen(true)}>עדכון שלב</Button>
           </div>
 
+          <Contacts app={app} onSaved={refresh} />
+
           {showHistory && <History app={app} />}
         </section>
       </div>
@@ -102,7 +107,7 @@ export default function ApplicationPage() {
           onClose={() => setUpdateOpen(false)}
           onSaved={() => {
             setUpdateOpen(false)
-            setSavedCount((n) => n + 1)
+            refresh()
           }}
         />
       )}
@@ -197,6 +202,149 @@ function StagePath({ app }) {
         ))}
       </ol>
     </div>
+  )
+}
+
+/* ---------- Contacts: call, email, edit, add ---------- */
+
+function Contacts({ app, onSaved }) {
+  // null: nothing open; a number: editing that contact; 'new': adding one
+  const [editing, setEditing] = useState(null)
+
+  return (
+    <section className="app-contacts" aria-labelledby="app-contacts-title">
+      <div className="app-contacts-head">
+        <h2 id="app-contacts-title" className="app-section-title">
+          אנשי קשר
+        </h2>
+        {editing === null && (
+          <button type="button" className="app-contacts-add" onClick={() => setEditing('new')}>
+            <Icon name="plus" strokeWidth={2} />
+            הוספה
+          </button>
+        )}
+      </div>
+
+      {app.contacts.length === 0 && editing === null && <p className="app-contacts-empty">אין עדיין אנשי קשר.</p>}
+
+      <ul className="app-contacts-list">
+        {app.contacts.map((contact, i) =>
+          editing === i ? (
+            <li key={i}>
+              <ContactEditor
+                initial={contact}
+                onCancel={() => setEditing(null)}
+                onSave={(c) => {
+                  saveContact(app.id, i, c)
+                  setEditing(null)
+                  onSaved()
+                }}
+              />
+            </li>
+          ) : (
+            <ContactCard key={i} contact={contact} onEdit={editing === null ? () => setEditing(i) : null} />
+          ),
+        )}
+        {editing === 'new' && (
+          <li>
+            <ContactEditor
+              initial={{ name: '', role: '', phone: '', email: '' }}
+              onCancel={() => setEditing(null)}
+              onSave={(c) => {
+                saveContact(app.id, null, c)
+                setEditing(null)
+                onSaved()
+              }}
+            />
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}
+
+function ContactCard({ contact, onEdit }) {
+  const who = contact.name || 'איש הקשר'
+  return (
+    <li className="app-contact">
+      <div className="app-contact-head">
+        <span className="app-contact-avatar" aria-hidden="true">
+          {(contact.name || '?').charAt(0)}
+        </span>
+        <div className="app-contact-who">
+          <p className="app-contact-name">{contact.name || 'ללא שם'}</p>
+          {contact.role && <p className="app-contact-role">{contact.role}</p>}
+        </div>
+        {onEdit && (
+          <button type="button" className="app-contact-button" onClick={onEdit} aria-label={`עריכת ${who}`}>
+            <Icon name="edit" strokeWidth={1.8} />
+          </button>
+        )}
+      </div>
+      {contact.phone && (
+        <p className="app-contact-line">
+          <bdi dir="ltr">{contact.phone}</bdi>
+          <a className="app-contact-button is-primary" href={telHref(contact.phone)} aria-label={`חיוג ל${who}`}>
+            <Icon name="phone" strokeWidth={1.8} />
+          </a>
+        </p>
+      )}
+      {contact.email && (
+        <p className="app-contact-line">
+          <bdi dir="ltr">{contact.email}</bdi>
+          <a className="app-contact-button is-primary" href={mailHref(contact.email)} aria-label={`מייל ל${who}`}>
+            <Icon name="mail" strokeWidth={1.8} />
+          </a>
+        </p>
+      )}
+    </li>
+  )
+}
+
+function ContactEditor({ initial, onSave, onCancel }) {
+  const [values, setValues] = useState(initial)
+  const [errors, setErrors] = useState({})
+  const [empty, setEmpty] = useState(false)
+  const nameRef = useRef(null)
+
+  // Opening the editor puts the cursor in the name field
+  useEffect(() => nameRef.current?.focus(), [])
+
+  return (
+    <form
+      className="app-contact-editor"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault()
+        const found = contactErrors(values)
+        setErrors(found)
+        const contact = cleanContact(values)
+        setEmpty(!contact)
+        if (contact && !Object.keys(found).length) onSave(contact)
+      }}
+    >
+      <ContactFields
+        values={values}
+        errors={errors}
+        onChange={(name, value) => {
+          setValues((v) => ({ ...v, [name]: value }))
+          setErrors((er) => ({ ...er, [name]: undefined }))
+          setEmpty(false)
+        }}
+        refs={{ name: nameRef }}
+      />
+      {empty && (
+        <p className="form-field-error" role="alert">
+          צריך למלא לפחות שם, טלפון או מייל
+        </p>
+      )}
+      <div className="app-contact-editor-actions">
+        <Button variant="secondary" onClick={onCancel}>
+          ביטול
+        </Button>
+        <Button type="submit">שמירה</Button>
+      </div>
+    </form>
   )
 }
 

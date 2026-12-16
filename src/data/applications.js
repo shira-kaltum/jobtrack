@@ -30,8 +30,8 @@ const rawApplications = [
     jobType: 'משרה מלאה',
     nextEvent: { type: 'interview', at: at(0, 10), location: 'הרצליה' },
     contacts: [
-      { name: 'נועה לוי', role: 'גיוס' },
-      { name: 'דניאל כץ', role: 'ראש צוות עיצוב' },
+      { name: 'נועה לוי', role: 'גיוס', phone: '052-1234567', email: 'noa@wix.com' },
+      { name: 'דניאל כץ', role: 'ראש צוות עיצוב', email: 'daniel@wix.com' },
     ],
     history: [
       { date: at(-28, 11), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך אתר הקריירה' },
@@ -49,7 +49,7 @@ const rawApplications = [
     source: 'phone',
     jobType: 'משרה מלאה',
     nextEvent: { type: 'screening', at: at(2, 14), location: 'שיחת טלפון' },
-    contacts: [{ name: 'איתי כהן', role: 'גיוס' }],
+    contacts: [{ name: 'איתי כהן', role: 'גיוס', phone: '054-7654321', email: 'itai@monday.com' }],
     history: [
       { date: at(-12, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך לינקדאין' },
       { date: at(-2, 11), stage: 'screening', channel: 'phone', text: 'איתי מהגיוס התקשר, קבענו שיחה טלפונית', ai: true },
@@ -77,8 +77,8 @@ const rawApplications = [
     source: 'email',
     jobType: 'משרה מלאה',
     contacts: [
-      { name: 'מיכל אברהם', role: 'גיוס' },
-      { name: 'רועי שלום', role: 'ראש צוות' },
+      { name: 'מיכל אברהם', role: 'גיוס', phone: '050-1112233', email: 'michal@checkpoint.com' },
+      { name: 'רועי שלום', role: 'ראש צוות', phone: '053-4445566' },
     ],
     history: [
       { date: at(-45, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות בהפניה של חבר' },
@@ -97,7 +97,7 @@ const rawApplications = [
     source: 'whatsapp',
     jobType: 'משרה חלקית',
     nextEvent: { type: 'screening', at: at(8, 11), location: 'זום' },
-    contacts: [{ name: 'יוסי בן דוד', role: 'גיוס' }],
+    contacts: [{ name: 'יוסי בן דוד', role: 'גיוס', phone: '058-9998877' }],
     history: [
       { date: at(-20, 9), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות באתר הדרושים' },
       { date: at(-5, 15), stage: 'screening', channel: 'whatsapp', text: 'יוסי ביקש לתאם שיחת היכרות בזום', ai: true },
@@ -111,7 +111,7 @@ const rawApplications = [
     stage: 'rejected',
     source: 'email',
     jobType: 'משרה מלאה',
-    contacts: [{ name: 'דנה מזרחי', role: 'גיוס' }],
+    contacts: [{ name: 'דנה מזרחי', role: 'גיוס', email: 'dana@riskified.com' }],
     history: [
       { date: at(-30, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך חברת השמה' },
       { date: at(-22, 12), stage: 'screening', channel: 'phone', text: 'שיחת היכרות עם דנה' },
@@ -147,6 +147,16 @@ export function applyUpdate(id, { stage, channel, text, event }) {
   app.updatedAt = now
 }
 
+/**
+ * Adds or edits a contact person – in memory only, like applyUpdate.
+ * index: the contact to replace, or null to add a new one. contact: { name, role, phone, email }
+ */
+export function saveContact(id, index, contact) {
+  const app = getApplication(id)
+  if (!app) return
+  app.contacts =
+    index === null ? [...app.contacts, contact] : app.contacts.map((c, i) => (i === index ? contact : c))
+}
 export const SOURCES = {
   email: { label: 'מייל', icon: 'mail' },
   whatsapp: { label: 'וואטסאפ', icon: 'chat' },
