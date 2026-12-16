@@ -8,7 +8,7 @@
 - [x] ניווט (React Router) לכל הכתובות
 - [x] רכיבים משותפים: Navbar, Footer
 - [x] העלאה ל-GitHub
-- [ ] רכיבים לשימוש חוזר: Button, StageTag, ApplicationCard, FormField
+- [x] רכיבים לשימוש חוזר: Button, StageTag, ApplicationCard, FormField
 - [ ] עמוד: דף נחיתה
 - [ ] עמוד: המסלול שלי (מסך ראשי), כולל מצב ריק
 - [ ] עמוד: מסך מועמדות

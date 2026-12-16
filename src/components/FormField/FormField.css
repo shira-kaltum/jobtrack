@@ -1,0 +1,60 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-field-label {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-tight);
+}
+
+.form-field-control {
+  width: 100%;
+  min-height: var(--input-height);
+  padding: 0 var(--space-2);
+  background: var(--color-bg-soft);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-input);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.form-field-control.is-multiline {
+  min-height: var(--textarea-min-height);
+  padding: var(--space-2);
+  line-height: var(--line-height-body);
+  resize: vertical;
+}
+
+.form-field-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-field-control:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.form-field-control:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
+
+.form-field-control:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.form-field.has-error .form-field-control {
+  border-color: var(--color-error);
+}
+
+.form-field-error {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-error);
+}

@@ -52,6 +52,7 @@
   --line-height-body: 1.5;
 
   /* Spacing (base unit 8px) */
+  --space-half: 4px;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -71,6 +72,9 @@
   --border-width-strong: 1.5px;
   --focus-ring: 2px solid var(--color-primary);
   --focus-offset: 2px;
+  --avatar-size: 48px;
+  --tag-min-height: 32px;
+  --textarea-min-height: 160px;
 
   /* Layout: navigation bars */
   --icon-size: 24px;

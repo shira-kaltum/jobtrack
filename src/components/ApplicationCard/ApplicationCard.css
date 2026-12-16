@@ -1,0 +1,76 @@
+.application-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.application-card.is-link {
+  cursor: pointer;
+}
+
+.application-card.is-link:hover {
+  background: var(--color-bg-soft);
+}
+
+.application-card-logo {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink);
+}
+
+.application-card-logo.tone-peach {
+  background: var(--color-peach);
+}
+
+.application-card-logo.tone-butter {
+  background: var(--color-butter);
+}
+
+.application-card-logo.tone-blush {
+  background: var(--color-blush);
+}
+
+.application-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.application-card-title {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.application-card-company {
+  font-weight: var(--font-weight-medium);
+}
+
+.application-card-meta {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.application-card .stage-tag {
+  flex-shrink: 0;
+}

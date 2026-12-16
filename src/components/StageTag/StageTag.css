@@ -1,0 +1,36 @@
+.stage-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tag-min-height);
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+.stage-tag-applied {
+  background: var(--stage-submitted-bg);
+  color: var(--stage-submitted-text);
+}
+
+.stage-tag-screening {
+  background: var(--stage-call-bg);
+  color: var(--stage-call-text);
+}
+
+.stage-tag-interview {
+  background: var(--stage-interview-bg);
+  color: var(--stage-interview-text);
+}
+
+.stage-tag-offer {
+  background: var(--stage-offer-bg);
+  color: var(--stage-offer-text);
+}
+
+.stage-tag-rejected {
+  background: var(--stage-rejected-bg);
+  color: var(--stage-rejected-text);
+}

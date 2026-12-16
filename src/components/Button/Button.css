@@ -1,0 +1,72 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--button-height);
+  padding: 0 var(--space-3);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button-full {
+  display: flex;
+  width: 100%;
+}
+
+.button-icon {
+  display: inline-flex;
+}
+
+.button-icon .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* Primary – dark */
+.button-primary {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.button-primary:hover {
+  background: var(--color-ink-hover);
+}
+
+/* Accent – raspberry */
+.button-accent {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.button-accent:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Secondary – white with border */
+.button-secondary {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.button-secondary:hover {
+  background: var(--color-bg-soft);
+}
+
+/* Disabled – same for every variant */
+.button:disabled,
+.button[aria-disabled='true'] {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+  cursor: not-allowed;
+}
