@@ -8,7 +8,8 @@ import './Button.css'
  * - variant: 'primary' (dark, default) | 'accent' (raspberry) | 'secondary' (white with border)
  * - to: if given, renders a router Link instead of a <button>
  * - fullWidth: stretch to the full width of the container
- * - icon: optional element shown before the text
+ * - icon: optional element shown next to the text
+ * - iconPosition: 'start' (before the text, default) | 'end' (after the text, e.g. a "forward" arrow)
  * - any other prop (onClick, type, disabled, …) is passed to the element
  */
 export default function Button({
@@ -16,6 +17,7 @@ export default function Button({
   to,
   fullWidth = false,
   icon,
+  iconPosition = 'start',
   className = '',
   type = 'button',
   children,
@@ -27,8 +29,9 @@ export default function Button({
 
   const content = (
     <>
-      {icon && <span className="button-icon">{icon}</span>}
+      {icon && iconPosition === 'start' && <span className="button-icon">{icon}</span>}
       <span>{children}</span>
+      {icon && iconPosition === 'end' && <span className="button-icon">{icon}</span>}
     </>
   )
 

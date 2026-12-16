@@ -87,6 +87,7 @@
 
   /* Shadows */
   --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
+  --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
 }
 
 /* Base styles */

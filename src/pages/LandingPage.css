@@ -1,0 +1,135 @@
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  background: var(--color-bg);
+}
+
+/* ---------- Top: peach area ---------- */
+.landing-hero {
+  position: relative;
+  flex: 0 0 auto;
+  height: 55vh;
+  height: 55dvh;
+  overflow: hidden;
+  background: var(--color-peach);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+
+.landing-shape {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+}
+
+/* In RTL, inset-inline-end is the left side */
+.landing-shape-blush {
+  width: 64%;
+  top: -9%;
+  inset-inline-end: -15%;
+  background: var(--color-blush);
+}
+
+.landing-shape-butter {
+  width: 70%;
+  bottom: -24%;
+  inset-inline-start: -20%;
+  background: var(--color-butter);
+}
+
+.landing-note {
+  position: absolute;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  white-space: nowrap;
+  box-shadow: var(--shadow-note);
+}
+
+.landing-note-company {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.landing-note-wix {
+  top: 25%;
+  inset-inline-start: 10%;
+  transform: rotate(-3deg);
+}
+
+.landing-note-monday {
+  top: 44%;
+  inset-inline-end: 9%;
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+  transform: rotate(3deg);
+}
+
+.landing-note-fiverr {
+  top: 64%;
+  inset-inline-start: 18%;
+  transform: rotate(-2deg);
+}
+
+/* ---------- Bottom: text and actions ---------- */
+.landing-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  text-align: center;
+}
+
+.landing-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.landing-text {
+  margin: var(--space-2) 0 0;
+  max-width: 36ch;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+}
+
+.landing-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.landing-login {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+}
+
+.landing-login-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.landing-login-link:hover {
+  text-decoration: underline;
+}
