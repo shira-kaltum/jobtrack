@@ -232,22 +232,21 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Desktop (from 1024px): path and details side by side ---------- */
+/* ---------- Desktop (from 1024px): glass cards; 1024–1279 one under the other ---------- */
 @media (min-width: 1024px) {
   .app-page {
     margin-inline: 0;
   }
 
   .app-page-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: var(--content-max-width);
+    margin: 0 auto;
   }
 
   .app-page-hero {
-    position: sticky;
-    top: var(--space-2);
     padding: var(--space-3);
     border-radius: var(--radius-card);
   }
@@ -257,5 +256,21 @@
     padding: var(--space-4);
     border-radius: var(--radius-card);
     border-bottom: var(--border-width) solid var(--glass-border-color);
+  }
+}
+
+/* From 1280px: path and details side by side */
+@media (min-width: 1280px) {
+  .app-page-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+    max-width: none;
+  }
+
+  .app-page-hero {
+    position: sticky;
+    top: var(--space-2);
   }
 }

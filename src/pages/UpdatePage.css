@@ -449,11 +449,11 @@
     margin: 0 auto;
   }
 
-  .update-layout {
+  /* 1024–1279: the side column goes under the card, its two cards side by side */
+  .update-aside {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: var(--space-4);
   }
 
   .update-card {
@@ -467,6 +467,21 @@
   .update-recent,
   .update-how {
     padding: var(--space-3);
+  }
+}
+
+/* From 1280px: card + side column */
+@media (min-width: 1280px) {
+  .update-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .update-aside {
+    display: flex;
+    align-items: stretch;
   }
 }
 

@@ -34,7 +34,7 @@ export default function App() {
       <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />
       <Route
         path="*"
-        element={<AppLayout title="העמוד לא נמצא"><p className="empty">העמוד לא נמצא</p></AppLayout>}
+        element={<AppLayout title="העמוד לא נמצא"><p className="page-message">העמוד לא נמצא</p></AppLayout>}
       />
     </Routes>
   )

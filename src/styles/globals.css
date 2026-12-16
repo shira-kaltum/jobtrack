@@ -185,6 +185,19 @@ body::before {
     radial-gradient(circle at 15% 92%, var(--color-butter) 0, transparent 40%);
 }
 
+/* Icon.jsx: SVG icons never shrink in a flex row */
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* A short message in the middle of the page, e.g. the 404 page */
+.page-message {
+  padding: var(--space-4) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
 /* Text for screen readers only */
 .visually-hidden {
   position: absolute;
