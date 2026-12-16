@@ -21,6 +21,22 @@
   box-shadow: 0 0 0 var(--progress-dot-ring) var(--glass-border-color), var(--glass-shadow);
 }
 
+/* Same size as the company logo, for the "no company found" header */
+.update-sheet-alert {
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.update-sheet-alert .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
 .update-sheet-heading {
   flex: 1;
   min-width: 0;

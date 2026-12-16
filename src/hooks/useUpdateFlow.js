@@ -17,16 +17,20 @@ export function useUpdateFlow({ app = null } = {}) {
   const [text, setText] = useState('')
   const [step, setStep] = useState('compose') // compose | loading | suggestion | error
   const [result, setResult] = useState(null)
+  const [sent, setSent] = useState('') // the whole message that was checked (with the email header lines)
   const timer = useRef(null)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
   // DUMMY "AI": a short wait, then simple text rules (utils/detectUpdate.js).
   // An empty or too-short text is also "detected": it ends in the manual choice, not in a made-up stage.
-  function detect() {
+  // header: extra lines checked with the text, e.g. the email's "מאת" and "נושא"
+  function detect(header = '') {
+    const message = [header.trim(), text.trim()].filter(Boolean).join('\n')
+    setSent(message)
     setStep('loading')
     timer.current = setTimeout(() => {
-      const found = detectUpdate(text, app)
+      const found = detectUpdate(message, app)
       if (found.app) {
         setResult(found)
         setStep('suggestion')
@@ -38,7 +42,7 @@ export function useUpdateFlow({ app = null } = {}) {
 
   // After "no company found": the user picks the application herself
   function pick(pickedApp) {
-    setResult({ ...detectUpdate(text, pickedApp), pickedManually: true })
+    setResult({ ...detectUpdate(sent, pickedApp), pickedManually: true })
     setStep('suggestion')
   }
 
@@ -48,7 +52,7 @@ export function useUpdateFlow({ app = null } = {}) {
     applyUpdate(target.id, {
       stage: toStage,
       channel,
-      text: text.trim(),
+      text: sent,
       event:
         isEvent && when?.date && when?.time
           ? { type: toStage, at: when.date.toISOString(), location: when.place ?? '' }
@@ -61,6 +65,7 @@ export function useUpdateFlow({ app = null } = {}) {
     setChannel,
     text,
     setText,
+    sent,
     step,
     result,
     loading: step === 'loading',

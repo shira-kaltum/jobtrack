@@ -4,24 +4,33 @@ import Icon from '../Icon.jsx'
 import './UpdateSheet.css'
 
 /**
- * The glass window for updating one application: a band of soft pastel blobs on top with the
+ * The glass window for updating an application: a band of soft pastel blobs on top with the
  * company logo, "עדכון ל-<company>", the role and an X, and the content below.
- * Used by the update window on an application page and by the suggestion on the update page.
+ * Used by the update window on an application page and by the update page.
  *
- * Props: app, titleId (id of the heading, for screen readers), onClose, children
+ * Props:
+ * - app: the application. Without it (no company found) the band shows `title`/`subtitle` with an alert icon.
+ * - titleId: id of the heading (for screen readers)
+ * - onClose, children
  */
-export default function UpdateSheet({ app, titleId, onClose, children }) {
+export default function UpdateSheet({ app, title, subtitle, titleId, onClose, children }) {
   return (
     <Modal flush labelledBy={titleId} onClose={onClose}>
       <header className="update-sheet-band">
         <span className="update-sheet-logo">
-          <CompanyLogo company={app.company} />
+          {app ? (
+            <CompanyLogo company={app.company} />
+          ) : (
+            <span className="update-sheet-alert" aria-hidden="true">
+              <Icon name="alert" strokeWidth={1.8} />
+            </span>
+          )}
         </span>
         <div className="update-sheet-heading">
           <h2 id={titleId} className="update-sheet-title">
-            עדכון ל-{app.company}
+            {app ? `עדכון ל-${app.company}` : title}
           </h2>
-          <p className="update-sheet-role">{app.role}</p>
+          <p className="update-sheet-role">{app ? app.role : subtitle}</p>
         </div>
         <button type="button" className="update-sheet-close" onClick={onClose} aria-label="סגירה">
           <Icon name="close" strokeWidth={2} />

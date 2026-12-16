@@ -131,6 +131,12 @@
   --progress-line: 3px;
   --wizard-max-width: 960px;
 
+  /* Update page: the text box looks like the chosen channel */
+  --chat-bg: #EFE7DD;            /* WhatsApp chat background */
+  --chat-dot: rgba(27, 24, 32, 0.05);
+  --notepad-line: #E8DCC2;       /* lines on the call-notes paper */
+  --tab-line: 3px;
+
   /* Shadows */
   --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
   --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);

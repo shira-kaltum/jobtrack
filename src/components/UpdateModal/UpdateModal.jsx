@@ -23,7 +23,7 @@ export default function UpdateModal({ app, onClose, onSaved }) {
       {flow.step === 'suggestion' ? (
         <UpdateSuggestion
           result={flow.result}
-          text={flow.text}
+          text={flow.sent}
           channel={flow.channel}
           onBack={flow.backToCompose}
           onSave={(approved) => {

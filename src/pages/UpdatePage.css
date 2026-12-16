@@ -1,38 +1,12 @@
-/* Channels, the suggestion and the sheet/dialog come from
-   ChannelPicker, UpdateSuggestion and Modal. */
+/* The suggestion and the windows come from UpdateSheet and UpdateSuggestion. */
 
-/* ---------- Compose (mobile) ---------- */
-
-/* Full-bleed: the peach area reaches the screen edges */
-.update {
-  margin-inline: calc(var(--space-2) * -1);
-}
-
-.update-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 0 var(--space-2) var(--space-3);
-  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
-  background: var(--color-peach);
-}
-
-/* Decorative blush circle (top left in RTL) */
-.update-hero-shape {
-  position: absolute;
-  top: -20%;
-  inset-inline-end: -12%;
-  width: 52%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background: var(--color-blush);
-}
-
-.update-hero > :not(.update-hero-shape) {
-  position: relative;
+/* ---------- Title ---------- */
+.update-intro {
+  margin-top: var(--space-1);
 }
 
 .update-title {
-  margin: var(--space-1) 0 0;
+  margin: 0;
   font-family: var(--font-family);
   font-size: var(--font-size-display);
   font-weight: var(--font-weight-bold);
@@ -42,28 +16,114 @@
 }
 
 .update-subtitle {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
 }
 
-.update-channels {
-  margin-top: var(--space-2);
-}
-
-.update-form {
+.update-layout {
   display: flex;
   flex-direction: column;
-  padding: var(--space-2) var(--space-2) 0;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* ---------- Main card ---------- */
+.update-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+/* Tabs: the chosen one has a pink line under it */
+.update-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.update-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: calc(var(--touch-target) + var(--space-1));
+  padding: var(--space-1) var(--space-half) 0;
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.update-tab .icon {
+  flex-shrink: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.update-tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-2);
+  bottom: calc(var(--border-width) * -1);
+  height: var(--tab-line);
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.update-tab:hover {
+  color: var(--color-text);
+}
+
+.update-tab.is-active {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.update-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.update-tab:focus-visible {
+  outline-offset: calc(var(--focus-offset) * -1);
+  border-radius: var(--radius-input);
+}
+
+.update-tab:disabled {
+  cursor: default;
+}
+
+/* ---------- The text box, dressed as the channel ---------- */
+.update-compose {
+  overflow: hidden;
+  border-radius: var(--radius-input);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.update-compose:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .update-text,
 .update-text:focus {
+  display: block;
   width: 100%;
   min-height: var(--textarea-tall-height);
+  margin: 0;
   padding: var(--space-2);
-  border: var(--border-width-strong) solid var(--color-ink);
-  border-radius: var(--radius-card);
+  border: none;
+  border-radius: 0;
+  outline: none;
   box-shadow: none;
+  background: transparent;
   font-family: var(--font-family);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
@@ -72,12 +132,8 @@
   resize: vertical;
 }
 
-.update-text:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-
-.update-text::placeholder {
+.update-text::placeholder,
+.update-mail-input::placeholder {
   color: var(--color-text-muted);
 }
 
@@ -85,77 +141,242 @@
   color: var(--color-text-muted);
 }
 
-.update-note {
-  margin: var(--space-2) 0 0;
+/* Email: "מאת" and "נושא" lines above the body */
+.update-compose.is-email {
+  background: var(--color-bg);
+}
+
+.update-mail-head {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.update-mail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.update-mail-row:last-child {
+  border-bottom: none;
+}
+
+.update-mail-key {
+  flex-shrink: 0;
+  min-width: var(--avatar-size);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
 }
 
-.update-submit {
-  margin-top: var(--space-4);
+.update-mail-input,
+.update-mail-input:focus {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
 }
 
-/* ---------- Error: pick the application manually ---------- */
-.pick {
-  padding: 0 var(--space-2);
+/* WhatsApp: chat background, the text sits in a message bubble */
+.update-compose.is-whatsapp {
+  padding: var(--space-2);
+  border-color: transparent;
+  background:
+    radial-gradient(var(--chat-dot) 15%, transparent 16%) 0 0 / var(--space-2) var(--space-2),
+    var(--chat-bg);
 }
 
-.pick-body {
+.update-compose.is-whatsapp .update-text {
+  width: 88%;
+  min-height: calc(var(--textarea-tall-height) - var(--space-4));
+  border-radius: var(--radius-input);
+  border-start-start-radius: var(--space-half);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-note);
+}
+
+/* Call: notepad paper with lines that scroll with the text */
+.update-compose.is-phone {
+  border-color: var(--notepad-line);
+  background: var(--color-butter);
+}
+
+.update-compose.is-phone .update-text {
+  padding-top: 0;
+  margin-top: var(--space-2);
+  border-inline-start: var(--border-width-selected) solid var(--color-blush);
+  background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1lh - var(--border-width)),
+      var(--notepad-line) calc(1lh - var(--border-width)),
+      var(--notepad-line) 1lh
+    )
+    local;
+}
+
+/* ---------- Card footer: privacy line (right) and the button (left) ---------- */
+.update-card-foot {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
 }
 
-.pick-error {
+.update-privacy {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-1);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.update-privacy .icon {
+  flex-shrink: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-success);
+}
+
+.update-submit {
+  flex: 1 0 auto;
+}
+
+/* ---------- Side column ---------- */
+.update-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.update-aside-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.update-recent {
   padding: var(--space-2);
   border-radius: var(--radius-card);
-  background: var(--color-error-bg);
-  color: var(--color-error);
 }
 
-.pick-error > .icon {
-  flex-shrink: 0;
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.pick-error-title {
+.update-recent-list {
   margin: 0;
-  font-size: var(--font-size-subheading);
+  padding: 0;
+  list-style: none;
+}
+
+.update-recent-list li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.update-recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.update-recent-item:hover .update-recent-company {
+  text-decoration: underline;
+}
+
+.update-recent-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.update-recent-company {
   font-weight: var(--font-weight-medium);
+  color: var(--color-text);
 }
 
-.pick-error-text {
-  margin: var(--space-half) 0 0;
+.update-recent-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
 }
 
-.pick-quote {
-  margin: 0;
-  padding: var(--space-2);
-  border-radius: var(--radius-input);
-  background: var(--color-bg-soft);
+.update-recent-when {
   color: var(--color-text-muted);
-  white-space: pre-line;
+}
+
+/* Peach "how it works" card */
+.update-how {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-peach);
+}
+
+.update-how-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.update-how-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+}
+
+.update-how-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+/* ---------- "No company found" window: pick the application ---------- */
+.pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .pick-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: none;
-  min-width: 0;
 }
 
 .pick-legend {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   padding: 0;
   font-family: var(--font-family);
-  font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text);
 }
 
@@ -163,13 +384,20 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2);
-  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width-strong) solid var(--glass-border-color);
+  border-radius: var(--radius-input);
+  background: var(--glass-bg);
   cursor: pointer;
 }
 
+.pick-option:hover {
+  background: var(--glass-bg-hover);
+}
+
 .pick-option.is-picked {
-  border: var(--border-width-strong) solid var(--color-ink);
+  border-color: var(--color-ink);
+  background: var(--color-bg);
 }
 
 .pick-option:has(.pick-radio:focus-visible) {
@@ -192,6 +420,9 @@
 }
 
 .pick-option-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--color-text);
 }
 
@@ -211,24 +442,36 @@
   background: radial-gradient(circle, var(--color-primary) 0 40%, var(--color-bg) 45%);
 }
 
-.pick-continue {
-  margin-top: var(--space-2);
-}
-
-/* ---------- Desktop (from 1024px) ---------- */
+/* ---------- Desktop (from 1024px): card + side column ---------- */
 @media (min-width: 1024px) {
   .update {
-    max-width: var(--form-max-width);
+    max-width: var(--desktop-max-width);
     margin: 0 auto;
   }
 
-  .update-hero {
-    padding: 0 var(--space-4) var(--space-4);
-    border-radius: var(--radius-card);
+  .update-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    align-items: start;
+    gap: var(--space-4);
   }
 
-  .update-form,
-  .pick {
-    padding-inline: 0;
+  .update-card {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .update-submit {
+    flex: 0 0 auto;
+  }
+
+  .update-recent,
+  .update-how {
+    padding: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-tab::after {
+    transition: none;
   }
 }
