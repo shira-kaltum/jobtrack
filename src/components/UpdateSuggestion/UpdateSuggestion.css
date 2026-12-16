@@ -102,6 +102,38 @@
   color: var(--color-text-inverse);
 }
 
+/* Nothing understood: red message + manual stage choice */
+.suggestion-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.suggestion-error > .icon {
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.suggestion-error-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.suggestion-pick-label {
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
 .suggestion-note {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);

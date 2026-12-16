@@ -56,7 +56,7 @@ export default function UpdateModal({ app, onClose, onSaved }) {
             disabled={flow.loading}
           />
           <p className="update-modal-note">ה-AI רק מציע. שום דבר לא נשמר בלי האישור שלך.</p>
-          <Button type="submit" variant="accent" fullWidth loading={flow.loading} disabled={!flow.text.trim()}>
+          <Button type="submit" variant="accent" fullWidth loading={flow.loading}>
             {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
           </Button>
         </form>

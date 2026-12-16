@@ -7,6 +7,8 @@ const LOADING_MS = 1200
 /**
  * The "paste a message → detect → approve" flow, shared by the update page and the update window.
  * Steps: compose → loading → suggestion, or error when no company was found.
+ * In "suggestion", result.toStage is null when the text says nothing about the stage:
+ * the suggestion then shows "לא הצלחנו להבין מה השתנה" and a manual stage choice.
  *
  * app: the application, when it is already known (the window on an application page).
  */
@@ -19,9 +21,9 @@ export function useUpdateFlow({ app = null } = {}) {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // DUMMY "AI": a short wait, then simple text rules (utils/detectUpdate.js)
+  // DUMMY "AI": a short wait, then simple text rules (utils/detectUpdate.js).
+  // An empty or too-short text is also "detected": it ends in the manual choice, not in a made-up stage.
   function detect() {
-    if (!text.trim()) return
     setStep('loading')
     timer.current = setTimeout(() => {
       const found = detectUpdate(text, app)

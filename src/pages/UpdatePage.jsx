@@ -67,7 +67,7 @@ export default function UpdatePage() {
           variant="accent"
           fullWidth
           loading={flow.loading}
-          disabled={!flow.text.trim()}
+         
           className="update-submit"
         >
           {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
@@ -107,7 +107,7 @@ function PickApplication({ text, onPick }) {
         </div>
       </div>
 
-      <blockquote className="pick-quote">"{text.trim()}"</blockquote>
+      {text.trim() && <blockquote className="pick-quote">"{text.trim()}"</blockquote>}
 
       <fieldset className="pick-list">
         <legend className="pick-legend">לאיזו מועמדות לשייך?</legend>

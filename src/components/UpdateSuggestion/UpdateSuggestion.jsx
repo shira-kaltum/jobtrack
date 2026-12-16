@@ -21,6 +21,34 @@ export default function UpdateSuggestion({ result, onSave, onBack, titleId, show
   // After a manual pick ("המשך לבחירת שלב") the stage choice is open right away
   const [editing, setEditing] = useState(Boolean(result.pickedManually))
 
+  // The text said nothing about the stage: no made-up suggestion, the user picks the stage
+  if (result.toStage === null) {
+    return (
+      <div className="suggestion">
+        <div className="suggestion-error" role="alert">
+          <Icon name="alert" strokeWidth={1.8} />
+          <h2 id={titleId} className="suggestion-error-title">
+            לא הצלחנו להבין מה השתנה
+          </h2>
+        </div>
+
+        <p className="suggestion-pick-label" id="suggestion-pick-label">
+          בחרי את השלב בעצמך
+        </p>
+        <StageChoice value={toStage} onChange={setToStage} labelledBy="suggestion-pick-label" />
+
+        <div className="suggestion-actions">
+          <Button variant="secondary" onClick={onBack}>
+            חזרה להודעה
+          </Button>
+          <Button disabled={!toStage} onClick={() => onSave({ app, toStage, when })}>
+            שמירה
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="suggestion">
       <div className="suggestion-head">
@@ -46,20 +74,7 @@ export default function UpdateSuggestion({ result, onSave, onBack, titleId, show
           <dt>שלב חדש</dt>
           <dd>
             {editing ? (
-              <div className="suggestion-stages" role="radiogroup" aria-label="בחירת שלב">
-                {STAGE_ORDER.map((stage) => (
-                  <button
-                    key={stage}
-                    type="button"
-                    role="radio"
-                    aria-checked={toStage === stage}
-                    className={`suggestion-stage ${toStage === stage ? 'is-active' : ''}`}
-                    onClick={() => setToStage(stage)}
-                  >
-                    {STAGE_LABELS[stage]}
-                  </button>
-                ))}
-              </div>
+              <StageChoice value={toStage} onChange={setToStage} label="בחירת שלב" />
             ) : toStage === fromStage ? (
               <span className="suggestion-change">
                 <StageTag stage={toStage} /> <span className="suggestion-muted">ללא שינוי</span>
@@ -100,6 +115,26 @@ export default function UpdateSuggestion({ result, onSave, onBack, titleId, show
         )}
         <Button onClick={() => onSave({ app, toStage, when })}>אישור ושמירה</Button>
       </div>
+    </div>
+  )
+}
+
+/* The 5 stages as tags to pick from */
+function StageChoice({ value, onChange, label, labelledBy }) {
+  return (
+    <div className="suggestion-stages" role="radiogroup" aria-label={label} aria-labelledby={labelledBy}>
+      {STAGE_ORDER.map((stage) => (
+        <button
+          key={stage}
+          type="button"
+          role="radio"
+          aria-checked={value === stage}
+          className={`suggestion-stage ${value === stage ? 'is-active' : ''}`}
+          onClick={() => onChange(stage)}
+        >
+          {STAGE_LABELS[stage]}
+        </button>
+      ))}
     </div>
   )
 }
