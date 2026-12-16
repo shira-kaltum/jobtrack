@@ -11,6 +11,15 @@ function logoTone(company = '') {
   return LOGO_TONES[sum % LOGO_TONES.length]
 }
 
+// Round pastel circle with the company's first letter
+export function CompanyLogo({ company }) {
+  return (
+    <span className={`company-logo tone-${logoTone(company)}`} aria-hidden="true">
+      {company?.charAt(0).toUpperCase()}
+    </span>
+  )
+}
+
 /**
  * One application row: logo circle, company · role, optional meta line, and stage tag.
  *
@@ -23,9 +32,7 @@ function logoTone(company = '') {
 export default function ApplicationCard({ company, role, stage, meta, to, className = '' }) {
   const content = (
     <>
-      <span className={`application-card-logo tone-${logoTone(company)}`} aria-hidden="true">
-        {company?.charAt(0).toUpperCase()}
-      </span>
+      <CompanyLogo company={company} />
 
       <span className="application-card-text">
         <span className="application-card-title">
@@ -39,7 +46,7 @@ export default function ApplicationCard({ company, role, stage, meta, to, classN
     </>
   )
 
-  const classes = `application-card ${to ? 'is-link' : ''} ${className}`
+  const classes = `application-card glass ${to ? 'is-link' : ''} ${className}`
 
   if (to) {
     return (

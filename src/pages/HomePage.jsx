@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { applications as allApplications, currentUser, SOURCES } from '../data/applications.js'
-import { dayLetter, eventWhen, isSameDay, startOfDay, timeAgo, workWeek } from '../utils/dates.js'
-import ApplicationCard from '../components/ApplicationCard/ApplicationCard.jsx'
+import { dayLetter, eventWhen, isSameDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
+import { useIsDesktop } from '../hooks/useMediaQuery.js'
+import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import Button from '../components/Button/Button.jsx'
 import Icon from '../components/Icon.jsx'
@@ -21,8 +22,12 @@ const FILTERS = [
 
 export default function HomePage() {
   const [searchParams] = useSearchParams()
+  const isDesktop = useIsDesktop()
+  const [query, setQuery] = useState('')
+
   // /home?empty=1 shows the empty state even when there is data
   const applications = searchParams.get('empty') === '1' ? [] : allApplications
+  const isEmpty = applications.length === 0
 
   return (
     <div className="home">
@@ -31,25 +36,33 @@ export default function HomePage() {
           <p className="home-hello">היי {currentUser.name}</p>
           <h1 className="home-title">המסלול שלי</h1>
         </div>
-        <button type="button" className="home-icon-button" aria-label="התראות">
-          <Icon name="bell" strokeWidth={1.8} />
-        </button>
+        <div className="home-header-actions">
+          {/* Desktop: the search sits in the header, next to the notifications button */}
+          {isDesktop && !isEmpty && <SearchField value={query} onChange={setQuery} />}
+          <button type="button" className="home-icon-button glass" aria-label="התראות">
+            <Icon name="bell" strokeWidth={1.8} />
+          </button>
+        </div>
       </header>
 
-      {applications.length === 0 ? <EmptyState /> : <Dashboard applications={applications} />}
+      {isEmpty ? (
+        <EmptyState />
+      ) : (
+        <Dashboard applications={applications} query={query} setQuery={setQuery} isDesktop={isDesktop} />
+      )}
     </div>
   )
 }
 
 /* ---------- With applications ---------- */
 
-function Dashboard({ applications }) {
+function Dashboard({ applications, query, setQuery, isDesktop }) {
   const today = new Date()
   const [selectedDay, setSelectedDay] = useState(startOfDay(today))
-  const [query, setQuery] = useState('')
   const [filterOpen, setFilterOpen] = useState(false)
   const [stageFilter, setStageFilter] = useState('all')
 
+  // All upcoming interviews and calls, earliest first
   const events = useMemo(
     () =>
       applications
@@ -59,8 +72,9 @@ function Dashboard({ applications }) {
     [applications],
   )
 
-  // The first event on or after the selected day
-  const nextEvent = events.find((event) => new Date(event.at) >= selectedDay)
+  // The first event on or after the selected day (on desktop: from today)
+  const fromDay = isDesktop ? startOfDay(today) : selectedDay
+  const nextEvent = events.find((event) => new Date(event.at) >= fromDay)
 
   const visible = applications
     .filter((app) => stageFilter === 'all' || app.stage === stageFilter)
@@ -70,26 +84,56 @@ function Dashboard({ applications }) {
     })
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
 
+  const filters = (
+    <div className="home-filters">
+      {FILTERS.map((filter) => (
+        <button
+          key={filter.id}
+          type="button"
+          className={`home-filter ${stageFilter === filter.id ? 'is-active' : ''}`}
+          aria-pressed={stageFilter === filter.id}
+          onClick={() => setStageFilter(filter.id)}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+  )
+
+  const listTitle = <h2 className="home-list-title">כל המועמדויות · {applications.length}</h2>
+
+  /* Desktop: wide column with filters + table, narrow column with the event and the week */
+  if (isDesktop) {
+    return (
+      <div className="home-columns">
+        <section className="home-list">
+          {listTitle}
+          {filters}
+          {visible.length > 0 ? (
+            <ApplicationsTable applications={visible} />
+          ) : (
+            <p className="home-no-results">לא נמצאו מועמדויות</p>
+          )}
+        </section>
+
+        <aside className="home-aside">
+          {nextEvent && <EventCard event={nextEvent} />}
+          <WeekCard events={events} />
+        </aside>
+      </div>
+    )
+  }
+
+  /* Mobile */
   return (
     <>
-      {/* Search + add */}
       <div className="home-search-row">
-        <label className="home-search">
-          <Icon name="search" strokeWidth={1.8} />
-          <input
-            type="search"
-            className="home-search-input"
-            placeholder="חיפוש מועמדות"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <SearchField value={query} onChange={setQuery} />
         <Link to="/applications/new" className="home-add" aria-label="הוספת מועמדות">
           <Icon name="plus" strokeWidth={2} />
         </Link>
       </div>
 
-      {/* Day strip */}
       <div className="home-days" aria-label="ימים בשבוע">
         {workWeek(today).map((day) => {
           const selected = isSameDay(day, selectedDay)
@@ -98,7 +142,7 @@ function Dashboard({ applications }) {
             <button
               key={day.toISOString()}
               type="button"
-              className={`home-day ${selected ? 'is-selected' : ''}`}
+              className={`home-day glass ${selected ? 'is-selected' : ''}`}
               aria-pressed={selected}
               aria-label={`יום ${dayLetter(day)}' ${day.getDate()}${hasEvent ? ', יש אירוע' : ''}`}
               onClick={() => setSelectedDay(day)}
@@ -111,13 +155,11 @@ function Dashboard({ applications }) {
         })}
       </div>
 
-      {/* Upcoming event */}
       {nextEvent && <EventCard event={nextEvent} />}
 
-      {/* All applications */}
       <section className="home-list">
         <div className="home-list-head">
-          <h2 className="home-list-title">כל המועמדויות · {applications.length}</h2>
+          {listTitle}
           <button
             type="button"
             className="home-filter-toggle"
@@ -128,21 +170,7 @@ function Dashboard({ applications }) {
           </button>
         </div>
 
-        {filterOpen && (
-          <div className="home-filters">
-            {FILTERS.map((filter) => (
-              <button
-                key={filter.id}
-                type="button"
-                className={`home-filter ${stageFilter === filter.id ? 'is-active' : ''}`}
-                aria-pressed={stageFilter === filter.id}
-                onClick={() => setStageFilter(filter.id)}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-        )}
+        {filterOpen && filters}
 
         {visible.length > 0 ? (
           <ul className="home-cards">
@@ -166,12 +194,65 @@ function Dashboard({ applications }) {
   )
 }
 
+function SearchField({ value, onChange }) {
+  return (
+    <label className="home-search glass">
+      <Icon name="search" strokeWidth={1.8} />
+      <input
+        type="search"
+        className="home-search-input"
+        placeholder="חיפוש מועמדות"
+        aria-label="חיפוש מועמדות"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </label>
+  )
+}
+
+function ApplicationsTable({ applications }) {
+  const navigate = useNavigate()
+
+  return (
+    <div className="home-table-card glass">
+      <table className="home-table">
+        <thead>
+          <tr>
+            <th scope="col">חברה</th>
+            <th scope="col">תפקיד</th>
+            <th scope="col">שלב</th>
+            <th scope="col">עודכן</th>
+          </tr>
+        </thead>
+        <tbody>
+          {applications.map((app) => (
+            // The company link is the accessible target; clicking anywhere on the row also opens it
+            <tr key={app.id} onClick={() => navigate(`/applications/${app.id}`)}>
+              <td>
+                <Link to={`/applications/${app.id}`} className="home-table-company">
+                  <CompanyLogo company={app.company} />
+                  {app.company}
+                </Link>
+              </td>
+              <td>{app.role}</td>
+              <td>
+                <StageTag stage={app.stage} />
+              </td>
+              <td className="home-table-muted">{timeAgo(app.updatedAt)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function EventCard({ event }) {
   const { app } = event
   const source = SOURCES[app.source]
 
   return (
-    <Link to={`/applications/${app.id}`} className="event-card">
+    <Link to={`/applications/${app.id}`} className="event-card glass">
       <div className="event-card-art">
         <span className="event-ring event-ring-outer" aria-hidden="true">
           <span className="event-ring event-ring-gap">
@@ -211,6 +292,48 @@ function EventCard({ event }) {
   )
 }
 
+// Interviews and calls from today until the end of this week (Saturday)
+function WeekCard({ events }) {
+  const today = startOfDay(new Date())
+  const weekEnd = workWeek(today)[5]
+  weekEnd.setDate(weekEnd.getDate() + 2) // up to the start of Sunday
+
+  const thisWeek = events.filter((event) => {
+    const at = new Date(event.at)
+    return at >= today && at < weekEnd
+  })
+
+  return (
+    <section className="week-card glass">
+      <h2 className="week-card-title">השבוע</h2>
+      {thisWeek.length === 0 ? (
+        <p className="week-card-empty">אין ראיונות או שיחות השבוע</p>
+      ) : (
+        <ul className="week-card-list">
+          {thisWeek.map((event) => (
+            <li key={event.app.id}>
+              <Link to={`/applications/${event.app.id}`} className="week-item">
+                <span className="week-item-date">
+                  <span className="week-item-letter">{dayLetter(event.at)}</span>
+                  <span className="week-item-number">{new Date(event.at).getDate()}</span>
+                </span>
+                <span className="week-item-text">
+                  <span className="week-item-title">
+                    {event.app.company} · {EVENT_LABELS[event.type]}
+                  </span>
+                  <span className="week-item-meta">
+                    {timeOf(event.at)} · {event.location}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
 /* ---------- Empty state ---------- */
 
 function EmptyState() {
@@ -229,18 +352,20 @@ function EmptyState() {
         </StageTag>
       </div>
 
-      <h2 className="home-empty-title">המסלול שלך עוד ריק</h2>
-      <p className="home-empty-text">
-        הוסיפי את המועמדות הראשונה,
-        <br />
-        או הדביקי הודעה ממעסיק
-      </p>
+      <div className="home-empty-content">
+        <h2 className="home-empty-title">המסלול שלך עוד ריק</h2>
+        <p className="home-empty-text">
+          הוסיפי את המועמדות הראשונה,
+          <br />
+          או הדביקי הודעה ממעסיק
+        </p>
 
-      <div className="home-empty-actions">
-        <Button variant="secondary" to="/update">
-          הדבקת הודעה
-        </Button>
-        <Button to="/applications/new">הוספת מועמדות</Button>
+        <div className="home-empty-actions">
+          <Button variant="secondary" to="/update">
+            הדבקת הודעה
+          </Button>
+          <Button to="/applications/new">הוספת מועמדות</Button>
+        </div>
       </div>
     </section>
   )

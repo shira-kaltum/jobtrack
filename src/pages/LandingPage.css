@@ -5,7 +5,6 @@
   min-height: 100dvh;
   max-width: var(--content-max-width);
   margin: 0 auto;
-  background: var(--color-bg);
 }
 
 /* ---------- Top: peach area ---------- */

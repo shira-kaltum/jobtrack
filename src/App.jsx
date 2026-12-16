@@ -1,6 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar/Navbar.jsx'
-import Footer from './components/Footer/Footer.jsx'
+import AppLayout from './components/AppLayout/AppLayout.jsx'
 import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -11,40 +10,36 @@ import NewApplication from './pages/NewApplication.jsx'
 import PasteUpdate from './pages/PasteUpdate.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 
-// A screen with the shared Navbar on top and Footer at the bottom
-function Screen({ title, showBack, action, navbar = true, children }) {
-  return (
-    <div className="app">
-      {navbar && <Navbar title={title} showBack={showBack} action={action} />}
-      <main className="content">{children}</main>
-      <Footer />
-    </div>
-  )
-}
-
 const favorite = { icon: 'heart', label: 'שמירה במועדפים', tone: 'primary' }
 
 export default function App() {
   return (
     <Routes>
-      {/* Landing page – no Navbar or Footer */}
+      {/* Landing page – no Navbar, Footer or Sidebar */}
       <Route path="/" element={<LandingPage />} />
 
-      <Route path="/login" element={<Screen title="התחברות"><LoginPage /></Screen>} />
-      <Route path="/register" element={<Screen title="הרשמה"><RegisterPage /></Screen>} />
-      <Route path="/forgot-password" element={<Screen title="שכחתי סיסמה"><ForgotPasswordPage /></Screen>} />
+      <Route path="/login" element={<AppLayout title="התחברות"><LoginPage /></AppLayout>} />
+      <Route path="/register" element={<AppLayout title="הרשמה"><RegisterPage /></AppLayout>} />
       <Route
-        path="/home"
-        element={<Screen navbar={false}><HomePage /></Screen>}
+        path="/forgot-password"
+        element={<AppLayout title="שכחתי סיסמה"><ForgotPasswordPage /></AppLayout>}
       />
-      <Route path="/applications/new" element={<Screen title="מועמדות חדשה"><NewApplication /></Screen>} />
+      {/* The home page has its own header instead of the Navbar */}
+      <Route path="/home" element={<AppLayout navbar={false}><HomePage /></AppLayout>} />
+      <Route
+        path="/applications/new"
+        element={<AppLayout title="מועמדות חדשה"><NewApplication /></AppLayout>}
+      />
       <Route
         path="/applications/:id"
-        element={<Screen title="פרטי מועמדות" action={favorite}><ApplicationDetail /></Screen>}
+        element={<AppLayout title="פרטי מועמדות" action={favorite}><ApplicationDetail /></AppLayout>}
       />
-      <Route path="/update" element={<Screen title="זיהוי ועדכון"><PasteUpdate /></Screen>} />
-      <Route path="/profile" element={<Screen title="פרופיל" showBack={false}><ProfilePage /></Screen>} />
-      <Route path="*" element={<Screen title="העמוד לא נמצא"><p className="empty">העמוד לא נמצא</p></Screen>} />
+      <Route path="/update" element={<AppLayout title="זיהוי ועדכון"><PasteUpdate /></AppLayout>} />
+      <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />
+      <Route
+        path="*"
+        element={<AppLayout title="העמוד לא נמצא"><p className="empty">העמוד לא נמצא</p></AppLayout>}
+      />
     </Routes>
   )
 }

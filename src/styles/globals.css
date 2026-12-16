@@ -24,6 +24,15 @@
   --color-success-bg: #D5F2E4;
   --color-disabled-bg: #E6E1DE;
   --color-disabled-text: #8E8890;
+  --color-lavender: #E9DDFF;
+  --color-app-bg: #FCF9F7;        /* light base under the color blobs */
+
+  /* Glass surfaces (cards, tables, sidebar, Footer) */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-hover: rgba(255, 255, 255, 0.8);
+  --glass-border-color: rgba(255, 255, 255, 0.9);
+  --glass-blur: 20px;
+  --glass-shadow: 0 8px 24px rgba(27, 24, 32, 0.06);
 
   /* Stage colors (StageTag) */
   --stage-submitted-bg: #FFF6C9;   /* הוגש */
@@ -90,6 +99,13 @@
   --content-max-width: 640px;
   --z-bars: 10;
 
+  /* Layout: desktop (from 1024px – the media queries use this number directly,
+     because CSS variables can't be used inside @media) */
+  --sidebar-width: 240px;
+  --desktop-max-width: 1200px;
+  --desktop-aside-width: 360px;
+  --empty-art-max-width: 420px;
+
   /* Shadows */
   --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
   --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
@@ -104,6 +120,7 @@
 
 html {
   font-size: var(--font-size-body);
+  background: var(--color-app-bg);
 }
 
 body {
@@ -113,8 +130,32 @@ body {
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
   color: var(--color-text);
-  background: var(--color-bg);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Large soft color blobs, fixed behind all content */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 90% 8%, var(--color-peach) 0, transparent 38%),
+    radial-gradient(circle at 8% 28%, var(--color-lavender) 0, transparent 36%),
+    radial-gradient(circle at 75% 62%, var(--color-blush) 0, transparent 34%),
+    radial-gradient(circle at 15% 92%, var(--color-butter) 0, transparent 40%);
+}
+
+/* Glass surface: semi-transparent white with background blur and a thin white border.
+   Components add their own radius and padding. */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-width) solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
 }
 
 button,

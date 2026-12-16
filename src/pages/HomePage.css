@@ -29,6 +29,12 @@
   color: var(--color-text);
 }
 
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .home-icon-button {
   flex-shrink: 0;
   display: grid;
@@ -36,15 +42,13 @@
   width: var(--touch-target);
   height: var(--touch-target);
   padding: 0;
-  border: none;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
   color: var(--color-ink);
   cursor: pointer;
 }
 
 .home-icon-button:hover {
-  background: var(--color-border);
+  background: var(--glass-bg-hover);
 }
 
 .home .icon {
@@ -66,9 +70,7 @@
   gap: var(--space-1);
   min-height: var(--input-height);
   padding: 0 var(--space-2);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-bg);
   color: var(--color-text-muted);
 }
 
@@ -122,15 +124,13 @@
   justify-content: center;
   min-height: var(--day-min-height);
   padding: var(--space-1) 0;
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-input);
-  background: var(--color-bg);
   font-family: var(--font-family);
   cursor: pointer;
 }
 
 .home-day:hover {
-  background: var(--color-bg-soft);
+  background: var(--glass-bg-hover);
 }
 
 .home-day.is-selected {
@@ -172,9 +172,7 @@
 .event-card {
   display: block;
   padding: var(--space-1);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-bg);
   color: var(--color-text);
   text-decoration: none;
 }
@@ -415,10 +413,213 @@
   color: var(--color-text-muted);
 }
 
+.home-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 .home-empty-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
   width: 100%;
   margin-top: var(--space-3);
+}
+
+/* ---------- Desktop: table ---------- */
+.home-table-card {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+}
+
+.home-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.home-table th {
+  padding: var(--space-2);
+  text-align: start;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+  border-bottom: var(--border-width) solid var(--glass-border-color);
+}
+
+.home-table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--border-width) solid var(--glass-border-color);
+  color: var(--color-text);
+}
+
+.home-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.home-table tbody tr {
+  cursor: pointer;
+}
+
+.home-table tbody tr:hover {
+  background: var(--glass-bg-hover);
+}
+
+.home-table-company {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-table-muted {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Desktop: "this week" card ---------- */
+.week-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+}
+
+.week-card-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.week-card-empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.week-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-input);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.week-item:hover {
+  background: var(--glass-bg-hover);
+}
+
+.week-item-date {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-height);
+  height: var(--button-height);
+  border-radius: var(--radius-input);
+  background: var(--color-blush);
+  line-height: var(--line-height-tight);
+}
+
+.week-item-letter {
+  color: var(--color-text-muted);
+}
+
+.week-item-number {
+  font-weight: var(--font-weight-bold);
+}
+
+.week-item-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.week-item-title {
+  font-weight: var(--font-weight-medium);
+}
+
+.week-item-meta {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Desktop layout (from 1024px) ---------- */
+@media (min-width: 1024px) {
+  .home {
+    padding-top: var(--space-3);
+    gap: var(--space-4);
+  }
+
+  .home-header .home-search {
+    width: calc(var(--desktop-aside-width) - var(--touch-target) - var(--space-2));
+    flex: none;
+  }
+
+  .home-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .home-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Empty state: illustration and text side by side */
+  .home-empty {
+    display: grid;
+    grid-template-columns: var(--empty-art-max-width) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    text-align: start;
+  }
+
+  .home-empty-content {
+    align-items: flex-start;
+  }
+
+  .home-empty-title {
+    margin-top: 0;
+  }
+
+  .home-empty-actions {
+    max-width: var(--empty-art-max-width);
+  }
+}
+
+/* Narrow desktop (1024–1279px): not enough room for a table next to the aside,
+   so the event and week cards sit side by side above a full-width table */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-aside {
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }

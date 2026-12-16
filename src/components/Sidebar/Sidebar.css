@@ -1,0 +1,63 @@
+/* Hidden on mobile – the Footer is used there */
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    top: var(--space-2);
+    bottom: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-bars);
+    width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius-card);
+  }
+}
+
+.sidebar-logo {
+  padding: 0 var(--space-1);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.sidebar-link .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.sidebar-link:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+}
+
+.sidebar-link.active {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-medium);
+}

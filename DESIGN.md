@@ -20,6 +20,9 @@ Style: warm pastel background, a white sheet that rises from the bottom, a windi
 | Error | #A4231B | Error messages (error background #FDECEA) |
 | Success | #1D6B47 | "הצעה" stage, save confirmation (background #D5F2E4) |
 
+| Accent – Lavender | #E9DDFF | Background color blob (glass style) |
+| App background | #FCF9F7 | Light base under the background blobs |
+
 ### Stage colors (StageTag)
 | Stage | Background | Text |
 |---|---|---|
@@ -52,12 +55,26 @@ Base unit 8px: 8, 16, 24, 32.
 - Bottom sheet: 32px (top corners only)
 - Buttons and tags: fully rounded (999px)
 
+## Glass style
+- **App background:** not plain white. A light base (#FCF9F7) with a few large, soft color blobs in peach, blush, butter and lavender (#E9DDFF). The blobs are fixed behind the content and do not scroll.
+- **Glass surfaces:** cards, tables, the sidebar and the Footer are semi-transparent white (about 60%) with a background blur (`backdrop-filter: blur(20px)`), a thin white border and rounded corners, so the background colors show through. Hover: a little more opaque (about 80%).
+- **Not glass:** buttons, tags and text keep their solid colors, so readability and contrast stay the same.
+- In code: the `.glass` class and the `--glass-*` variables in globals.css.
+
+## Layout
+- **Mobile (up to 1023px):** one column (max 640px), Navbar on top, Footer at the bottom.
+- **Desktop (from 1024px):**
+  - No Footer. Instead, a fixed glass sidebar on the right, 240px wide: the JobTrack logo, a raspberry "זיהוי ועדכון" button, and links: המסלול שלי, הוספת מועמדות, פרופיל. The current page's link is highlighted (dark background, white text).
+  - The content fills the rest of the screen, up to 1200px wide.
+  - Home ("המסלול שלי"): title on one side, search and notifications on the other. Below, two columns: a wide one with "כל המועמדויות", stage filter tags and a table (company, role, stage, updated), and a narrow one (360px) with the upcoming event card and a "השבוע" card listing this week's interviews and calls. Between 1024 and 1279px there is not enough room for two columns, so the two cards sit side by side above a full-width table.
+  - Empty states: illustration and text side by side, at a reasonable size (illustration up to 420px).
+
 ## Components
 - **Buttons:** height 52px, fully rounded. Primary: #1B1820 with white text. Accent ("זיהוי ועדכון"): #C93D78 with white text. Secondary: white with 1.5px #1B1820 border.
 - **Icon buttons:** round, 44×44px.
-- **Cards:** white, 1px #EEE6E2 border, radius 22–26px. The upcoming-event card has a colored pastel area on top with a stage tag.
+- **Cards:** glass (see Glass style), radius 22–26px. The upcoming-event card has a colored pastel area on top with a stage tag.
 - **Inputs:** background #F6F1EE, height 52px, radius 16px, label above (16px, muted), error message in #A4231B below.
-- **Navigation:** top bar (Navbar) with a round back button and a title; bottom bar (Footer) with "בית" and "פרופיל" and a round raspberry button in the middle for "זיהוי ועדכון".
+- **Navigation:** top bar (Navbar) with a round back button and a title; bottom bar (Footer, glass) with "בית" and "פרופיל" and a round raspberry button in the middle for "זיהוי ועדכון". On desktop the Footer is replaced by the sidebar (see Layout).
 
 ### Component states
 - Default: the component's color

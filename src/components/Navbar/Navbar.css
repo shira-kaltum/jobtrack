@@ -4,9 +4,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--navbar-height);
-  padding: var(--space-2) var(--space-2) var(--space-1);
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  padding: var(--space-2) 0 var(--space-1);
 }
 
 .navbar-slot {

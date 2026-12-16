@@ -1,0 +1,24 @@
+.app-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Mobile: one centered column, with room at the bottom for the Footer */
+.app-column {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-2)
+    calc(var(--footer-height) + var(--fab-lift) + var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* Desktop: leave room for the Sidebar on the right; content up to 1200px */
+@media (min-width: 1024px) {
+  .app-layout {
+    padding-inline-start: calc(var(--sidebar-width) + var(--space-2) * 2);
+  }
+
+  .app-column {
+    max-width: var(--desktop-max-width);
+    padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+}

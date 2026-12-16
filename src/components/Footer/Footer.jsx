@@ -8,7 +8,7 @@ import './Footer.css'
  */
 export default function Footer() {
   return (
-    <nav className="footer" aria-label="ניווט ראשי">
+    <nav className="footer glass" aria-label="ניווט ראשי">
       <div className="footer-inner">
         <NavLink to="/home" className="footer-item">
           <Icon name="home" strokeWidth={1.8} />

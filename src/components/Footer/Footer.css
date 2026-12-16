@@ -3,9 +3,16 @@
   bottom: 0;
   inset-inline: 0;
   z-index: var(--z-bars);
-  background: var(--color-bg);
-  border-top: var(--border-width) solid var(--color-border);
   padding-bottom: env(safe-area-inset-bottom);
+  border-bottom: none;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+/* Desktop: the Sidebar replaces the Footer */
+@media (min-width: 1024px) {
+  .footer {
+    display: none;
+  }
 }
 
 .footer-inner {
