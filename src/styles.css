@@ -34,7 +34,7 @@
 .tone-note      { --tone-bg: #F3E9EE; --tone-fg: #7A5A6E; }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); -webkit-font-smoothing: antialiased; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
 a { color: var(--primary); text-decoration: none; }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 12px; letter-spacing: 0.01em; }
 .icon { flex-shrink: 0; display: block; }

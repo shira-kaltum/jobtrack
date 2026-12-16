@@ -75,6 +75,11 @@
   --avatar-size: 48px;
   --tag-min-height: 32px;
   --textarea-min-height: 160px;
+  --icon-size-sm: 20px;
+  --dot-size: 6px;
+  --day-min-height: 64px;
+  --event-art-height: 150px;
+  --border-width-selected: 2px;
 
   /* Layout: navigation bars */
   --icon-size: 24px;

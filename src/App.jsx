@@ -5,24 +5,23 @@ import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
-import Board from './pages/Board.jsx'
+import HomePage from './pages/HomePage.jsx'
 import ApplicationDetail from './pages/ApplicationDetail.jsx'
 import NewApplication from './pages/NewApplication.jsx'
 import PasteUpdate from './pages/PasteUpdate.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 
 // A screen with the shared Navbar on top and Footer at the bottom
-function Screen({ title, showBack, action, children }) {
+function Screen({ title, showBack, action, navbar = true, children }) {
   return (
     <div className="app">
-      <Navbar title={title} showBack={showBack} action={action} />
+      {navbar && <Navbar title={title} showBack={showBack} action={action} />}
       <main className="content">{children}</main>
       <Footer />
     </div>
   )
 }
 
-const notifications = { icon: 'bell', label: 'התראות' }
 const favorite = { icon: 'heart', label: 'שמירה במועדפים', tone: 'primary' }
 
 export default function App() {
@@ -36,7 +35,7 @@ export default function App() {
       <Route path="/forgot-password" element={<Screen title="שכחתי סיסמה"><ForgotPasswordPage /></Screen>} />
       <Route
         path="/home"
-        element={<Screen title="המסלול שלי" showBack={false} action={notifications}><Board /></Screen>}
+        element={<Screen navbar={false}><HomePage /></Screen>}
       />
       <Route path="/applications/new" element={<Screen title="מועמדות חדשה"><NewApplication /></Screen>} />
       <Route
