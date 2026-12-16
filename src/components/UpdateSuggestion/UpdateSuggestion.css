@@ -68,27 +68,28 @@
   background: var(--color-border);
 }
 
-/* Old stage → new stage. Each gap between stations is a quarter of the road. */
+/* Passed stages: a solid dark line up to the current stage. Each gap is a quarter of the road. */
+.stage-track-done,
 .stage-track-fill {
   position: absolute;
   inset-block: 0;
+  border-radius: var(--radius-pill);
+}
+
+.stage-track-done {
+  inset-inline-start: 0;
+  width: calc(var(--track-span) * 25%);
+  background: var(--color-ink);
+}
+
+/* Current stage → new stage, always forward. RTL: grows from the right (start). */
+.stage-track-fill {
   inset-inline-start: calc(var(--track-from) * 25%);
   width: calc(var(--track-span) * 25%);
-  border-radius: var(--radius-pill);
   background: linear-gradient(to left, var(--color-ink), var(--color-primary));
+  transform-origin: right center;
   animation: stage-track-fill var(--motion-duration) var(--motion-ease) calc(var(--motion-duration) / 2) both;
 }
-
-/* RTL: forward grows from the right (start), backward from the left */
-.stage-track-fill.is-forward {
-  transform-origin: right center;
-}
-
-.stage-track-fill.is-back {
-  transform-origin: left center;
-  background: linear-gradient(to right, var(--color-ink), var(--color-primary));
-}
-
 @keyframes stage-track-fill {
   from {
     transform: scaleX(0);
@@ -120,7 +121,8 @@
   background: var(--color-bg);
 }
 
-.stage-track-station.is-old .stage-track-dot {
+.stage-track-station.is-old .stage-track-dot,
+.stage-track-station.is-done .stage-track-dot {
   border-color: var(--color-ink);
   background: var(--color-ink);
 }
@@ -144,7 +146,8 @@
   color: var(--color-text-muted);
 }
 
-.stage-track-station.is-old .stage-track-label {
+.stage-track-station.is-old .stage-track-label,
+.stage-track-station.is-done .stage-track-label {
   color: var(--color-text);
 }
 
@@ -169,9 +172,9 @@
 .suggestion-stage {
   min-height: var(--touch-target);
   padding: 0 var(--space-2);
-  border: var(--border-width) solid var(--glass-border-color);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg);
+  background: var(--color-bg-soft);
   font-family: var(--font-family);
   font-size: var(--font-size-label);
   color: var(--color-text);
@@ -179,7 +182,7 @@
 }
 
 .suggestion-stage:hover {
-  background: var(--color-bg-soft);
+  background: var(--color-border);
 }
 
 .suggestion-stage.is-active {
@@ -204,9 +207,9 @@
   gap: var(--space-half);
   min-height: var(--tag-min-height);
   padding: 0 var(--space-1);
-  border: var(--border-width) solid var(--glass-border-color);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg);
+  background: var(--color-bg-soft);
   color: var(--color-text);
 }
 

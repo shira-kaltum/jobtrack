@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { STAGE_LABELS, STAGE_ORDER } from '../../data/applications.js'
+import { STAGE_LABELS, STAGE_ORDER, stagesFrom } from '../../data/applications.js'
 import { dayLetter, shortDate } from '../../utils/dates.js'
 import { CHANNEL_OPTIONS } from '../ChannelPicker/ChannelPicker.jsx'
 import Button from '../Button/Button.jsx'
@@ -68,14 +68,19 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
         </p>
       )}
 
-      <StageTrack from={fromStage} to={toStage} />
+      <StageTrack app={app} from={fromStage} to={toStage} />
 
       {choosing && (
         <div className="suggestion-pick">
           <p className="suggestion-pick-label" id="suggestion-pick-label">
             {unclear ? 'בחרי את השלב בעצמך' : 'לאיזה שלב לעדכן?'}
           </p>
-          <StageChoice value={toStage} onChange={setToStage} labelledBy="suggestion-pick-label" />
+          <StageChoice
+            stages={stagesFrom(fromStage)}
+            value={toStage}
+            onChange={setToStage}
+            labelledBy="suggestion-pick-label"
+          />
         </div>
       )}
 
@@ -103,20 +108,29 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
 
 /* ---------- Mini path: the 5 stages in a row ---------- */
 
-// The line between the old and the new stage fills in when the suggestion appears
-function StageTrack({ from, to }) {
+// Passed stages are dark ("הושלם"). The line from the current stage to the new one fills in,
+// always forward (a passed stage can't be chosen).
+function StageTrack({ app, from, to }) {
   const a = STAGE_ORDER.indexOf(from)
   const b = to ? STAGE_ORDER.indexOf(to) : a
-  const moved = a !== b
+  const moved = b > a
+  // A rejected application: the stages it really went through. Otherwise: all stages before the current one.
+  const passed =
+    from === 'rejected'
+      ? new Set(app.history.map((entry) => entry.stage).filter((s) => s && s !== 'rejected'))
+      : new Set(STAGE_ORDER.slice(0, a))
 
   return (
     <div className="stage-track">
       <span className="stage-track-road" aria-hidden="true">
+        {from !== 'rejected' && a > 0 && (
+          <span className="stage-track-done" style={{ '--track-span': a }} />
+        )}
         {moved && (
           <span
             key={`${from}-${to}`}
-            className={`stage-track-fill ${b > a ? 'is-forward' : 'is-back'}`}
-            style={{ '--track-from': Math.min(a, b), '--track-span': Math.abs(b - a) }}
+            className="stage-track-fill"
+            style={{ '--track-from': a, '--track-span': b - a }}
           />
         )}
       </span>
@@ -124,15 +138,14 @@ function StageTrack({ from, to }) {
         {STAGE_ORDER.map((stage) => {
           const isNew = stage === to
           const isOld = stage === from && !isNew
+          const isDone = passed.has(stage) && !isNew && !isOld
+          const state = isNew ? 'is-new' : isOld ? 'is-old' : isDone ? 'is-done' : ''
           return (
-            <li
-              key={stage}
-              className={`stage-track-station ${isNew ? 'is-new' : ''} ${isOld ? 'is-old' : ''}`}
-              aria-current={isNew ? 'step' : undefined}
-            >
+            <li key={stage} className={`stage-track-station ${state}`}>
               <span className="stage-track-dot" aria-hidden="true" />
               <span className="stage-track-label">{STAGE_LABELS[stage]}</span>
-              {isOld && <span className="visually-hidden"> (שלב קודם)</span>}
+              {isDone && <span className="visually-hidden"> (הושלם)</span>}
+              {isOld && <span className="visually-hidden"> (שלב נוכחי)</span>}
               {isNew && <span className="visually-hidden">{moved ? ' (שלב חדש)' : ' (ללא שינוי)'}</span>}
             </li>
           )
@@ -170,12 +183,12 @@ function DetailTags({ when, channel }) {
   )
 }
 
-/* ---------- The 5 stages as tags to pick from ---------- */
+/* ---------- The stages that can be chosen, as tags ---------- */
 
-function StageChoice({ value, onChange, labelledBy }) {
+function StageChoice({ stages, value, onChange, labelledBy }) {
   return (
     <div className="suggestion-stages" role="radiogroup" aria-labelledby={labelledBy}>
-      {STAGE_ORDER.map((stage) => (
+      {stages.map((stage) => (
         <button
           key={stage}
           type="button"

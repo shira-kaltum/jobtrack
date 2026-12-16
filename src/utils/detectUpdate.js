@@ -1,7 +1,7 @@
 // DUMMY "AI": simple text rules that stand in for the real AI (Edge Function) later.
 // Finds the application by company name, guesses the new stage and pulls out a date, time and place.
 
-import { applications } from '../data/applications.js'
+import { applications, stagesFrom } from '../data/applications.js'
 import { dayLetter, shortDate } from './dates.js'
 
 const HEBREW_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת']
@@ -29,12 +29,15 @@ export function findApplication(text) {
   )
 }
 
-// The stage the text points to, or null when it is empty, too short or has no stage word
-export function guessStage(text) {
+// The stage the text points to, or null when it is empty, too short or has no stage word.
+// A stage the application already passed is not suggested: it stays at currentStage.
+export function guessStage(text, currentStage) {
   if (text.trim().length < MIN_TEXT_LENGTH) return null
   const t = normalize(text)
   const rule = STAGE_RULES.find((r) => r.words.some((word) => t.includes(normalize(word))))
-  return rule ? rule.stage : null
+  if (!rule) return null
+  if (currentStage && !stagesFrom(currentStage).includes(rule.stage)) return currentStage
+  return rule.stage
 }
 
 // Date, time and place mentioned in the text, or null
@@ -84,7 +87,7 @@ export function detectUpdate(text, knownApp = null) {
   return {
     app,
     fromStage: app.stage,
-    toStage: guessStage(text),
+    toStage: guessStage(text, app.stage),
     when: findWhen(text),
   }
 }

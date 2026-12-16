@@ -161,6 +161,10 @@ export const CHANNELS = {
 // All stages in order; the path shows the first four (נדחה is not a station)
 export const STAGE_ORDER = ['applied', 'screening', 'interview', 'offer', 'rejected']
 export const TRACK = ['applied', 'screening', 'interview', 'offer']
+
+// Stages an application can move to from `stage`: itself, the ones after it, and נדחה (always)
+export const stagesFrom = (stage) =>
+  STAGE_ORDER.filter((s, i) => i >= STAGE_ORDER.indexOf(stage) || s === 'rejected')
 export const STAGE_LABELS = {
   applied: 'הוגש',
   screening: 'שיחה',
