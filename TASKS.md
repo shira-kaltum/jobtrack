@@ -7,7 +7,7 @@
 - [x] globals.css עם CSS Variables מ-DESIGN.md
 - [x] ניווט (React Router) לכל הכתובות
 - [x] רכיבים משותפים: Navbar, Footer
-- [ ] העלאה ל-GitHub
+- [x] העלאה ל-GitHub
 - [ ] רכיבים לשימוש חוזר: Button, StageTag, ApplicationCard, FormField
 - [ ] עמוד: דף נחיתה
 - [ ] עמוד: המסלול שלי (מסך ראשי), כולל מצב ריק
