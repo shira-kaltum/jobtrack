@@ -1,0 +1,87 @@
+/* Choosing the application by hand (inside UpdateSheet) */
+.pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.pick-legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.pick-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width-strong) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg-soft);
+  cursor: pointer;
+}
+
+.pick-option:hover {
+  background: var(--color-border);
+}
+
+.pick-option.is-picked {
+  border-color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+.pick-option:has(.pick-radio:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* The real radio stays accessible but invisible; .pick-radio-mark draws it */
+.pick-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pick-option-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pick-option-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.pick-option-stage {
+  color: var(--color-text-muted);
+}
+
+.pick-radio-mark {
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+
+.pick-option.is-picked .pick-radio-mark {
+  background: radial-gradient(circle, var(--color-primary) 0 40%, var(--color-bg) 45%);
+}

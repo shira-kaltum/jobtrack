@@ -300,42 +300,35 @@
   gap: var(--space-1);
 }
 
-/* ---------- "נשמר" ---------- */
-.suggestion-saved {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) 0;
-}
-
-.suggestion-saved-check {
-  display: grid;
-  place-items: center;
-  width: var(--fab-size);
-  height: var(--fab-size);
-  border-radius: var(--radius-pill);
-  background: var(--color-success-bg);
-  color: var(--color-success);
-  animation: stage-track-pop var(--motion-duration) var(--motion-ease) both;
-}
-
-.suggestion-saved-check .icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.suggestion-saved-text {
+/* ---------- The question and "כן, לעדכן" / "תיקון" / "ביטול" ---------- */
+.suggestion-question {
   margin: 0;
   font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-success);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+}
+
+.suggestion-question strong {
+  font-weight: var(--font-weight-bold);
+}
+
+.suggestion-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* "תיקון" and "ביטול" share a row under the dark button (or "ביטול" alone takes it) */
+.suggestion-confirm-more {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-track-fill,
-  .stage-track-station.is-new .stage-track-dot,
-  .suggestion-saved-check {
+  .stage-track-station.is-new .stage-track-dot {
     animation: none;
   }
 }

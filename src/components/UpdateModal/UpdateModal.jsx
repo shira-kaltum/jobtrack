@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useUpdateFlow } from '../../hooks/useUpdateFlow.js'
 import UpdateSheet from '../UpdateSheet/UpdateSheet.jsx'
 import ChannelPicker from '../ChannelPicker/ChannelPicker.jsx'
@@ -6,32 +5,55 @@ import { channelPlaceholder } from '../../data/channels.js'
 import FormField from '../FormField/FormField.jsx'
 import Button from '../Button/Button.jsx'
 import UpdateSuggestion from '../UpdateSuggestion/UpdateSuggestion.jsx'
+import PickApplication from '../PickApplication/PickApplication.jsx'
 import './UpdateModal.css'
 
 /**
- * "עדכון ל-<company>": paste a message for one known application, see the suggestion, approve.
+ * "עדכון ל-<company>": paste a message for one known application → "זיהוי ועדכון" → the confirm view
+ * "מה ה-AI הבין" with "כן, לעדכן" / "תיקון" / "ביטול". "תיקון" can also switch to another application.
  * Used by "עדכון שלב" on the application page. DUMMY: the save is in memory only.
  *
- * Props: app, onClose, onSaved (called after "אישור ושמירה" and the short "נשמר")
+ * Props: app, onClose, onSaved(appId) (called right after "כן, לעדכן"; the page closes the window and shows "עודכן")
  */
 export default function UpdateModal({ app, onClose, onSaved }) {
   const flow = useUpdateFlow({ app })
-  const [saved, setSaved] = useState(false)
+
+  if (flow.step === 'pick') {
+    return (
+      <UpdateSheet
+        title="לאיזו מועמדות זה שייך?"
+        subtitle="בחרי מועמדות אחרת להודעה"
+        titleId="update-modal-title"
+        icon="briefcase"
+        onClose={flow.backToSuggestion}
+      >
+        <PickApplication
+          text={flow.sent}
+          current={flow.result.app.id}
+          onPick={flow.pick}
+          onBack={flow.backToSuggestion}
+          backLabel="חזרה להצעה"
+        />
+      </UpdateSheet>
+    )
+  }
+
+  const suggestion = flow.step === 'suggestion'
 
   return (
-    // Closed during "נשמר": the update is already saved, so the page still refreshes
-    <UpdateSheet app={app} titleId="update-modal-title" onClose={saved ? onSaved : onClose}>
-      {flow.step === 'suggestion' ? (
+    <UpdateSheet app={suggestion ? flow.result.app : app} titleId="update-modal-title" onClose={onClose}>
+      {suggestion ? (
         <UpdateSuggestion
+          key={flow.result.app.id}
           result={flow.result}
           text={flow.sent}
           channel={flow.channel}
-          onBack={flow.backToCompose}
+          onCancel={flow.backToCompose}
+          onChangeApp={flow.changeApp}
           onSave={(approved) => {
             flow.save(approved)
-            setSaved(true)
+            onSaved(approved.app.id)
           }}
-          onDone={onSaved}
         />
       ) : (
         <form

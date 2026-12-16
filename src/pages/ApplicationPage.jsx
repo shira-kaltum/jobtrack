@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   CHANNELS,
   FOLLOW_UP_OPTIONS,
@@ -19,6 +19,7 @@ import StageTag from '../components/StageTag/StageTag.jsx'
 import Icon from '../components/Icon.jsx'
 import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
+import Toast from '../components/Toast/Toast.jsx'
 import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
@@ -26,6 +27,11 @@ const TITLE = 'פרטי מועמדות'
 
 export default function ApplicationPage() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
+  // After "כן, לעדכן" (here or on the update page) the page opens with state.updated → a small "עודכן"
+  const updated = Boolean(location.state?.updated)
+  const hideToast = () => navigate(location.pathname, { replace: true, state: null })
   const app = getApplication(id)
   const isDesktop = useIsDesktop()
   const [favorite, setFavorite] = useState(false)
@@ -117,12 +123,15 @@ export default function ApplicationPage() {
         <UpdateModal
           app={app}
           onClose={() => setUpdateOpen(false)}
-          onSaved={() => {
+          onSaved={(savedId) => {
             setUpdateOpen(false)
-            refresh()
+            // The same page re-renders with the new data; another application opens its page
+            navigate(`/applications/${savedId}`, { replace: savedId === app.id, state: { updated: true } })
           }}
         />
       )}
+
+      <Toast message={updated ? 'עודכן' : null} onDone={hideToast} />
     </div>
   )
 }

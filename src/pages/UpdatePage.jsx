@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { applications, STAGE_LABELS } from '../data/applications.js'
+import { applications } from '../data/applications.js'
 import { useUpdateFlow } from '../hooks/useUpdateFlow.js'
 import { timeAgo } from '../utils/dates.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
@@ -9,6 +9,7 @@ import StageTag from '../components/StageTag/StageTag.jsx'
 import { CHANNEL_OPTIONS, channelPlaceholder } from '../data/channels.js'
 import UpdateSheet from '../components/UpdateSheet/UpdateSheet.jsx'
 import UpdateSuggestion from '../components/UpdateSuggestion/UpdateSuggestion.jsx'
+import PickApplication from '../components/PickApplication/PickApplication.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import Icon from '../components/Icon.jsx'
 import './UpdatePage.css'
@@ -24,7 +25,9 @@ const HOW_STEPS = [
 /**
  * General update page: paste a message about any application.
  * A glass card with tabs (מייל, וואטסאפ, שיחה); the text box looks like the chosen channel.
- * compose → loading → suggestion window (company found), or the "no company" window → pick → suggestion.
+ * compose → loading → the confirm window "מה ה-AI הבין" (company found), or the "no company" window → pick → confirm.
+ * The window always opens, even when the AI is sure; only "כן, לעדכן" saves. Then it goes to the
+ * application's page, which shows a small "עודכן".
  * Desktop: a side column with the latest updates and "איך זה עובד"; on mobile it goes below the card.
  * For one known application, the application page opens UpdateModal instead.
  */
@@ -32,7 +35,6 @@ export default function UpdatePage() {
   const navigate = useNavigate()
   const flow = useUpdateFlow()
   const [mail, setMail] = useState({ from: '', subject: '' })
-  const [savedTo, setSavedTo] = useState(null) // the application saved to, during "נשמר"
   const tabRefs = useRef([])
 
   const isMail = flow.channel === 'email'
@@ -47,8 +49,6 @@ export default function UpdatePage() {
     flow.setChannel(CHANNEL_OPTIONS[next].id)
     tabRefs.current[next]?.focus()
   }
-
-  const goToSaved = () => navigate(`/applications/${savedTo}`)
 
   return (
     <div className="update">
@@ -164,19 +164,19 @@ export default function UpdatePage() {
         <UpdateSheet
           app={flow.result.app}
           titleId="update-suggestion-title"
-          onClose={savedTo ? goToSaved : flow.backToCompose}
+          onClose={flow.backToCompose}
         >
           <UpdateSuggestion
+            key={flow.result.app.id}
             result={flow.result}
             text={flow.sent}
             channel={flow.channel}
-            onBack={flow.backToCompose}
+            onCancel={flow.backToCompose}
             onChangeApp={flow.changeApp}
             onSave={(approved) => {
               flow.save(approved)
-              setSavedTo(approved.app.id)
+              navigate(`/applications/${approved.app.id}`, { state: { updated: true } })
             }}
-            onDone={() => navigate(`/applications/${flow.result.app.id}`)}
           />
         </UpdateSheet>
       )}
@@ -243,51 +243,5 @@ function RecentUpdates() {
         ))}
       </ul>
     </section>
-  )
-}
-
-/* ---------- No company found: pick the application manually ---------- */
-
-function PickApplication({ text, current = null, onPick, onBack, backLabel = 'חזרה להודעה' }) {
-  const [pickedId, setPickedId] = useState(current)
-  const picked = applications.find((app) => app.id === pickedId)
-
-  return (
-    <div className="pick-body">
-      {text && <blockquote className="suggestion-quote">{text}</blockquote>}
-
-      <fieldset className="pick-list">
-        <legend className="pick-legend">לאיזו מועמדות לשייך?</legend>
-        {applications.map((app) => (
-          <label key={app.id} className={`pick-option ${pickedId === app.id ? 'is-picked' : ''}`}>
-            <input
-              type="radio"
-              name="application"
-              value={app.id}
-              checked={pickedId === app.id}
-              onChange={() => setPickedId(app.id)}
-              className="pick-radio"
-            />
-            <CompanyLogo company={app.company} />
-            <span className="pick-option-text">
-              <span className="pick-option-title">
-                {app.company} · {app.role}
-              </span>
-              <span className="pick-option-stage">שלב: {STAGE_LABELS[app.stage]}</span>
-            </span>
-            <span className="pick-radio-mark" aria-hidden="true" />
-          </label>
-        ))}
-      </fieldset>
-
-      <div className="suggestion-actions">
-        <Button variant="secondary" onClick={onBack}>
-          {backLabel}
-        </Button>
-        <Button disabled={!picked} onClick={() => onPick(picked)}>
-          המשך
-        </Button>
-      </div>
-    </div>
   )
 }

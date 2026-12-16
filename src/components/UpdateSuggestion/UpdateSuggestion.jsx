@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { STAGE_LABELS, STAGE_ORDER, stagesFrom } from '../../data/applications.js'
 import { dayLetter, shortDate } from '../../utils/dates.js'
 import { CHANNEL_OPTIONS } from '../../data/channels.js'
@@ -6,51 +6,30 @@ import Button from '../Button/Button.jsx'
 import Icon from '../Icon.jsx'
 import './UpdateSuggestion.css'
 
-// How long "נשמר" stays on screen before the window closes
-const SAVED_MS = 1100
 
 /**
  * The body of the update window after detection. Goes inside UpdateSheet.
  * - Stage found: "מה ה-AI הבין" and a list, one row per thing found: application, stage (mini path
  *   from the current stage to the new one), date and time, place, channel. Rows with nothing found are hidden.
  * - Stage not found (result.toStage is null): a red "לא הצלחנו להבין מה השתנה" and a manual stage choice.
- * Then a short quote of the message and "תיקון" / "אישור ושמירה".
- * After saving it shows a green "נשמר" for a moment, then calls onDone.
+ * Then a short quote of the message, a clear question ("לעדכן את <company> לשלב <stage>?") and three buttons:
+ * "כן, לעדכן" (the only one that saves), "תיקון" (opens the stage choice and "החלפה" of the application)
+ * and "ביטול". Nothing is ever saved without "כן, לעדכן".
  *
  * Props:
  * - result: { app, fromStage, toStage, when, pickedManually? } from detectUpdate
  * - text, channel: the message and where it came from
- * - onSave({ app, toStage, when }): saves right away; onDone(): called after "נשמר"
- * - onBack(): back to the message
- * - onChangeApp(): optional; shows "החלפה" on the application row (the general update page)
+ * - onSave({ app, toStage, when }): "כן, לעדכן" – the parent saves, closes the window and shows "עודכן"
+ * - onCancel(): "ביטול" – closes without saving
+ * - onChangeApp(): "החלפה" on the application row while fixing – choose another application
  */
-export default function UpdateSuggestion({ result, text, channel, onSave, onDone, onBack, onChangeApp }) {
+export default function UpdateSuggestion({ result, text, channel, onSave, onCancel, onChangeApp }) {
   const { app, fromStage, when } = result
   const unclear = result.toStage === null
   const [toStage, setToStage] = useState(result.toStage)
   // After a manual pick of the application the stage choice is open right away
   const [editing, setEditing] = useState(Boolean(result.pickedManually))
-  const [saved, setSaved] = useState(false)
-  const timer = useRef(null)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  function approve() {
-    onSave({ app, toStage, when })
-    setSaved(true)
-    timer.current = setTimeout(onDone, SAVED_MS)
-  }
-
-  if (saved) {
-    return (
-      <div className="suggestion-saved" role="status">
-        <span className="suggestion-saved-check" aria-hidden="true">
-          <Icon name="check" strokeWidth={2.4} />
-        </span>
-        <p className="suggestion-saved-text">נשמר</p>
-      </div>
-    )
-  }
 
   const choosing = unclear || editing
   const ch = CHANNEL_OPTIONS.find((c) => c.id === channel)
@@ -79,7 +58,7 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
           <span className="ai-row-value">
             {app.company} · {app.role}
           </span>
-          {onChangeApp && (
+          {choosing && onChangeApp && (
             <button type="button" className="ai-row-action" onClick={onChangeApp}>
               החלפה
             </button>
@@ -122,19 +101,34 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
 
       {text.trim() && <blockquote className="suggestion-quote">{text.trim()}</blockquote>}
 
-      <div className="suggestion-actions">
-        {choosing ? (
-          <Button variant="secondary" onClick={onBack}>
-            חזרה להודעה
-          </Button>
-        ) : (
-          <Button variant="secondary" onClick={() => setEditing(true)}>
-            תיקון
-          </Button>
-        )}
-        <Button disabled={!toStage} onClick={approve}>
-          {unclear ? 'שמירה' : 'אישור ושמירה'}
+      {toStage && (
+        <p className="suggestion-question">
+          {toStage === fromStage ? (
+            <>
+              לשמור את העדכון ל-<strong>{app.company}</strong>? השלב יישאר <strong>{STAGE_LABELS[toStage]}</strong>.
+            </>
+          ) : (
+            <>
+              לעדכן את <strong>{app.company}</strong> לשלב <strong>{STAGE_LABELS[toStage]}</strong>?
+            </>
+          )}
+        </p>
+      )}
+
+      <div className="suggestion-confirm">
+        <Button disabled={!toStage} onClick={() => onSave({ app, toStage, when })} fullWidth>
+          כן, לעדכן
         </Button>
+        <div className="suggestion-confirm-more">
+          {!choosing && (
+            <Button variant="secondary" onClick={() => setEditing(true)}>
+              תיקון
+            </Button>
+          )}
+          <Button variant="secondary" onClick={onCancel}>
+            ביטול
+          </Button>
+        </div>
       </div>
     </div>
   )
