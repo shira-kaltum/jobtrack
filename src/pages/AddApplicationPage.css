@@ -1,34 +1,116 @@
-.add-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+/* ---------- Progress path: 4 stations on a road ---------- */
+.step-path {
+  position: relative;
+  margin-top: var(--space-1);
 }
 
-/* ---------- Colored banner ---------- */
-.add-banner {
-  position: relative;
-  overflow: hidden;
-  padding: var(--space-3);
-  border-radius: var(--radius-card);
+/* The road runs from the center of the first station to the center of the last (4 equal columns) */
+.step-path-road {
+  position: absolute;
+  top: calc(var(--progress-dot-sm) / 2 - var(--progress-road-sm) / 2);
+  inset-inline: 12.5%;
+  height: var(--progress-road-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-butter);
 }
 
-/* Blush circle on the left side (end side in RTL) */
-.add-banner-shape {
+/* Dashed line along the road (the part still ahead) */
+.step-path-road::before {
+  content: '';
   position: absolute;
   top: 50%;
-  inset-inline-end: -8%;
-  width: 40%;
-  aspect-ratio: 1;
+  inset-inline: 0;
+  border-top: var(--border-width-strong) dashed var(--color-text-muted);
   transform: translateY(-50%);
-  border-radius: var(--radius-pill);
-  background: var(--color-blush);
 }
 
-.add-banner-title {
+/* Solid line that fills as you move on. RTL: it grows from the right (physical, as transform-origin has no logical value) */
+.step-path-fill {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: var(--progress-line);
+  margin-top: calc(var(--progress-line) / -2);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  transform-origin: right center;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.step-path-stations {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-path-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.step-path-dot {
+  width: var(--progress-dot-sm);
+  height: var(--progress-dot-sm);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-selected) solid var(--color-ink);
+  background: var(--color-bg);
+  transition: background-color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+}
+
+.step-path-station.is-done .step-path-dot {
+  background: var(--color-ink);
+}
+
+.step-path-station.is-current .step-path-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0 0 var(--progress-dot-ring) var(--color-bg);
+}
+
+.step-path-label {
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-muted);
+}
+
+.step-path-station.is-done .step-path-label {
+  color: var(--color-text);
+}
+
+.step-path-station.is-current .step-path-label {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- The glass panel ---------- */
+.wizard-card {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+/* Clips the sliding panels; the small padding keeps focus rings visible */
+.wizard-panels {
+  position: relative;
+  overflow: hidden;
+  margin: calc(var(--space-half) * -1);
+  padding: var(--space-half);
+}
+
+.wizard-count {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.wizard-title {
+  margin: var(--space-half) 0 0;
   font-family: var(--font-family);
   font-size: var(--font-size-heading);
   font-weight: var(--font-weight-bold);
@@ -37,38 +119,27 @@
   color: var(--color-text);
 }
 
-/* ---------- Fields ---------- */
-.add-row {
+.wizard-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.wizard-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
   align-items: start;
 }
 
-/* ---------- Stage tags ---------- */
-.add-stages {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.add-stages-label {
-  margin-bottom: var(--space-1);
-  padding: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-text-muted);
-}
-
-.add-stages-list {
+.wizard-stages {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
 
-.add-stage {
+.wizard-stage {
   min-height: var(--touch-target);
   padding: 0 var(--space-2);
   border: none;
@@ -80,33 +151,174 @@
   cursor: pointer;
 }
 
-.add-stage:hover {
+.wizard-stage:hover {
   background: var(--color-border);
 }
 
-.add-stage.is-active {
+.wizard-stage.is-active {
   background: var(--color-ink);
   color: var(--color-text-inverse);
 }
 
-.add-submit {
-  margin-top: var(--space-2);
+.wizard-hint {
+  margin: 0;
+  color: var(--color-text-muted);
 }
 
-/* ---------- Desktop (from 1024px): the form in a glass card in the middle ---------- */
+.wizard-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+.wizard-actions.is-first {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Slide between steps (RTL: forward = the new panel comes from the left) ---------- */
+.wizard-panel.enter-next {
+  animation: wizard-in-from-left var(--motion-duration) var(--motion-ease) both;
+}
+
+.wizard-panel.enter-prev {
+  animation: wizard-in-from-right var(--motion-duration) var(--motion-ease) both;
+}
+
+.wizard-panel.leave-next,
+.wizard-panel.leave-prev {
+  position: absolute;
+  top: var(--space-half);
+  inset-inline: var(--space-half);
+}
+
+.wizard-panel.leave-next {
+  animation: wizard-out-to-right var(--motion-duration) var(--motion-ease) forwards;
+}
+
+.wizard-panel.leave-prev {
+  animation: wizard-out-to-left var(--motion-duration) var(--motion-ease) forwards;
+}
+
+@keyframes wizard-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes wizard-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes wizard-out-to-right {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes wizard-out-to-left {
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+/* The user asked the device for less motion: no sliding, no filling animation */
+@media (prefers-reduced-motion: reduce) {
+  .wizard-panel {
+    animation: none !important;
+  }
+
+  .step-path-fill,
+  .step-path-dot {
+    transition: none;
+  }
+}
+
+/* ---------- Desktop (from 1024px): bigger path, panel + live preview ---------- */
 @media (min-width: 1024px) {
-  .add {
-    max-width: var(--content-max-width);
+  .wizard {
+    max-width: var(--wizard-max-width);
     margin: 0 auto;
   }
 
-  .add-card {
-    padding: var(--space-4);
-    border-radius: var(--radius-card);
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    backdrop-filter: blur(var(--glass-blur));
-    border: var(--border-width) solid var(--glass-border-color);
-    box-shadow: var(--glass-shadow);
+  .step-path {
+    margin-top: var(--space-2);
   }
+
+  .step-path-road {
+    top: calc(var(--progress-dot) / 2 - var(--progress-road) / 2);
+    height: var(--progress-road);
+  }
+
+  .step-path-dot {
+    width: var(--progress-dot);
+    height: var(--progress-dot);
+  }
+
+  .wizard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    gap: var(--space-4);
+    align-items: start;
+    margin-top: var(--space-4);
+  }
+
+  .wizard-card {
+    margin-top: 0;
+    padding: var(--space-4);
+  }
+
+  .wizard-preview {
+    position: sticky;
+    top: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ---------- Live preview (desktop only) ---------- */
+.wizard-preview-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.wizard-preview-details {
+  margin: var(--space-2) 0 0;
+}
+
+.wizard-preview-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.wizard-preview-row:last-child {
+  border-bottom: none;
+}
+
+.wizard-preview-row dt {
+  color: var(--color-text-muted);
+}
+
+.wizard-preview-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.wizard-preview-row dd.is-empty {
+  color: var(--color-text-muted);
 }

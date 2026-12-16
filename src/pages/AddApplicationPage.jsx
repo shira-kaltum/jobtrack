@@ -1,10 +1,39 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { STAGE_LABELS, STAGE_ORDER } from '../data/applications.js'
+import { fullDate } from '../utils/dates.js'
+import { useIsDesktop, useMediaQuery } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
+import ApplicationCard from '../components/ApplicationCard/ApplicationCard.jsx'
 import './AddApplicationPage.css'
+
+// Same as --motion-duration in globals.css
+const MOTION_MS = 300
+
+const STEPS = [
+  {
+    label: 'החברה',
+    title: 'באיזו חברה מדובר?',
+    required: { company: 'צריך למלא את שם החברה' },
+  },
+  {
+    label: 'תפקיד ומקור',
+    title: 'איזה תפקיד, ומאיפה הגעת אליו?',
+    required: { role: 'צריך למלא את התפקיד', appliedDate: 'צריך לבחור תאריך הגשה' },
+  },
+  {
+    label: 'שלב',
+    title: 'איפה זה עומד עכשיו?',
+    required: {},
+  },
+  {
+    label: 'איש קשר',
+    title: 'יש איש קשר?',
+    required: {},
+  },
+]
 
 // Today as YYYY-MM-DD (local time), for the date input
 function todayValue() {
@@ -13,109 +42,244 @@ function todayValue() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-const REQUIRED = {
-  company: 'צריך למלא את שם החברה',
-  role: 'צריך למלא את התפקיד',
-  appliedDate: 'צריך לבחור תאריך הגשה',
-}
-
 /**
- * New application form. DUMMY: nothing is saved – a valid form just goes to /home.
+ * New application, step by step: החברה → תפקיד ומקור → שלב → איש קשר.
+ * DUMMY: nothing is saved – the last step just goes to /home.
  */
 export default function AddApplicationPage() {
   const navigate = useNavigate()
+  const isDesktop = useIsDesktop()
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+
   const [values, setValues] = useState({
     company: '',
     role: '',
     source: '',
     appliedDate: todayValue(),
+    stage: 'applied',
     contact: '',
   })
-  const [stage, setStage] = useState('applied')
   const [errors, setErrors] = useState({})
+  const [step, setStep] = useState(0)
+  const [direction, setDirection] = useState(null) // 'next' | 'prev' – null before the first move
+  const [leaving, setLeaving] = useState(null) // the panel sliding out: { index, direction }
+  const leaveTimer = useRef(null)
+
+  // The first field of each step, focused when the step opens
+  const firstField = useRef(null)
   const fieldRefs = { company: useRef(null), role: useRef(null), appliedDate: useRef(null) }
 
-  // Updates a field and clears its error once the user fixes it
+  useEffect(() => () => clearTimeout(leaveTimer.current), [])
+
+  // After moving to another step: focus its first field (not on the first render)
+  useEffect(() => {
+    if (direction) firstField.current?.focus({ preventScroll: true })
+  }, [step, direction])
+
+  const isLast = step === STEPS.length - 1
+
+  const set = (name, value) => {
+    setValues((v) => ({ ...v, [name]: value }))
+    if (errors[name]) setErrors((err) => ({ ...err, [name]: undefined }))
+  }
+
   const field = (name) => ({
     name,
     value: values[name],
-    onChange: (e) => {
-      setValues((v) => ({ ...v, [name]: e.target.value }))
-      if (errors[name]) setErrors((err) => ({ ...err, [name]: undefined }))
-    },
+    onChange: (e) => set(name, e.target.value),
+    error: errors[name],
   })
+
+  function goTo(next) {
+    const dir = next > step ? 'next' : 'prev'
+    setDirection(dir)
+    if (!reduceMotion) {
+      setLeaving({ index: step, direction: dir })
+      clearTimeout(leaveTimer.current)
+      leaveTimer.current = setTimeout(() => setLeaving(null), MOTION_MS + 50)
+    }
+    setStep(next)
+  }
 
   function handleSubmit(e) {
     e.preventDefault()
+    const required = STEPS[step].required
     const found = {}
-    for (const [name, message] of Object.entries(REQUIRED)) {
+    for (const [name, message] of Object.entries(required)) {
       if (!values[name].trim()) found[name] = message
     }
     setErrors(found)
 
-    const firstInvalid = Object.keys(REQUIRED).find((name) => found[name])
+    const firstInvalid = Object.keys(required).find((name) => found[name])
     if (firstInvalid) {
       fieldRefs[firstInvalid].current?.focus()
       return
     }
-    navigate('/home')
+
+    if (isLast) navigate('/home')
+    else goTo(step + 1)
   }
 
+  // The questions of one step. `active` is false for the panel that is sliding out.
+  function renderStep(index, active) {
+    const refFor = (name, first = false) => {
+      if (!active) return undefined
+      return (el) => {
+        if (fieldRefs[name]) fieldRefs[name].current = el
+        if (first) firstField.current = el
+      }
+    }
+
+    switch (index) {
+      case 0:
+        return <FormField label="שם החברה" {...field('company')} ref={refFor('company', true)} required />
+      case 1:
+        return (
+          <>
+            <FormField label="תפקיד" {...field('role')} ref={refFor('role', true)} required />
+            <div className="wizard-row">
+              <FormField label="מקור" {...field('source')} placeholder="למשל לינקדאין" />
+              <FormField
+                label="תאריך הגשה"
+                type="date"
+                {...field('appliedDate')}
+                ref={refFor('appliedDate')}
+                required
+              />
+            </div>
+          </>
+        )
+      case 2:
+        return (
+          <div className="wizard-stages" role="radiogroup" aria-label="שלב נוכחי">
+            {STAGE_ORDER.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={values.stage === s}
+                className={`wizard-stage ${values.stage === s ? 'is-active' : ''}`}
+                onClick={() => set('stage', s)}
+                ref={values.stage === s ? refFor('stage', true) : undefined}
+              >
+                {STAGE_LABELS[s]}
+              </button>
+            ))}
+          </div>
+        )
+      default:
+        return (
+          <>
+            <FormField
+              label="איש קשר (רצוי)"
+              {...field('contact')}
+              ref={refFor('contact', true)}
+              placeholder="שם, טלפון או מייל"
+            />
+            <p className="wizard-hint">אפשר להשאיר ריק ולשמור.</p>
+          </>
+        )
+    }
+  }
+
+  const panel = (index, active, className) => (
+    <div
+      key={`${index}-${active ? 'in' : 'out'}`}
+      className={`wizard-panel ${className}`}
+      aria-hidden={active ? undefined : true}
+      inert={active ? undefined : ''}
+    >
+      <p className="wizard-count">
+        שלב {index + 1} מתוך {STEPS.length}
+      </p>
+      <h2 className="wizard-title">{STEPS[index].title}</h2>
+      <div className="wizard-fields">{renderStep(index, active)}</div>
+    </div>
+  )
+
   return (
-    <div className="add">
+    <div className="wizard">
       <Navbar title="מועמדות חדשה" />
 
-      <div className="add-card">
-        <div className="add-banner">
-          <span className="add-banner-shape" aria-hidden="true" />
-          <h2 className="add-banner-title">
-            עוד תחנה
-            <br />
-            במסלול
-          </h2>
-        </div>
+      <StepPath current={step} />
 
-        <form className="add-form" onSubmit={handleSubmit} noValidate>
-          <FormField label="שם החברה" {...field('company')} error={errors.company} ref={fieldRefs.company} required />
-          <FormField label="תפקיד" {...field('role')} error={errors.role} ref={fieldRefs.role} required />
-
-          <div className="add-row">
-            <FormField label="מקור" {...field('source')} placeholder="למשל לינקדאין" />
-            <FormField
-              label="תאריך הגשה"
-              type="date"
-              {...field('appliedDate')}
-              error={errors.appliedDate}
-              ref={fieldRefs.appliedDate}
-              required
-            />
+      <div className="wizard-layout">
+        <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
+          <div className="wizard-panels">
+            {leaving && panel(leaving.index, false, `leave-${leaving.direction}`)}
+            {panel(step, true, direction && !reduceMotion ? `enter-${direction}` : '')}
           </div>
 
-          <fieldset className="add-stages">
-            <legend className="add-stages-label">שלב נוכחי</legend>
-            <div className="add-stages-list" role="radiogroup" aria-label="שלב נוכחי">
-              {STAGE_ORDER.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  role="radio"
-                  aria-checked={stage === s}
-                  className={`add-stage ${stage === s ? 'is-active' : ''}`}
-                  onClick={() => setStage(s)}
-                >
-                  {STAGE_LABELS[s]}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <FormField label="איש קשר (רצוי)" {...field('contact')} placeholder="שם, טלפון או מייל" />
-
-          <Button type="submit" fullWidth className="add-submit">
-            שמירת מועמדות
-          </Button>
+          <div className={`wizard-actions ${step === 0 ? 'is-first' : ''}`}>
+            {step > 0 && (
+              <Button variant="secondary" onClick={() => goTo(step - 1)}>
+                חזרה
+              </Button>
+            )}
+            <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
+          </div>
         </form>
+
+        {isDesktop && <Preview values={values} />}
       </div>
     </div>
+  )
+}
+
+/* ---------- Progress path ---------- */
+
+function StepPath({ current }) {
+  const progress = current / (STEPS.length - 1)
+
+  return (
+    <div className="step-path">
+      <span className="step-path-road" aria-hidden="true">
+        <span className="step-path-fill" style={{ transform: `scaleX(${progress})` }} />
+      </span>
+      <ol className="step-path-stations" aria-label="שלבי ההוספה">
+      {STEPS.map((s, i) => {
+        const state = i < current ? 'done' : i === current ? 'current' : 'future'
+        return (
+          <li key={s.label} className={`step-path-station is-${state}`} aria-current={i === current ? 'step' : undefined}>
+            <span className="step-path-dot" aria-hidden="true" />
+            <span className="step-path-label">
+              {s.label}
+              {state === 'done' && <span className="visually-hidden"> (הושלם)</span>}
+            </span>
+          </li>
+        )
+      })}
+      </ol>
+    </div>
+  )
+}
+
+/* ---------- Desktop: live preview ---------- */
+
+function Preview({ values }) {
+  const details = [
+    { label: 'מקור', value: values.source },
+    { label: 'תאריך הגשה', value: values.appliedDate ? fullDate(values.appliedDate) : '' },
+    { label: 'איש קשר', value: values.contact },
+  ]
+
+  return (
+    <aside className="wizard-preview glass" aria-label="תצוגה מקדימה">
+      <h2 className="wizard-preview-title">תצוגה מקדימה</h2>
+      <ApplicationCard
+        company={values.company.trim() || 'שם החברה'}
+        role={values.role.trim() || 'תפקיד'}
+        stage={values.stage}
+        meta="עודכן היום"
+      />
+      <dl className="wizard-preview-details">
+        {details.map((d) => (
+          <div key={d.label} className="wizard-preview-row">
+            <dt>{d.label}</dt>
+            <dd className={d.value ? '' : 'is-empty'}>{d.value || '—'}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
   )
 }

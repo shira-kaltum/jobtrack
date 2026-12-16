@@ -118,6 +118,19 @@
   --spinner-size: 20px;
   --spinner-width: 2px;
 
+  /* Motion (turned off by components under prefers-reduced-motion) */
+  --motion-duration: 300ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Step progress path (add application) */
+  --progress-dot: 28px;
+  --progress-dot-sm: 20px;
+  --progress-dot-ring: 4px;
+  --progress-road: 16px;
+  --progress-road-sm: 12px;
+  --progress-line: 3px;
+  --wizard-max-width: 960px;
+
   /* Shadows */
   --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
   --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
@@ -158,6 +171,19 @@ body::before {
     radial-gradient(circle at 8% 28%, var(--color-lavender) 0, transparent 36%),
     radial-gradient(circle at 75% 62%, var(--color-blush) 0, transparent 34%),
     radial-gradient(circle at 15% 92%, var(--color-butter) 0, transparent 40%);
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Glass surface: semi-transparent white with background blur and a thin white border.
