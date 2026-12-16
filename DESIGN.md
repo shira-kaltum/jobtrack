@@ -10,7 +10,7 @@ Style: warm pastel background, a white sheet that rises from the bottom, a windi
 | Primary | #C93D78 | Current stage on the path, the "זיהוי ועדכון" button, the + button |
 | Secondary / Ink | #1B1820 | Main buttons, headings, path dots |
 | Accent – Peach | #FFE0B8 | Top background areas, path screen background |
-| Accent – Butter | #FFF6C9 | Path road, stats bar |
+| Accent – Butter | #FFF6C9 | Path road, stats bar, follow-up reminders ("כדאי לבדוק") |
 | Accent – Blush | #FFD3E2 | Cards and decorative shapes |
 | Background | #FFFFFF | Screens and the bottom sheet |
 | Background – Soft | #F6F1EE | Input fields, secondary surfaces |
@@ -67,6 +67,7 @@ Base unit 8px: 8, 16, 24, 32.
   - No Footer. Instead, a fixed glass sidebar on the right, 240px wide: the JobTrack logo, a raspberry "זיהוי ועדכון" button, and links: המסלול שלי, הוספת מועמדות, פרופיל. The current page's link is highlighted (dark background, white text).
   - The content fills the rest of the screen, up to 1200px wide.
   - Home ("המסלול שלי"): title on one side, search and notifications on the other. Below, two columns: a wide one with "כל המועמדויות", stage filter tags and a table (company, role, stage, updated), and a narrow one (360px) with the upcoming event card and a "השבוע" card listing this week's interviews and calls. Between 1024 and 1279px there is not enough room for two columns, so the two cards sit side by side above a full-width table.
+  - Application page ("פרטי מועמדות"): from 1024px the path card sits above the details (the path is limited to 360px high). From 1280px two columns: the details on one side, the path card on the other, sticky while scrolling.
   - Empty states: illustration and text side by side, at a reasonable size (illustration up to 420px).
 
 ## Components
@@ -76,12 +77,41 @@ Base unit 8px: 8, 16, 24, 32.
 - **Inputs:** background #F6F1EE, height 52px, radius 16px, label above (16px, muted), error message in #A4231B below.
 - **Navigation:** top bar (Navbar) with a round back button and a title; bottom bar (Footer, glass) with "בית" and "פרופיל" and a round raspberry button in the middle for "זיהוי ועדכון". On desktop the Footer is replaced by the sidebar (see Layout).
 
+- **Switch:** a pill (.switch-row + .switch in globals.css): grey when off, raspberry when on, the knob moves from right to left. The whole row is the button (role="switch", at least 44px high). Used on the profile page and for the follow-up reminder.
+- **Gradient progress:** progress lines go from peach to raspberry (--gradient-progress, right to left).
+
+### Add application – step path
+- A 12px grey bar with the gradient fill up to the current step, and four 44px round stations with an icon each (building, briefcase, flag, phone).
+- Done: white with a gradient ring. Current: raspberry with a white icon and a soft blush halo. Future: grey.
+- The current step's label is bold raspberry.
+
+### "מה ה-AI הבין" (update suggestion)
+- Heading with an eye icon. Below, a list of rows: a 36px round icon, a short label (64px column) and the value: מועמדות (with an "החלפה" link to pick another application), שלב (with the stage track), and מועד / מקום / ערוץ only when found.
+- Then the quoted message and the approve / fix buttons. When nothing is clear, a red alert replaces the heading.
+
+### Application page
+- **Path card (glass, with color blobs):** a winding SVG path with four stations (הוגש, שיחה, ראיון, הצעה). A faint dashed road for the whole path, and a 4px gradient line drawn (1.2s) up to the current station. Stations are 44px circles with an icon: past = white with a raspberry icon, current = raspberry with a slow pulse and the label "את כאן", future = grey. Every reached station shows its date. Animations are turned off with reduced motion.
+- **Stats:** three numbers – days since the last update, the current stage (big, raspberry) and the number of contacts.
+- **Follow-up reminder:** a switch "תזכירי לי לברר אם אין עדכון" and three pill buttons (3 / 7 / 14 ימים; chosen = blush with raspberry text). A muted note explains when it will appear; when the time has passed the note turns into a butter box with a bell. Hidden for rejected applications.
+- **Contacts:** a card per person: a peach circle with the first letter, name and role, and an edit button. Each phone and email gets its own line with a round 44px raspberry button – call (tel:) or write (mailto:). Phone numbers and emails are shown left to right. Editing opens an inline form (name, phone, email) with a dark border.
+- **History:** a timeline – a thin blush line with a round channel icon per update, the date · channel and stage tag on one line, and a green tag "הוצע ע״י AI · אושר על ידך" for updates that came from the AI.
+
+### Home – "כדאי לבדוק"
+- A glass card shown only when some application waited longer than its reminder: a bell in a butter circle, a short line of text, and a row per application (logo, company · role, "X ימים בלי עדכון", arrow). Mobile: under the event card. Desktop: in the narrow column, between the event card and "השבוע".
+- In the table (and on mobile cards) those applications get a small bell in a butter circle next to the name.
+
 ### Component states
 - Default: the component's color
 - Hover: slightly darker shade
 - Disabled: light grey background, grey text
 - Focus: 2px #C93D78 outline
 - Error: red border and a text message under the field
+
+## Tokens added for these components (globals.css)
+- --gradient-progress, --progress-bar (12px), --progress-halo (6px)
+- --ai-icon-size (36px), --ai-label-width (64px)
+- --path-line-width (4px), --path-draw-duration (1200ms), --pulse-duration (2400ms), --path-max-height (360px)
+- --switch-width, --switch-height, --switch-knob
 
 ## Accessibility
 - Text contrast at least 4.5:1 (dark text on pastel, white text on dark or raspberry).
