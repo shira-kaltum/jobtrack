@@ -15,7 +15,7 @@ const LOADING_MS = 1200
 export function useUpdateFlow({ app = null } = {}) {
   const [channel, setChannel] = useState('whatsapp')
   const [text, setText] = useState('')
-  const [step, setStep] = useState('compose') // compose | loading | suggestion | error
+  const [step, setStep] = useState('compose') // compose | loading | suggestion | error | pick (switching the application)
   const [result, setResult] = useState(null)
   const [sent, setSent] = useState('') // the whole message that was checked (with the email header lines)
   const timer = useRef(null)
@@ -73,5 +73,7 @@ export function useUpdateFlow({ app = null } = {}) {
     pick,
     save,
     backToCompose: () => setStep('compose'),
+    changeApp: () => setStep('pick'),
+    backToSuggestion: () => setStep('suggestion'),
   }
 }

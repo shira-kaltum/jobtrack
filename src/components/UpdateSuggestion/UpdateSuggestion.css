@@ -4,32 +4,116 @@
   gap: var(--space-3);
 }
 
-/* ---------- "זיהינו עדכון" ---------- */
+/* ---------- "מה ה-AI הבין" ---------- */
 .suggestion-found {
   display: flex;
   align-items: center;
   gap: var(--space-1);
   margin: 0;
+  font-family: var(--font-family);
   font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
   color: var(--color-text);
 }
 
-.suggestion-found-check {
+.suggestion-found-icon {
   display: grid;
   place-items: center;
-  width: var(--progress-dot);
-  height: var(--progress-dot);
+  width: var(--touch-target);
+  height: var(--touch-target);
   border-radius: var(--radius-pill);
   background: var(--color-blush);
   color: var(--color-primary);
 }
 
-.suggestion-found-check .icon {
+.suggestion-found-icon .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* One row per thing found: icon, label, value (and an action on the end side) */
+.ai-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+}
+
+.ai-row {
+  display: grid;
+  grid-template-columns: var(--ai-icon-size) var(--ai-label-width) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: calc(var(--touch-target) + var(--space-1));
+  padding: var(--space-1) var(--space-2);
+}
+
+.ai-row + .ai-row {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ai-row-icon {
+  display: grid;
+  place-items: center;
+  width: var(--ai-icon-size);
+  height: var(--ai-icon-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  color: var(--color-primary);
+}
+
+.ai-row-icon .icon {
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
 }
 
+.ai-row-label {
+  color: var(--color-text-muted);
+}
+
+.ai-row-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ai-row-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.ai-row-action {
+  flex-shrink: 0;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.ai-row-action:hover {
+  text-decoration: underline;
+}
+
+/* The stage row: the mini path gets its own line under the label */
+.ai-row.is-wide .ai-row-content {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
 /* ---------- Nothing understood: red message ---------- */
 .suggestion-error {
   display: flex;
@@ -189,34 +273,6 @@
   border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-text-inverse);
-}
-
-/* ---------- Details found: small tags with icons ---------- */
-.suggestion-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.suggestion-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-half);
-  min-height: var(--tag-min-height);
-  padding: 0 var(--space-1);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
-  color: var(--color-text);
-}
-
-.suggestion-tag .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  color: var(--color-primary);
 }
 
 /* ---------- Quote of the original message ---------- */

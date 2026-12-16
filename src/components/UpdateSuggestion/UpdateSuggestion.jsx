@@ -11,9 +11,10 @@ const SAVED_MS = 1100
 
 /**
  * The body of the update window after detection. Goes inside UpdateSheet.
- * - Stage found: "זיהינו עדכון", a mini path of the 5 stages (old stage dark, new stage pink),
- *   the details found in the text as small tags, a quote of the message, "אישור ושמירה" / "תיקון".
+ * - Stage found: "מה ה-AI הבין" and a list, one row per thing found: application, stage (mini path
+ *   from the current stage to the new one), date and time, place, channel. Rows with nothing found are hidden.
  * - Stage not found (result.toStage is null): a red "לא הצלחנו להבין מה השתנה" and a manual stage choice.
+ * Then a short quote of the message and "תיקון" / "אישור ושמירה".
  * After saving it shows a green "נשמר" for a moment, then calls onDone.
  *
  * Props:
@@ -21,8 +22,9 @@ const SAVED_MS = 1100
  * - text, channel: the message and where it came from
  * - onSave({ app, toStage, when }): saves right away; onDone(): called after "נשמר"
  * - onBack(): back to the message
+ * - onChangeApp(): optional; shows "החלפה" on the application row (the general update page)
  */
-export default function UpdateSuggestion({ result, text, channel, onSave, onDone, onBack }) {
+export default function UpdateSuggestion({ result, text, channel, onSave, onDone, onBack, onChangeApp }) {
   const { app, fromStage, when } = result
   const unclear = result.toStage === null
   const [toStage, setToStage] = useState(result.toStage)
@@ -51,6 +53,10 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
   }
 
   const choosing = unclear || editing
+  const ch = CHANNEL_OPTIONS.find((c) => c.id === channel)
+  const whenParts = []
+  if (when?.date) whenParts.push(`יום ${dayLetter(when.date)}', ${shortDate(when.date)}`)
+  if (when?.time) whenParts.push(when.time)
 
   return (
     <div className="suggestion">
@@ -60,31 +66,59 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
           <p className="suggestion-error-title">לא הצלחנו להבין מה השתנה</p>
         </div>
       ) : (
-        <p className="suggestion-found">
-          <span className="suggestion-found-check" aria-hidden="true">
-            <Icon name="check" strokeWidth={2.4} />
+        <h3 className="suggestion-found" id="suggestion-found-title">
+          <span className="suggestion-found-icon" aria-hidden="true">
+            <Icon name="eye" strokeWidth={1.8} />
           </span>
-          זיהינו עדכון
-        </p>
+          מה ה-AI הבין
+        </h3>
       )}
 
-      <StageTrack app={app} from={fromStage} to={toStage} />
+      <ul className="ai-list" aria-labelledby={unclear ? undefined : 'suggestion-found-title'}>
+        <AiRow icon="briefcase" label="מועמדות">
+          <span className="ai-row-value">
+            {app.company} · {app.role}
+          </span>
+          {onChangeApp && (
+            <button type="button" className="ai-row-action" onClick={onChangeApp}>
+              החלפה
+            </button>
+          )}
+        </AiRow>
 
-      {choosing && (
-        <div className="suggestion-pick">
-          <p className="suggestion-pick-label" id="suggestion-pick-label">
-            {unclear ? 'בחרי את השלב בעצמך' : 'לאיזה שלב לעדכן?'}
-          </p>
-          <StageChoice
-            stages={stagesFrom(fromStage)}
-            value={toStage}
-            onChange={setToStage}
-            labelledBy="suggestion-pick-label"
-          />
-        </div>
-      )}
+        <AiRow icon="flag" label="שלב" wide>
+          <StageTrack app={app} from={fromStage} to={toStage} />
+          {choosing && (
+            <div className="suggestion-pick">
+              <p className="suggestion-pick-label" id="suggestion-pick-label">
+                {unclear ? 'בחרי את השלב בעצמך' : 'לאיזה שלב לעדכן?'}
+              </p>
+              <StageChoice
+                stages={stagesFrom(fromStage)}
+                value={toStage}
+                onChange={setToStage}
+                labelledBy="suggestion-pick-label"
+              />
+            </div>
+          )}
+        </AiRow>
 
-      {!unclear && <DetailTags when={when} channel={channel} />}
+        {whenParts.length > 0 && (
+          <AiRow icon="calendar" label="מועד">
+            <span className="ai-row-value">{whenParts.join(' · ')}</span>
+          </AiRow>
+        )}
+        {when?.place && (
+          <AiRow icon="pin" label="מקום">
+            <span className="ai-row-value">{when.place}</span>
+          </AiRow>
+        )}
+        {ch && (
+          <AiRow icon={ch.icon} label="ערוץ">
+            <span className="ai-row-value">{ch.label}</span>
+          </AiRow>
+        )}
+      </ul>
 
       {text.trim() && <blockquote className="suggestion-quote">{text.trim()}</blockquote>}
 
@@ -106,6 +140,18 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onDone
   )
 }
 
+/* One row of "מה ה-AI הבין": icon, label, value. wide: the content gets its own line (the stage path). */
+function AiRow({ icon, label, wide = false, children }) {
+  return (
+    <li className={`ai-row ${wide ? 'is-wide' : ''}`}>
+      <span className="ai-row-icon" aria-hidden="true">
+        <Icon name={icon} strokeWidth={1.8} />
+      </span>
+      <span className="ai-row-label">{label}</span>
+      <div className="ai-row-content">{children}</div>
+    </li>
+  )
+}
 /* ---------- Mini path: the 5 stages in a row ---------- */
 
 // Passed stages are dark ("הושלם"). The line from the current stage to the new one fills in,
@@ -152,34 +198,6 @@ function StageTrack({ app, from, to }) {
         })}
       </ol>
     </div>
-  )
-}
-
-/* ---------- Details found in the text: date and time, place, channel ---------- */
-
-function DetailTags({ when, channel }) {
-  const tags = []
-  if (when?.date || when?.time) {
-    const parts = []
-    if (when.date) parts.push(`יום ${dayLetter(when.date)}', ${shortDate(when.date)}`)
-    if (when.time) parts.push(when.time)
-    tags.push({ icon: 'calendar', label: parts.join(' · '), name: 'מועד' })
-  }
-  if (when?.place) tags.push({ icon: 'pin', label: when.place, name: 'מקום' })
-  const ch = CHANNEL_OPTIONS.find((c) => c.id === channel)
-  if (ch) tags.push({ icon: ch.icon, label: ch.label, name: 'ערוץ' })
-
-  if (!tags.length) return null
-  return (
-    <ul className="suggestion-tags" aria-label="פרטים שזוהו">
-      {tags.map((tag) => (
-        <li key={tag.name} className="suggestion-tag">
-          <Icon name={tag.icon} strokeWidth={1.8} />
-          <span className="visually-hidden">{tag.name}: </span>
-          {tag.label}
-        </li>
-      ))}
-    </ul>
   )
 }
 

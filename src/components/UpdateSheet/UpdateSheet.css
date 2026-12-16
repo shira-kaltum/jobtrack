@@ -101,3 +101,9 @@
     padding: var(--space-3);
   }
 }
+
+/* Header icon that is not an error, e.g. switching the application */
+.update-sheet-alert.is-neutral {
+  background: var(--color-blush);
+  color: var(--color-primary);
+}

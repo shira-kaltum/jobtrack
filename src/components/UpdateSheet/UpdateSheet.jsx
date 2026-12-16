@@ -9,11 +9,11 @@ import './UpdateSheet.css'
  * Used by the update window on an application page and by the update page.
  *
  * Props:
- * - app: the application. Without it (no company found) the band shows `title`/`subtitle` with an alert icon.
+ * - app: the application. Without it the band shows `title`/`subtitle` with `icon` (default: alert, for "no company found").
  * - titleId: id of the heading (for screen readers)
  * - onClose, children
  */
-export default function UpdateSheet({ app, title, subtitle, titleId, onClose, children }) {
+export default function UpdateSheet({ app, title, subtitle, icon = 'alert', titleId, onClose, children }) {
   return (
     <Modal flush labelledBy={titleId} onClose={onClose}>
       <header className="update-sheet-band">
@@ -21,8 +21,8 @@ export default function UpdateSheet({ app, title, subtitle, titleId, onClose, ch
           {app ? (
             <CompanyLogo company={app.company} />
           ) : (
-            <span className="update-sheet-alert" aria-hidden="true">
-              <Icon name="alert" strokeWidth={1.8} />
+            <span className={`update-sheet-alert ${icon === 'alert' ? '' : 'is-neutral'}`} aria-hidden="true">
+              <Icon name={icon} strokeWidth={1.8} />
             </span>
           )}
         </span>

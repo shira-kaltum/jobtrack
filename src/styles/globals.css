@@ -138,6 +138,10 @@
   --notepad-line: #E8DCC2;       /* lines on the call-notes paper */
   --tab-line: 3px;
 
+  /* "מה ה-AI הבין" rows */
+  --ai-icon-size: 36px;
+  --ai-label-width: 64px;
+
   /* Profile */
   --avatar-size-lg: 96px;
   --switch-width: 52px;

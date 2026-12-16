@@ -171,6 +171,7 @@ export default function UpdatePage() {
             text={flow.sent}
             channel={flow.channel}
             onBack={flow.backToCompose}
+            onChangeApp={flow.changeApp}
             onSave={(approved) => {
               flow.save(approved)
               setSavedTo(approved.app.id)
@@ -188,6 +189,25 @@ export default function UpdatePage() {
           onClose={flow.backToCompose}
         >
           <PickApplication text={flow.sent} onPick={flow.pick} onBack={flow.backToCompose} />
+        </UpdateSheet>
+      )}
+
+      {/* "החלפה" on the application row: pick another application for the same message */}
+      {flow.step === 'pick' && (
+        <UpdateSheet
+          title="לאיזו מועמדות זה שייך?"
+          subtitle="בחרי מועמדות אחרת להודעה"
+          titleId="update-pick-title"
+          icon="briefcase"
+          onClose={flow.backToSuggestion}
+        >
+          <PickApplication
+            text={flow.sent}
+            current={flow.result.app.id}
+            onPick={flow.pick}
+            onBack={flow.backToSuggestion}
+            backLabel="חזרה להצעה"
+          />
         </UpdateSheet>
       )}
     </div>
@@ -228,8 +248,8 @@ function RecentUpdates() {
 
 /* ---------- No company found: pick the application manually ---------- */
 
-function PickApplication({ text, onPick, onBack }) {
-  const [pickedId, setPickedId] = useState(null)
+function PickApplication({ text, current = null, onPick, onBack, backLabel = 'חזרה להודעה' }) {
+  const [pickedId, setPickedId] = useState(current)
   const picked = applications.find((app) => app.id === pickedId)
 
   return (
@@ -262,7 +282,7 @@ function PickApplication({ text, onPick, onBack }) {
 
       <div className="suggestion-actions">
         <Button variant="secondary" onClick={onBack}>
-          חזרה להודעה
+          {backLabel}
         </Button>
         <Button disabled={!picked} onClick={() => onPick(picked)}>
           המשך
