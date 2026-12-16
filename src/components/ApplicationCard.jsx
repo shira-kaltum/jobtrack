@@ -7,7 +7,7 @@ import { formatDate } from '../utils/format.js'
 export default function ApplicationCard({ app }) {
   const last = app.events[app.events.length - 1]
   return (
-    <Link to={`/application/${app.id}`} className={`card app-card ${app.stage === 'rejected' ? 'is-rejected' : ''}`}>
+    <Link to={`/applications/${app.id}`} className={`card app-card ${app.stage === 'rejected' ? 'is-rejected' : ''}`}>
       <div className="app-card-head">
         <span className={`avatar tone-${app.stage}`}>{app.company.charAt(0)}</span>
         <div className="app-card-title">

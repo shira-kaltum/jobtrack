@@ -14,7 +14,7 @@ export default function ApplicationDetail() {
   if (!app) {
     return (
       <div className="empty">
-        המועמדות לא נמצאה. <Link to="/">חזרה למסלול</Link>
+        המועמדות לא נמצאה. <Link to="/home">חזרה למסלול</Link>
       </div>
     )
   }
@@ -23,7 +23,7 @@ export default function ApplicationDetail() {
 
   return (
     <section>
-      <Link to="/" className="back">
+      <Link to="/home" className="back">
         <Icon name="back" size={18} /> חזרה למסלול
       </Link>
 
@@ -62,7 +62,7 @@ export default function ApplicationDetail() {
 
       <div className="section-title-row">
         <h2 className="section-title">מה קרה עד עכשיו</h2>
-        <Link to={`/paste?app=${app.id}`} className="pill pill-outline">
+        <Link to={`/update?app=${app.id}`} className="pill pill-outline">
           <Icon name="plus" size={16} /> עדכון
         </Link>
       </div>

@@ -1,0 +1,107 @@
+/* JobTrack – design tokens from DESIGN.md.
+   All colors, fonts, spacing and radius live here. Components use only these variables. */
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap');
+
+:root {
+  /* Colors */
+  --color-primary: #C93D78;
+  --color-primary-hover: #B03268;
+  --color-ink: #1B1820;
+  --color-ink-hover: #000000;
+  --color-peach: #FFE0B8;
+  --color-butter: #FFF6C9;
+  --color-blush: #FFD3E2;
+  --color-bg: #FFFFFF;
+  --color-bg-soft: #F6F1EE;
+  --color-text: #1B1820;
+  --color-text-muted: #5B5560;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #EEE6E2;
+  --color-error: #A4231B;
+  --color-error-bg: #FDECEA;
+  --color-success: #1D6B47;
+  --color-success-bg: #D5F2E4;
+  --color-disabled-bg: #E6E1DE;
+  --color-disabled-text: #8E8890;
+
+  /* Stage colors (StageTag) */
+  --stage-submitted-bg: #FFF6C9;   /* הוגש */
+  --stage-submitted-text: #7A5A12;
+  --stage-call-bg: #FFD3E2;        /* שיחה */
+  --stage-call-text: #8C2D55;
+  --stage-interview-bg: #C93D78;   /* ראיון */
+  --stage-interview-text: #FFFFFF;
+  --stage-offer-bg: #D5F2E4;       /* הצעה */
+  --stage-offer-text: #1D6B47;
+  --stage-rejected-bg: #F6F1EE;    /* נדחה */
+  --stage-rejected-text: #5B5560;
+
+  /* Typography */
+  --font-family: 'Rubik', system-ui, sans-serif;
+  --font-size-display: 36px;
+  --font-size-heading: 28px;
+  --font-size-subheading: 18px;
+  --font-size-body: 16px;
+  --font-size-label: 16px;
+  --font-size-big-number: 52px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 800;
+  --line-height-tight: 1.15;
+  --line-height-body: 1.5;
+
+  /* Spacing (base unit 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Radius */
+  --radius-input: 16px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --button-height: 52px;
+  --input-height: 52px;
+  --touch-target: 44px;
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --focus-ring: 2px solid var(--color-primary);
+}
+
+/* Base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-body);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

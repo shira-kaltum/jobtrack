@@ -32,7 +32,7 @@ export default function NewApplication() {
         email: form.contactEmail.trim(),
       },
     })
-    navigate(`/application/${id}`)
+    navigate(`/applications/${id}`)
   }
 
   return (

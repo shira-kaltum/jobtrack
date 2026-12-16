@@ -74,7 +74,7 @@ export default function PasteUpdate() {
         <div className="card success">
           <span className="success-icon"><Icon name="check" size={18} strokeWidth={2} /></span>
           <span>העדכון נשמר במסלול.</span>
-          <Link to={`/application/${doneId}`}>למסך המועמדות</Link>
+          <Link to={`/applications/${doneId}`}>למסך המועמדות</Link>
         </div>
       )}
 

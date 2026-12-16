@@ -58,7 +58,7 @@ export default function Board() {
       </div>
 
       {next && (
-        <Link to={`/application/${next.app.id}`} className="next-step">
+        <Link to={`/applications/${next.app.id}`} className="next-step">
           <div>
             <span className="next-step-kicker">הצעד הבא שלך</span>
             <strong className="next-step-title">{next.title}</strong>
