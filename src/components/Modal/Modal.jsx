@@ -9,8 +9,9 @@ import './Modal.css'
  * Props:
  * - labelledBy: id of the heading inside the window (for screen readers)
  * - onClose: called to close the window
+ * - flush: no inner padding (the content brings its own, e.g. a colored header band)
  */
-export default function Modal({ labelledBy, onClose, children }) {
+export default function Modal({ labelledBy, onClose, flush = false, children }) {
   const dialogRef = useRef(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
@@ -30,7 +31,7 @@ export default function Modal({ labelledBy, onClose, children }) {
     <div className="modal-overlay" onClick={onClose}>
       <div
         ref={dialogRef}
-        className="modal"
+        className={`modal ${flush ? 'is-flush' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}

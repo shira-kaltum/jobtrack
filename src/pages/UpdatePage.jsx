@@ -5,7 +5,7 @@ import { useUpdateFlow } from '../hooks/useUpdateFlow.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
 import ChannelPicker, { channelPlaceholder } from '../components/ChannelPicker/ChannelPicker.jsx'
-import Modal from '../components/Modal/Modal.jsx'
+import UpdateSheet from '../components/UpdateSheet/UpdateSheet.jsx'
 import UpdateSuggestion from '../components/UpdateSuggestion/UpdateSuggestion.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import Icon from '../components/Icon.jsx'
@@ -21,6 +21,7 @@ const TITLE = 'זיהוי ועדכון'
 export default function UpdatePage() {
   const navigate = useNavigate()
   const flow = useUpdateFlow()
+  const [savedTo, setSavedTo] = useState(null) // the application saved to, during "נשמר"
 
   if (flow.step === 'error') {
     return (
@@ -75,17 +76,23 @@ export default function UpdatePage() {
       </form>
 
       {flow.step === 'suggestion' && (
-        <Modal labelledBy="update-suggestion-title" onClose={flow.backToCompose}>
+        <UpdateSheet
+          app={flow.result.app}
+          titleId="update-suggestion-title"
+          onClose={savedTo ? () => navigate(`/applications/${savedTo}`) : flow.backToCompose}
+        >
           <UpdateSuggestion
             result={flow.result}
-            titleId="update-suggestion-title"
+            text={flow.text}
+            channel={flow.channel}
             onBack={flow.backToCompose}
             onSave={(approved) => {
               flow.save(approved)
-              navigate(`/applications/${approved.app.id}`)
+              setSavedTo(approved.app.id)
             }}
+            onDone={() => navigate(`/applications/${flow.result.app.id}`)}
           />
-        </Modal>
+        </UpdateSheet>
       )}
     </div>
   )

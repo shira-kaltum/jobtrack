@@ -1,114 +1,42 @@
-.suggestion-head {
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- "זיהינו עדכון" ---------- */
+.suggestion-found {
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
 }
 
-.suggestion-check {
+.suggestion-found-check {
   display: grid;
   place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
+  width: var(--progress-dot);
+  height: var(--progress-dot);
   border-radius: var(--radius-pill);
   background: var(--color-blush);
   color: var(--color-primary);
 }
 
-.suggestion-check .icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.suggestion-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: normal;
-  color: var(--color-text);
-}
-
-.suggestion-details {
-  margin: var(--space-2) 0 0;
-  border-radius: var(--radius-card);
-}
-
-.suggestion-row {
-  padding: var(--space-2);
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.suggestion-row:last-child {
-  border-bottom: none;
-}
-
-.suggestion-row dt {
-  color: var(--color-text-muted);
-}
-
-.suggestion-row dd {
-  margin: var(--space-half) 0 0;
-  color: var(--color-text);
-}
-
-.suggestion-row-when {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.suggestion-row-when > .icon {
-  flex-shrink: 0;
-  width: var(--icon-size);
-  height: var(--icon-size);
-  color: var(--color-primary);
-}
-
-.suggestion-change {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.suggestion-change .icon {
+.suggestion-found-check .icon {
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
 }
 
-.suggestion-muted {
-  color: var(--color-text-muted);
-}
-
-.suggestion-stages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.suggestion-stage {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-2);
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
-  font-family: var(--font-family);
-  font-size: var(--font-size-label);
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.suggestion-stage.is-active {
-  background: var(--color-ink);
-  color: var(--color-text-inverse);
-}
-
-/* Nothing understood: red message + manual stage choice */
+/* ---------- Nothing understood: red message ---------- */
 .suggestion-error {
   display: flex;
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-2);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-input);
   background: var(--color-error-bg);
   color: var(--color-error);
 }
@@ -121,27 +49,234 @@
 
 .suggestion-error-title {
   margin: 0;
-  font-family: var(--font-family);
   font-size: var(--font-size-subheading);
   font-weight: var(--font-weight-medium);
-  letter-spacing: normal;
-  color: inherit;
 }
 
+/* ---------- Mini path of the 5 stages ---------- */
+.stage-track {
+  position: relative;
+}
+
+/* From the center of the first station to the center of the last (5 equal columns) */
+.stage-track-road {
+  position: absolute;
+  top: calc(var(--progress-dot-sm) / 2 - var(--progress-line) / 2);
+  inset-inline: 10%;
+  height: var(--progress-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+/* Old stage → new stage. Each gap between stations is a quarter of the road. */
+.stage-track-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--track-from) * 25%);
+  width: calc(var(--track-span) * 25%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to left, var(--color-ink), var(--color-primary));
+  animation: stage-track-fill var(--motion-duration) var(--motion-ease) calc(var(--motion-duration) / 2) both;
+}
+
+/* RTL: forward grows from the right (start), backward from the left */
+.stage-track-fill.is-forward {
+  transform-origin: right center;
+}
+
+.stage-track-fill.is-back {
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--color-ink), var(--color-primary));
+}
+
+@keyframes stage-track-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.stage-track-stations {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-track-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-half);
+  text-align: center;
+}
+
+.stage-track-dot {
+  width: var(--progress-dot-sm);
+  height: var(--progress-dot-sm);
+  border: var(--border-width-selected) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.stage-track-station.is-old .stage-track-dot {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+.stage-track-station.is-new .stage-track-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0 0 var(--progress-dot-ring) var(--color-blush);
+  animation: stage-track-pop var(--motion-duration) var(--motion-ease) var(--motion-duration) both;
+}
+
+@keyframes stage-track-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.stage-track-label {
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-muted);
+}
+
+.stage-track-station.is-old .stage-track-label {
+  color: var(--color-text);
+}
+
+.stage-track-station.is-new .stage-track-label {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- Manual stage choice ---------- */
 .suggestion-pick-label {
-  margin: var(--space-3) 0 var(--space-1);
+  margin: 0 0 var(--space-1);
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
 }
 
-.suggestion-note {
-  margin: var(--space-2) 0 0;
-  color: var(--color-text-muted);
+.suggestion-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
+.suggestion-stage {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--glass-border-color);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.suggestion-stage:hover {
+  background: var(--color-bg-soft);
+}
+
+.suggestion-stage.is-active {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+/* ---------- Details found: small tags with icons ---------- */
+.suggestion-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  min-height: var(--tag-min-height);
+  padding: 0 var(--space-1);
+  border: var(--border-width) solid var(--glass-border-color);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--color-text);
+}
+
+.suggestion-tag .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-primary);
+}
+
+/* ---------- Quote of the original message ---------- */
+.suggestion-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-inline-start: var(--progress-line) solid var(--color-primary);
+  border-start-start-radius: var(--space-half);
+  border-end-start-radius: var(--space-half);
+  border-start-end-radius: var(--radius-input);
+  border-end-end-radius: var(--radius-input);
+  background: var(--color-bg-soft);
+  color: var(--color-text-muted);
+  white-space: pre-line;
+}
+
+/* ---------- Actions ---------- */
 .suggestion-actions {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) 1.6fr;
   gap: var(--space-1);
-  margin-top: var(--space-2);
+}
+
+/* ---------- "נשמר" ---------- */
+.suggestion-saved {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+
+.suggestion-saved-check {
+  display: grid;
+  place-items: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  animation: stage-track-pop var(--motion-duration) var(--motion-ease) both;
+}
+
+.suggestion-saved-check .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.suggestion-saved-text {
+  margin: 0;
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-track-fill,
+  .stage-track-station.is-new .stage-track-dot,
+  .suggestion-saved-check {
+    animation: none;
+  }
 }

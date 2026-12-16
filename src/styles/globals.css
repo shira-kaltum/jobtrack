@@ -33,7 +33,7 @@
   --glass-border-color: rgba(255, 255, 255, 0.9);
   --glass-blur: 20px;
   --glass-shadow: 0 8px 24px rgba(27, 24, 32, 0.06);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92); /* sheets and dialogs over the dark overlay */
+  --glass-bg-strong: rgba(255, 255, 255, 0.96); /* sheets and dialogs over the dark overlay */
   --overlay-bg: rgba(27, 24, 32, 0.45);
 
   /* Stage colors (StageTag) */

@@ -1,0 +1,85 @@
+/* Header band: soft pastel blobs behind the logo, company and role */
+.update-sheet-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  background:
+    radial-gradient(circle at 88% 20%, var(--color-peach) 0, transparent 45%),
+    radial-gradient(circle at 12% 0%, var(--color-lavender) 0, transparent 50%),
+    radial-gradient(circle at 45% 110%, var(--color-blush) 0, transparent 50%),
+    radial-gradient(circle at 0% 100%, var(--color-butter) 0, transparent 40%),
+    var(--color-bg);
+  border-bottom: var(--border-width) solid var(--glass-border-color);
+}
+
+.update-sheet-logo {
+  flex-shrink: 0;
+  display: grid;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 var(--progress-dot-ring) var(--glass-border-color), var(--glass-shadow);
+}
+
+.update-sheet-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-sheet-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.update-sheet-role {
+  margin: var(--space-half) 0 0;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.update-sheet-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: var(--border-width) solid var(--glass-border-color);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.update-sheet-close:hover {
+  background: var(--glass-bg-hover);
+}
+
+.update-sheet-close .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.update-sheet-body {
+  padding: var(--space-3) var(--space-2) calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .update-sheet-band {
+    padding: var(--space-3);
+  }
+
+  .update-sheet-body {
+    padding: var(--space-3);
+  }
+}
