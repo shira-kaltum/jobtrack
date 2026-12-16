@@ -1,7 +1,7 @@
 // Dummy data for the frontend (no backend yet).
 // Dates are relative to today, so the demo always has an event "today" and recent updates.
 
-export const currentUser = { name: 'שירה' }
+export const currentUser = { name: 'שירה', fullName: 'שירה קלטום', email: 'shira@example.com' }
 
 // Returns an ISO date-time `days` from today (negative = in the past) at hour:minute
 function at(days, hour = 9, minute = 0) {

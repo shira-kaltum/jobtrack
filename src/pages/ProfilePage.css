@@ -1,0 +1,210 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.profile-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.profile-card {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+.profile-card-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+/* ---------- Me ---------- */
+.profile-me {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size-lg);
+  height: var(--avatar-size-lg);
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(circle at 30% 25%, var(--color-peach) 0, transparent 60%),
+    var(--color-blush);
+  box-shadow: 0 0 0 var(--progress-dot-ring) var(--glass-border-color);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.profile-name {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.profile-email {
+  margin: var(--space-half) 0 var(--space-2);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+
+
+/* ---------- Numbers ---------- */
+.profile-total {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.profile-total strong {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-half) var(--space-2);
+}
+
+.profile-stat-count {
+  display: grid;
+  place-items: center;
+  min-width: var(--progress-dot);
+  height: var(--progress-dot);
+  padding: 0 var(--space-half);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* ---------- Settings: switches ---------- */
+.profile-settings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-settings li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.profile-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: calc(var(--touch-target) + var(--space-1));
+  padding: var(--space-1) 0;
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.profile-switch-row:focus-visible {
+  border-radius: var(--radius-input);
+}
+
+.profile-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-disabled-bg);
+  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+
+/* The knob sits at the start (right) when off and moves to the end (left) when on */
+.profile-switch::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--switch-height) - var(--switch-knob)) / 2);
+  inset-inline-start: calc((var(--switch-height) - var(--switch-knob)) / 2);
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-note);
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.profile-switch-row[aria-checked='true'] .profile-switch {
+  background: var(--color-primary);
+}
+
+.profile-switch-row[aria-checked='true'] .profile-switch::after {
+  transform: translateX(calc((var(--switch-width) - var(--switch-height)) * -1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-switch,
+  .profile-switch::after {
+    transition: none;
+  }
+}
+
+/* ---------- Desktop (from 1024px): two columns ---------- */
+@media (min-width: 1024px) {
+  .profile {
+    display: grid;
+    grid-template-columns: var(--desktop-aside-width) minmax(0, 1fr);
+    grid-template-areas:
+      'me main'
+      'logout main';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    max-width: var(--wizard-max-width);
+    margin: 0 auto;
+  }
+
+  .profile-card {
+    padding: var(--space-3);
+  }
+
+  .profile-me {
+    grid-area: me;
+  }
+
+  .profile-column {
+    grid-area: main;
+  }
+
+  .profile-logout {
+    grid-area: logout;
+  }
+}
