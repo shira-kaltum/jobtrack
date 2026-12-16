@@ -64,11 +64,11 @@ export default function ProfilePage() {
                   type="button"
                   role="switch"
                   aria-checked={settings[s.id]}
-                  className="profile-switch-row"
+                  className="switch-row"
                   onClick={() => setSettings({ ...settings, [s.id]: !settings[s.id] })}
                 >
                   <span>{s.label}</span>
-                  <span className="profile-switch" aria-hidden="true" />
+                  <span className="switch" aria-hidden="true" />
                 </button>
               </li>
             ))}

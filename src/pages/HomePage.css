@@ -482,6 +482,114 @@
   white-space: nowrap;
 }
 
+/* ---------- "כדאי לבדוק": applications that wait for a follow-up ---------- */
+.check-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+}
+
+.check-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.check-card-icon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--icon-size) + var(--space-1));
+  height: calc(var(--icon-size) + var(--space-1));
+  border-radius: var(--radius-pill);
+  background: var(--color-butter);
+}
+
+.check-card-icon .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.check-card-text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.check-card-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-card-list li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-target) + var(--space-2));
+  padding: var(--space-1) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.check-item:hover .check-item-title {
+  color: var(--color-primary);
+}
+
+.check-item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.check-item-title {
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check-item-meta {
+  color: var(--color-text-muted);
+}
+
+.check-item > .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Small bell next to an application in the table / list */
+.home-check-mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-inline-start: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-butter);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.home-check-mark .icon {
+  width: calc(var(--icon-size-sm) * 0.7);
+  height: calc(var(--icon-size-sm) * 0.7);
+}
+
 /* ---------- Desktop: "this week" card ---------- */
 .week-card {
   display: flex;

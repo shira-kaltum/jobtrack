@@ -118,66 +118,6 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-.profile-switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  width: 100%;
-  min-height: calc(var(--touch-target) + var(--space-1));
-  padding: var(--space-1) 0;
-  border: none;
-  background: none;
-  font-family: var(--font-family);
-  font-size: var(--font-size-body);
-  color: var(--color-text);
-  text-align: start;
-  cursor: pointer;
-}
-
-.profile-switch-row:focus-visible {
-  border-radius: var(--radius-input);
-}
-
-.profile-switch {
-  position: relative;
-  flex-shrink: 0;
-  width: var(--switch-width);
-  height: var(--switch-height);
-  border-radius: var(--radius-pill);
-  background: var(--color-disabled-bg);
-  transition: background-color var(--motion-duration) var(--motion-ease);
-}
-
-/* The knob sits at the start (right) when off and moves to the end (left) when on */
-.profile-switch::after {
-  content: '';
-  position: absolute;
-  top: calc((var(--switch-height) - var(--switch-knob)) / 2);
-  inset-inline-start: calc((var(--switch-height) - var(--switch-knob)) / 2);
-  width: var(--switch-knob);
-  height: var(--switch-knob);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-  box-shadow: var(--shadow-note);
-  transition: transform var(--motion-duration) var(--motion-ease);
-}
-
-.profile-switch-row[aria-checked='true'] .profile-switch {
-  background: var(--color-primary);
-}
-
-.profile-switch-row[aria-checked='true'] .profile-switch::after {
-  transform: translateX(calc((var(--switch-width) - var(--switch-height)) * -1));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .profile-switch,
-  .profile-switch::after {
-    transition: none;
-  }
-}
-
 /* ---------- Desktop (from 1024px): two columns ---------- */
 @media (min-width: 1024px) {
   .profile {

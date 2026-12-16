@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CHANNELS, getApplication, saveContact, STAGE_LABELS, STAGE_ORDER, TRACK } from '../data/applications.js'
+import {
+  CHANNELS,
+  FOLLOW_UP_OPTIONS,
+  getApplication,
+  needsFollowUp,
+  saveContact,
+  setFollowUp,
+  STAGE_LABELS,
+  STAGE_ORDER,
+  TRACK,
+} from '../data/applications.js'
 import { daysSince, fullDate, shortDate } from '../utils/dates.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
@@ -95,6 +105,8 @@ export default function ApplicationPage() {
             <Button onClick={() => setUpdateOpen(true)}>עדכון שלב</Button>
           </div>
 
+          {app.stage !== 'rejected' && <FollowUp app={app} onChange={refresh} />}
+
           <Contacts app={app} onSaved={refresh} />
 
           {showHistory && <History app={app} />}
@@ -112,6 +124,53 @@ export default function ApplicationPage() {
         />
       )}
     </div>
+  )
+}
+
+/* ---------- Follow-up reminder ---------- */
+
+function FollowUp({ app, onChange }) {
+  const on = Boolean(app.followUpDays)
+  const due = needsFollowUp(app)
+  const set = (days) => {
+    setFollowUp(app.id, days)
+    onChange()
+  }
+
+  return (
+    <section className="app-followup" aria-labelledby="app-followup-title">
+      <h2 id="app-followup-title" className="app-section-title">
+        תזכורת למעקב
+      </h2>
+      <button type="button" role="switch" aria-checked={on} className="switch-row" onClick={() => set(on ? null : 7)}>
+        <span>תזכירי לי לברר אם אין עדכון</span>
+        <span className="switch" aria-hidden="true" />
+      </button>
+
+      {on && (
+        <>
+          <div className="app-followup-days" role="group" aria-label="אחרי כמה ימים בלי עדכון">
+            {FOLLOW_UP_OPTIONS.map((days) => (
+              <button
+                key={days}
+                type="button"
+                className="app-followup-day"
+                aria-pressed={app.followUpDays === days}
+                onClick={() => set(days)}
+              >
+                {days} ימים
+              </button>
+            ))}
+          </div>
+          <p className={`app-followup-note ${due ? 'is-due' : ''}`}>
+            {due && <Icon name="bell" strokeWidth={1.8} />}
+            {due
+              ? `עברו ${daysSince(app.updatedAt)} ימים בלי עדכון. כדאי לבדוק מה קורה.`
+              : `אם יעברו ${app.followUpDays} ימים מהעדכון האחרון בלי חדש, המועמדות תופיע במסך הראשי ב"כדאי לבדוק".`}
+          </p>
+        </>
+      )}
+    </section>
   )
 }
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { applications as allApplications, currentUser, SOURCES } from '../data/applications.js'
-import { dayLetter, eventWhen, isSameDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
+import { applications as allApplications, currentUser, needsFollowUp, SOURCES } from '../data/applications.js'
+import { dayLetter, daysSince, eventWhen, isSameDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
@@ -76,6 +76,12 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
   const fromDay = isDesktop ? startOfDay(today) : selectedDay
   const nextEvent = events.find((event) => new Date(event.at) >= fromDay)
 
+  // Applications with a follow-up reminder whose time has passed, the longest wait first
+  const toCheck = applications
+    .filter((app) => needsFollowUp(app))
+    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+  const checkCard = toCheck.length > 0 && <CheckCard applications={toCheck} />
+
   const visible = applications
     .filter((app) => stageFilter === 'all' || app.stage === stageFilter)
     .filter((app) => {
@@ -118,6 +124,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
         <aside className="home-aside">
           {nextEvent && <EventCard event={nextEvent} />}
+          {checkCard}
           <WeekCard events={events} />
         </aside>
       </div>
@@ -157,6 +164,8 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
       {nextEvent && <EventCard event={nextEvent} />}
 
+      {checkCard}
+
       <section className="home-list">
         <div className="home-list-head">
           {listTitle}
@@ -180,7 +189,12 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
                   company={app.company}
                   role={app.role}
                   stage={app.stage}
-                  meta={`עודכן ${timeAgo(app.updatedAt)}`}
+                  meta={
+                    <>
+                      עודכן {timeAgo(app.updatedAt)}
+                      {needsFollowUp(app) && <CheckMark />}
+                    </>
+                  }
                   to={`/applications/${app.id}`}
                 />
               </li>
@@ -233,6 +247,7 @@ function ApplicationsTable({ applications }) {
                   <CompanyLogo company={app.company} />
                   {app.company}
                 </Link>
+                {needsFollowUp(app) && <CheckMark />}
               </td>
               <td>{app.role}</td>
               <td>
@@ -244,6 +259,47 @@ function ApplicationsTable({ applications }) {
         </tbody>
       </table>
     </div>
+  )
+}
+
+// Small bell next to an application that waits for a check
+function CheckMark() {
+  return (
+    <span className="home-check-mark" title="כדאי לבדוק">
+      <Icon name="bell" strokeWidth={2} />
+      <span className="visually-hidden">כדאי לבדוק</span>
+    </span>
+  )
+}
+
+// "כדאי לבדוק": applications with no update since the reminder time the user chose
+function CheckCard({ applications }) {
+  return (
+    <section className="check-card glass" aria-labelledby="check-card-title">
+      <h2 id="check-card-title" className="check-card-title">
+        <span className="check-card-icon" aria-hidden="true">
+          <Icon name="bell" strokeWidth={1.8} />
+        </span>
+        כדאי לבדוק
+      </h2>
+      <p className="check-card-text">עבר זמן בלי עדכון. אולי כדאי לשלוח הודעה קצרה.</p>
+      <ul className="check-card-list">
+        {applications.map((app) => (
+          <li key={app.id}>
+            <Link to={`/applications/${app.id}`} className="check-item">
+              <CompanyLogo company={app.company} />
+              <span className="check-item-text">
+                <span className="check-item-title">
+                  {app.company} · {app.role}
+                </span>
+                <span className="check-item-meta">{daysSince(app.updatedAt)} ימים בלי עדכון</span>
+              </span>
+              <Icon name="chevronLeft" strokeWidth={1.8} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

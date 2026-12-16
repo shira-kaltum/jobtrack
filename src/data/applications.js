@@ -1,3 +1,5 @@
+import { daysSince } from '../utils/dates.js'
+
 // Dummy data for the frontend (no backend yet).
 // Dates are relative to today, so the demo always has an event "today" and recent updates.
 
@@ -14,6 +16,7 @@ function at(days, hour = 9, minute = 0) {
 /**
  * stage: applied (הוגש) | screening (שיחה) | interview (ראיון) | offer (הצעה) | rejected (נדחה)
  * nextEvent (optional): { type: 'interview' | 'screening', at, location }
+ * followUpDays (optional): 3 | 7 | 14 – remind me to check if there is no update for this many days
  * history: oldest first. { date, channel, text, stage?, ai? } – stage is set when the update moved the application to a new stage;
  *   ai: the update was suggested by the AI and approved by the user.
  *   channel: email | whatsapp | phone | note
@@ -49,6 +52,7 @@ const rawApplications = [
     source: 'phone',
     jobType: 'משרה מלאה',
     nextEvent: { type: 'screening', at: at(2, 14), location: 'שיחת טלפון' },
+    followUpDays: 14,
     contacts: [{ name: 'איתי כהן', role: 'גיוס', phone: '054-7654321', email: 'itai@monday.com' }],
     history: [
       { date: at(-12, 10), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות דרך לינקדאין' },
@@ -63,6 +67,7 @@ const rawApplications = [
     stage: 'applied',
     source: 'email',
     jobType: 'משרה מלאה',
+    followUpDays: 7,
     contacts: [],
     history: [
       { date: at(-7, 12), stage: 'applied', channel: 'email', text: 'הגשתי מועמדות, התקבל מייל אישור' },
@@ -96,6 +101,7 @@ const rawApplications = [
     stage: 'screening',
     source: 'whatsapp',
     jobType: 'משרה חלקית',
+    followUpDays: 3,
     nextEvent: { type: 'screening', at: at(8, 11), location: 'זום' },
     contacts: [{ name: 'יוסי בן דוד', role: 'גיוס', phone: '058-9998877' }],
     history: [
@@ -157,6 +163,20 @@ export function saveContact(id, index, contact) {
   app.contacts =
     index === null ? [...app.contacts, contact] : app.contacts.map((c, i) => (i === index ? contact : c))
 }
+
+// Follow-up reminder: the choices, and whether the time has passed since the last update
+export const FOLLOW_UP_OPTIONS = [3, 7, 14]
+
+export function needsFollowUp(app, now = new Date()) {
+  return Boolean(app.followUpDays) && app.stage !== 'rejected' && daysSince(app.updatedAt, now) >= app.followUpDays
+}
+
+// days: 3 | 7 | 14, or null to turn the reminder off – in memory only, like applyUpdate
+export function setFollowUp(id, days) {
+  const app = getApplication(id)
+  if (app) app.followUpDays = days
+}
+
 export const SOURCES = {
   email: { label: 'מייל', icon: 'mail' },
   whatsapp: { label: 'וואטסאפ', icon: 'chat' },
