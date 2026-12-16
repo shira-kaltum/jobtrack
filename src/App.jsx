@@ -16,12 +16,10 @@ export default function App() {
       {/* Landing page – no Navbar, Footer or Sidebar */}
       <Route path="/" element={<LandingPage />} />
 
-      <Route path="/login" element={<AppLayout title="התחברות"><LoginPage /></AppLayout>} />
-      <Route path="/register" element={<AppLayout title="הרשמה"><RegisterPage /></AppLayout>} />
-      <Route
-        path="/forgot-password"
-        element={<AppLayout title="שכחתי סיסמה"><ForgotPasswordPage /></AppLayout>}
-      />
+      {/* Logged-out pages – a card in the middle, no Navbar, Footer or Sidebar */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       {/* The home page has its own header instead of the Navbar */}
       <Route path="/home" element={<AppLayout navbar={false}><HomePage /></AppLayout>} />
       <Route

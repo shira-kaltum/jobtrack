@@ -1,9 +1,43 @@
-// Temporary placeholder page – will be designed in the next step.
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import AuthCard from '../components/AuthCard/AuthCard.jsx'
+import FormField from '../components/FormField/FormField.jsx'
+import Button from '../components/Button/Button.jsx'
+import Icon from '../components/Icon.jsx'
+import { emailCheck, useAuthForm } from '../hooks/useAuthForm.js'
+
+/** Forgot password. DUMMY: shows a "sent" message, nothing is sent yet. */
 export default function ForgotPasswordPage() {
+  const [sentTo, setSentTo] = useState('')
+  const { field, submit } = useAuthForm({ email: { validate: emailCheck } })
+
   return (
-    <section>
-      <h1>שכחתי סיסמה</h1>
-      <p>העמוד בבנייה.</p>
-    </section>
+    <AuthCard
+      title="שכחתי סיסמה"
+      subtitle="נשלח לך קישור לבחירת סיסמה חדשה"
+      footer={
+        <>
+          <Link to="/login">חזרה להתחברות</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/register">להרשמה</Link>
+        </>
+      }
+    >
+      {sentTo ? (
+        <p className="auth-success" role="status">
+          <Icon name="check" strokeWidth={2} />
+          <span>
+            אם יש חשבון עם <bdi>{sentTo}</bdi>, נשלח אליו קישור לאיפוס הסיסמה.
+          </span>
+        </p>
+      ) : (
+        <form className="auth-form" noValidate onSubmit={submit((values) => setSentTo(values.email.trim()))}>
+          <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />
+          <Button type="submit" fullWidth>
+            שליחת קישור לאיפוס
+          </Button>
+        </form>
+      )}
+    </AuthCard>
   )
 }
