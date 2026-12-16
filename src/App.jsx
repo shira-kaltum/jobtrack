@@ -7,7 +7,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ApplicationPage from './pages/ApplicationPage.jsx'
 import NewApplication from './pages/NewApplication.jsx'
-import PasteUpdate from './pages/PasteUpdate.jsx'
+import UpdatePage from './pages/UpdatePage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 
 export default function App() {
@@ -32,7 +32,7 @@ export default function App() {
         path="/applications/:id"
         element={<AppLayout navbar={false}><ApplicationPage /></AppLayout>}
       />
-      <Route path="/update" element={<AppLayout title="זיהוי ועדכון"><PasteUpdate /></AppLayout>} />
+      <Route path="/update" element={<AppLayout navbar={false}><UpdatePage /></AppLayout>} />
       <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />
       <Route
         path="*"

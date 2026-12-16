@@ -22,6 +22,7 @@ const rawApplications = [
   {
     id: 'wix',
     company: 'Wix',
+    aliases: ['וויקס', 'ויקס'],
     role: "מעצבת UX ג'וניורית",
     stage: 'interview',
     source: 'email',
@@ -41,6 +42,7 @@ const rawApplications = [
   {
     id: 'monday',
     company: 'Monday',
+    aliases: ['מאנדיי', 'מנדיי', 'monday.com'],
     role: 'אנליסטית',
     stage: 'screening',
     source: 'phone',
@@ -55,6 +57,7 @@ const rawApplications = [
   {
     id: 'fiverr',
     company: 'Fiverr',
+    aliases: ['פייבר', 'פיבר'],
     role: "מוצר ג'וניור",
     stage: 'applied',
     source: 'email',
@@ -67,6 +70,7 @@ const rawApplications = [
   {
     id: 'checkpoint',
     company: "צ'ק פוינט",
+    aliases: ['check point', 'checkpoint', 'צק פוינט'],
     role: 'מפתחת Frontend',
     stage: 'offer',
     source: 'email',
@@ -86,6 +90,7 @@ const rawApplications = [
   {
     id: 'elbit',
     company: 'אלביט מערכות',
+    aliases: ['אלביט', 'elbit'],
     role: 'מנהלת מוצר',
     stage: 'screening',
     source: 'whatsapp',
@@ -100,6 +105,7 @@ const rawApplications = [
   {
     id: 'riskified',
     company: 'Riskified',
+    aliases: ['ריסקיפייד', 'ריסקיפיי'],
     role: 'מעצבת מוצר',
     stage: 'rejected',
     source: 'email',
@@ -120,6 +126,25 @@ export const applications = rawApplications.map((app) => ({
 }))
 
 export const getApplication = (id) => applications.find((app) => app.id === id)
+
+/**
+ * Saves an approved update – in memory only (no backend yet), so it resets on refresh.
+ * update: { stage, channel, text, event? }  event: { type, at, location } for an upcoming interview/call
+ */
+export function applyUpdate(id, { stage, channel, text, event }) {
+  const app = getApplication(id)
+  if (!app) return
+  const now = new Date().toISOString()
+  const stageChanged = stage && stage !== app.stage
+
+  app.history = [
+    ...app.history,
+    { date: now, channel, text, ...(stageChanged ? { stage } : {}) },
+  ]
+  if (stageChanged) app.stage = stage
+  if (event) app.nextEvent = event
+  app.updatedAt = now
+}
 
 export const SOURCES = {
   email: { label: 'מייל', icon: 'mail' },
