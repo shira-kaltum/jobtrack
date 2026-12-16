@@ -71,10 +71,11 @@ export function findWhen(text, now = new Date()) {
 /**
  * Analyzes a pasted message.
  * Returns { app, fromStage, toStage, when } or { app: null } when no company was found.
- * fallbackApp: the application the user came from (e.g. "עדכון שלב" on its page), used when the text names no company.
+ * knownApp: when the application is already known (the update window on an application page,
+ *   or a manual pick), it is used as is and the text is only checked for the stage and the date.
  */
-export function detectUpdate(text, fallbackApp = null) {
-  const app = findApplication(text) ?? fallbackApp
+export function detectUpdate(text, knownApp = null) {
+  const app = knownApp ?? findApplication(text)
   if (!app) return { app: null }
   return {
     app,

@@ -10,6 +10,7 @@ import './Button.css'
  * - fullWidth: stretch to the full width of the container
  * - icon: optional element shown next to the text
  * - iconPosition: 'start' (before the text, default) | 'end' (after the text, e.g. a "forward" arrow)
+ * - loading: shows a spinner instead of the icon and disables the button
  * - any other prop (onClick, type, disabled, …) is passed to the element
  */
 export default function Button({
@@ -18,6 +19,8 @@ export default function Button({
   fullWidth = false,
   icon,
   iconPosition = 'start',
+  loading = false,
+  disabled,
   className = '',
   type = 'button',
   children,
@@ -29,9 +32,10 @@ export default function Button({
 
   const content = (
     <>
-      {icon && iconPosition === 'start' && <span className="button-icon">{icon}</span>}
+      {loading && <span className="button-spinner" aria-hidden="true" />}
+      {!loading && icon && iconPosition === 'start' && <span className="button-icon">{icon}</span>}
       <span>{children}</span>
-      {icon && iconPosition === 'end' && <span className="button-icon">{icon}</span>}
+      {!loading && icon && iconPosition === 'end' && <span className="button-icon">{icon}</span>}
     </>
   )
 
@@ -44,7 +48,13 @@ export default function Button({
   }
 
   return (
-    <button type={type} className={classes} {...rest}>
+    <button
+      type={type}
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {content}
     </button>
   )

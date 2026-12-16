@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import Icon from '../components/Icon.jsx'
+import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
 import './ApplicationPage.css'
 
 const TITLE = 'פרטי מועמדות'
@@ -19,6 +20,9 @@ export default function ApplicationPage() {
   // History is always open on desktop; on mobile it opens with the "היסטוריה" button
   const [historyOpen, setHistoryOpen] = useState(false)
   const showHistory = isDesktop || historyOpen
+  const [updateOpen, setUpdateOpen] = useState(false)
+  // The dummy save changes the data in memory; bumping this re-renders the page with it
+  const [, setSavedCount] = useState(0)
 
   const favoriteAction = {
     icon: 'heart',
@@ -88,12 +92,23 @@ export default function ApplicationPage() {
             >
               היסטוריה
             </Button>
-            <Button to={`/update?app=${app.id}`}>עדכון שלב</Button>
+            <Button onClick={() => setUpdateOpen(true)}>עדכון שלב</Button>
           </div>
 
           {showHistory && <History app={app} />}
         </section>
       </div>
+
+      {updateOpen && (
+        <UpdateModal
+          app={app}
+          onClose={() => setUpdateOpen(false)}
+          onSaved={() => {
+            setUpdateOpen(false)
+            setSavedCount((n) => n + 1)
+          }}
+        />
+      )}
     </div>
   )
 }

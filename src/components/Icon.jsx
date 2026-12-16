@@ -68,6 +68,7 @@ const PATHS = {
   ),
   chevronRight: <path d="m9.5 6 6 6-6 6" />,
   chevronLeft: <path d="m14.5 6-6 6 6 6" />,
+  close: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
   alert: (
     <>
       <circle cx="12" cy="12" r="8.5" />

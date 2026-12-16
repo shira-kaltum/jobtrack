@@ -214,14 +214,14 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 12px; 
   background: var(--primary);
 }
 
-.filters, .channel-picker {
+.filters {
   display: flex; gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
   margin: 0 -16px 14px;
   padding: 2px 16px;
 }
-.filters::-webkit-scrollbar, .channel-picker::-webkit-scrollbar { display: none; }
+.filters::-webkit-scrollbar { display: none; }
 .chip {
   flex-shrink: 0;
   display: inline-flex; align-items: center; gap: 6px;
@@ -371,44 +371,6 @@ input:focus, select:focus, textarea:focus {
 input::placeholder, textarea::placeholder { color: #B597A8; }
 textarea { resize: vertical; line-height: 1.5; }
 
-/* ---------- הדבקת עדכון ---------- */
-.paste-box { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
-.paste-box .channel-picker { margin-bottom: 0; }
-.chip-channel.active {
-  background: var(--tone-bg);
-  border-color: var(--tone-fg);
-  color: var(--tone-fg);
-}
-.bubble { position: relative; }
-.bubble textarea {
-  border-radius: 24px;
-  border-end-start-radius: 6px;
-  padding: 16px 18px;
-  min-height: 150px;
-}
-
-.suggestion {
-  margin-top: 18px;
-  border: 2px dashed var(--primary);
-  border-radius: var(--r-lg);
-  scroll-margin-top: 70px;
-}
-.suggestion-head { display: flex; align-items: center; gap: 10px; }
-.suggestion-icon {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-.suggestion-list { margin: 16px 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: start; }
-.suggestion-list dt { color: var(--muted); font-size: 0.88rem; padding-top: 3px; }
-.suggestion-list dd { margin: 0; }
-.stage-change { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-.suggestion-event { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
-.suggestion .form { margin: 16px 0; }
-.actions { display: flex; gap: 10px; }
-.actions .btn { flex: 1; }
 
 .success {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;

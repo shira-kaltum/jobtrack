@@ -1,0 +1,50 @@
+.update-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.update-modal-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.update-modal-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.update-modal-close:hover {
+  background: var(--color-border);
+}
+
+.update-modal-close .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.update-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.update-modal-note {
+  margin: 0;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,115 @@
+.suggestion-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.suggestion-check {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background: var(--color-blush);
+  color: var(--color-primary);
+}
+
+.suggestion-check .icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.suggestion-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.suggestion-details {
+  margin: var(--space-2) 0 0;
+  border-radius: var(--radius-card);
+}
+
+.suggestion-row {
+  padding: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.suggestion-row:last-child {
+  border-bottom: none;
+}
+
+.suggestion-row dt {
+  color: var(--color-text-muted);
+}
+
+.suggestion-row dd {
+  margin: var(--space-half) 0 0;
+  color: var(--color-text);
+}
+
+.suggestion-row-when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.suggestion-row-when > .icon {
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--color-primary);
+}
+
+.suggestion-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.suggestion-change .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.suggestion-muted {
+  color: var(--color-text-muted);
+}
+
+.suggestion-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.suggestion-stage {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.suggestion-stage.is-active {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.suggestion-note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+.suggestion-actions {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 1.6fr;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
