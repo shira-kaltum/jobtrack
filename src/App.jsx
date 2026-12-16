@@ -6,7 +6,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ApplicationPage from './pages/ApplicationPage.jsx'
-import NewApplication from './pages/NewApplication.jsx'
+import AddApplicationPage from './pages/AddApplicationPage.jsx'
 import UpdatePage from './pages/UpdatePage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 
@@ -26,7 +26,7 @@ export default function App() {
       <Route path="/home" element={<AppLayout navbar={false}><HomePage /></AppLayout>} />
       <Route
         path="/applications/new"
-        element={<AppLayout title="מועמדות חדשה"><NewApplication /></AppLayout>}
+        element={<AppLayout navbar={false}><AddApplicationPage /></AppLayout>}
       />
       <Route
         path="/applications/:id"

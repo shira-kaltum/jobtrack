@@ -1,0 +1,112 @@
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ---------- Colored banner ---------- */
+.add-banner {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-butter);
+}
+
+/* Blush circle on the left side (end side in RTL) */
+.add-banner-shape {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -8%;
+  width: 40%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--color-blush);
+}
+
+.add-banner-title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+/* ---------- Fields ---------- */
+.add-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: start;
+}
+
+/* ---------- Stage tags ---------- */
+.add-stages {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.add-stages-label {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.add-stages-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.add-stage {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.add-stage:hover {
+  background: var(--color-border);
+}
+
+.add-stage.is-active {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.add-submit {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Desktop (from 1024px): the form in a glass card in the middle ---------- */
+@media (min-width: 1024px) {
+  .add {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+
+  .add-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: var(--border-width) solid var(--glass-border-color);
+    box-shadow: var(--glass-shadow);
+  }
+}

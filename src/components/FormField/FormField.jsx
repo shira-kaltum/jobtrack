@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { forwardRef, useId } from 'react'
 import './FormField.css'
 
 /**
@@ -10,8 +10,12 @@ import './FormField.css'
  * - multiline: render a <textarea> instead of an <input>
  * - id: optional; generated automatically if not given
  * - any other prop (type, value, onChange, placeholder, required, …) goes to the input
+ * - ref: forwarded to the input, e.g. to focus the first field with an error
  */
-export default function FormField({ label, error, multiline = false, id, className = '', ...inputProps }) {
+const FormField = forwardRef(function FormField(
+  { label, error, multiline = false, id, className = '', ...inputProps },
+  ref,
+) {
   const autoId = useId()
   const fieldId = id ?? autoId
   const errorId = `${fieldId}-error`
@@ -24,6 +28,7 @@ export default function FormField({ label, error, multiline = false, id, classNa
       </label>
 
       <Control
+        ref={ref}
         id={fieldId}
         className={`form-field-control ${multiline ? 'is-multiline' : ''}`}
         aria-invalid={error ? true : undefined}
@@ -38,4 +43,6 @@ export default function FormField({ label, error, multiline = false, id, classNa
       )}
     </div>
   )
-}
+})
+
+export default FormField
