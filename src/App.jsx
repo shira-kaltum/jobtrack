@@ -1,4 +1,6 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar/Navbar.jsx'
+import Footer from './components/Footer/Footer.jsx'
 import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -8,29 +10,42 @@ import ApplicationDetail from './pages/ApplicationDetail.jsx'
 import NewApplication from './pages/NewApplication.jsx'
 import PasteUpdate from './pages/PasteUpdate.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
-import BottomNav from './components/BottomNav.jsx'
+
+// A screen with the shared Navbar on top and Footer at the bottom
+function Screen({ title, showBack, action, children }) {
+  return (
+    <div className="app">
+      <Navbar title={title} showBack={showBack} action={action} />
+      <main className="content">{children}</main>
+      <Footer />
+    </div>
+  )
+}
+
+const notifications = { icon: 'bell', label: 'התראות' }
+const favorite = { icon: 'heart', label: 'שמירה במועדפים', tone: 'primary' }
 
 export default function App() {
   return (
-    <div className="app">
-      <header className="topbar">
-        <Link to="/home" className="logo">ג'ובטרק</Link>
-      </header>
-      <main className="content">
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/home" element={<Board />} />
-          <Route path="/applications/new" element={<NewApplication />} />
-          <Route path="/applications/:id" element={<ApplicationDetail />} />
-          <Route path="/update" element={<PasteUpdate />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="*" element={<p className="empty">העמוד לא נמצא</p>} />
-        </Routes>
-      </main>
-      <BottomNav />
-    </div>
+    <Routes>
+      {/* Landing page – no Navbar or Footer */}
+      <Route path="/" element={<LandingPage />} />
+
+      <Route path="/login" element={<Screen title="התחברות"><LoginPage /></Screen>} />
+      <Route path="/register" element={<Screen title="הרשמה"><RegisterPage /></Screen>} />
+      <Route path="/forgot-password" element={<Screen title="שכחתי סיסמה"><ForgotPasswordPage /></Screen>} />
+      <Route
+        path="/home"
+        element={<Screen title="המסלול שלי" showBack={false} action={notifications}><Board /></Screen>}
+      />
+      <Route path="/applications/new" element={<Screen title="מועמדות חדשה"><NewApplication /></Screen>} />
+      <Route
+        path="/applications/:id"
+        element={<Screen title="פרטי מועמדות" action={favorite}><ApplicationDetail /></Screen>}
+      />
+      <Route path="/update" element={<Screen title="זיהוי ועדכון"><PasteUpdate /></Screen>} />
+      <Route path="/profile" element={<Screen title="פרופיל" showBack={false}><ProfilePage /></Screen>} />
+      <Route path="*" element={<Screen title="העמוד לא נמצא"><p className="empty">העמוד לא נמצא</p></Screen>} />
+    </Routes>
   )
 }

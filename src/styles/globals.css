@@ -70,6 +70,19 @@
   --border-width: 1px;
   --border-width-strong: 1.5px;
   --focus-ring: 2px solid var(--color-primary);
+  --focus-offset: 2px;
+
+  /* Layout: navigation bars */
+  --icon-size: 24px;
+  --navbar-height: 76px;
+  --footer-height: 72px;
+  --fab-size: 60px;
+  --fab-lift: 24px;            /* how far the center button rises above the footer */
+  --content-max-width: 640px;
+  --z-bars: 10;
+
+  /* Shadows */
+  --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
 }
 
 /* Base styles */
@@ -103,5 +116,5 @@ textarea {
 
 :focus-visible {
   outline: var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: var(--focus-offset);
 }
