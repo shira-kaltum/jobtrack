@@ -208,13 +208,6 @@ body::before {
   flex-shrink: 0;
 }
 
-/* A short message in the middle of the page, e.g. the 404 page */
-.page-message {
-  padding: var(--space-4) 0;
-  text-align: center;
-  color: var(--color-text-muted);
-}
-
 /* On/off switch: <button role="switch" aria-checked class="switch-row">label<span class="switch" /></button> */
 .switch-row {
   display: flex;

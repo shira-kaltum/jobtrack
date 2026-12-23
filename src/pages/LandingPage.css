@@ -134,3 +134,49 @@
 .landing-login-link:hover {
   text-decoration: underline;
 }
+
+/* The features list is shown from 1024px only */
+.landing-features {
+  display: none;
+}
+
+/* ---------- Desktop (from 1024px): the art on one side, text and actions on the other ---------- */
+@media (min-width: 1024px) {
+  .landing {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-4);
+    max-width: var(--desktop-max-width);
+    padding: var(--space-3);
+  }
+
+  .landing-hero {
+    flex: 1 1 0;
+    height: auto;
+    min-height: calc(100dvh - var(--space-3) * 2);
+    border-radius: var(--radius-sheet);
+  }
+
+  .landing-body {
+    flex: 1 1 0;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--space-4) var(--space-3);
+    text-align: start;
+  }
+
+  .landing-title {
+    font-size: var(--font-size-big-number);
+  }
+
+  .landing-features {
+    display: flex;
+    margin-top: var(--space-4);
+  }
+
+  .landing-actions {
+    align-items: flex-start;
+    max-width: var(--dialog-max-width);
+    margin-top: 0;
+  }
+}

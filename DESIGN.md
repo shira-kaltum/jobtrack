@@ -71,6 +71,15 @@ Base unit 8px: 8, 16, 24, 32.
   - Home ("המסלול שלי"): title on one side, search and notifications on the other. Below, two columns: a wide one with "כל המועמדויות", stage filter tags and a table (company, role, stage, updated), and a narrow one (360px) with the upcoming event card and a "השבוע" card listing this week's interviews and calls. Between 1024 and 1279px there is not enough room for two columns, so the two cards sit side by side above a full-width table.
   - Application page ("פרטי מועמדות"): from 1024px the path card sits above the details (the path is limited to 360px high). From 1280px two columns: the details on one side, the path card on the other, sticky while scrolling.
   - Empty states: illustration and text side by side, at a reasonable size (illustration up to 420px).
+  - **No large empty areas.** Every page was checked at 1440 and 1024px; where a column ended early, it got useful content for that page, never decoration:
+    - Home: "עדכונים אחרונים" (RecentUpdates, 4 rows) under the applications table.
+    - Update page: "אין הודעה בהישג יד? נסי דוגמה" under the message card – three sample messages; a click fills the text box and picks the channel.
+    - Add application: a butter tip card for each step under the form; next to the preview, "כבר במסלול שלך" lists the latest applications, and warns (butter) when the typed company is already there.
+    - Profile: a full-width row with the avatar, name, email and "עריכת פרטים"; then the numbers (with three figures: % answered, reached an interview, average days to an answer) and settings on one side, "עדכונים אחרונים" and "התנתקות" on the other. 1024–1279px: one column.
+    - Landing: the art on one side (full height, rounded), the title (52px), text, three features (FeatureList) and the actions on the other.
+    - Login / register / forgot password: the card on one side, a peach panel "כל החיפוש. מקום אחד." with the three features on the other.
+    - Empty home: "איך זה עובד" – three numbered glass cards in a row under the empty state.
+    - 404 (NotFoundPage): a big raspberry "404", a short message, three link cards (המסלול שלי, זיהוי ועדכון, הוספת מועמדות) and "עדכונים אחרונים".
 
 ## Components
 - **Buttons:** height 52px, fully rounded. Primary: #1B1820 with white text. Accent ("זיהוי ועדכון"): #C93D78 with white text. Secondary: white with 1.5px #1B1820 border.

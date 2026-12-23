@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { STAGE_LABELS, STAGE_ORDER } from '../data/applications.js'
+import { Link, useNavigate } from 'react-router-dom'
+import { applications, STAGE_LABELS, STAGE_ORDER } from '../data/applications.js'
 import { fullDate } from '../utils/dates.js'
 import { useIsDesktop, useMediaQuery } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
-import ApplicationCard from '../components/ApplicationCard/ApplicationCard.jsx'
+import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
+import StageTag from '../components/StageTag/StageTag.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import { contactErrors } from '../utils/contact.js'
 import Icon from '../components/Icon.jsx'
@@ -20,24 +21,28 @@ const STEPS = [
     label: 'החברה',
     icon: 'building',
     title: 'באיזו חברה מדובר?',
+    tip: 'כדאי לכתוב את השם כמו שהחברה כותבת אותו, כך יהיה קל לזהות אותה בהודעות שיגיעו.',
     required: { company: 'צריך למלא את שם החברה' },
   },
   {
     label: 'תפקיד ומקור',
     icon: 'briefcase',
     title: 'איזה תפקיד, ומאיפה הגעת אליו?',
+    tip: 'כדאי לשמור בצד את הקישור למודעה: משרות נמחקות מהאתרים אחרי זמן מה.',
     required: { role: 'צריך למלא את התפקיד', appliedDate: 'צריך לבחור תאריך הגשה' },
   },
   {
     label: 'שלב',
     icon: 'flag',
     title: 'איפה זה עומד עכשיו?',
+    tip: 'הגשת היום? השלב הוא "הוגש". אם כבר דיברו איתך, בחרי את השלב שהגעת אליו.',
     required: {},
   },
   {
     label: 'איש קשר',
     icon: 'phone',
     title: 'יש איש קשר?',
+    tip: 'טלפון או מייל של איש הקשר יעזרו לך לחזור אליו מהר, ישר ממסך המועמדות.',
     required: {},
   },
 ]
@@ -224,23 +229,41 @@ export default function AddApplicationPage() {
       <StepPath current={step} />
 
       <div className="wizard-layout">
-        <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
-          <div className="wizard-panels">
-            {leaving && panel(leaving.index, false, `leave-${leaving.direction}`)}
-            {panel(step, true, direction && !reduceMotion ? `enter-${direction}` : '')}
-          </div>
+        <div className="wizard-main">
+          <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
+            <div className="wizard-panels">
+              {leaving && panel(leaving.index, false, `leave-${leaving.direction}`)}
+              {panel(step, true, direction && !reduceMotion ? `enter-${direction}` : '')}
+            </div>
 
-          <div className={`wizard-actions ${step === 0 ? 'is-first' : ''}`}>
-            {step > 0 && (
-              <Button variant="secondary" onClick={() => goTo(step - 1)}>
-                חזרה
-              </Button>
-            )}
-            <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
-          </div>
-        </form>
+            <div className={`wizard-actions ${step === 0 ? 'is-first' : ''}`}>
+              {step > 0 && (
+                <Button variant="secondary" onClick={() => goTo(step - 1)}>
+                  חזרה
+                </Button>
+              )}
+              <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
+            </div>
+          </form>
 
-        {isDesktop && <Preview values={values} />}
+          {/* A short tip for the current step */}
+          <p className="wizard-tip">
+            <span className="wizard-tip-icon" aria-hidden="true">
+              <Icon name="note" strokeWidth={1.8} />
+            </span>
+            <span>
+              <strong className="wizard-tip-label">טיפ: </strong>
+              {STEPS[step].tip}
+            </span>
+          </p>
+        </div>
+
+        {isDesktop && (
+          <div className="wizard-side">
+            <Preview values={values} />
+            <AlreadyTracked company={values.company} />
+          </div>
+        )}
       </div>
     </div>
   )
@@ -273,6 +296,50 @@ function StepPath({ current }) {
       })}
       </ol>
     </div>
+  )
+}
+
+/* ---------- Desktop: "כבר במסלול שלך" ---------- */
+
+// The applications already in the path; when the typed company matches one, a warning about a double
+function AlreadyTracked({ company }) {
+  const typed = company.trim().toLowerCase()
+  const matches =
+    typed.length >= 2
+      ? applications.filter((app) =>
+          [app.company, ...(app.aliases ?? [])].some((name) => name.toLowerCase().includes(typed)),
+        )
+      : []
+  const list = matches.length
+    ? matches
+    : [...applications].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 5)
+
+  return (
+    <section className="wizard-tracked glass" aria-labelledby="wizard-tracked-title">
+      <h2 id="wizard-tracked-title" className="wizard-preview-title">
+        כבר במסלול שלך
+      </h2>
+      {matches.length > 0 && (
+        <p className="wizard-tracked-warning" role="status">
+          <Icon name="alert" strokeWidth={1.8} />
+          כבר יש לך מועמדות ב-{matches[0].company}. אולי כדאי לעדכן אותה במקום להוסיף חדשה.
+        </p>
+      )}
+      <ul className="wizard-tracked-list">
+        {list.map((app) => (
+          <li key={app.id}>
+            <Link to={`/applications/${app.id}`} className="wizard-tracked-item">
+              <CompanyLogo company={app.company} />
+              <span className="wizard-tracked-text">
+                <span className="wizard-tracked-company">{app.company}</span>
+                <span className="wizard-tracked-role">{app.role}</span>
+              </span>
+              <StageTag stage={app.stage} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

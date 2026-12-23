@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
 import Icon from '../components/Icon.jsx'
+import FeatureList from '../components/FeatureList/FeatureList.jsx'
 import './LandingPage.css'
 
 export default function LandingPage() {
@@ -28,6 +29,9 @@ export default function LandingPage() {
         <p className="landing-text">
           מדביקים הודעה ממייל, וואטסאפ או שיחה, וג'ובטרק מציע לאיזה שלב לעדכן.
         </p>
+
+        {/* Desktop only: there is room to explain a little more */}
+        <FeatureList className="landing-features" />
 
         <div className="landing-actions">
           <Button to="/register" fullWidth icon={<Icon name="chevronLeft" strokeWidth={2} />} iconPosition="end">

@@ -614,6 +614,59 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- Empty home: "איך זה עובד" ---------- */
+.home-how {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: var(--space-4);
+  text-align: start;
+}
+
+.home-how-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.home-how-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-how-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+}
+
+.home-how-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background: var(--color-peach);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  color: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .home-how-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ---------- Desktop: two small cards with a big number ---------- */
 .home-stats {
   display: grid;

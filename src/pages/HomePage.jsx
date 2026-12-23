@@ -10,6 +10,7 @@ import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { getReminders } from '../utils/reminders.js'
+import { HOW_STEPS } from '../data/howItWorks.js'
 import './HomePage.css'
 
 const EVENT_LABELS = { interview: 'ראיון', screening: 'שיחה' }
@@ -480,6 +481,23 @@ function EmptyState() {
           <Button to="/applications/new">הוספת מועמדות</Button>
         </div>
       </div>
+
+      {/* How an update works, so the first visit is not an empty screen */}
+      <section className="home-how" aria-labelledby="home-how-title">
+        <h2 id="home-how-title" className="home-how-title">
+          איך זה עובד
+        </h2>
+        <ol className="home-how-steps">
+          {HOW_STEPS.map((step, i) => (
+            <li key={step} className="home-how-step glass">
+              <span className="home-how-number" aria-hidden="true">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </section>
     </section>
   )
 }

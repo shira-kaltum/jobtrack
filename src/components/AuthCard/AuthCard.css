@@ -118,8 +118,52 @@
   text-decoration: underline;
 }
 
+.auth-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* The features panel is shown from 1024px only */
+.auth-side {
+  display: none;
+}
+
+.auth-side-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+/* Desktop: the card on one side, a peach panel with the features on the other */
 @media (min-width: 1024px) {
+  .auth {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-4);
+    max-width: var(--desktop-max-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-3);
+  }
+
   .auth-card {
     padding: var(--space-4);
+  }
+
+  .auth-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-sheet);
+    background: var(--color-peach);
   }
 }

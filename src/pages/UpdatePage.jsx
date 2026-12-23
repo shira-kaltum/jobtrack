@@ -8,6 +8,7 @@ import UpdateSheet from '../components/UpdateSheet/UpdateSheet.jsx'
 import UpdateSuggestion from '../components/UpdateSuggestion/UpdateSuggestion.jsx'
 import PickApplication from '../components/PickApplication/PickApplication.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
+import { HOW_STEPS } from '../data/howItWorks.js'
 import Icon from '../components/Icon.jsx'
 import './UpdatePage.css'
 
@@ -20,11 +21,7 @@ const SAMPLES = [
   { channel: 'phone', text: 'דיברתי עם איתי ממאנדיי, הזמינו אותי לראיון במשרד ביום חמישי ב-11:00' },
 ]
 
-const HOW_STEPS = [
-  'מדביקים הודעה או כותבים סיכום שיחה',
-  "ג'ובטרק מזהה חברה, שלב ומועד",
-  'מאשרים או מתקנים',
-]
+
 
 /**
  * General update page: paste a message about any application.
