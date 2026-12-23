@@ -1,0 +1,494 @@
+/* JobTrack – the app's look: no boxes, see-through surfaces, soft motion.
+   Everything here is inside .app-layout, so the landing page and the login / register /
+   forgot-password pages keep their look. Content, layout, colors and fonts come from the
+   components; this file only changes the shape of the parts and adds motion.
+   All values are variables in globals.css. */
+
+/* ---------- Background: the same two soft blobs, now drifting very slowly ---------- */
+
+/* The blobs move with the app; the still ones (body::before) stay for the pages outside it */
+body:has(.app-layout)::before {
+  display: none;
+}
+
+.app-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Each blob is a layer a little larger than the screen, so its edges never show while it moves */
+.app-blob {
+  position: absolute;
+  inset: calc(var(--blob-drift) * -1);
+}
+
+.app-blob-peach {
+  background: radial-gradient(
+    ellipse 70vmax 60vmax at calc(100% - var(--blob-drift)) var(--blob-drift),
+    var(--color-peach) 0,
+    transparent 70%
+  );
+}
+
+.app-blob-blush {
+  background: radial-gradient(
+    ellipse 70vmax 60vmax at var(--blob-drift) calc(100% - var(--blob-drift)),
+    var(--color-blush) 0,
+    transparent 70%
+  );
+}
+
+/* ---------- No boxes: the parts stand on the background, split by thin lines ---------- */
+
+.app-layout
+  :is(
+    .event-card,
+    .stat-card,
+    .check-card,
+    .week-card,
+    .recent,
+    .home-how-step,
+    .application-card,
+    .app-page-hero,
+    .app-page-sheet,
+    .app-page-stats,
+    .prep-card,
+    .app-contact,
+    .app-contact-editor,
+    .profile-card,
+    .update-card,
+    .update-samples,
+    .update-how,
+    .update-sample,
+    .wizard-card,
+    .wizard-tracked,
+    .wizard-preview,
+    .wizard-tip,
+    .not-found-place,
+    .archive-item
+  ) {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--line-soft);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Round controls (back, bell, search, week days) keep their shape, without a shadow.
+   The Footer on the phone stays exactly as it is. */
+.app-layout .glass:not(.footer) {
+  box-shadow: none;
+}
+
+/* Profile: more room between the stage counts, now that they are dots and not pills */
+.app-layout .profile-stats {
+  gap: var(--space-1) var(--space-3);
+}
+
+/* Inside a part, small framed areas lose their frame too */
+.app-layout :is(.event-card-art, .event-card-info, .home-empty-art) {
+  border-radius: 0;
+}
+
+.app-layout .event-card-info {
+  padding-inline: 0;
+  background: none;
+}
+
+.app-layout .app-page-stats {
+  border-top: var(--border-width) solid var(--line-soft);
+}
+
+/* Rows that are links (mobile list, samples, archive, places): a soft white background under the mouse */
+.app-layout :is(.application-card.is-link, .update-sample, a.archive-item, .not-found-place):hover {
+  background: var(--hover-bg);
+}
+
+/* The "מחכות לבירור" number keeps its butter color, as a marker line under the number */
+.app-layout .stat-card.is-highlight .stat-card-value {
+  align-self: flex-start;
+  background: linear-gradient(transparent 60%, var(--color-butter) 60%);
+}
+
+/* In the update window: the colored band and the body sit on the window's surface */
+.app-layout .update-sheet-band {
+  background:
+    radial-gradient(circle at 90% 10%, var(--color-peach) 0, transparent 55%),
+    radial-gradient(circle at 10% 100%, var(--color-blush) 0, transparent 55%);
+  border-bottom-color: var(--line-soft);
+}
+
+.app-layout .update-sheet-body {
+  background: none;
+}
+
+/* ---------- See-through surfaces: table, sidebar, windows and pop-ups ---------- */
+
+.app-layout :is(.home-table-card, .notifications-panel, .mini-cal-popover, .modal) {
+  border: 0;
+  border-top: var(--border-width) solid var(--surface-line-top);
+  border-bottom: var(--border-width) solid var(--line-soft);
+  border-radius: 0;
+  background: var(--surface-bg);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+}
+
+/* Pop-ups are more solid, so their text is easy to read over anything */
+.app-layout :is(.notifications-panel, .mini-cal-popover, .modal) {
+  background: var(--surface-bg-popup);
+}
+
+/* The sidebar: the blur sits on a layer behind it, so the calendar's day window can still
+   open next to the sidebar (a blurred element would hold its fixed pop-ups inside it) */
+.app-layout .sidebar {
+  border-top: var(--border-width) solid var(--surface-line-top);
+  border-bottom: var(--border-width) solid var(--line-soft);
+  border-inline-end: var(--border-width) solid var(--line-soft);
+  background: none;
+}
+
+.app-layout .sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface-bg);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+}
+
+/* Sidebar links: the current page is dark pink text with a line under it, no background */
+.app-layout .sidebar-link {
+  border-radius: 0;
+}
+
+.app-layout .sidebar-link:hover {
+  background: var(--hover-bg);
+}
+
+.app-layout .sidebar-link.is-active {
+  background: none;
+  color: var(--color-primary);
+}
+
+.app-layout .sidebar-link.is-active .sidebar-link-label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+/* Table rows: a soft white background under the mouse */
+.app-layout .home-table tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+/* ---------- Stage tags: a small dot in the stage color next to the stage name ---------- */
+
+.app-layout .stage-tag {
+  gap: var(--space-1);
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.app-layout .stage-tag::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--stage-dot-size);
+  height: var(--stage-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--stage-dot);
+}
+
+.app-layout .stage-tag-applied {
+  --stage-dot: var(--stage-submitted-dot);
+}
+
+.app-layout .stage-tag-screening {
+  --stage-dot: var(--stage-call-dot);
+}
+
+.app-layout .stage-tag-interview {
+  --stage-dot: var(--stage-interview-dot);
+}
+
+.app-layout .stage-tag-offer {
+  --stage-dot: var(--stage-offer-dot);
+}
+
+.app-layout .stage-tag-rejected {
+  --stage-dot: var(--stage-rejected-dot);
+  color: var(--color-text-muted);
+}
+
+/* Tags that sit on a picture get a see-through white backing, so they stay easy to read */
+.app-layout :is(.event-card-tag, .home-empty-here) {
+  padding: var(--space-half) var(--space-2);
+  background: var(--surface-bg-popup);
+}
+
+/* ---------- Stage filter above the table: plain text, a line under the current one ---------- */
+
+.app-layout .home-filters {
+  gap: 0 var(--space-2);
+}
+
+.app-layout .home-filter {
+  padding: 0 var(--space-1);
+  border-bottom: var(--underline-width) solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.app-layout .home-filter:hover {
+  color: var(--color-text);
+}
+
+.app-layout .home-filter.is-active {
+  border-bottom-color: var(--color-primary);
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- Motion (only when the computer does not ask for less motion) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The background blobs drift very slowly, each in its own direction */
+  .app-blob-peach {
+    animation: blob-drift-peach var(--blob-duration) ease-in-out infinite alternate;
+  }
+
+  .app-blob-blush {
+    animation: blob-drift-blush var(--blob-duration) ease-in-out infinite alternate-reverse;
+  }
+
+  /* A new page fades in. "backwards": the animation leaves nothing behind when it ends,
+     so windows inside the page still cover the sidebar */
+  .app-main {
+    animation: page-in var(--motion-page) ease backwards;
+  }
+
+  /* The parts appear one after another: each rises a little and fades in */
+  .app-layout
+    :is(
+      .home-header,
+      .home-list,
+      .home-stats,
+      .home-search-row,
+      .home-days,
+      .home-cards > li,
+      .event-card,
+      .check-card,
+      .week-card,
+      .recent,
+      .home-empty-content,
+      .home-how-step,
+      .app-page-hero,
+      .app-page-sheet,
+      .prep-card,
+      .profile-card,
+      .update-intro,
+      .update-card,
+      .update-samples,
+      .update-how,
+      .wizard-card,
+      .wizard-tip,
+      .wizard-tracked,
+      .wizard-preview,
+      .not-found-place,
+      .archive-intro,
+      .archive-list > li
+    ) {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  /* The order: each part's place among its neighbors */
+  .app-main :where(*) {
+    --part-order: 0;
+  }
+  .app-main :where(:nth-child(2)) {
+    --part-order: 1;
+  }
+  .app-main :where(:nth-child(3)) {
+    --part-order: 2;
+  }
+  .app-main :where(:nth-child(4)) {
+    --part-order: 3;
+  }
+  .app-main :where(:nth-child(5)) {
+    --part-order: 4;
+  }
+  .app-main :where(:nth-child(6)) {
+    --part-order: 5;
+  }
+  .app-main :where(:nth-child(n + 7)) {
+    --part-order: 6;
+  }
+
+  /* Table rows and sidebar links slide a little under the mouse */
+  .app-layout :is(.home-table tbody tr, .sidebar-link) {
+    transition:
+      transform var(--motion-hover) var(--motion-ease),
+      background-color var(--motion-hover) ease;
+  }
+
+  .app-layout :is(.home-table tbody tr, .sidebar-link):hover {
+    transform: translateX(var(--hover-shift));
+  }
+
+  /* Buttons rise a little under the mouse */
+  .app-layout .button {
+    transition:
+      background-color var(--motion-hover) ease,
+      border-color var(--motion-hover) ease,
+      transform var(--motion-hover) var(--motion-ease);
+  }
+
+  .app-layout .button:not(:disabled, [aria-disabled='true']):hover {
+    transform: translateY(var(--hover-lift));
+  }
+
+  /* Today in the calendar pulses softly */
+  .app-layout .mini-cal-day.is-today {
+    animation: today-pulse var(--pulse-duration) ease-out infinite;
+  }
+
+  /* Pop-ups open and close with a short slide (closing: see hooks/useExitAnimation.js) */
+  .app-layout .notifications-panel {
+    animation: popup-down var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout .notifications-panel.is-leaving {
+    animation: popup-up-out var(--motion-popup) ease forwards;
+  }
+
+  .app-layout .mini-cal-popover {
+    animation: popup-side var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout .mini-cal-popover.is-leaving {
+    animation: popup-side-out var(--motion-popup) ease forwards;
+  }
+
+  /* "backwards": once open, the window's animation leaves nothing behind, so its blur reaches the page */
+  .app-layout :is(.modal-overlay, .modal) {
+    animation-duration: var(--motion-popup);
+    animation-fill-mode: backwards;
+  }
+
+  .app-layout .modal-overlay.is-leaving {
+    animation: fade-out var(--motion-popup) ease forwards;
+  }
+
+  .app-layout .modal-overlay.is-leaving .modal {
+    animation: sheet-out var(--motion-popup) ease forwards;
+  }
+
+  .app-layout .is-leaving {
+    pointer-events: none;
+  }
+}
+
+/* Desktop: the window shrinks and fades instead of sliding down */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .app-layout .modal-overlay.is-leaving .modal {
+    animation-name: dialog-out;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes part-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-distance));
+  }
+}
+
+@keyframes blob-drift-peach {
+  to {
+    transform: translate(calc(var(--blob-drift) * -1), var(--blob-drift)) scale(1.05);
+  }
+}
+
+@keyframes blob-drift-blush {
+  to {
+    transform: translate(var(--blob-drift), calc(var(--blob-drift) * -1)) scale(1.05);
+  }
+}
+
+@keyframes today-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--pulse-color);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 var(--pulse-ring) transparent;
+  }
+}
+
+@keyframes popup-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--popup-shift) * -1));
+  }
+}
+
+@keyframes popup-up-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--popup-shift) * -1));
+  }
+}
+
+/* The calendar window slides out from the sidebar (on the right) */
+@keyframes popup-side {
+  from {
+    opacity: 0;
+    transform: translateX(var(--popup-shift));
+  }
+}
+
+@keyframes popup-side-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--popup-shift));
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
+import useExitAnimation from '../../hooks/useExitAnimation.js'
 import './Modal.css'
 
 /**
  * Glass window over the screen: a bottom sheet on mobile, a dialog in the middle on desktop.
  * Closes with Escape or a click on the dark overlay. Focus moves into the window when it opens
- * and returns to the element that opened it when it closes.
+ * and returns to the element that opened it when it closes. Opens and closes with a short slide.
  *
  * Props:
  * - labelledBy: id of the heading inside the window (for screen readers)
@@ -12,7 +13,9 @@ import './Modal.css'
  * - flush: no inner padding (the content brings its own, e.g. a colored header band)
  */
 export default function Modal({ labelledBy, onClose, flush = false, children }) {
+  const overlayRef = useRef(null)
   const dialogRef = useRef(null)
+  useExitAnimation(overlayRef)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
 
@@ -28,7 +31,7 @@ export default function Modal({ labelledBy, onClose, flush = false, children }) 
   }, [])
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div ref={overlayRef} className="modal-overlay" onClick={onClose}>
       <div
         ref={dialogRef}
         className={`modal ${flush ? 'is-flush' : ''}`}

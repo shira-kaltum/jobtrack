@@ -15,6 +15,8 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 
 ## Folder structure
 - src/styles/globals.css – CSS variables and base styles
+- src/styles/new-style.css – the app's look (no boxes, see-through surfaces, motion), only inside AppLayout
+- src/hooks/ – shared React hooks (useExitAnimation.js)
 - src/components/<ComponentName>/ – one folder per component (ComponentName.jsx + ComponentName.css)
 - src/pages/ – one file per page (HomePage.jsx, ApplicationPage.jsx, …)
 - src/data/ – dummy data (applications.js)

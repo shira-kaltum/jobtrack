@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon.jsx'
+import useExitAnimation from '../../hooks/useExitAnimation.js'
 import './Notifications.css'
 
 /**
@@ -15,6 +16,8 @@ export default function Notifications({ reminders }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const buttonRef = useRef(null)
+  const panelRef = useRef(null)
+  useExitAnimation(panelRef, open)
   const count = reminders.length
 
   useEffect(() => {
@@ -53,7 +56,7 @@ export default function Notifications({ reminders }) {
       </button>
 
       {open && (
-        <div id="notifications-panel" className="notifications-panel">
+        <div ref={panelRef} id="notifications-panel" className="notifications-panel">
           <h2 className="notifications-title">תזכורות</h2>
           {count === 0 ? (
             <p className="notifications-empty">אין תזכורות כרגע</p>

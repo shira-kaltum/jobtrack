@@ -5,6 +5,7 @@ import { dayKey, dayTitle, eventsByDay, monthGrid } from '../../utils/calendar.j
 import { isSameDay, timeOf } from '../../utils/dates.js'
 import StageTag from '../StageTag/StageTag.jsx'
 import Icon from '../Icon.jsx'
+import useExitAnimation from '../../hooks/useExitAnimation.js'
 import './MiniCalendar.css'
 
 const WEEKDAYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש']
@@ -25,6 +26,7 @@ export default function MiniCalendar() {
   const rootRef = useRef(null)
   const popoverRef = useRef(null)
   const openerRef = useRef(null)
+  useExitAnimation(popoverRef, Boolean(open))
 
   const events = useMemo(() => eventsByDay(applications), [])
   const cells = monthGrid(month)

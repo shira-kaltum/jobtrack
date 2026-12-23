@@ -11,6 +11,8 @@ import UpdatePage from './pages/UpdatePage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ArchivePage from './pages/ArchivePage.jsx'
+// The app's look (no boxes, see-through surfaces, motion) – last, so it builds on the component styles
+import './styles/new-style.css'
 
 export default function App() {
   return (
