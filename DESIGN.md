@@ -100,6 +100,7 @@ Base unit 8px: 8, 16, 24, 32.
 - **Stats:** three numbers – days since the last update, the current stage (big, raspberry) and the number of contacts.
 - **Follow-up reminder:** a switch "תזכירי לי לברר אם אין עדכון" and three pill buttons (3 / 7 / 14 ימים; chosen = blush with raspberry text). A muted note explains when it will appear; when the time has passed the note turns into a butter box with a bell. Hidden for rejected applications.
 - **Contacts:** a card per person: a peach circle with the first letter, name and role, and an edit button. Each phone and email gets its own line with a round 44px raspberry button – call (tel:) or write (mailto:). Phone numbers and emails are shown left to right. Editing opens an inline form (name, phone, email) with a dark border.
+- **Tips for the stage (PrepCard):** fixed sample content per stage (src/data/prep.js, no AI): "איך להתכונן לראיון", "איך להתכונן לשיחה", "לפני שעונים להצעה", "מה עושים אחרי ההגשה", "מה לוקחים מזה הלאה". A glass card with a blush clipboard icon, "2 מתוך 5", a thin gradient progress bar and a checklist (rows of 44px, a square box that turns raspberry with a white check; done items are muted and struck through). The checks are a demo only. From 1280px the card sits under the path card, so that column has no empty space; on narrower screens it comes after the details.
 - **History:** a timeline – a thin blush line with a round channel icon per update, the date · channel and stage tag on one line, and a green tag "הוצע ע״י AI · אושר על ידך" for updates that came from the AI.
 
 ### Home – a heading that talks to the user
@@ -112,6 +113,7 @@ Base unit 8px: 8, 16, 24, 32.
 
 ### Home – "כדאי לבדוק"
 - A glass card shown only when some application waited longer than its reminder: a bell in a butter circle, a short line of text, and a row per application (logo, company · role, "X ימים בלי עדכון", arrow). Mobile: under the event card. Desktop: in the narrow column, between the event card and "השבוע".
+- The upcoming-event card has a small raspberry link "איך להתכונן" that opens the application page at its tips card (#prep). The rest of the card still opens the application (its title link covers the card).
 - In the table (and on mobile cards) those applications get a small bell in a butter circle next to the name.
 
 ### Component states

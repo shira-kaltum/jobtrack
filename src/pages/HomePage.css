@@ -181,11 +181,58 @@
 
 /* ---------- Upcoming event card ---------- */
 .event-card {
+  position: relative;
   display: block;
   padding: var(--space-1);
   border-radius: var(--radius-card);
   color: var(--color-text);
+}
+
+/* The title link covers the whole card (one tab stop, the whole card is clickable) */
+.event-card-link {
+  color: inherit;
   text-decoration: none;
+}
+
+.event-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.event-card-link:focus-visible {
+  outline: none;
+}
+
+.event-card:has(.event-card-link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* "איך להתכונן": a small link above the covering link */
+.event-card-prep {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  min-height: var(--touch-target);
+  margin-top: var(--space-half);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.event-card-prep:hover {
+  background: var(--color-blush);
+}
+
+.event-card-prep .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
 }
 
 .event-card-art {

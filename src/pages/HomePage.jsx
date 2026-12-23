@@ -353,7 +353,8 @@ function EventCard({ event }) {
   const source = SOURCES[app.source]
 
   return (
-    <Link to={`/applications/${app.id}`} className="event-card glass">
+    // The title link covers the whole card; "איך להתכונן" sits above it and opens the tips
+    <article className="event-card glass">
       <div className="event-card-art">
         <span className="event-ring event-ring-outer" aria-hidden="true">
           <span className="event-ring event-ring-gap">
@@ -369,7 +370,9 @@ function EventCard({ event }) {
 
       <div className="event-card-body">
         <h2 className="event-card-title">
-          {app.company} · {app.role}
+          <Link to={`/applications/${app.id}`} className="event-card-link">
+            {app.company} · {app.role}
+          </Link>
         </h2>
         <p className="event-card-sub">הוגש {timeAgo(app.appliedAt)}</p>
         <ul className="event-card-info">
@@ -388,8 +391,12 @@ function EventCard({ event }) {
             {app.jobType}
           </li>
         </ul>
+        <Link to={`/applications/${app.id}#prep`} className="event-card-prep">
+          איך להתכונן
+          <Icon name="chevronLeft" strokeWidth={2} />
+        </Link>
       </div>
-    </Link>
+    </article>
   )
 }
 

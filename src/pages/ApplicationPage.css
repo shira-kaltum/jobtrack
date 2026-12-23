@@ -1,4 +1,18 @@
-/* ---------- Mobile: path card, then details card ---------- */
+/* ---------- Mobile: path card, details card, then the tips ---------- */
+.app-page-columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Below 1280px the side column is not a box of its own: the tips move after the details */
+.app-page-side {
+  display: contents;
+}
+
+.app-page-side .prep-card {
+  order: 1;
+}
 
 /* Glass card with soft color blobs behind the winding path */
 .app-page-hero {
@@ -11,7 +25,6 @@
 }
 
 .app-page-sheet {
-  margin-top: var(--space-3);
   padding: var(--space-3) var(--space-2) var(--space-4);
   border-radius: var(--radius-card);
 }
@@ -611,9 +624,11 @@
     max-width: none;
   }
 
-  .app-page-hero {
-    position: sticky;
-    top: var(--space-2);
+  /* The path card with the tips under it, so the column is not empty below the path */
+  .app-page-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .stage-path {

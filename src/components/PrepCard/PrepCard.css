@@ -1,0 +1,128 @@
+/* Tips for the current stage, as a checklist */
+.prep-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  scroll-margin-top: var(--space-3);
+}
+
+.prep-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.prep-card-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--ai-icon-size);
+  height: var(--ai-icon-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-blush);
+  color: var(--color-primary);
+}
+
+.prep-card-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.prep-card-count {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+/* Progress: the same peach → raspberry gradient as the other progress lines */
+.prep-card-bar {
+  display: block;
+  height: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-disabled-bg);
+}
+
+.prep-card-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-progress);
+  transform: scaleX(var(--prep-done));
+  transform-origin: right;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.prep-card-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prep-card-list li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.prep-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) 0;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* The real checkbox stays accessible but invisible; .prep-item-box draws it */
+.prep-item-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prep-item-box {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  color: transparent;
+}
+
+.prep-item-box .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.prep-item.is-done .prep-item-box {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.prep-item.is-done .prep-item-text {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.prep-item:has(.prep-item-input:focus-visible) .prep-item-box {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prep-card-fill {
+    transition: none;
+  }
+}

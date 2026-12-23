@@ -20,6 +20,7 @@ import Icon from '../components/Icon.jsx'
 import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import Toast from '../components/Toast/Toast.jsx'
+import PrepCard from '../components/PrepCard/PrepCard.jsx'
 import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
@@ -32,6 +33,12 @@ export default function ApplicationPage() {
   // After "כן, לעדכן" (here or on the update page) the page opens with state.updated → a small "עודכן"
   const updated = Boolean(location.state?.updated)
   const hideToast = () => navigate(location.pathname, { replace: true, state: null })
+
+  // "איך להתכונן" on the home screen links to /applications/:id#prep
+  useEffect(() => {
+    if (location.hash === '#prep') document.getElementById('prep')?.scrollIntoView({ block: 'start' })
+  }, [location.hash, id])
+
   const app = getApplication(id)
   const isDesktop = useIsDesktop()
   const [favorite, setFavorite] = useState(false)
@@ -66,10 +73,15 @@ export default function ApplicationPage() {
       <Navbar title={TITLE} action={favoriteAction} />
 
       <div className="app-page-columns">
-        {/* Glass card with soft color blobs and the winding path */}
-        <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
-          <StagePath app={app} />
-        </section>
+        {/* The path card and the tips for the current stage. Wide screens: one column next to the details;
+            narrower: the tips come after the details */}
+        <div className="app-page-side">
+          {/* Glass card with soft color blobs and the winding path */}
+          <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
+            <StagePath app={app} />
+          </section>
+          <PrepCard key={app.stage} stage={app.stage} id="prep" />
+        </div>
 
         {/* Card with the details */}
         <section className="app-page-sheet glass">
