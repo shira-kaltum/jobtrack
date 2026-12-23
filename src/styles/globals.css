@@ -165,6 +165,50 @@
   --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
 }
 
+/* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
+   The landing page and the login / register / forgot-password pages are not inside AppLayout,
+   so they keep the values above. */
+
+/* All widths: page titles up to 28px, big numbers up to 36px (card titles are 18px) */
+.app-layout {
+  --font-size-display: 28px;
+  --font-size-big-number: 36px;
+}
+
+/* Desktop (from 1024px): compact – about a third less space, smaller buttons and icons,
+   less rounded cards, lighter shadows and halos, thinner borders.
+   Text stays 16px or more, and touch targets stay 44px (--touch-target). Mobile keeps the values above. */
+@media (min-width: 1024px) {
+  .app-layout {
+    --space-half: 3px;
+    --space-1: 6px;
+    --space-2: 11px;
+    --space-3: 16px;
+    --space-4: 22px;
+
+    --radius-input: 12px;
+    --radius-card: 16px;
+    --radius-sheet: 20px;
+
+    --button-height: 44px;
+    --input-height: 44px;
+    --icon-size: 20px;
+    --icon-size-sm: 18px;
+    --ai-icon-size: 32px;
+    --avatar-size-lg: 72px;
+    --event-art-height: 120px;
+    --textarea-min-height: 140px;
+    --desktop-aside-width: 320px;
+
+    --border-width-strong: 1px;
+    --border-width-selected: 1.5px;
+    --progress-halo: 3px;
+    --progress-dot-ring: 2px;
+    --glass-shadow: 0 2px 8px rgba(27, 24, 32, 0.04);
+    --shadow-note: 0 1px 4px rgba(27, 24, 32, 0.06);
+    --shadow-fab: 0 2px 8px rgba(201, 61, 120, 0.2);
+  }
+}
 /* Base styles */
 *,
 *::before,

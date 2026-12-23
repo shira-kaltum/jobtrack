@@ -78,6 +78,7 @@
   flex: 1;
   align-self: stretch;
   min-width: 0;
+  min-height: var(--touch-target); /* the input itself is a full 44px target, inside the field's border */
   padding: 0;
   border: none;
   background: transparent;

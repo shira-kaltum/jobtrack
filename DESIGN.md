@@ -49,11 +49,27 @@ Two fonts from Google Fonts (loaded in index.html):
 Minimum text size: 16px.
 
 ## Spacing
-Base unit 8px: 8, 16, 24, 32.
+Base unit 8px: 8, 16, 24, 32 (mobile, and the landing / login / register / forgot-password pages at every width).
+
+## Compact desktop (inside the app, from 1024px)
+The app screens (everything inside AppLayout: home, application, add, update, profile, 404, and their windows) are compact on desktop. It is done only with variable values on .app-layout in globals.css – no component has its own sizes for it. The landing page and the login / register / forgot-password pages are not inside AppLayout and stay exactly as they were.
+
+| Variable | Mobile / outside the app | App, from 1024px |
+|---|---|---|
+| Spacing (--space-half … --space-4) | 4, 8, 16, 24, 32 | 3, 6, 11, 16, 22 (about a third less) |
+| Card radius (--radius-card) | 24px | 16px |
+| Input radius / sheet radius | 16px / 32px | 12px / 20px |
+| Button and input height | 52px | 44px (buttons stay fully rounded) |
+| Icons (--icon-size, --icon-size-sm, --ai-icon-size) | 24, 20, 36px | 20, 18, 32px |
+| Borders (--border-width-strong, --border-width-selected) | 1.5px, 2px | 1px, 1.5px |
+| Shadows and halos | as above | lighter shadows, halo 3px, rings 2px |
+
+Inside the app at every width: page titles at most 28px (--font-size-display), big numbers at most 36px (--font-size-big-number), card titles 18px. Mobile keeps its spacing; only these big headings got smaller.
+Never below 16px text, and touch targets stay 44px (--touch-target) everywhere.
 
 ## Radius
 - Inputs: 16px
-- Cards: 22–26px
+- Cards: 24px (16px inside the app on desktop)
 - Bottom sheet: 32px (top corners only)
 - Buttons and tags: fully rounded (999px)
 
@@ -82,7 +98,7 @@ Base unit 8px: 8, 16, 24, 32.
     - 404 (NotFoundPage): a big raspberry "404", a short message, three link cards (המסלול שלי, זיהוי ועדכון, הוספת מועמדות) and "עדכונים אחרונים".
 
 ## Components
-- **Buttons:** height 52px, fully rounded. Primary: #1B1820 with white text. Accent ("זיהוי ועדכון"): #C93D78 with white text. Secondary: white with 1.5px #1B1820 border.
+- **Buttons:** height 52px (44px inside the app on desktop), fully rounded. Primary: #1B1820 with white text. Accent ("זיהוי ועדכון"): #C93D78 with white text. Secondary: white with 1.5px #1B1820 border.
 - **Icon buttons:** round, 44×44px.
 - **Cards:** glass (see Glass style), radius 22–26px. The upcoming-event card has a colored pastel area on top with a stage tag.
 - **Inputs:** background #F6F1EE, height 52px, radius 16px, label above (16px, muted), error message in #A4231B below.
