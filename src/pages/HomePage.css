@@ -29,6 +29,16 @@
   color: var(--color-text);
 }
 
+/* "ראיון היום": a light pink highlight behind the words */
+.home-title-mark {
+  padding: 0 var(--space-half);
+  border-radius: var(--radius-small);
+  background: var(--color-blush);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .home-header-actions {
   display: flex;
   align-items: center;

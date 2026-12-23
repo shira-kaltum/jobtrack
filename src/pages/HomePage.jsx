@@ -28,13 +28,22 @@ export default function HomePage() {
   // /home?empty=1 shows the empty state even when there is data
   const applications = searchParams.get('empty') === '1' ? [] : allApplications
   const isEmpty = applications.length === 0
+  const now = new Date()
+  const interviewToday = applications.some(
+    (app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now),
+  )
+  const waiting = applications.filter((app) => needsFollowUp(app)).length
 
   return (
     <div className="home">
       <header className="home-header">
         <div>
-          <p className="home-hello">היי {currentUser.name}</p>
-          <h1 className="home-title">המסלול שלי</h1>
+          <p className="home-hello">
+            {greeting(now)} {currentUser.name}
+          </p>
+          <h1 className="home-title">
+            <PersonalTitle interviewToday={interviewToday} waiting={waiting} />
+          </h1>
         </div>
         <div className="home-header-actions">
           {/* Desktop: the search sits in the header, next to the notifications button */}
@@ -52,6 +61,28 @@ export default function HomePage() {
       )}
     </div>
   )
+}
+
+// "בוקר טוב" until 12:00, "צהריים טובים" until 17:00, then "ערב טוב"
+function greeting(date) {
+  const hour = date.getHours()
+  if (hour >= 5 && hour < 12) return 'בוקר טוב'
+  if (hour >= 12 && hour < 17) return 'צהריים טובים'
+  return 'ערב טוב'
+}
+
+// The heading talks to the user: an interview today comes first, then applications that wait for a check
+function PersonalTitle({ interviewToday, waiting }) {
+  if (interviewToday) {
+    return (
+      <>
+        יש לך <mark className="home-title-mark">ראיון היום</mark>
+      </>
+    )
+  }
+  if (waiting === 1) return 'מועמדות אחת מחכה לבירור'
+  if (waiting > 1) return `${waiting} מועמדויות מחכות לבירור`
+  return 'המסלול שלי'
 }
 
 /* ---------- With applications ---------- */

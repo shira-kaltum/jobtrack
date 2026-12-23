@@ -73,6 +73,7 @@
   --space-4: 32px;
 
   /* Radius */
+  --radius-small: 8px;           /* text highlight */
   --radius-input: 16px;
   --radius-card: 24px;
   --radius-sheet: 32px;
