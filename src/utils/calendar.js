@@ -1,18 +1,42 @@
-// Upcoming interviews and calls, from the sample data (the sidebar counter and the calendar page)
-import { startOfDay, workWeek } from './dates.js'
+// Interviews and calls from the sample data, for the sidebar month calendar
+import { dayLetter, isSameDay, shortDate, startOfDay } from './dates.js'
 
-/** All upcoming events, soonest first: [{ type, at, location, app }] */
-export function upcomingEvents(applications, now = new Date()) {
-  const today = startOfDay(now)
-  return applications
-    .filter((app) => app.nextEvent && new Date(app.nextEvent.at) >= today)
-    .map((app) => ({ ...app.nextEvent, app }))
-    .sort((a, b) => new Date(a.at) - new Date(b.at))
+/** 'YYYY-M-D' – one key per calendar day */
+export function dayKey(date) {
+  const d = new Date(date)
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
 }
 
-/** The events from today until the end of this week (Saturday), like the home "השבוע" card */
-export function eventsThisWeek(applications, now = new Date()) {
-  const weekEnd = workWeek(now)[5]
-  weekEnd.setDate(weekEnd.getDate() + 2) // up to the start of Sunday
-  return upcomingEvents(applications, now).filter((event) => new Date(event.at) < weekEnd)
+/** All interviews and calls, grouped by day: Map(dayKey → [{ type, at, location, app }], soonest first) */
+export function eventsByDay(applications) {
+  const days = new Map()
+  applications
+    .filter((app) => app.nextEvent)
+    .map((app) => ({ ...app.nextEvent, app }))
+    .sort((a, b) => new Date(a.at) - new Date(b.at))
+    .forEach((event) => {
+      const key = dayKey(event.at)
+      days.set(key, [...(days.get(key) ?? []), event])
+    })
+  return days
+}
+
+/** The days of `month` laid out in weeks (Sunday first); null fills the blank cells */
+export function monthGrid(month) {
+  const first = new Date(month.getFullYear(), month.getMonth(), 1)
+  const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
+  const cells = Array.from({ length: first.getDay() }, () => null)
+  for (let day = 1; day <= count; day++) cells.push(new Date(month.getFullYear(), month.getMonth(), day))
+  while (cells.length % 7) cells.push(null)
+  return cells
+}
+
+/** "היום · יום ד' 23.12", "מחר · יום ה' 24.12", "יום ו' 25.12" */
+export function dayTitle(date, now = new Date()) {
+  const tomorrow = startOfDay(now)
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  const day = `יום ${dayLetter(date)}' ${shortDate(date)}`
+  if (isSameDay(date, now)) return `היום · ${day}`
+  if (isSameDay(date, tomorrow)) return `מחר · ${day}`
+  return day
 }

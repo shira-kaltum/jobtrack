@@ -1,14 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import { applications } from '../../data/applications.js'
-import { eventsThisWeek } from '../../utils/calendar.js'
 import Button from '../Button/Button.jsx'
 import Icon from '../Icon.jsx'
+import MiniCalendar from '../MiniCalendar/MiniCalendar.jsx'
 import './Sidebar.css'
 
 /**
  * Desktop side navigation (from 1024px): a plain panel, 260px wide and the full height of the screen,
  * fixed on the right – the same on every app page. Hidden on mobile, where the Footer is used.
- * Logo, "זיהוי ועדכון", links with small counters (from the sample data), and פרופיל at the bottom.
+ * Logo, "זיהוי ועדכון", links (המסלול שלי with a small counter), a small month calendar, and פרופיל at the bottom.
  * The current page's link has a light pink background.
  */
 export default function Sidebar() {
@@ -21,7 +21,6 @@ export default function Sidebar() {
       icon: 'home',
       count: applications.filter((app) => app.stage !== 'rejected').length,
     },
-    { to: '/calendar', label: 'יומן', icon: 'calendar', count: eventsThisWeek(applications).length },
     { to: '/applications/new', label: 'הוספת מועמדות', icon: 'plus' },
     { to: '/archive', label: 'ארכיון', icon: 'archive' },
   ]
@@ -56,6 +55,8 @@ export default function Sidebar() {
           )
         })}
       </nav>
+
+      <MiniCalendar />
 
       <Link
         to="/profile"

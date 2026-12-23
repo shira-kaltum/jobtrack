@@ -1,0 +1,176 @@
+/* Sidebar month calendar – compact: 7 columns, each day a 32px tap area */
+.mini-cal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.mini-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mini-cal-title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.mini-cal-arrow,
+.mini-cal-close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.mini-cal-arrow:hover,
+.mini-cal-close:hover {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.mini-cal-arrow .icon,
+.mini-cal-close .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+}
+
+.mini-cal-weekday {
+  font-size: var(--font-size-label);
+  line-height: var(--calendar-day-size);
+  color: var(--color-text-muted);
+}
+
+.mini-cal-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--calendar-day-size);
+  height: var(--calendar-day-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-label);
+  color: var(--color-text);
+}
+
+/* Only days with an interview or call are buttons */
+button.mini-cal-day {
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+}
+
+button.mini-cal-day:hover,
+button.mini-cal-day.is-open {
+  background: var(--color-blush);
+}
+
+/* Today: always the dark pink circle, also on hover and while its window is open */
+.mini-cal-day.is-today,
+button.mini-cal-day.is-today:hover,
+button.mini-cal-day.is-today.is-open {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-medium);
+}
+
+button.mini-cal-day.is-today.is-open {
+  box-shadow: 0 0 0 var(--progress-dot-ring) var(--color-blush);
+}
+
+.mini-cal-dot {
+  position: absolute;
+  bottom: var(--space-half);
+  inset-inline-start: 50%;
+  width: var(--calendar-dot-size);
+  height: var(--calendar-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  transform: translateX(50%); /* RTL: start is the right edge */
+}
+
+.mini-cal-day.is-today .mini-cal-dot {
+  background: var(--color-text-inverse);
+}
+
+/* The day window: next to the sidebar, level with the top of the calendar */
+.mini-cal-popover {
+  position: fixed;
+  inset-inline-start: calc(var(--sidebar-width) + var(--space-1));
+  z-index: var(--z-overlay);
+  width: var(--calendar-popover-width);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-note);
+}
+
+.mini-cal-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.mini-cal-popover-title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.mini-cal-events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-cal-event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-input);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mini-cal-event:hover {
+  background: var(--color-bg-soft);
+}
+
+.mini-cal-time {
+  font-weight: var(--font-weight-medium);
+}
+
+.mini-cal-company {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

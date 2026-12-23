@@ -34,7 +34,6 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 | /applications/:id | ApplicationPage |
 | /applications/new | AddApplicationPage |
 | /update | UpdatePage |
-| /calendar | CalendarPage |
 | /archive | ArchivePage |
 | /profile | ProfilePage |
 
