@@ -112,11 +112,6 @@
   color: var(--color-text-muted);
 }
 
-.sidebar-count.is-highlight {
-  background: var(--color-butter);
-  color: var(--color-text);
-}
-
 .sidebar-link.is-active .sidebar-count {
   background: var(--color-bg);
   color: var(--color-text);

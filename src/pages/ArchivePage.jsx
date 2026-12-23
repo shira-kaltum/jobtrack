@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { applications } from '../data/applications.js'
+import { archivedSamples } from '../data/archive.js'
 import { fullDate } from '../utils/dates.js'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
@@ -8,40 +9,59 @@ import './ArchivePage.css'
 
 /**
  * ארכיון: applications that were rejected or closed, in a soft grey (never red).
- * Sample data, read only. Each card opens its application.
+ * Rejected applications from the main data open their page; the archive-only samples are plain cards.
  */
 export default function ArchivePage() {
-  const closed = applications
+  const rejected = applications
     .filter((app) => app.stage === 'rejected')
-    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+    .map((app) => ({
+      id: app.id,
+      company: app.company,
+      role: app.role,
+      closed: 'rejected',
+      note: app.history[app.history.length - 1].text,
+      closedAt: app.updatedAt,
+      to: `/applications/${app.id}`,
+    }))
+  const items = [...rejected, ...archivedSamples].sort((a, b) => new Date(b.closedAt) - new Date(a.closedAt))
 
   return (
     <div className="archive">
       <p className="archive-intro">
-        {closed.length > 0
+        {items.length > 0
           ? 'מועמדויות שנדחו או נסגרו נשמרות כאן, כדי שאפשר יהיה לחזור אליהן.'
           : 'אין עדיין מועמדויות בארכיון.'}
       </p>
 
       <ul className="archive-list">
-        {closed.map((app) => {
-          const last = app.history[app.history.length - 1]
-          return (
-            <li key={app.id}>
-              <Link to={`/applications/${app.id}`} className="archive-item">
-                <CompanyLogo company={app.company} />
-                <span className="archive-text">
-                  <span className="archive-title">
-                    {app.company} · {app.role}
-                  </span>
-                  <span className="archive-note">{last.text}</span>
-                  <span className="archive-meta">
-                    <StageTag stage={app.stage} />
-                    <span>נסגרה ב-{fullDate(app.updatedAt)}</span>
+        {items.map((item) => {
+          const content = (
+            <>
+              <CompanyLogo company={item.company} />
+              <span className="archive-text">
+                <span className="archive-title">
+                  {item.company} · {item.role}
+                </span>
+                <span className="archive-note">{item.note}</span>
+                <span className="archive-meta">
+                  <StageTag stage="rejected">{item.closed === 'rejected' ? 'נדחה' : 'נסגרה'}</StageTag>
+                  <span>
+                    {item.closed === 'rejected' ? 'נדחתה' : 'נסגרה'} ב-{fullDate(item.closedAt)}
                   </span>
                 </span>
-                <Icon name="chevronLeft" strokeWidth={1.8} />
-              </Link>
+              </span>
+              {item.to && <Icon name="chevronLeft" strokeWidth={1.8} />}
+            </>
+          )
+          return (
+            <li key={item.id}>
+              {item.to ? (
+                <Link to={item.to} className="archive-item">
+                  {content}
+                </Link>
+              ) : (
+                <div className="archive-item">{content}</div>
+              )}
             </li>
           )
         })}

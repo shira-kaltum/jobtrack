@@ -1,13 +1,9 @@
-import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { applications, needsFollowUp } from '../../data/applications.js'
+import { applications } from '../../data/applications.js'
 import { eventsThisWeek } from '../../utils/calendar.js'
 import Button from '../Button/Button.jsx'
 import Icon from '../Icon.jsx'
 import './Sidebar.css'
-
-// "מחכות לבירור" opens the home screen at its "כדאי לבדוק" card
-const CHECK_HASH = '#check-card-title'
 
 /**
  * Desktop side navigation (from 1024px): a plain panel, 260px wide and the full height of the screen,
@@ -16,12 +12,7 @@ const CHECK_HASH = '#check-card-title'
  * The current page's link has a light pink background.
  */
 export default function Sidebar() {
-  const { pathname, hash } = useLocation()
-
-  // After "מחכות לבירור": scroll to the card (React Router does not scroll to a #hash by itself)
-  useEffect(() => {
-    if (hash === CHECK_HASH) document.getElementById(CHECK_HASH.slice(1))?.scrollIntoView({ block: 'start' })
-  }, [pathname, hash])
+  const { pathname } = useLocation()
 
   const links = [
     {
@@ -29,25 +20,10 @@ export default function Sidebar() {
       label: 'המסלול שלי',
       icon: 'home',
       count: applications.filter((app) => app.stage !== 'rejected').length,
-      active: pathname === '/home' && hash !== CHECK_HASH,
     },
-    {
-      to: `/home${CHECK_HASH}`,
-      label: 'מחכות לבירור',
-      icon: 'bell',
-      count: applications.filter((app) => needsFollowUp(app)).length,
-      highlight: true,
-      active: pathname === '/home' && hash === CHECK_HASH,
-    },
-    {
-      to: '/calendar',
-      label: 'יומן',
-      icon: 'calendar',
-      count: eventsThisWeek(applications).length,
-      active: pathname === '/calendar',
-    },
-    { to: '/applications/new', label: 'הוספת מועמדות', icon: 'plus', active: pathname === '/applications/new' },
-    { to: '/archive', label: 'ארכיון', icon: 'archive', active: pathname === '/archive' },
+    { to: '/calendar', label: 'יומן', icon: 'calendar', count: eventsThisWeek(applications).length },
+    { to: '/applications/new', label: 'הוספת מועמדות', icon: 'plus' },
+    { to: '/archive', label: 'ארכיון', icon: 'archive' },
   ]
 
   return (
@@ -64,20 +40,21 @@ export default function Sidebar() {
       </Button>
 
       <nav className="sidebar-nav" aria-label="ניווט ראשי">
-        {links.map((link) => (
-          <Link
-            key={link.to}
-            to={link.to}
-            className={`sidebar-link ${link.active ? 'is-active' : ''}`}
-            aria-current={link.active ? 'page' : undefined}
-          >
-            <Icon name={link.icon} strokeWidth={1.8} />
-            <span className="sidebar-link-label">{link.label}</span>
-            {link.count > 0 && (
-              <span className={`sidebar-count ${link.highlight ? 'is-highlight' : ''}`}>{link.count}</span>
-            )}
-          </Link>
-        ))}
+        {links.map((link) => {
+          const active = pathname === link.to
+          return (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`sidebar-link ${active ? 'is-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon name={link.icon} strokeWidth={1.8} />
+              <span className="sidebar-link-label">{link.label}</span>
+              {link.count > 0 && <span className="sidebar-count">{link.count}</span>}
+            </Link>
+          )
+        })}
       </nav>
 
       <Link
