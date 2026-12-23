@@ -106,6 +106,10 @@ Base unit 8px: 8, 16, 24, 32.
 - Above the heading, a muted greeting by the hour: "בוקר טוב" (5:00–11:59), "צהריים טובים" (12:00–16:59), "ערב טוב" (otherwise), and the user's name.
 - The heading (Secular One): "יש לך ראיון היום" when there is an interview today, with a light blush highlight (--radius-small) behind "ראיון היום"; otherwise "2 מועמדויות מחכות לבירור" when applications wait for a check; otherwise "המסלול שלי".
 
+### Home – cards in different sizes (desktop)
+- The side column mixes sizes: the big upcoming-event card, then two small stat cards side by side, each with one big number (Secular One, 52px) and a muted label: "מועמדויות פתוחות" (all but נדחה) and "מחכות לבירור" (butter background when above 0). Then "כדאי לבדוק" and "השבוע".
+- 1024–1279px: the event card on one side, as tall as the stat cards and "השבוע" next to it (its colored area grows); "כדאי לבדוק" below, full width.
+
 ### Home – "כדאי לבדוק"
 - A glass card shown only when some application waited longer than its reminder: a bell in a butter circle, a short line of text, and a row per application (logo, company · role, "X ימים בלי עדכון", arrow). Mobile: under the event card. Desktop: in the narrow column, between the event card and "השבוע".
 - In the table (and on mobile cards) those applications get a small bell in a butter circle next to the name.

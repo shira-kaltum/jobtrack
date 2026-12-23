@@ -582,6 +582,38 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- Desktop: two small cards with a big number ---------- */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+}
+
+.stat-card.is-highlight {
+  background: var(--color-butter);
+}
+
+.stat-card-value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-big-number);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.stat-card-label {
+  color: var(--color-text-muted);
+}
+
 /* Small bell next to an application in the table / list */
 .home-check-mark {
   display: inline-grid;
@@ -735,10 +767,40 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* The big event card on one side; the two numbers and "השבוע" next to it; "כדאי לבדוק" below */
   .home-aside {
     order: -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    grid-template-areas:
+      'event stats'
+      'event week'
+      'check check';
+    grid-template-rows: auto 1fr auto;
+    align-items: stretch;
+  }
+
+  /* The event card is as tall as the two cards next to it: the colored area grows */
+  .home-aside .event-card {
+    grid-area: event;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-aside .event-card-art {
+    flex: 1;
+    min-height: var(--event-art-height);
+  }
+
+  .home-aside .home-stats {
+    grid-area: stats;
+  }
+
+  .home-aside .week-card {
+    grid-area: week;
+  }
+
+  .home-aside .check-card {
+    grid-area: check;
   }
 }

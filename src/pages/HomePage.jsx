@@ -155,6 +155,10 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
         <aside className="home-aside">
           {nextEvent && <EventCard event={nextEvent} />}
+          <div className="home-stats">
+            <StatCard value={applications.filter((app) => app.stage !== 'rejected').length} label="מועמדויות פתוחות" />
+            <StatCard value={toCheck.length} label="מחכות לבירור" highlight={toCheck.length > 0} />
+          </div>
           {checkCard}
           <WeekCard events={events} />
         </aside>
@@ -290,6 +294,16 @@ function ApplicationsTable({ applications }) {
         </tbody>
       </table>
     </div>
+  )
+}
+
+// Small desktop card with one big number. highlight: butter background (something waits for the user)
+function StatCard({ value, label, highlight = false }) {
+  return (
+    <p className={`stat-card glass ${highlight ? 'is-highlight' : ''}`}>
+      <span className="stat-card-value">{value}</span>
+      <span className="stat-card-label">{label}</span>
+    </p>
   )
 }
 
