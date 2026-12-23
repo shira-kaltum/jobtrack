@@ -142,6 +142,12 @@ const PATHS = {
       <path d="M8.5 3v4M15.5 3v4M4 10h16" />
     </>
   ),
+  archive: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5" />
+      <path d="M5 9v8.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V9M10 13h4" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 20, strokeWidth = 1.6, className = '' }) {

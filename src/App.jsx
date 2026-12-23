@@ -10,6 +10,8 @@ import AddApplicationPage from './pages/AddApplicationPage.jsx'
 import UpdatePage from './pages/UpdatePage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import CalendarPage from './pages/CalendarPage.jsx'
+import ArchivePage from './pages/ArchivePage.jsx'
 
 export default function App() {
   return (
@@ -32,6 +34,8 @@ export default function App() {
         element={<AppLayout navbar={false}><ApplicationPage /></AppLayout>}
       />
       <Route path="/update" element={<AppLayout navbar={false}><UpdatePage /></AppLayout>} />
+      <Route path="/calendar" element={<AppLayout title="יומן" showBack={false}><CalendarPage /></AppLayout>} />
+      <Route path="/archive" element={<AppLayout title="ארכיון" showBack={false}><ArchivePage /></AppLayout>} />
       <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />
       <Route
         path="*"

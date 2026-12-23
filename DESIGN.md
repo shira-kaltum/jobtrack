@@ -82,10 +82,17 @@ Never below 16px text, and touch targets stay 44px (--touch-target) everywhere.
 ## Layout
 - **Mobile (up to 1023px):** one column (max 640px), Navbar on top, Footer at the bottom.
 - **Desktop (from 1024px):**
-  - No Footer. Instead, a fixed glass sidebar on the right, 240px wide: the JobTrack logo, a raspberry "זיהוי ועדכון" button, and links: המסלול שלי, הוספת מועמדות, פרופיל. The current page's link is highlighted (dark background, white text).
+  - No Footer. Instead, a simple, clean sidebar on the right (Sidebar), the same on every page:
+    - Fixed: 260px wide (`--sidebar-width`), full screen height, never moves when scrolling. The page always reserves the scrollbar space (`scrollbar-gutter: stable`), so the sidebar sits in exactly the same spot on short and long pages, and the content always starts the same distance from it.
+    - Top: a dark pink circle with "ג" and next to it "ג'ובטרק" in the display font (Secular One).
+    - Below: a pink "זיהוי ועדכון" button.
+    - Links, some with a small count pill: המסלול שלי (open applications), מחכות לבירור (applications waiting for a follow-up, butter pill, jumps to the "כדאי לבדוק" card on home), יומן (events this week), הוספת מועמדות, ארכיון. פרופיל sits alone at the bottom.
+    - The current page's link has a light pink (blush) background and a pink icon. No calendar, company list or extra cards in the sidebar.
   - The content fills the rest of the screen, up to 1200px wide.
   - Home ("המסלול שלי"): title on one side, search and notifications on the other. Below, two columns: a wide one with "כל המועמדויות", stage filter tags and a table (company, role, stage, updated), and a narrow one (360px) with the upcoming event card and a "השבוע" card listing this week's interviews and calls. Between 1024 and 1279px there is not enough room for two columns, so the two cards sit side by side above a full-width table.
   - Application page ("פרטי מועמדות"): from 1024px the path card sits above the details (the path is limited to 360px high). From 1280px two columns: the details on one side, the path card on the other, sticky while scrolling.
+  - Calendar ("יומן", /calendar): upcoming interviews and calls grouped by day ("היום", "מחר" or the weekday and date). Each row: time, company logo and name, place, and a stage tag (ראיון / שיחה); the row opens the application. Mobile: one card per day; desktop: day cards in a grid.
+  - Archive ("ארכיון", /archive): rejected or closed applications as soft grey cards (grey logo, grey tag, never red), with the last update and the closing date; each opens its application.
   - Empty states: illustration and text side by side, at a reasonable size (illustration up to 420px).
   - **No large empty areas.** Every page was checked at 1440 and 1024px; where a column ended early, it got useful content for that page, never decoration:
     - Home: "עדכונים אחרונים" (RecentUpdates, 4 rows) under the applications table.

@@ -1,0 +1,79 @@
+.archive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.archive-intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.archive-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Soft grey cards – closed, but not an error */
+.archive-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-soft);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.archive-item:hover {
+  border-color: var(--color-disabled-text);
+}
+
+.archive-item .company-logo {
+  filter: grayscale(1);
+}
+
+.archive-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-title {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.archive-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-half);
+}
+
+.archive-item > .icon {
+  flex-shrink: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+@media (min-width: 1024px) {
+  .archive-list {
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  }
+}

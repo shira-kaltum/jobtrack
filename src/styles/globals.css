@@ -107,7 +107,7 @@
 
   /* Layout: desktop (from 1024px – the media queries use this number directly,
      because CSS variables can't be used inside @media) */
-  --sidebar-width: 240px;
+  --sidebar-width: 260px;          /* desktop side menu: fixed, full height */
   --desktop-max-width: 1200px;
   --desktop-aside-width: 360px;
   --empty-art-max-width: 420px;

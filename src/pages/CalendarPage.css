@@ -1,0 +1,96 @@
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.calendar-intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.calendar-days {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* One glass card per day */
+.calendar-day {
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+.calendar-day-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-family);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.calendar-day-title.is-today {
+  color: var(--color-primary);
+}
+
+.calendar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-list li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.calendar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-target) + var(--space-1));
+  padding: var(--space-1) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.calendar-item:hover .calendar-company {
+  text-decoration: underline;
+}
+
+.calendar-time {
+  flex-shrink: 0;
+  min-width: 5ch;
+  font-weight: var(--font-weight-bold);
+}
+
+.calendar-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-company {
+  font-weight: var(--font-weight-medium);
+}
+
+.calendar-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  color: var(--color-text-muted);
+}
+
+.calendar-meta .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* Desktop: the day cards side by side */
+@media (min-width: 1024px) {
+  .calendar-days {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    align-items: start;
+  }
+}
