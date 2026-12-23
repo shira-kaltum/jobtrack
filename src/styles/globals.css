@@ -115,6 +115,7 @@
   --dialog-max-width: 480px;
   --z-overlay: 30;
   --z-toast: 40;
+  --notifications-width: 340px;
 
   /* Sheets, inputs, loading */
   --sheet-handle-width: 40px;

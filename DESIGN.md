@@ -107,6 +107,11 @@ Base unit 8px: 8, 16, 24, 32.
 - Above the heading, a muted greeting by the hour: "בוקר טוב" (5:00–11:59), "צהריים טובים" (12:00–16:59), "ערב טוב" (otherwise), and the user's name.
 - The heading (Secular One): "יש לך ראיון היום" when there is an interview today, with a light blush highlight (--radius-small) behind "ראיון היום"; otherwise "2 מועמדויות מחכות לבירור" when applications wait for a check; otherwise "המסלול שלי".
 
+### Home – reminders (the bell)
+- A round glass bell button with a raspberry badge (white number, 24px, white ring) showing how many reminders there are.
+- A click opens a small glass list under the bell (340px, --notifications-width, never wider than the screen): heading "תזכורות", then one row per reminder: a round icon (blush calendar for interviews and calls in the coming week, butter bell for applications that wait for a check), the text ("ראיון ב-Wix היום ב-10:00", "אין עדכון מאלביט מערכות כבר 5 ימים") and a muted line. Each row opens its application.
+- Closes with Escape (focus back on the bell), a click outside, or the bell again. The reminders are built from the sample data (src/utils/reminders.js).
+
 ### Home – cards in different sizes (desktop)
 - The side column mixes sizes: the big upcoming-event card, then two small stat cards side by side, each with one big number (Secular One, 52px) and a muted label: "מועמדויות פתוחות" (all but נדחה) and "מחכות לבירור" (butter background when above 0). Then "כדאי לבדוק" and "השבוע".
 - 1024–1279px: the event card on one side, as tall as the stat cards and "השבוע" next to it (its colored area grows); "כדאי לבדוק" below, full width.

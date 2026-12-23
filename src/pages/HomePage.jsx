@@ -7,6 +7,8 @@ import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/Appl
 import StageTag from '../components/StageTag/StageTag.jsx'
 import Button from '../components/Button/Button.jsx'
 import Icon from '../components/Icon.jsx'
+import Notifications from '../components/Notifications/Notifications.jsx'
+import { getReminders } from '../utils/reminders.js'
 import './HomePage.css'
 
 const EVENT_LABELS = { interview: 'ראיון', screening: 'שיחה' }
@@ -48,9 +50,7 @@ export default function HomePage() {
         <div className="home-header-actions">
           {/* Desktop: the search sits in the header, next to the notifications button */}
           {isDesktop && !isEmpty && <SearchField value={query} onChange={setQuery} />}
-          <button type="button" className="home-icon-button glass" aria-label="התראות">
-            <Icon name="bell" strokeWidth={1.8} />
-          </button>
+          <Notifications reminders={isEmpty ? [] : getReminders(applications, now)} />
         </div>
       </header>
 
