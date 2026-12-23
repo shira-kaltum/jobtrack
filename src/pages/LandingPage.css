@@ -87,12 +87,12 @@
 }
 
 .landing-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 

@@ -1,7 +1,7 @@
 /* JobTrack – design tokens from DESIGN.md.
    All colors, fonts, spacing and radius live here. Components use only these variables. */
 
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap');
+/* Fonts (Rubik + Secular One) are loaded in index.html */
 
 :root {
   /* Colors */
@@ -50,6 +50,9 @@
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
+  /* Big headings only: page titles, company name, big numbers. Secular One has one weight. */
+  --font-family-display: 'Secular One', 'Rubik', system-ui, sans-serif;
+  --font-weight-display: 400;
   --font-size-display: 36px;
   --font-size-heading: 28px;
   --font-size-subheading: 18px;
@@ -183,7 +186,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Large soft color blobs, fixed behind all content */
+/* Two large, soft color blobs, fixed behind all content: peach at the top right, blush at the bottom left */
 body::before {
   content: '';
   position: fixed;
@@ -191,11 +194,11 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 90% 8%, var(--color-peach) 0, transparent 38%),
-    radial-gradient(circle at 8% 28%, var(--color-lavender) 0, transparent 36%),
-    radial-gradient(circle at 75% 62%, var(--color-blush) 0, transparent 34%),
-    radial-gradient(circle at 15% 92%, var(--color-butter) 0, transparent 40%);
+    radial-gradient(ellipse 70vmax 60vmax at 100% 0%, var(--color-peach) 0, transparent 70%),
+    radial-gradient(ellipse 70vmax 60vmax at 0% 100%, var(--color-blush) 0, transparent 70%);
+  opacity: 0.7;
 }
+
 
 /* Icon.jsx: SVG icons never shrink in a flex row */
 .icon {

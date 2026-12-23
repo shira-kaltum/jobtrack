@@ -20,12 +20,14 @@
 }
 
 .sidebar-logo {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
   display: flex;
   align-items: center;
   min-height: var(--touch-target);
   padding: 0 var(--space-1);
   font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   color: var(--color-primary);
   text-decoration: none;

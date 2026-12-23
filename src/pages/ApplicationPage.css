@@ -5,10 +5,8 @@
   padding: var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-card);
   background:
-    radial-gradient(circle at 88% 12%, var(--color-peach) 0, transparent 42%),
-    radial-gradient(circle at 8% 38%, var(--color-lavender) 0, transparent 40%),
-    radial-gradient(circle at 75% 78%, var(--color-blush) 0, transparent 40%),
-    radial-gradient(circle at 18% 95%, var(--color-butter) 0, transparent 38%),
+    radial-gradient(circle at 90% 8%, var(--color-peach) 0, transparent 55%),
+    radial-gradient(circle at 10% 95%, var(--color-blush) 0, transparent 55%),
     var(--glass-bg);
 }
 
@@ -19,12 +17,12 @@
 }
 
 .app-page-company {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 
@@ -63,9 +61,11 @@
 }
 
 .app-page-stat dd {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
   margin: 0;
   font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   color: var(--color-text);
 }
@@ -76,8 +76,10 @@
 }
 
 .app-page-stat.is-main dd {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
   font-size: var(--font-size-display);
-  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
 }
 

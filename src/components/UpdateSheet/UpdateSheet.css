@@ -6,10 +6,8 @@
   gap: var(--space-2);
   padding: var(--space-4) var(--space-2) var(--space-3);
   background:
-    radial-gradient(circle at 88% 20%, var(--color-peach) 0, transparent 45%),
-    radial-gradient(circle at 12% 0%, var(--color-lavender) 0, transparent 50%),
-    radial-gradient(circle at 45% 110%, var(--color-blush) 0, transparent 50%),
-    radial-gradient(circle at 0% 100%, var(--color-butter) 0, transparent 40%),
+    radial-gradient(circle at 90% 10%, var(--color-peach) 0, transparent 55%),
+    radial-gradient(circle at 10% 100%, var(--color-blush) 0, transparent 55%),
     var(--color-bg);
   border-bottom: var(--border-width) solid var(--glass-border-color);
 }

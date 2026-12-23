@@ -33,16 +33,18 @@ Style: warm pastel background, a white sheet that rises from the bottom, a windi
 | נדחה | #F6F1EE | #5B5560 |
 
 ## Typography
-Font: Rubik (Google Fonts), one family for everything.
+Two fonts from Google Fonts (loaded in index.html):
+- **Secular One** – big headings only: page titles, the company name, big numbers (stats), the logo. One weight (400); --font-family-display, --font-weight-display.
+- **Rubik** – everything else (body, labels, buttons, small headings).
 
 | Role | Size | Weight |
 |---|---|---|
-| Display heading | 36px | 800 |
-| Screen heading | 28px | 800 |
+| Display heading (Secular One) | 36px | 400 |
+| Screen heading (Secular One) | 28px | 400 |
 | Subheading | 18px | 500 |
 | Body | 16px | 400 |
 | Label / tag | 16px | 400 |
-| Big number | 52px | 800 |
+| Big number (Secular One) | 52px | 400 |
 
 Minimum text size: 16px.
 
@@ -56,7 +58,7 @@ Base unit 8px: 8, 16, 24, 32.
 - Buttons and tags: fully rounded (999px)
 
 ## Glass style
-- **App background:** not plain white. A light base (#FCF9F7) with a few large, soft color blobs in peach, blush, butter and lavender (#E9DDFF). The blobs are fixed behind the content and do not scroll.
+- **App background:** not plain white. A light base (#FCF9F7) with only two large, soft color blobs: peach at the top right and blush at the bottom left. The blobs are fixed behind the content and do not scroll. The path card and the update window's top band use the same two blobs. No sparkle or star icons anywhere.
 - **Glass surfaces:** cards, tables, the sidebar and the Footer are semi-transparent white (about 60%) with a background blur (`backdrop-filter: blur(20px)`), a thin white border and rounded corners, so the background colors show through. Hover: a little more opaque (about 80%).
 - **Not glass:** buttons, tags and text keep their solid colors, so readability and contrast stay the same.
 - In code: the `.glass` class and the `--glass-*` variables in globals.css.

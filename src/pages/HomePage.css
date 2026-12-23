@@ -20,12 +20,12 @@
 }
 
 .home-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 
@@ -400,12 +400,12 @@
 }
 
 .home-empty-title {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 
