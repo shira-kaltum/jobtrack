@@ -267,56 +267,84 @@
   color: var(--color-text);
 }
 
-.update-recent {
+/* ---------- Sample messages (under the card) ---------- */
+.update-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.update-samples {
   padding: var(--space-2);
   border-radius: var(--radius-card);
 }
 
-.update-recent-list {
+.update-samples-list {
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.update-recent-list li + li {
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.update-recent-item {
+.update-sample {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  width: 100%;
   min-height: var(--touch-target);
-  padding: var(--space-1) 0;
-  color: inherit;
-  text-decoration: none;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
 }
 
-.update-recent-item:hover .update-recent-company {
-  text-decoration: underline;
+.update-sample:hover:not(:disabled) {
+  border-color: var(--color-ink);
 }
 
-.update-recent-text {
-  flex: 1;
+.update-sample:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.update-sample-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--ai-icon-size);
+  height: var(--ai-icon-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-blush);
+  color: var(--color-primary);
+}
+
+.update-sample-icon .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.update-sample-text {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.update-recent-company {
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text);
-}
-
-.update-recent-note {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text);
-}
-
-.update-recent-when {
+.update-sample-channel {
   color: var(--color-text-muted);
+}
+
+.update-sample-message {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Peach "how it works" card */
@@ -376,8 +404,8 @@
     flex: 0 0 auto;
   }
 
-  .update-recent,
-  .update-how {
+  .update-how,
+  .update-samples {
     padding: var(--space-3);
   }
 }

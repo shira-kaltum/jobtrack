@@ -770,6 +770,13 @@
     gap: var(--space-3);
   }
 
+  .home-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
   /* Empty state: illustration and text side by side */
   .home-empty {
     display: grid;

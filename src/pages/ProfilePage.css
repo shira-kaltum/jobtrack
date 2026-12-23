@@ -109,6 +109,36 @@
   color: var(--color-text);
 }
 
+/* Three figures under the stage tags: number on top (Secular One), label under it */
+.profile-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.profile-figure {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-half);
+}
+
+.profile-figure dt {
+  color: var(--color-text-muted);
+}
+
+.profile-figure dd {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
 /* ---------- Settings: switches ---------- */
 .profile-settings {
   margin: 0;
@@ -120,17 +150,20 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-/* ---------- Desktop (from 1024px): two columns ---------- */
+/* ---------- Desktop (from 1024px) ----------
+   A full-width row with the user's details, then two columns:
+   numbers and settings on one side, the latest updates and "התנתקות" on the other */
 @media (min-width: 1024px) {
   .profile {
     display: grid;
-    grid-template-columns: var(--desktop-aside-width) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-areas:
-      'me main'
-      'logout main';
-    grid-template-rows: auto 1fr;
+      'me me'
+      'main recent'
+      'main logout';
+    grid-template-rows: auto auto 1fr;
     align-items: start;
-    max-width: var(--wizard-max-width);
+    max-width: var(--desktop-max-width);
     margin: 0 auto;
   }
 
@@ -138,15 +171,61 @@
     padding: var(--space-3);
   }
 
+  /* Avatar, name and email in a row, "עריכת פרטים" at the end */
   .profile-me {
     grid-area: me;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'avatar name edit'
+      'avatar email edit';
+    column-gap: var(--space-3);
+    align-items: center;
+    text-align: start;
+  }
+
+  .profile-avatar {
+    grid-area: avatar;
+  }
+
+  .profile-name {
+    grid-area: name;
+    align-self: end;
+    margin: 0;
+  }
+
+  .profile-email {
+    grid-area: email;
+    align-self: start;
+    margin: var(--space-half) 0 0;
+  }
+
+  .profile-me .button {
+    grid-area: edit;
   }
 
   .profile-column {
     grid-area: main;
   }
 
+  .profile-recent {
+    grid-area: recent;
+  }
+
   .profile-logout {
     grid-area: logout;
+  }
+}
+
+/* 1024–1279px: too narrow for two columns of cards, so everything is full width */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'me'
+      'main'
+      'recent'
+      'logout';
+    grid-template-rows: auto;
   }
 }

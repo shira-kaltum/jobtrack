@@ -1,20 +1,24 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { applications } from '../data/applications.js'
+import { useNavigate } from 'react-router-dom'
 import { useUpdateFlow } from '../hooks/useUpdateFlow.js'
-import { timeAgo } from '../utils/dates.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
-import StageTag from '../components/StageTag/StageTag.jsx'
 import { CHANNEL_OPTIONS, channelPlaceholder } from '../data/channels.js'
 import UpdateSheet from '../components/UpdateSheet/UpdateSheet.jsx'
 import UpdateSuggestion from '../components/UpdateSuggestion/UpdateSuggestion.jsx'
 import PickApplication from '../components/PickApplication/PickApplication.jsx'
-import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
+import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import Icon from '../components/Icon.jsx'
 import './UpdatePage.css'
 
 const TITLE = 'זיהוי ועדכון'
+
+// Sample messages to try the detection with (dummy content)
+const SAMPLES = [
+  { channel: 'whatsapp', text: 'היי, כאן יוסי מאלביט. שמחים לשלוח לך הצעת עבודה!' },
+  { channel: 'email', text: 'שלום מ-Fiverr, נשמח לקבוע איתך שיחת היכרות טלפונית השבוע.' },
+  { channel: 'phone', text: 'דיברתי עם איתי ממאנדיי, הזמינו אותי לראיון במשרד ביום חמישי ב-11:00' },
+]
 
 const HOW_STEPS = [
   'מדביקים הודעה או כותבים סיכום שיחה',
@@ -36,6 +40,7 @@ export default function UpdatePage() {
   const flow = useUpdateFlow()
   const [mail, setMail] = useState({ from: '', subject: '' })
   const tabRefs = useRef([])
+  const textRef = useRef(null)
 
   const isMail = flow.channel === 'email'
   const tabIndex = CHANNEL_OPTIONS.findIndex((c) => c.id === flow.channel)
@@ -60,88 +65,100 @@ export default function UpdatePage() {
       </header>
 
       <div className="update-layout">
-        <form
-          className="update-card glass"
-          onSubmit={(e) => {
-            e.preventDefault()
-            flow.detect(isMail ? `${mail.from}\n${mail.subject}` : '')
-          }}
-        >
-          <div className="update-tabs" role="tablist" aria-label="מאיפה ההודעה">
-            {CHANNEL_OPTIONS.map((c, i) => (
-              <button
-                key={c.id}
-                ref={(el) => (tabRefs.current[i] = el)}
-                type="button"
-                role="tab"
-                id={`update-tab-${c.id}`}
-                aria-selected={flow.channel === c.id}
-                aria-controls="update-panel"
-                tabIndex={flow.channel === c.id ? 0 : -1}
-                className={`update-tab ${flow.channel === c.id ? 'is-active' : ''}`}
-                onClick={() => flow.setChannel(c.id)}
-                onKeyDown={onTabKey}
-                disabled={flow.loading}
-              >
-                <Icon name={c.icon} strokeWidth={1.8} />
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          <div
-            id="update-panel"
-            role="tabpanel"
-            aria-labelledby={`update-tab-${flow.channel}`}
-            className={`update-compose is-${flow.channel}`}
+        <div className="update-main">
+          <form
+            className="update-card glass"
+            onSubmit={(e) => {
+              e.preventDefault()
+              flow.detect(isMail ? `${mail.from}\n${mail.subject}` : '')
+            }}
           >
-            {isMail && (
-              <div className="update-mail-head">
-                <label className="update-mail-row">
-                  <span className="update-mail-key">מאת</span>
-                  <input
-                    className="update-mail-input"
-                    value={mail.from}
-                    onChange={(e) => setMail({ ...mail, from: e.target.value })}
-                    placeholder="למשל noa@wix.com"
-                    disabled={flow.loading}
-                  />
-                </label>
-                <label className="update-mail-row">
-                  <span className="update-mail-key">נושא</span>
-                  <input
-                    className="update-mail-input"
-                    value={mail.subject}
-                    onChange={(e) => setMail({ ...mail, subject: e.target.value })}
-                    placeholder="נושא המייל"
-                    disabled={flow.loading}
-                  />
-                </label>
-              </div>
-            )}
-            <textarea
-              className="update-text"
-              aria-label={isMail ? 'גוף המייל' : flow.channel === 'phone' ? 'סיכום השיחה' : 'ההודעה'}
-              placeholder={channelPlaceholder(flow.channel)}
-              value={flow.text}
-              onChange={(e) => flow.setText(e.target.value)}
-              disabled={flow.loading}
-            />
-          </div>
+            <div className="update-tabs" role="tablist" aria-label="מאיפה ההודעה">
+              {CHANNEL_OPTIONS.map((c, i) => (
+                <button
+                  key={c.id}
+                  ref={(el) => (tabRefs.current[i] = el)}
+                  type="button"
+                  role="tab"
+                  id={`update-tab-${c.id}`}
+                  aria-selected={flow.channel === c.id}
+                  aria-controls="update-panel"
+                  tabIndex={flow.channel === c.id ? 0 : -1}
+                  className={`update-tab ${flow.channel === c.id ? 'is-active' : ''}`}
+                  onClick={() => flow.setChannel(c.id)}
+                  onKeyDown={onTabKey}
+                  disabled={flow.loading}
+                >
+                  <Icon name={c.icon} strokeWidth={1.8} />
+                  {c.label}
+                </button>
+              ))}
+            </div>
 
-          <div className="update-card-foot">
-            <p className="update-privacy">
-              <Icon name="shield" strokeWidth={1.8} />
-              שום דבר לא נשמר בלי האישור שלך
-            </p>
-            <Button type="submit" variant="accent" loading={flow.loading} className="update-submit">
-              {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
-            </Button>
-          </div>
-        </form>
+            <div
+              id="update-panel"
+              role="tabpanel"
+              aria-labelledby={`update-tab-${flow.channel}`}
+              className={`update-compose is-${flow.channel}`}
+            >
+              {isMail && (
+                <div className="update-mail-head">
+                  <label className="update-mail-row">
+                    <span className="update-mail-key">מאת</span>
+                    <input
+                      className="update-mail-input"
+                      value={mail.from}
+                      onChange={(e) => setMail({ ...mail, from: e.target.value })}
+                      placeholder="למשל noa@wix.com"
+                      disabled={flow.loading}
+                    />
+                  </label>
+                  <label className="update-mail-row">
+                    <span className="update-mail-key">נושא</span>
+                    <input
+                      className="update-mail-input"
+                      value={mail.subject}
+                      onChange={(e) => setMail({ ...mail, subject: e.target.value })}
+                      placeholder="נושא המייל"
+                      disabled={flow.loading}
+                    />
+                  </label>
+                </div>
+              )}
+              <textarea
+                ref={textRef}
+                className="update-text"
+                aria-label={isMail ? 'גוף המייל' : flow.channel === 'phone' ? 'סיכום השיחה' : 'ההודעה'}
+                placeholder={channelPlaceholder(flow.channel)}
+                value={flow.text}
+                onChange={(e) => flow.setText(e.target.value)}
+                disabled={flow.loading}
+              />
+            </div>
+
+            <div className="update-card-foot">
+              <p className="update-privacy">
+                <Icon name="shield" strokeWidth={1.8} />
+                שום דבר לא נשמר בלי האישור שלך
+              </p>
+              <Button type="submit" variant="accent" loading={flow.loading} className="update-submit">
+                {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
+              </Button>
+            </div>
+          </form>
+
+          <SampleMessages
+            onPick={(sample) => {
+              flow.setChannel(sample.channel)
+              flow.setText(sample.text)
+              textRef.current?.focus()
+            }}
+            disabled={flow.loading}
+          />
+        </div>
 
         <aside className="update-aside">
-          <RecentUpdates />
+          <RecentUpdates id="update-recent-title" />
           <section className="update-how" aria-labelledby="update-how-title">
             <h2 id="update-how-title" className="update-aside-title">
               איך זה עובד
@@ -214,33 +231,31 @@ export default function UpdatePage() {
   )
 }
 
-/* ---------- Side column: the 3 latest updates ---------- */
+/* ---------- "נסי עם הודעה לדוגמה": fills the text box ---------- */
 
-function RecentUpdates() {
-  const recent = applications
-    .flatMap((app) => app.history.map((entry) => ({ app, entry })))
-    .sort((a, b) => new Date(b.entry.date) - new Date(a.entry.date))
-    .slice(0, 3)
-
+function SampleMessages({ onPick, disabled }) {
   return (
-    <section className="update-recent glass" aria-labelledby="update-recent-title">
-      <h2 id="update-recent-title" className="update-aside-title">
-        עדכונים אחרונים
+    <section className="update-samples glass" aria-labelledby="update-samples-title">
+      <h2 id="update-samples-title" className="update-aside-title">
+        אין הודעה בהישג יד? נסי דוגמה
       </h2>
-      <ul className="update-recent-list">
-        {recent.map(({ app, entry }) => (
-          <li key={`${app.id}-${entry.date}`}>
-            <Link to={`/applications/${app.id}`} className="update-recent-item">
-              <CompanyLogo company={app.company} />
-              <span className="update-recent-text">
-                <span className="update-recent-company">{app.company}</span>
-                <span className="update-recent-note">{entry.text}</span>
-                <span className="update-recent-when">{timeAgo(entry.date)}</span>
-              </span>
-              {entry.stage && <StageTag stage={entry.stage} />}
-            </Link>
-          </li>
-        ))}
+      <ul className="update-samples-list">
+        {SAMPLES.map((sample) => {
+          const channel = CHANNEL_OPTIONS.find((c) => c.id === sample.channel)
+          return (
+            <li key={sample.text}>
+              <button type="button" className="update-sample" onClick={() => onPick(sample)} disabled={disabled}>
+                <span className="update-sample-icon" aria-hidden="true">
+                  <Icon name={channel.icon} strokeWidth={1.8} />
+                </span>
+                <span className="update-sample-text">
+                  <span className="update-sample-channel">{channel.label}</span>
+                  <span className="update-sample-message">{sample.text}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

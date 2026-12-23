@@ -8,6 +8,7 @@ import StageTag from '../components/StageTag/StageTag.jsx'
 import Button from '../components/Button/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
+import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { getReminders } from '../utils/reminders.js'
 import './HomePage.css'
 
@@ -143,15 +144,19 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
   if (isDesktop) {
     return (
       <div className="home-columns">
-        <section className="home-list">
-          {listTitle}
-          {filters}
-          {visible.length > 0 ? (
-            <ApplicationsTable applications={visible} />
-          ) : (
-            <p className="home-no-results">לא נמצאו מועמדויות</p>
-          )}
-        </section>
+        <div className="home-main">
+          <section className="home-list">
+            {listTitle}
+            {filters}
+            {visible.length > 0 ? (
+              <ApplicationsTable applications={visible} />
+            ) : (
+              <p className="home-no-results">לא נמצאו מועמדויות</p>
+            )}
+          </section>
+          {/* Under the table: what happened lately, so the wide column is not empty next to the side cards */}
+          <RecentUpdates limit={4} id="home-recent-title" />
+        </div>
 
         <aside className="home-aside">
           {nextEvent && <EventCard event={nextEvent} />}
