@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- ג'ובטרק: a light square with a bold black ג, a mustard geresh and a small blue dot.
+       The letter is drawn as strokes (no font), so it stays sharp at 16px. -->
+  <rect width="32" height="32" rx="6" fill="#F3F7FD"/>
+  <g fill="none" stroke="#111111" stroke-width="4.8">
+    <path d="M14.2 8H20.4V26.6" stroke-linecap="square"/>
+    <path d="M20.2 18.6L13 25.4" stroke-linecap="round"/>
+  </g>
+  <path d="M11.4 6.4L9.6 11" stroke="#E0A21B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="8.4" cy="25.2" r="2.4" fill="#2F6FE4"/>
+</svg>

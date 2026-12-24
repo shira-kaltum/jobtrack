@@ -7,7 +7,7 @@
   /* Colors */
   /* The light-blue palette. Contrast (WCAG): text 17.6:1 on the background and 16.1:1 on the
      surfaces; secondary text 4.95 / 4.55; white on the blue 4.65 */
-  --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo, today, ראיון) */
+  --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo dot, today, ראיון) */
   --color-primary-hover: #2560CF;  /* darker blue: hover, and blue text (4.9:1 on the surfaces, 5.4:1 on the background) */
   --color-primary-light: #8DB4F2;  /* light blue: the שיחה dot */
   --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with black drawing 8.4:1) */
@@ -199,6 +199,11 @@
   --logo-indigo: #6B7FD7;
   --logo-mustard: #E0A21B;
   --logo-letter-dark: #111111;     /* the black letter on orange (8.5:1) and mustard (8.4:1) */
+
+  /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, mustard geresh, blue dot) */
+  --logo-word-size: 28px;
+  --logo-word-fluid: 8vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
+  --font-weight-logo: 900;
 
   /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
   --radius-button: 6px;

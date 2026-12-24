@@ -786,6 +786,15 @@
 /* Narrow desktop (1024–1279px): the table takes the full width; "כדאי לבדוק" and "השבוע"
    sit side by side above it */
 @media (min-width: 1024px) and (max-width: 1279px) {
+  /* The interview keeps the full width (its date and facts side by side); the two numbers sit side by side under it */
+  .home-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-lead .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .home-columns {
     grid-template-columns: minmax(0, 1fr);
   }
