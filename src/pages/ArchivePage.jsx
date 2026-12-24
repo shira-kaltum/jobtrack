@@ -4,7 +4,7 @@ import { archivedSamples } from '../data/archive.js'
 import { fullDate } from '../utils/dates.js'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
-import Icon from '../components/Icon.jsx'
+import Button from '../components/Button/Button.jsx'
 import './ArchivePage.css'
 
 /**
@@ -27,11 +27,16 @@ export default function ArchivePage() {
 
   return (
     <div className="archive">
-      <p className="archive-intro">
-        {items.length > 0
-          ? 'מועמדויות שנדחו או נסגרו נשמרות כאן, כדי שאפשר יהיה לחזור אליהן.'
-          : 'אין עדיין מועמדויות בארכיון.'}
-      </p>
+      {items.length === 0 ? (
+        <div className="archive-empty">
+          <p>עוד לא נסגרה אף מועמדות, כל התהליכים שלך עדיין פתוחים.</p>
+          <Button variant="secondary" to="/home">
+            חזרה למסלול שלי
+          </Button>
+        </div>
+      ) : (
+        <p className="archive-intro">כאן נשמרות מועמדויות שנדחו או שסגרת, למקרה שתרצי לחזור לאחת מהן.</p>
+      )}
 
       <ul className="archive-list">
         {items.map((item) => {
@@ -51,7 +56,6 @@ export default function ArchivePage() {
                   </span>
                 </span>
               </span>
-              {item.to && <Icon name="chevronLeft" strokeWidth={1.8} />}
             </>
           )
           return (

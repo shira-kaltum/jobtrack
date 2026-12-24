@@ -240,13 +240,6 @@
   color: var(--color-text-muted);
 }
 
-.update-privacy .icon {
-  flex-shrink: 0;
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  color: var(--color-success);
-}
-
 .update-submit {
   flex: 1 0 auto;
 }

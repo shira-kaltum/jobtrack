@@ -168,10 +168,50 @@ body,
   color: var(--color-accent-text);
 }
 
-.app-layout .sidebar-link.is-active .sidebar-link-label {
-  text-decoration: underline;
-  text-decoration-thickness: var(--underline-width);
-  text-underline-offset: var(--underline-offset);
+/* The line under the current page: one line that slides from page to page (useSlidingLine) */
+.sidebar-line {
+  position: absolute;
+  top: calc(var(--underline-offset) / 2);
+  left: 0;
+  height: var(--underline-width);
+  background: var(--color-accent-text);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-slide) var(--motion-ease),
+    width var(--motion-slide) var(--motion-ease);
+}
+
+/* The page changes with a soft fade between the old and the new page (View Transitions).
+   The sidebar and the phone's Footer stay still: only the content fades. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+
+.app-layout :is(.sidebar, .footer) {
+  view-transition-name: var(--vt-name);
+}
+
+.app-layout .sidebar {
+  --vt-name: sidebar;
+}
+
+.app-layout .footer {
+  --vt-name: footer;
+}
+
+::view-transition-group(sidebar),
+::view-transition-group(footer),
+::view-transition-new(sidebar),
+::view-transition-new(footer) {
+  animation: none;
+}
+
+::view-transition-old(sidebar),
+::view-transition-old(footer) {
+  display: none;
 }
 
 /* ---------- Blue only for what matters, mustard for reminders ---------- */
@@ -290,7 +330,8 @@ body,
   color: var(--color-text-muted);
 }
 
-/* Stage filter above the table: plain text, a dark line under the current one */
+/* Stage filter above the table: plain text; the current one is darker, with a line under it
+   that slides from filter to filter (.home-filters-line in HomePage.css) */
 .app-layout .home-filters {
   gap: 0 var(--space-2);
 }
@@ -309,7 +350,6 @@ body,
 }
 
 .app-layout .home-filter.is-active {
-  border-bottom-color: var(--color-ink);
   background: none;
   color: var(--color-text);
   font-weight: var(--font-weight-medium);
@@ -328,8 +368,14 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-.app-layout .home-table tbody tr:hover {
+.app-layout .home-table tbody tr:not(.home-table-group):hover {
   background: var(--color-fill);
+}
+
+/* The group headings in the table ("השבוע", "קודם"): small and grey, at the start of the line */
+.app-layout .home-table .home-table-group th {
+  font-size: var(--font-size-label);
+  text-align: start;
 }
 
 /* ---------- Buttons and small controls: small rounded corners ---------- */
@@ -388,11 +434,6 @@ body,
   color: var(--color-accent-text);
 }
 
-/* What JobTrack does: the icons sit in small light squares */
-.feature-icon {
-  border-radius: var(--radius-button);
-}
-
 /* The login form: a flat surface a little darker than the paper, a thin line around it,
    small corners, no shadow */
 .auth-card {
@@ -427,13 +468,14 @@ body,
   /* A new page fades in. "backwards": the animation leaves nothing behind when it ends,
      so windows inside the page still cover the sidebar */
   .app-main {
-    animation: page-in var(--motion-page) ease backwards;
+    animation: page-in var(--motion-page) var(--motion-ease) backwards;
   }
 
   /* The parts appear one after another: each rises a little and fades in */
   .app-layout
     :is(
       .home-header,
+      .home-lead,
       .home-list,
       .home-stats,
       .home-search-row,
@@ -443,8 +485,7 @@ body,
       .check-card,
       .week-card,
       .recent,
-      .home-empty-content,
-      .home-how-step,
+      .home-empty,
       .app-page-hero,
       .app-page-sheet,
       .prep-card,
@@ -465,9 +506,14 @@ body,
     animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
   }
 
+  /* With view transitions the browser already fades between pages: no second fade */
+  .has-view-transitions :is(.app-main, .landing, .auth) {
+    animation: none;
+  }
+
   /* The landing and login pages: the page fades in, and its parts appear one after another */
   :is(.landing, .auth) {
-    animation: page-in var(--motion-page) ease backwards;
+    animation: page-in var(--motion-page) var(--motion-ease) backwards;
   }
 
   :is(
@@ -508,21 +554,21 @@ body,
   }
 
   /* Table rows and sidebar links slide a little under the mouse */
-  .app-layout :is(.home-table tbody tr, .sidebar-link) {
+  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link) {
     transition:
       transform var(--motion-hover) var(--motion-ease),
-      background-color var(--motion-hover) ease;
+      background-color var(--motion-hover) var(--motion-ease);
   }
 
-  .app-layout :is(.home-table tbody tr, .sidebar-link):hover {
+  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link):hover {
     transform: translateX(var(--hover-shift));
   }
 
   /* Buttons rise a little under the mouse (every page) */
   .button {
     transition:
-      background-color var(--motion-hover) ease,
-      border-color var(--motion-hover) ease,
+      background-color var(--motion-hover) var(--motion-ease),
+      border-color var(--motion-hover) var(--motion-ease),
       transform var(--motion-hover) var(--motion-ease);
   }
 
@@ -530,48 +576,61 @@ body,
     transform: translateY(var(--hover-lift));
   }
 
-  /* Pop-ups open and close with a short slide (closing: see hooks/useExitAnimation.js) */
+  /* Pop-ups open by growing a little and fading in, and close the reverse way
+     (closing: see hooks/useExitAnimation.js) */
   .app-layout .notifications-panel {
-    animation: popup-down var(--motion-popup) var(--motion-ease) backwards;
-  }
-
-  .app-layout .notifications-panel.is-leaving {
-    animation: popup-up-out var(--motion-popup) ease forwards;
+    transform-origin: top left;
+    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
   .app-layout .mini-cal-popover {
-    animation: popup-side var(--motion-popup) var(--motion-ease) backwards;
+    transform-origin: top right;
+    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
-  .app-layout .mini-cal-popover.is-leaving {
-    animation: popup-side-out var(--motion-popup) ease forwards;
+  .app-layout .modal {
+    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
-  .app-layout :is(.modal-overlay, .modal) {
-    animation-duration: var(--motion-popup);
-    animation-fill-mode: backwards;
+  .app-layout .modal-overlay {
+    animation: page-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout :is(.notifications-panel, .mini-cal-popover).is-leaving,
+  .app-layout .modal-overlay.is-leaving .modal {
+    animation: popup-out var(--motion-popup) var(--motion-ease) forwards;
   }
 
   .app-layout .modal-overlay.is-leaving {
-    animation: fade-out var(--motion-popup) ease forwards;
-  }
-
-  .app-layout .modal-overlay.is-leaving .modal {
-    animation: sheet-out var(--motion-popup) ease forwards;
+    animation: fade-out var(--motion-popup) var(--motion-ease) forwards;
   }
 
   .app-layout .is-leaving {
     pointer-events: none;
   }
-}
 
-/* Desktop: the window shrinks and fades instead of sliding down */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .app-layout .modal-overlay.is-leaving .modal {
-    animation-name: dialog-out;
+  /* The path on the application page: no endless pulse on the current station */
+  .app-layout .stage-path-station.is-current .stage-path-dot {
+    animation: none;
   }
 }
 
+/* Less motion: every animation and transition is off, everywhere (also page changes) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
 @keyframes page-in {
   from {
     opacity: 0;
@@ -585,50 +644,21 @@ body,
   }
 }
 
-@keyframes popup-down {
+@keyframes popup-in {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--popup-shift) * -1));
+    transform: scale(var(--popup-scale));
   }
 }
 
-@keyframes popup-up-out {
+@keyframes popup-out {
   to {
     opacity: 0;
-    transform: translateY(calc(var(--popup-shift) * -1));
+    transform: scale(var(--popup-scale));
   }
 }
-
-/* The calendar window slides out from the sidebar (on the right) */
-@keyframes popup-side {
-  from {
-    opacity: 0;
-    transform: translateX(var(--popup-shift));
-  }
-}
-
-@keyframes popup-side-out {
-  to {
-    opacity: 0;
-    transform: translateX(var(--popup-shift));
-  }
-}
-
 @keyframes fade-out {
   to {
     opacity: 0;
-  }
-}
-
-@keyframes sheet-out {
-  to {
-    transform: translateY(100%);
-  }
-}
-
-@keyframes dialog-out {
-  to {
-    opacity: 0;
-    transform: scale(0.98);
   }
 }

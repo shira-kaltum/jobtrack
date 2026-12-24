@@ -27,6 +27,20 @@ export function timeOf(date) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
+// '10:00–10:45' (or just '10:00' when there is no end time)
+export function timeRange(start, end) {
+  return end ? `${timeOf(start)}–${timeOf(end)}` : timeOf(start)
+}
+
+// How long, in words: 'יום', 'יומיים', 'שבוע', 'שבועיים', '5 ימים'
+export function daysText(days) {
+  if (days === 1) return 'יום'
+  if (days === 2) return 'יומיים'
+  if (days === 7) return 'שבוע'
+  if (days === 14) return 'שבועיים'
+  return `${days} ימים`
+}
+
 // '12.11'
 export function shortDate(date) {
   const d = new Date(date)

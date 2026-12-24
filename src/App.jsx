@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { supportsViewTransitions, useViewTransitionLocation } from './hooks/useViewTransitionLocation.js'
 import AppLayout from './components/AppLayout/AppLayout.jsx'
 import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -14,9 +15,15 @@ import ArchivePage from './pages/ArchivePage.jsx'
 // The app's look (no boxes, see-through surfaces, motion) – last, so it builds on the component styles
 import './styles/new-style.css'
 
+// With view transitions the browser fades between pages, so the page's own fade-in is skipped
+if (supportsViewTransitions) document.documentElement.classList.add('has-view-transitions')
+
 export default function App() {
+  // The page that is drawn: changes with a soft fade between the old and the new page
+  const location = useViewTransitionLocation()
+
   return (
-    <Routes>
+    <Routes location={location}>
       {/* Landing page – no Navbar, Footer or Sidebar */}
       <Route path="/" element={<LandingPage />} />
 

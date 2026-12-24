@@ -15,7 +15,8 @@ function at(days, hour = 9, minute = 0) {
 
 /**
  * stage: applied (הוגש) | screening (שיחה) | interview (ראיון) | offer (הצעה) | rejected (נדחה)
- * nextEvent (optional): { type: 'interview' | 'screening', at, location }
+ * nextEvent (optional): { type: 'interview' | 'screening', at, endAt, location, address?, with? }
+ *   endAt: when it ends ("10:00–10:45"); address: a short street address; with: { name, role } – who leads it
  * followUpDays (optional): 3 | 7 | 14 – remind me to check if there is no update for this many days
  * history: oldest first. { date, channel, text, stage?, ai? } – stage is set when the update moved the application to a new stage;
  *   ai: the update was suggested by the AI and approved by the user.
@@ -31,7 +32,14 @@ const rawApplications = [
     stage: 'interview',
     source: 'email',
     jobType: 'משרה מלאה',
-    nextEvent: { type: 'interview', at: at(0, 10), location: 'הרצליה' },
+    nextEvent: {
+      type: 'interview',
+      at: at(0, 10),
+      endAt: at(0, 10, 45),
+      location: 'הרצליה',
+      address: 'אבא אבן 10, הרצליה',
+      with: { name: 'נועה לוי', role: 'גיוס' },
+    },
     contacts: [
       { name: 'נועה לוי', role: 'גיוס', phone: '052-1234567', email: 'noa@wix.com' },
       { name: 'דניאל כץ', role: 'ראש צוות עיצוב', email: 'daniel@wix.com' },
@@ -51,7 +59,13 @@ const rawApplications = [
     stage: 'screening',
     source: 'phone',
     jobType: 'משרה מלאה',
-    nextEvent: { type: 'screening', at: at(2, 14), location: 'שיחת טלפון' },
+    nextEvent: {
+      type: 'screening',
+      at: at(2, 14),
+      endAt: at(2, 14, 20),
+      location: 'שיחת טלפון',
+      with: { name: 'איתי כהן', role: 'גיוס' },
+    },
     followUpDays: 14,
     contacts: [{ name: 'איתי כהן', role: 'גיוס', phone: '054-7654321', email: 'itai@monday.com' }],
     history: [
@@ -102,7 +116,13 @@ const rawApplications = [
     source: 'whatsapp',
     jobType: 'משרה חלקית',
     followUpDays: 3,
-    nextEvent: { type: 'screening', at: at(8, 11), location: 'זום' },
+    nextEvent: {
+      type: 'screening',
+      at: at(8, 11),
+      endAt: at(8, 11, 30),
+      location: 'זום',
+      with: { name: 'יוסי בן דוד', role: 'גיוס' },
+    },
     contacts: [{ name: 'יוסי בן דוד', role: 'גיוס', phone: '058-9998877' }],
     history: [
       { date: at(-20, 9), stage: 'applied', channel: 'note', text: 'הגשתי מועמדות באתר הדרושים' },

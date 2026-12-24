@@ -17,22 +17,7 @@
   color: var(--color-text);
 }
 
-.suggestion-found-icon {
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-pill);
-  background: var(--color-blush);
-  color: var(--color-primary);
-}
-
-.suggestion-found-icon .icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-/* One row per thing found: icon, label, value (and an action on the end side) */
+/* One row per thing found: label, value (and an action on the end side) */
 .ai-list {
   margin: 0;
   padding: 0;
@@ -43,7 +28,7 @@
 
 .ai-row {
   display: grid;
-  grid-template-columns: var(--ai-icon-size) var(--ai-label-width) minmax(0, 1fr);
+  grid-template-columns: var(--ai-label-width) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-1) var(--space-2);
   min-height: calc(var(--touch-target) + var(--space-1));
@@ -52,21 +37,6 @@
 
 .ai-row + .ai-row {
   border-top: var(--border-width) solid var(--color-border);
-}
-
-.ai-row-icon {
-  display: grid;
-  place-items: center;
-  width: var(--ai-icon-size);
-  height: var(--ai-icon-size);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
-  color: var(--color-primary);
-}
-
-.ai-row-icon .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
 }
 
 .ai-row-label {

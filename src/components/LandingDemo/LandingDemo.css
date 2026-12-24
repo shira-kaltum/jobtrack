@@ -219,36 +219,36 @@
 
 /* ---------- The story, one loop of --demo-loop (about 9 seconds) ----------
    Every part has the whole loop as its animation, and its moments are percentages of it:
-   message 6–12%, suggestion 18–24%, approval 32–38%, row 42–53%, card 55–64%,
-   still until 84%, then everything goes back to the start (84–94%) and rests. */
+   message 8–12%, suggestion 20–24%, approval 34–38%, row 44–52%, card 55–63% (each change 4%, about 0.36s),
+   still until 84%, then everything goes back to the start (84–92%) and rests. */
 @media (prefers-reduced-motion: no-preference) {
   .demo {
     animation: demo-loop var(--demo-loop) linear both;
   }
 
   .demo-message {
-    animation: demo-message var(--demo-loop) ease-in-out both;
+    animation: demo-message var(--demo-loop) var(--motion-ease) both;
   }
 
   .demo-suggestion {
-    animation: demo-suggestion var(--demo-loop) ease-in-out both;
+    animation: demo-suggestion var(--demo-loop) var(--motion-ease) both;
   }
 
   .demo-check {
-    animation: demo-check var(--demo-loop) ease-in-out both;
+    animation: demo-check var(--demo-loop) var(--motion-ease) both;
   }
 
   .demo-row.is-updating {
-    animation: demo-row var(--demo-loop) ease-in-out both;
+    animation: demo-row var(--demo-loop) var(--motion-ease) both;
   }
 
   .is-updating .demo-dot {
-    animation: demo-dot var(--demo-loop) ease-in-out both;
+    animation: demo-dot var(--demo-loop) var(--motion-ease) both;
   }
 
   .is-updating .demo-stage-old,
   .demo-card-old {
-    animation: demo-old var(--demo-loop) ease-in-out both;
+    animation: demo-old var(--demo-loop) var(--motion-ease) both;
   }
 
   .demo-card-old {
@@ -256,11 +256,11 @@
   }
 
   .demo-stage-new {
-    animation: demo-stage-new var(--demo-loop) ease-in-out both;
+    animation: demo-stage-new var(--demo-loop) var(--motion-ease) both;
   }
 
   .demo-card-new {
-    animation: demo-card-new var(--demo-loop) ease-in-out both;
+    animation: demo-card-new var(--demo-loop) var(--motion-ease) both;
   }
 }
 
@@ -274,7 +274,7 @@
 
 @keyframes demo-message {
   0%,
-  6% {
+  8% {
     opacity: 0;
     transform: translateY(var(--demo-slide));
   }
@@ -283,7 +283,7 @@
     opacity: 1;
     transform: none;
   }
-  90%,
+  88%,
   100% {
     opacity: 0;
     transform: translateY(calc(var(--demo-slide) * -1));
@@ -292,7 +292,7 @@
 
 @keyframes demo-suggestion {
   0%,
-  18% {
+  20% {
     opacity: 0;
     transform: translateY(var(--demo-slide));
   }
@@ -301,7 +301,7 @@
     opacity: 1;
     transform: none;
   }
-  90%,
+  88%,
   100% {
     opacity: 0;
     transform: translateY(calc(var(--demo-slide) * -1));
@@ -310,7 +310,7 @@
 
 @keyframes demo-check {
   0%,
-  32% {
+  34% {
     opacity: 0;
     transform: scale(0.6);
   }
@@ -319,7 +319,7 @@
     opacity: 1;
     transform: none;
   }
-  90%,
+  88%,
   100% {
     opacity: 0;
     transform: none;
@@ -329,14 +329,14 @@
 /* The row gets a light grey background while it changes */
 @keyframes demo-row {
   0%,
-  42% {
+  44% {
     background: transparent;
   }
   48%,
   72% {
     background: var(--color-fill);
   }
-  80%,
+  76%,
   100% {
     background: transparent;
   }
@@ -347,11 +347,11 @@
   44% {
     background: var(--dot);
   }
-  50%,
+  48%,
   84% {
     background: var(--color-accent);
   }
-  90%,
+  88%,
   100% {
     background: var(--dot);
   }
@@ -372,7 +372,7 @@
     opacity: 0;
     transform: translateY(calc(var(--demo-slide) * -1));
   }
-  94%,
+  92%,
   100% {
     opacity: 1;
     transform: none;
@@ -385,7 +385,7 @@
     opacity: 0;
     transform: translateY(var(--demo-slide));
   }
-  53%,
+  52%,
   84% {
     opacity: 1;
     transform: none;
@@ -408,7 +408,7 @@
     opacity: 0;
     transform: translateY(calc(var(--demo-slide) * -1));
   }
-  94%,
+  92%,
   100% {
     opacity: 1;
     transform: none;
@@ -421,7 +421,7 @@
     opacity: 0;
     transform: translateY(var(--demo-slide));
   }
-  64%,
+  63%,
   84% {
     opacity: 1;
     transform: none;

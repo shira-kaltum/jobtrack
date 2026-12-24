@@ -5,9 +5,9 @@ import './NotFoundPage.css'
 
 // Where the user probably wanted to go
 const PLACES = [
-  { to: '/home', title: 'המסלול שלי', text: 'כל המועמדויות והאירועים הקרובים' },
-  { to: '/update', title: 'זיהוי ועדכון', text: 'הדבקת הודעה ממעסיק' },
-  { to: '/applications/new', title: 'הוספת מועמדות', text: 'מועמדות חדשה במסלול' },
+  { to: '/home', title: 'המסלול שלי', text: 'המועמדויות שלך והראיונות הקרובים' },
+  { to: '/update', title: 'זיהוי ועדכון', text: 'הדבקת מייל או הודעה שקיבלת' },
+  { to: '/applications/new', title: 'הוספת מועמדות', text: 'משרה ששלחת אליה קורות חיים' },
 ]
 
 /** 404: a short message and links to the main places, instead of an empty screen */
@@ -19,7 +19,7 @@ export default function NotFoundPage() {
           404
         </p>
         <h2 className="not-found-title">העמוד הזה לא קיים</h2>
-        <p className="not-found-text">אולי הקישור השתנה. אפשר להמשיך מאחד המקומות האלה:</p>
+        <p className="not-found-text">הקישור כנראה ישן. אפשר להמשיך מכאן:</p>
         <ul className="not-found-places">
           {PLACES.map((p) => (
             <li key={p.to}>

@@ -59,7 +59,7 @@ export default function Notifications({ reminders }) {
         <div ref={panelRef} id="notifications-panel" className="notifications-panel">
           <h2 className="notifications-title">תזכורות</h2>
           {count === 0 ? (
-            <p className="notifications-empty">אין תזכורות כרגע</p>
+            <p className="notifications-empty">כשמועמדות תחכה לתשובה יותר מדי זמן, היא תופיע כאן.</p>
           ) : (
             <ul className="notifications-list">
               {reminders.map((r) => (

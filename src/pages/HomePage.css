@@ -259,33 +259,27 @@
   letter-spacing: normal;
 }
 
-.event-card-sub {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.event-card-info {
+/* The facts: a small grey label and a short value on each line ("עם", "איפה", "הגשת") */
+.event-card-facts {
   align-self: stretch;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-half) var(--space-2);
   margin: var(--space-1) 0 0;
-  padding: 0;
-  list-style: none;
+}
+
+.event-card-facts > div {
+  display: contents;
+}
+
+.event-card-facts dt {
   color: var(--color-text-muted);
 }
 
-.event-card-info li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-half);
+.event-card-facts dd {
+  margin: 0;
+  color: var(--color-text);
 }
-
-.home .event-card-info .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-}
-
 /* ---------- Application list ---------- */
 .home-list {
   display: flex;
@@ -320,9 +314,24 @@
 }
 
 .home-filters {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+}
+
+/* The line under the current filter: one line that slides to the new filter (useSlidingLine) */
+.home-filters-line {
+  position: absolute;
+  top: calc(var(--underline-offset) / 2);
+  left: 0;
+  height: var(--underline-width);
+  background: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-slide) var(--motion-ease),
+    width var(--motion-slide) var(--motion-ease);
 }
 
 .home-filter {
@@ -351,98 +360,60 @@
   list-style: none;
 }
 
+/* Nothing matches: one sentence and one button */
 .home-no-results {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   padding: var(--space-3) 0;
-  text-align: center;
   color: var(--color-text-muted);
 }
 
-/* ---------- Empty state ---------- */
+.home-no-results p {
+  margin: 0;
+}
+
+/* Phone: the cards in two groups, each with a small grey heading ("השבוע", "קודם") */
+.home-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.home-group-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Empty state: one short sentence and one button, no picture ---------- */
 .home-empty {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--dialog-max-width);
+  padding: var(--space-4) 0;
 }
 
-.home-empty-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 350 / 380;
-  border-radius: var(--radius-card);
-  background: var(--color-peach);
-}
-
-.home-empty-path {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.path-road {
-  fill: none;
-  stroke: var(--color-butter);
-  stroke-width: 44;
-  stroke-linecap: round;
-}
-
-.path-line {
-  fill: none;
-  stroke: var(--color-text-muted);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 5;
-}
-
-.path-stop {
-  fill: var(--color-bg);
-  stroke: var(--color-text-muted);
-  stroke-width: 2;
-}
-
-.path-here {
-  fill: var(--color-primary);
-  stroke: var(--color-bg);
-  stroke-width: 4;
-}
-
-/* Position matches the SVG coordinates (physical left, not RTL) */
-.home-empty-here {
-  position: absolute;
-  left: 14%;
-  top: 75%;
-}
-
-.home-empty-title {
+.home-empty-text {
+  margin: 0;
   font-family: var(--font-family-display);
   font-weight: var(--font-weight-display);
-  letter-spacing: normal;
-  margin: var(--space-3) 0 0;
   font-size: var(--font-size-heading);
   line-height: var(--line-height-tight);
   color: var(--color-text);
 }
-
-.home-empty-text {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
-}
-
-.home-empty-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-.home-empty-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  width: 100%;
-  margin-top: var(--space-3);
-}
-
 /* ---------- Desktop: table ---------- */
 .home-table-card {
   overflow-x: auto;
@@ -494,6 +465,43 @@
 .home-table-muted {
   color: var(--color-text-muted);
   white-space: nowrap;
+}
+
+/* A small grey heading above each group of rows: "השבוע", "קודם" */
+.home-table .home-table-group th {
+  padding: var(--space-2) var(--space-2) var(--space-half);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.home-table tbody tr.home-table-group:hover {
+  background: none;
+  transform: none;
+}
+
+/* "לפתיחה ←": appears at the end of the row (the left side) under the mouse or keyboard focus.
+   The last cell keeps room for it, so it never covers the date. */
+.home-table :is(th, td):last-child {
+  position: relative;
+  padding-inline-end: calc(var(--table-open-width) + var(--space-2));
+}
+
+.home-table-open {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-2);
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--motion-hover) var(--motion-ease);
+}
+
+.home-table tbody tr:is(:hover, :focus-within) .home-table-open {
+  opacity: 1;
 }
 
 /* ---------- "כדאי לבדוק": applications that wait for a follow-up ---------- */
@@ -572,59 +580,6 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Empty home: "איך זה עובד" ---------- */
-.home-how {
-  grid-column: 1 / -1;
-  width: 100%;
-  margin-top: var(--space-4);
-  text-align: start;
-}
-
-.home-how-title {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-family);
-  font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: normal;
-  color: var(--color-text);
-}
-
-.home-how-steps {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-how-step {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
-}
-
-.home-how-number {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-pill);
-  background: var(--color-peach);
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-display);
-  color: var(--color-primary);
-}
-
-@media (min-width: 1024px) {
-  .home-how-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* ---------- Desktop: two small cards with a big number ---------- */
 .home-stats {
   display: grid;
@@ -695,8 +650,15 @@
 }
 
 .week-card-empty {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   color: var(--color-text-muted);
+}
+
+.week-card-empty p {
+  margin: 0;
 }
 
 .week-card-list {
@@ -757,7 +719,10 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Desktop layout (from 1024px) ---------- */
+/* ---------- Desktop layout (from 1024px) ----------
+   Not every part is the same size: the upcoming interview leads the page, wide and large
+   (its date is the largest text on the page); the two numbers are small next to it.
+   Under them, the table takes the wide side and "כדאי לבדוק" / "השבוע" the narrow side. */
 @media (min-width: 1024px) {
   .home {
     padding-top: var(--space-3);
@@ -767,6 +732,34 @@
   .home-header .home-search {
     width: calc(var(--desktop-aside-width) - var(--touch-target) - var(--space-2));
     flex: none;
+  }
+
+  .home-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  /* The lead: the date block on one side, the company and the facts on the other */
+  .event-card.is-lead {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .event-card.is-lead .event-card-date {
+    font-size: var(--font-size-lead);
+  }
+
+  .event-card.is-lead .event-card-body {
+    padding-top: var(--space-4);
+  }
+
+  /* The numbers: small, one under the other */
+  .home-lead .home-stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-columns {
@@ -788,66 +781,19 @@
     gap: var(--space-3);
     min-width: 0;
   }
-
-  /* Empty state: illustration and text side by side */
-  .home-empty {
-    display: grid;
-    grid-template-columns: var(--empty-art-max-width) minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: center;
-    text-align: start;
-  }
-
-  .home-empty-content {
-    align-items: flex-start;
-  }
-
-  .home-empty-title {
-    margin-top: 0;
-  }
-
-  .home-empty-actions {
-    max-width: var(--empty-art-max-width);
-  }
 }
 
-/* Narrow desktop (1024–1279px): not enough room for a table next to the aside,
-   so the event and week cards sit side by side above a full-width table */
+/* Narrow desktop (1024–1279px): the table takes the full width; "כדאי לבדוק" and "השבוע"
+   sit side by side above it */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .home-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The big event card on one side; the two numbers and "השבוע" next to it; "כדאי לבדוק" below */
   .home-aside {
     order: -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      'event stats'
-      'event week'
-      'check check';
-    grid-template-rows: auto 1fr auto;
-    align-items: stretch;
-  }
-
-  /* The event card is as tall as the two cards next to it: the colored area grows */
-  .home-aside .event-card {
-    grid-area: event;
-    display: flex;
-    flex-direction: column;
-  }
-
-
-  .home-aside .home-stats {
-    grid-area: stats;
-  }
-
-  .home-aside .week-card {
-    grid-area: week;
-  }
-
-  .home-aside .check-card {
-    grid-area: check;
+    align-items: start;
   }
 }

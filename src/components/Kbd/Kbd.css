@@ -1,0 +1,21 @@
+/* The shortcut letter: grey, in a thin frame, quieter than the link text (still 16px, the minimum) */
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--kbd-size);
+  height: var(--kbd-size);
+  padding: 0 var(--space-half);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-logo);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+/* On the blue button: white letter, light frame (white on blue is 4.65:1) */
+.button-accent .kbd {
+  border-color: var(--color-primary-light);
+  color: var(--color-text-inverse);
+}

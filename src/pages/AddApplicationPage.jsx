@@ -19,28 +19,24 @@ const MOTION_MS = 300
 const STEPS = [
   {
     label: 'החברה',
-    icon: 'building',
     title: 'באיזו חברה מדובר?',
     tip: 'כדאי לכתוב את השם כמו שהחברה כותבת אותו, כך יהיה קל לזהות אותה בהודעות שיגיעו.',
     required: { company: 'צריך למלא את שם החברה' },
   },
   {
     label: 'תפקיד ומקור',
-    icon: 'briefcase',
     title: 'איזה תפקיד, ומאיפה הגעת אליו?',
     tip: 'כדאי לשמור בצד את הקישור למודעה: משרות נמחקות מהאתרים אחרי זמן מה.',
     required: { role: 'צריך למלא את התפקיד', appliedDate: 'צריך לבחור תאריך הגשה' },
   },
   {
     label: 'שלב',
-    icon: 'flag',
     title: 'איפה זה עומד עכשיו?',
     tip: 'הגשת היום? השלב הוא "הוגש". אם כבר דיברו איתך, בחרי את השלב שהגעת אליו.',
     required: {},
   },
   {
     label: 'איש קשר',
-    icon: 'phone',
     title: 'יש איש קשר?',
     tip: 'טלפון או מייל של איש הקשר יעזרו לך לחזור אליו מהר, ישר ממסך המועמדות.',
     required: {},
@@ -282,7 +278,7 @@ function StepPath({ current }) {
         return (
           <li key={s.label} className={`step-path-station is-${state}`} aria-current={i === current ? 'step' : undefined}>
             <span className="step-path-dot" aria-hidden="true">
-              <Icon name={s.icon} strokeWidth={1.8} />
+              {i + 1}
             </span>
             <span className="step-path-label">
               {s.label}

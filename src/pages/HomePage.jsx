@@ -1,16 +1,30 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { applications as allApplications, needsFollowUp, SOURCES } from '../data/applications.js'
-import { dayLetter, daysSince, isSameDay, longDate, relativeDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
+import { applications as allApplications, needsFollowUp, STAGE_LABELS } from '../data/applications.js'
+import {
+  dayLetter,
+  daysSince,
+  daysText,
+  isSameDay,
+  longDate,
+  relativeDay,
+  startOfDay,
+  timeAgo,
+  timeRange,
+  workWeek,
+} from '../utils/dates.js'
+import { withPrefix } from '../utils/reminders.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
+import { useFlip } from '../hooks/useFlip.js'
+import { useSlidingLine } from '../hooks/useSlidingLine.js'
 import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import Button from '../components/Button/Button.jsx'
+import CountUp from '../components/CountUp/CountUp.jsx'
 import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { getReminders } from '../utils/reminders.js'
-import { HOW_STEPS } from '../data/howItWorks.js'
 import './HomePage.css'
 
 const EVENT_LABELS = { interview: 'ראיון', screening: 'שיחה' }
@@ -33,10 +47,6 @@ export default function HomePage() {
   const applications = searchParams.get('empty') === '1' ? [] : allApplications
   const isEmpty = applications.length === 0
   const now = new Date()
-  const interviewToday = applications.some(
-    (app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now),
-  )
-  const waiting = applications.filter((app) => needsFollowUp(app)).length
 
   return (
     <div className="home">
@@ -44,7 +54,7 @@ export default function HomePage() {
         <div>
           <p className="home-hello">{todayLine(now)}</p>
           <h1 className="home-title">
-            <PersonalTitle interviewToday={interviewToday} waiting={waiting} />
+            <PersonalTitle applications={applications} now={now} />
           </h1>
         </div>
         <div className="home-header-actions">
@@ -69,18 +79,29 @@ function todayLine(date) {
   return TODAY_LINE.format(date)
 }
 
-// The heading talks to the user: an interview today comes first, then applications that wait for a check
-function PersonalTitle({ interviewToday, waiting }) {
-  if (interviewToday) {
-    return (
-      <>
-        יש לך <mark className="home-title-mark">ראיון היום</mark>
-      </>
-    )
-  }
-  if (waiting === 1) return 'מועמדות אחת מחכה לבירור'
-  if (waiting > 1) return `${waiting} מועמדויות מחכות לבירור`
+// The heading says what matters today, with names and times:
+// an interview today first, then applications that wait for an answer
+function PersonalTitle({ applications, now }) {
+  const today = applications.find(
+    (app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now),
+  )
+  if (today) return `היום ב-${timeRange(today.nextEvent.at)} יש לך ראיון ${withPrefix('ב', today.company)}`
+
+  const waiting = applications.filter((app) => needsFollowUp(app, now))
+  if (waiting.length === 1) return `${waiting[0].company} לא ענו כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`
+  if (waiting.length > 1) return `${waiting.length} מועמדויות מחכות לתשובה`
   return 'המסלול שלי'
+}
+
+// Rows of the list in two groups by their last update: this week (from Sunday) and before
+function groupByWeek(applications, now = new Date()) {
+  const weekStart = startOfDay(now)
+  weekStart.setDate(weekStart.getDate() - weekStart.getDay())
+  const groups = [
+    { id: 'week', label: 'השבוע', apps: applications.filter((app) => new Date(app.updatedAt) >= weekStart) },
+    { id: 'earlier', label: 'קודם', apps: applications.filter((app) => new Date(app.updatedAt) < weekStart) },
+  ]
+  return groups.filter((group) => group.apps.length > 0)
 }
 
 /* ---------- With applications ---------- */
@@ -90,6 +111,8 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
   const [selectedDay, setSelectedDay] = useState(startOfDay(today))
   const [filterOpen, setFilterOpen] = useState(false)
   const [stageFilter, setStageFilter] = useState('all')
+  const filtersRef = useRef(null)
+  const filterLineRef = useRef(null)
 
   // All upcoming interviews and calls, earliest first
   const events = useMemo(
@@ -118,9 +141,24 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
       return !q || `${app.company} ${app.role}`.toLowerCase().includes(q)
     })
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+  const groups = groupByWeek(visible, today)
+
+  // The line under the current filter slides to the new one
+  useSlidingLine({
+    name: 'home-filter',
+    containerRef: filtersRef,
+    lineRef: filterLineRef,
+    activeSelector: '.home-filter.is-active .home-filter-text',
+    key: `${stageFilter}-${filterOpen}-${isDesktop}`,
+  })
+
+  function clearAll() {
+    setQuery('')
+    setStageFilter('all')
+  }
 
   const filters = (
-    <div className="home-filters">
+    <div className="home-filters" ref={filtersRef}>
       {FILTERS.map((filter) => (
         <button
           key={filter.id}
@@ -129,48 +167,66 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
           aria-pressed={stageFilter === filter.id}
           onClick={() => setStageFilter(filter.id)}
         >
-          {filter.label}
+          <span className="home-filter-text">{filter.label}</span>
         </button>
       ))}
+      <span ref={filterLineRef} className="home-filters-line" aria-hidden="true" />
     </div>
   )
 
-  const listTitle = <h2 className="home-list-title">
+  const listTitle = (
+    <h2 className="home-list-title">
       כל המועמדויות <span className="home-list-count">{applications.length}</span>
     </h2>
+  )
 
-  /* Desktop: wide column with filters + table, narrow column with the event and the week */
+  const noResults = (
+    <NoResults query={query.trim()} stage={stageFilter === 'all' ? null : STAGE_LABELS[stageFilter]} onClear={clearAll} />
+  )
+
+  const open = applications.filter((app) => app.stage !== 'rejected')
+  const inInterview = open.filter((app) => app.stage === 'interview').length
+  const withOffer = open.filter((app) => app.stage === 'offer').length
+
+  /* Desktop: the upcoming interview leads, large; the two numbers small next to it.
+     Under them: the table on the wide side, "כדאי לבדוק" and "השבוע" on the narrow side. */
   if (isDesktop) {
     return (
-      <div className="home-columns">
-        <div className="home-main">
-          <section className="home-list">
-            {listTitle}
-            {filters}
-            {visible.length > 0 ? (
-              <ApplicationsTable applications={visible} />
-            ) : (
-              <p className="home-no-results">לא נמצאו מועמדויות</p>
-            )}
-          </section>
-          {/* Under the table: what happened lately, so the wide column is not empty next to the side cards */}
-          <RecentUpdates limit={4} id="home-recent-title" />
-        </div>
-
-        <aside className="home-aside">
-          {nextEvent && <EventCard event={nextEvent} />}
+      <>
+        <div className="home-lead">
+          {nextEvent && <EventCard event={nextEvent} lead />}
           <div className="home-stats">
             <StatCard
-              value={applications.filter((app) => app.stage !== 'rejected').length}
+              value={open.length}
               label="מועמדויות פתוחות"
-              note="כל מה שעוד לא נסגר"
+              note={`${inInterview} בשלב ראיון, ${withOffer} עם הצעה`}
             />
-            <StatCard value={toCheck.length} label="מחכות לבירור" note="בלי עדכון זמן רב" tone="warm" />
+            <StatCard
+              value={toCheck.length}
+              label="מחכות לתשובה"
+              note={toCheck.length ? `${toCheck.map((app) => app.company).join(' ו')} לא ענו` : 'כולם ענו לך'}
+              tone="warm"
+            />
           </div>
-          {checkCard}
-          <WeekCard events={events} />
-        </aside>
-      </div>
+        </div>
+
+        <div className="home-columns">
+          <div className="home-main">
+            <section className="home-list">
+              {listTitle}
+              {filters}
+              {visible.length > 0 ? <ApplicationsTable groups={groups} flipKey={visible.map((a) => a.id).join()} /> : noResults}
+            </section>
+            {/* Under the table: what happened lately */}
+            <RecentUpdates limit={4} id="home-recent-title" />
+          </div>
+
+          <aside className="home-aside">
+            {checkCard}
+            <WeekCard events={events} />
+          </aside>
+        </div>
+      </>
     )
   }
 
@@ -216,7 +272,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
             type="button"
             className="home-filter-toggle"
             aria-expanded={filterOpen}
-            onClick={() => setFilterOpen((open) => !open)}
+            onClick={() => setFilterOpen((isOpen) => !isOpen)}
           >
             סינון
           </button>
@@ -224,28 +280,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
         {filterOpen && filters}
 
-        {visible.length > 0 ? (
-          <ul className="home-cards">
-            {visible.map((app) => (
-              <li key={app.id}>
-                <ApplicationCard
-                  company={app.company}
-                  role={app.role}
-                  stage={app.stage}
-                  meta={
-                    <>
-                      עודכן {timeAgo(app.updatedAt)}
-                      {needsFollowUp(app) && <CheckMark />}
-                    </>
-                  }
-                  to={`/applications/${app.id}`}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="home-no-results">לא נמצאו מועמדויות</p>
-        )}
+        {visible.length > 0 ? <ApplicationCards groups={groups} flipKey={visible.map((a) => a.id).join()} /> : noResults}
       </section>
     </>
   )
@@ -267,11 +302,28 @@ function SearchField({ value, onChange }) {
   )
 }
 
-function ApplicationsTable({ applications }) {
+// Nothing matches the search or the filter: one sentence and one button that shows everything again
+function NoResults({ query, stage, onClear }) {
+  const text = query
+    ? `אין מועמדות שמתאימה ל"${query}"${stage ? ` בשלב ${stage}` : ''}.`
+    : `אין לך כרגע מועמדויות בשלב ${stage}.`
+  return (
+    <div className="home-no-results">
+      <p>{text}</p>
+      <Button variant="secondary" onClick={onClear}>
+        הצגת כל המועמדויות
+      </Button>
+    </div>
+  )
+}
+
+function ApplicationsTable({ groups, flipKey }) {
   const navigate = useNavigate()
+  const tableRef = useRef(null)
+  useFlip(tableRef, flipKey)
 
   return (
-    <div className="home-table-card glass">
+    <div className="home-table-card glass" ref={tableRef}>
       <table className="home-table">
         <thead>
           <tr>
@@ -281,59 +333,114 @@ function ApplicationsTable({ applications }) {
             <th scope="col">עודכן</th>
           </tr>
         </thead>
-        <tbody>
-          {applications.map((app) => (
-            // The company link is the accessible target; clicking anywhere on the row also opens it
-            <tr key={app.id} onClick={() => navigate(`/applications/${app.id}`)}>
-              <td>
-                <Link to={`/applications/${app.id}`} className="home-table-company">
-                  <CompanyLogo company={app.company} />
-                  {app.company}
-                </Link>
-              </td>
-              <td>{app.role}</td>
-              <td>
-                <StageTag stage={app.stage} />
-              </td>
-              <td className="home-table-muted">{timeAgo(app.updatedAt)}</td>
+        {groups.map((group) => (
+          <tbody key={group.id}>
+            {/* A small grey heading for each group: "השבוע", "קודם" */}
+            <tr className="home-table-group" data-flip={`group-${group.id}`}>
+              <th scope="colgroup" colSpan={4}>
+                {group.label}
+              </th>
             </tr>
-          ))}
-        </tbody>
+            {group.apps.map((app) => (
+              // The company link is the accessible target; clicking anywhere on the row also opens it
+              <tr key={app.id} data-flip={app.id} onClick={() => navigate(`/applications/${app.id}`)}>
+                <td>
+                  <Link to={`/applications/${app.id}`} className="home-table-company">
+                    <CompanyLogo company={app.company} />
+                    {app.company}
+                  </Link>
+                </td>
+                <td>{app.role}</td>
+                <td>
+                  <StageTag stage={app.stage} />
+                </td>
+                <td className="home-table-muted">
+                  {timeAgo(app.updatedAt)}
+                  {/* Shown at the end of the row under the mouse */}
+                  <span className="home-table-open" aria-hidden="true">
+                    לפתיחה ←
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </div>
   )
 }
 
-// Small desktop part with one big number, its label and a short sentence that explains it
+// Phone: the same groups as the table, as cards
+function ApplicationCards({ groups, flipKey }) {
+  const listRef = useRef(null)
+  useFlip(listRef, flipKey)
+
+  return (
+    <div className="home-groups" ref={listRef}>
+      {groups.map((group) => (
+        <section key={group.id} className="home-group" aria-label={group.label}>
+          <h3 className="home-group-title" data-flip={`group-${group.id}`}>
+            {group.label}
+          </h3>
+          <ul className="home-cards">
+            {group.apps.map((app) => (
+              <li key={app.id} data-flip={app.id}>
+                <ApplicationCard
+                  company={app.company}
+                  role={app.role}
+                  stage={app.stage}
+                  meta={
+                    <>
+                      עודכן {timeAgo(app.updatedAt)}
+                      {needsFollowUp(app) && <CheckMark />}
+                    </>
+                  }
+                  to={`/applications/${app.id}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+// A big number, its label and a short line with the details; the number counts up when the page opens
 function StatCard({ value, label, note, tone }) {
   return (
     <p className={`stat-card glass${tone ? ` is-${tone}` : ''}`}>
-      <span className="stat-card-value">{value}</span>
+      <span className="stat-card-value">
+        <CountUp value={value} />
+      </span>
       <span className="stat-card-label">{label}</span>
       <span className="stat-card-note">{note}</span>
     </p>
   )
 }
 
-// Small bell next to an application that waits for a check
+// Small bell next to an application that waits for an answer
 function CheckMark() {
   return (
-    <span className="home-check-mark" title="כדאי לבדוק">
+    <span className="home-check-mark" title="מחכה לתשובה">
       <Icon name="bell" strokeWidth={2} />
-      <span className="visually-hidden">כדאי לבדוק</span>
+      <span className="visually-hidden">מחכה לתשובה</span>
     </span>
   )
 }
 
-// "כדאי לבדוק": applications with no update since the reminder time the user chose
+// "כדאי לבדוק": applications with no answer since the reminder time the user chose.
+// The sentence names the one that waits longest.
 function CheckCard({ applications }) {
+  const [first] = applications
   return (
     <section className="check-card glass" aria-labelledby="check-card-title">
       <h2 id="check-card-title" className="check-card-title">
         כדאי לבדוק
-
       </h2>
-      <p className="check-card-text">עבר זמן בלי עדכון. אולי כדאי לשלוח הודעה קצרה.</p>
+      <p className="check-card-text">
+        {first.company} לא ענו כבר {daysText(daysSince(first.updatedAt))}. אולי שווה לשלוח להם הודעה קצרה?
+      </p>
       <ul className="check-card-list">
         {applications.map((app) => (
           <li key={app.id}>
@@ -344,9 +451,8 @@ function CheckCard({ applications }) {
                   {app.company}
                   <span className="role-line">{app.role}</span>
                 </span>
-                <span className="check-item-meta">{daysSince(app.updatedAt)} ימים בלי עדכון</span>
+                <span className="check-item-meta">בלי תשובה {daysText(daysSince(app.updatedAt))}</span>
               </span>
-              <Icon name="chevronLeft" strokeWidth={1.8} />
             </Link>
           </li>
         ))}
@@ -355,20 +461,20 @@ function CheckCard({ applications }) {
   )
 }
 
-function EventCard({ event }) {
+// The upcoming interview or call. On desktop it leads the page (`lead`): the date is the largest text.
+// Small grey labels and short values, like a newspaper.
+function EventCard({ event, lead = false }) {
   const { app } = event
-  const source = SOURCES[app.source]
 
   return (
     // The title link covers the whole card; "איך להתכונן" sits above it and opens the tips
-    <article className="event-card glass">
-      {/* The date first, in large type: what, when and at what time */}
+    <article className={`event-card glass${lead ? ' is-lead' : ''}`}>
       <div className="event-card-when">
         <StageTag stage={event.type} className="event-card-tag">
           {EVENT_LABELS[event.type]} {relativeDay(event.at)}
         </StageTag>
         <p className="event-card-date">{longDate(event.at)}</p>
-        <p className="event-card-time">{timeOf(event.at)}</p>
+        <p className="event-card-time">{timeRange(event.at, event.endAt)}</p>
       </div>
 
       <div className="event-card-body">
@@ -378,26 +484,26 @@ function EventCard({ event }) {
             <span className="role-line">{app.role}</span>
           </Link>
         </h2>
-        <p className="event-card-sub">הוגש {timeAgo(app.appliedAt)}</p>
-        <ul className="event-card-info">
-          <li>
-            <Icon name="pin" strokeWidth={1.8} />
-            {event.location}
-          </li>
-          {source && (
-            <li>
-              <Icon name={source.icon} strokeWidth={1.8} />
-              {source.label}
-            </li>
+        <dl className="event-card-facts">
+          {event.with && (
+            <div>
+              <dt>עם</dt>
+              <dd>
+                {event.with.name}, {event.with.role}
+              </dd>
+            </div>
           )}
-          <li>
-            <Icon name="briefcase" strokeWidth={1.8} />
-            {app.jobType}
-          </li>
-        </ul>
+          <div>
+            <dt>איפה</dt>
+            <dd>{event.address || event.location}</dd>
+          </div>
+          <div>
+            <dt>הגשת</dt>
+            <dd>לפני {daysText(daysSince(app.appliedAt))}</dd>
+          </div>
+        </dl>
         <Link to={`/applications/${app.id}#prep`} className="event-card-prep">
           איך להתכונן
-          <Icon name="chevronLeft" strokeWidth={2} />
         </Link>
       </div>
     </article>
@@ -419,7 +525,12 @@ function WeekCard({ events }) {
     <section className="week-card glass">
       <h2 className="week-card-title">השבוע</h2>
       {thisWeek.length === 0 ? (
-        <p className="week-card-empty">אין ראיונות או שיחות השבוע</p>
+        <div className="week-card-empty">
+          <p>עד שבת אין לך ראיונות או שיחות.</p>
+          <Button variant="secondary" to="/update">
+            הדבקת זימון
+          </Button>
+        </div>
       ) : (
         <ul className="week-card-list">
           {thisWeek.map((event) => (
@@ -432,7 +543,7 @@ function WeekCard({ events }) {
                 <span className="week-item-text">
                   <span className="week-item-title">{event.app.company}</span>
                   <span className="week-item-meta">
-                    {EVENT_LABELS[event.type]} ב-{timeOf(event.at)}, {event.location}
+                    {EVENT_LABELS[event.type]} {timeRange(event.at, event.endAt)}, {event.location}
                   </span>
                 </span>
               </Link>
@@ -444,56 +555,13 @@ function WeekCard({ events }) {
   )
 }
 
-/* ---------- Empty state ---------- */
+/* ---------- Empty state: one short sentence and one button ---------- */
 
 function EmptyState() {
   return (
     <section className="home-empty">
-      <div className="home-empty-art" aria-hidden="true">
-        <svg viewBox="0 0 350 380" className="home-empty-path">
-          <path className="path-road" d="M120 60 C 200 95, 255 150, 262 205 C 270 270, 180 310, 70 330" />
-          <path className="path-line" d="M120 60 C 200 95, 255 150, 262 205 C 270 270, 180 310, 70 330" />
-          <circle className="path-stop" cx="120" cy="60" r="10" />
-          <circle className="path-stop" cx="262" cy="205" r="10" />
-          <circle className="path-here" cx="70" cy="330" r="14" />
-        </svg>
-        <StageTag stage="interview" className="home-empty-here">
-          את כאן
-        </StageTag>
-      </div>
-
-      <div className="home-empty-content">
-        <h2 className="home-empty-title">המסלול שלך עוד ריק</h2>
-        <p className="home-empty-text">
-          הוסיפי את המועמדות הראשונה,
-          <br />
-          או הדביקי הודעה ממעסיק
-        </p>
-
-        <div className="home-empty-actions">
-          <Button variant="secondary" to="/update">
-            הדבקת הודעה
-          </Button>
-          <Button to="/applications/new">הוספת מועמדות</Button>
-        </div>
-      </div>
-
-      {/* How an update works, so the first visit is not an empty screen */}
-      <section className="home-how" aria-labelledby="home-how-title">
-        <h2 id="home-how-title" className="home-how-title">
-          איך זה עובד
-        </h2>
-        <ol className="home-how-steps">
-          {HOW_STEPS.map((step, i) => (
-            <li key={step} className="home-how-step glass">
-              <span className="home-how-number" aria-hidden="true">
-                {i + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ol>
-      </section>
+      <p className="home-empty-text">עוד אין כאן מועמדויות, אז נתחיל מהמשרה האחרונה ששלחת אליה קורות חיים.</p>
+      <Button to="/applications/new">הוספת מועמדות</Button>
     </section>
   )
 }

@@ -23,7 +23,7 @@ export default function RegisterPage() {
   return (
     <AuthCard
       title="הרשמה"
-      subtitle="כל המועמדויות שלך במקום אחד"
+      subtitle="שתי דקות, ואפשר להוסיף את המועמדות הראשונה"
       footer={
         <>
           <span>כבר יש לך חשבון?</span>

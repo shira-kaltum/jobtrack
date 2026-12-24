@@ -46,15 +46,12 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
         </div>
       ) : (
         <h3 className="suggestion-found" id="suggestion-found-title">
-          <span className="suggestion-found-icon" aria-hidden="true">
-            <Icon name="eye" strokeWidth={1.8} />
-          </span>
           מה ה-AI הבין
         </h3>
       )}
 
       <ul className="ai-list" aria-labelledby={unclear ? undefined : 'suggestion-found-title'}>
-        <AiRow icon="briefcase" label="מועמדות">
+        <AiRow label="מועמדות">
           <span className="ai-row-value">
             {app.company}
             <span className="role-line">{app.role}</span>
@@ -66,7 +63,7 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
           )}
         </AiRow>
 
-        <AiRow icon="flag" label="שלב" wide>
+        <AiRow label="שלב" wide>
           <StageTrack app={app} from={fromStage} to={toStage} />
           {choosing && (
             <div className="suggestion-pick">
@@ -84,17 +81,17 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
         </AiRow>
 
         {whenParts.length > 0 && (
-          <AiRow icon="calendar" label="מועד">
+          <AiRow label="מועד">
             <span className="ai-row-value">{whenParts.join(' · ')}</span>
           </AiRow>
         )}
         {when?.place && (
-          <AiRow icon="pin" label="מקום">
+          <AiRow label="מקום">
             <span className="ai-row-value">{when.place}</span>
           </AiRow>
         )}
         {ch && (
-          <AiRow icon={ch.icon} label="ערוץ">
+          <AiRow label="ערוץ">
             <span className="ai-row-value">{ch.label}</span>
           </AiRow>
         )}
@@ -135,13 +132,10 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
   )
 }
 
-/* One row of "מה ה-AI הבין": icon, label, value. wide: the content gets its own line (the stage path). */
-function AiRow({ icon, label, wide = false, children }) {
+/* One row of "מה ה-AI הבין": label, value. wide: the content gets its own line (the stage path). */
+function AiRow({ label, wide = false, children }) {
   return (
     <li className={`ai-row ${wide ? 'is-wide' : ''}`}>
-      <span className="ai-row-icon" aria-hidden="true">
-        <Icon name={icon} strokeWidth={1.8} />
-      </span>
       <span className="ai-row-label">{label}</span>
       <div className="ai-row-content">{children}</div>
     </li>

@@ -132,9 +132,10 @@
   --spinner-size: 20px;
   --spinner-width: 2px;
 
-  /* Motion (turned off by components under prefers-reduced-motion) */
+  /* Motion: one soft curve for every animation, and times between 0.2 and 0.4 seconds
+     (all motion is off under prefers-reduced-motion, see new-style.css) */
   --motion-duration: 300ms;
-  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Step progress path (add application) */
   --progress-dot: 28px;
@@ -154,7 +155,7 @@
 
   /* Application page path */
   --path-line-width: 4px;
-  --path-draw-duration: 1200ms;
+  --path-draw-duration: 400ms;
   --pulse-duration: 2400ms;
   --path-max-height: 360px;      /* 1024–1279: the path card is not too tall */
 
@@ -218,11 +219,23 @@
   --stage-offer-dot: var(--color-green);            /* הצעה – green */
   --stage-rejected-dot: var(--color-grey-light);    /* נדחה – an empty grey ring */
 
-  /* Motion: short and quiet (all off under prefers-reduced-motion) */
-  --motion-hover: 150ms;           /* rows and links slide, buttons rise */
-  --motion-popup: 160ms;           /* windows and pop-ups open and close */
-  --motion-page: 200ms;            /* a new page fades in */
-  --motion-enter: 300ms;           /* each part rises and fades in */
+  /* Motion: the same curve (--motion-ease) everywhere, 0.2–0.4 seconds (all off under prefers-reduced-motion) */
+  --motion-hover: 200ms;           /* rows and links slide, buttons rise, the "לפתיחה" hint appears */
+  --motion-popup: 250ms;           /* windows and pop-ups open (grow a little and fade in) and close (the reverse) */
+  --motion-page: 300ms;            /* one page fades out and the next fades in */
+  --motion-enter: 400ms;           /* each part rises and fades in */
+  --motion-slide: 300ms;           /* the line under the current filter / sidebar link slides; table rows move to their new place */
+  --motion-count: 600ms;           /* the big numbers count up from 0 (the only longer one, as asked) */
+  --popup-scale: 0.96;             /* pop-ups open from 96% of their size */
+
+  /* Keyboard shortcuts: the small key letter next to הוספת מועמדות (N) and זיהוי ועדכון (U) */
+  --kbd-size: 24px;
+
+  /* Home table: room at the end of each row for the "לפתיחה ←" hint that appears under the mouse */
+  --table-open-width: 88px;
+
+  /* The upcoming interview, the most important part of the home page: its date is the largest text */
+  --font-size-lead: 64px;
   --motion-stagger: 40ms;          /* the delay between one part and the next */
   --enter-distance: 4px;           /* how far a part rises when it appears */
   --hover-shift: 2px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */

@@ -11,7 +11,8 @@ import {
   STAGE_ORDER,
   TRACK,
 } from '../data/applications.js'
-import { daysSince, fullDate, shortDate } from '../utils/dates.js'
+import { daysSince, daysText, fullDate, shortDate } from '../utils/dates.js'
+import { withPrefix } from '../utils/reminders.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
@@ -164,7 +165,7 @@ function FollowUp({ app, onChange }) {
         תזכורת למעקב
       </h2>
       <button type="button" role="switch" aria-checked={on} className="switch-row" onClick={() => set(on ? null : 7)}>
-        <span>תזכירי לי לברר אם אין עדכון</span>
+        <span>תזכירי לי אם הם לא עונים</span>
         <span className="switch" aria-hidden="true" />
       </button>
 
@@ -186,8 +187,8 @@ function FollowUp({ app, onChange }) {
           <p className={`app-followup-note ${due ? 'is-due' : ''}`}>
             {due && <Icon name="bell" strokeWidth={1.8} />}
             {due
-              ? `עברו ${daysSince(app.updatedAt)} ימים בלי עדכון. כדאי לבדוק מה קורה.`
-              : `אם יעברו ${app.followUpDays} ימים מהעדכון האחרון בלי חדש, המועמדות תופיע במסך הראשי ב"כדאי לבדוק".`}
+              ? `${app.company} לא ענו כבר ${daysText(daysSince(app.updatedAt))}. אולי שווה לשלוח להם הודעה קצרה?`
+              : `אם ${app.company} לא יענו תוך ${daysText(app.followUpDays)}, נזכיר לך במסך הראשי.`}
           </p>
         </>
       )}
@@ -305,7 +306,9 @@ function Contacts({ app, onSaved }) {
         )}
       </div>
 
-      {app.contacts.length === 0 && editing === null && <p className="app-contacts-empty">אין עדיין אנשי קשר.</p>}
+      {app.contacts.length === 0 && editing === null && (
+        <p className="app-contacts-empty">עוד לא שמרת איש קשר {withPrefix('ב', app.company)}.</p>
+      )}
 
       <ul className="app-contacts-list">
         {app.contacts.map((contact, i) =>

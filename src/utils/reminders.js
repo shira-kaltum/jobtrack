@@ -1,7 +1,7 @@
 // Sample reminders for the bell, built from the dummy data (no backend):
 // interviews and calls in the coming week, then applications that wait for a follow-up.
 import { needsFollowUp } from '../data/applications.js'
-import { dayLetter, daysSince, isSameDay, startOfDay, timeOf } from './dates.js'
+import { dayLetter, daysSince, daysText, isSameDay, startOfDay, timeOf } from './dates.js'
 
 // "ראיון ב-Wix", "שיחה עם Monday"
 const EVENT_TEXT = {
@@ -11,7 +11,7 @@ const EVENT_TEXT = {
 const WEEK_DAYS = 7
 
 // Hebrew prefix (ב / מ) before a company name: "באלביט", but "ב-Wix" before Latin letters
-const withPrefix = (prefix, name) => (/^[A-Za-z0-9]/.test(name) ? `${prefix}-${name}` : `${prefix}${name}`)
+export const withPrefix = (prefix, name) => (/^[A-Za-z0-9]/.test(name) ? `${prefix}-${name}` : `${prefix}${name}`)
 
 // "היום ב-10:00", "מחר ב-14:00", "ביום ה' ב-11:00"
 function whenText(date, now) {
@@ -33,7 +33,7 @@ export function getReminders(applications, now = new Date()) {
       id: `event-${app.id}`,
       icon: 'calendar',
       text: `${EVENT_TEXT[app.nextEvent.type](app.company)} ${whenText(app.nextEvent.at, now)}`,
-      meta: app.nextEvent.location,
+      meta: app.nextEvent.address || app.nextEvent.location,
       to: `/applications/${app.id}`,
     }))
 
@@ -43,8 +43,8 @@ export function getReminders(applications, now = new Date()) {
     .map((app) => ({
       id: `check-${app.id}`,
       icon: 'bell',
-      text: `אין עדכון ${withPrefix('מ', app.company)} כבר ${daysSince(app.updatedAt, now)} ימים`,
-      meta: 'כדאי לבדוק מה קורה',
+      text: `${app.company} לא ענו כבר ${daysText(daysSince(app.updatedAt, now))}`,
+      meta: 'אולי שווה לשלוח להם הודעה קצרה?',
       to: `/applications/${app.id}`,
     }))
 

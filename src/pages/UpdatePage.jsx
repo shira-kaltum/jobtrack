@@ -16,7 +16,7 @@ const TITLE = 'זיהוי ועדכון'
 
 // Sample messages to try the detection with (dummy content)
 const SAMPLES = [
-  { channel: 'whatsapp', text: 'היי, כאן יוסי מאלביט. שמחים לשלוח לך הצעת עבודה!' },
+  { channel: 'whatsapp', text: 'היי, כאן יוסי מאלביט. שמחים לשלוח לך הצעת עבודה, הפרטים המלאים במייל.' },
   { channel: 'email', text: 'שלום מ-Fiverr, נשמח לקבוע איתך שיחת היכרות טלפונית השבוע.' },
   { channel: 'phone', text: 'דיברתי עם איתי ממאנדיי, הזמינו אותי לראיון במשרד ביום חמישי ב-11:00' },
 ]
@@ -57,8 +57,8 @@ export default function UpdatePage() {
       <Navbar title={TITLE} />
 
       <header className="update-intro">
-        <h1 className="update-title">מה חדש?</h1>
-        <p className="update-subtitle">קיבלת תשובה ממעסיק? הדביקי אותה, וג'ובטרק יציע לאן היא שייכת</p>
+        <h1 className="update-title">מה קיבלת?</h1>
+        <p className="update-subtitle">הדביקי את המייל או ההודעה, ונציע לאיזו מועמדות ולאיזה שלב זה שייך</p>
       </header>
 
       <div className="update-layout">
@@ -135,7 +135,6 @@ export default function UpdatePage() {
 
             <div className="update-card-foot">
               <p className="update-privacy">
-                <Icon name="shield" strokeWidth={1.8} />
                 שום דבר לא נשמר בלי האישור שלך
               </p>
               <Button type="submit" variant="accent" loading={flow.loading} className="update-submit">
@@ -197,8 +196,8 @@ export default function UpdatePage() {
 
       {flow.step === 'error' && (
         <UpdateSheet
-          title="לא זיהינו לאיזו מועמדות זה שייך"
-          subtitle="ההודעה לא מזכירה שם חברה"
+          title="לא מצאנו בהודעה שם של חברה"
+          subtitle="בחרי לאיזו מועמדות היא שייכת"
           titleId="update-pick-title"
           onClose={flow.backToCompose}
         >
@@ -234,7 +233,7 @@ function SampleMessages({ onPick, disabled }) {
   return (
     <section className="update-samples glass" aria-labelledby="update-samples-title">
       <h2 id="update-samples-title" className="update-aside-title">
-        אין הודעה בהישג יד? נסי דוגמה
+        אין לך הודעה כרגע? אפשר לנסות עם אחת מאלה
       </h2>
       <ul className="update-samples-list">
         {SAMPLES.map((sample) => {

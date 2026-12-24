@@ -51,7 +51,9 @@
   border: var(--border-width-selected) solid var(--color-disabled-bg);
   border-radius: var(--radius-pill);
   background: var(--color-bg-soft);
-  color: var(--color-disabled-text);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
   transition: background-color var(--motion-duration) var(--motion-ease),
     color var(--motion-duration) var(--motion-ease),
     box-shadow var(--motion-duration) var(--motion-ease);

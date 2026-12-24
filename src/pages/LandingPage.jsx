@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
-import Icon from '../components/Icon.jsx'
 import FeatureList from '../components/FeatureList/FeatureList.jsx'
 import LandingDemo from '../components/LandingDemo/LandingDemo.jsx'
 import './LandingPage.css'
@@ -26,7 +25,7 @@ export default function LandingPage() {
         <FeatureList className="landing-features" />
 
         <div className="landing-actions">
-          <Button to="/register" fullWidth icon={<Icon name="chevronLeft" strokeWidth={2} />} iconPosition="end">
+          <Button to="/register" fullWidth>
             בואי נתחיל
           </Button>
           <p className="landing-login">
