@@ -23,9 +23,6 @@ export default function PrepCard({ stage, id }) {
   return (
     <section id={id} className="prep-card glass" aria-labelledby={titleId}>
       <header className="prep-card-head">
-        <span className="prep-card-icon" aria-hidden="true">
-          <Icon name="clipboard" strokeWidth={1.8} />
-        </span>
         <h2 id={titleId} className="prep-card-title">
           {tips.title}
         </h2>

@@ -30,13 +30,10 @@
 }
 
 /* "ראיון היום": a light pink highlight behind the words */
+/* "ראיון היום" is part of the plain heading: no highlight behind it */
 .home-title-mark {
-  padding: 0 var(--space-half);
-  border-radius: var(--radius-small);
-  background: var(--color-blush);
+  background: none;
   color: inherit;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .home-header-actions {
@@ -221,59 +218,36 @@
   height: var(--icon-size-sm);
 }
 
-.event-card-art {
-  position: relative;
-  height: var(--event-art-height);
-  overflow: hidden;
-  border-radius: var(--radius-input);
-  background: var(--color-blush);
+.event-card-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-half);
 }
 
-/* Concentric pastel rings (decorative) */
-.event-ring {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
+.event-card-date,
+.event-card-time {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
 }
 
-.event-ring-outer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70%;
-  transform: translate(-50%, -50%);
-  background: var(--color-peach);
+.event-card-date {
+  font-size: var(--font-size-big-number);
 }
 
-.event-ring-gap {
-  width: 76%;
-  background: var(--color-blush);
+.event-card-time {
+  font-size: var(--font-size-heading);
+  font-variant-numeric: tabular-nums;
 }
-
-.event-ring-inner {
-  width: 74%;
-  background: var(--color-butter);
-}
-
-.event-ring-center {
-  width: 72%;
-  background: var(--color-blush);
-}
-
-.event-card-tag {
-  position: absolute;
-  bottom: var(--space-1);
-  inset-inline-start: var(--space-1);
-}
-
 .event-card-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-half);
-  padding-top: var(--space-1);
-  text-align: center;
+  padding-top: var(--space-2);
 }
 
 .event-card-title {
@@ -294,13 +268,10 @@
   align-self: stretch;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-1) var(--space-2);
   margin: var(--space-1) 0 0;
-  padding: var(--space-1) var(--space-2);
+  padding: 0;
   list-style: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
   color: var(--color-text-muted);
 }
 
@@ -546,20 +517,6 @@
   color: var(--color-text);
 }
 
-.check-card-icon {
-  display: grid;
-  place-items: center;
-  width: calc(var(--icon-size) + var(--space-1));
-  height: calc(var(--icon-size) + var(--space-1));
-  border-radius: var(--radius-pill);
-  background: var(--color-butter);
-}
-
-.check-card-icon .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-}
-
 .check-card-text {
   margin: 0;
   color: var(--color-text-muted);
@@ -684,10 +641,6 @@
   border-radius: var(--radius-card);
 }
 
-.stat-card.is-highlight {
-  background: var(--color-butter);
-}
-
 .stat-card-value {
   font-family: var(--font-family-display);
   font-size: var(--font-size-big-number);
@@ -697,6 +650,11 @@
 }
 
 .stat-card-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.stat-card-note {
   color: var(--color-text-muted);
 }
 
@@ -880,10 +838,6 @@
     flex-direction: column;
   }
 
-  .home-aside .event-card-art {
-    flex: 1;
-    min-height: var(--event-art-height);
-  }
 
   .home-aside .home-stats {
     grid-area: stats;

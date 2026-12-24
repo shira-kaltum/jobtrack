@@ -55,22 +55,6 @@
   background: var(--glass-bg-hover);
 }
 
-.not-found-icon {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-pill);
-  background: var(--color-blush);
-  color: var(--color-primary);
-}
-
-.not-found-icon .icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
 .not-found-place-text {
   display: flex;
   flex-direction: column;

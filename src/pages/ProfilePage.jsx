@@ -22,9 +22,9 @@ function searchFigures() {
   )
   const average = daysToAnswer.length ? Math.round(daysToAnswer.reduce((a, b) => a + b, 0) / daysToAnswer.length) : 0
   return [
-    { value: `${Math.round((answered.length / applications.length) * 100)}%`, label: 'קיבלו תשובה' },
-    { value: reachedInterview.length, label: 'הגיעו לראיון' },
-    { value: average, label: 'ימים בממוצע עד תשובה' },
+    { value: `${Math.round((answered.length / applications.length) * 100)}%`, label: 'קיבלו תשובה', note: 'מכל המועמדויות ששלחת' },
+    { value: reachedInterview.length, label: 'הגיעו לראיון', note: 'ראיון או הצעת עבודה' },
+    { value: average, label: 'ימים בממוצע עד תשובה', note: 'מההגשה ועד התשובה הראשונה' },
   ]
 }
 
@@ -74,7 +74,8 @@ export default function ProfilePage() {
             {figures.map((f) => (
               <div key={f.label} className="profile-figure">
                 <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
+                <dd className="profile-figure-value">{f.value}</dd>
+                <dd className="profile-figure-note">{f.note}</dd>
               </div>
             ))}
           </dl>

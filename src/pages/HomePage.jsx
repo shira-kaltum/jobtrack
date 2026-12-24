@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { applications as allApplications, currentUser, needsFollowUp, SOURCES } from '../data/applications.js'
-import { dayLetter, daysSince, eventWhen, isSameDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
+import { dayLetter, daysSince, isSameDay, longDate, relativeDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
@@ -162,8 +162,12 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
         <aside className="home-aside">
           {nextEvent && <EventCard event={nextEvent} />}
           <div className="home-stats">
-            <StatCard value={applications.filter((app) => app.stage !== 'rejected').length} label="מועמדויות פתוחות" />
-            <StatCard value={toCheck.length} label="מחכות לבירור" highlight={toCheck.length > 0} />
+            <StatCard
+              value={applications.filter((app) => app.stage !== 'rejected').length}
+              label="מועמדויות פתוחות"
+              note="כל מה שעוד לא נסגר"
+            />
+            <StatCard value={toCheck.length} label="מחכות לבירור" note="עבר הזמן שבחרת בלי עדכון" />
           </div>
           {checkCard}
           <WeekCard events={events} />
@@ -303,12 +307,13 @@ function ApplicationsTable({ applications }) {
   )
 }
 
-// Small desktop card with one big number. highlight: butter background (something waits for the user)
-function StatCard({ value, label, highlight = false }) {
+// Small desktop part with one big number, its label and a short sentence that explains it
+function StatCard({ value, label, note }) {
   return (
-    <p className={`stat-card glass ${highlight ? 'is-highlight' : ''}`}>
+    <p className="stat-card glass">
       <span className="stat-card-value">{value}</span>
       <span className="stat-card-label">{label}</span>
+      <span className="stat-card-note">{note}</span>
     </p>
   )
 }
@@ -328,10 +333,8 @@ function CheckCard({ applications }) {
   return (
     <section className="check-card glass" aria-labelledby="check-card-title">
       <h2 id="check-card-title" className="check-card-title">
-        <span className="check-card-icon" aria-hidden="true">
-          <Icon name="bell" strokeWidth={1.8} />
-        </span>
         כדאי לבדוק
+
       </h2>
       <p className="check-card-text">עבר זמן בלי עדכון. אולי כדאי לשלוח הודעה קצרה.</p>
       <ul className="check-card-list">
@@ -361,17 +364,13 @@ function EventCard({ event }) {
   return (
     // The title link covers the whole card; "איך להתכונן" sits above it and opens the tips
     <article className="event-card glass">
-      <div className="event-card-art">
-        <span className="event-ring event-ring-outer" aria-hidden="true">
-          <span className="event-ring event-ring-gap">
-            <span className="event-ring event-ring-inner">
-              <span className="event-ring event-ring-center" />
-            </span>
-          </span>
-        </span>
+      {/* The date first, in large type: what, when and at what time */}
+      <div className="event-card-when">
         <StageTag stage={event.type} className="event-card-tag">
-          {EVENT_LABELS[event.type]} · {eventWhen(event.at)}
+          {EVENT_LABELS[event.type]} · {relativeDay(event.at)}
         </StageTag>
+        <p className="event-card-date">{longDate(event.at)}</p>
+        <p className="event-card-time">{timeOf(event.at)}</p>
       </div>
 
       <div className="event-card-body">

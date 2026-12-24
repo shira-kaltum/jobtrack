@@ -16,29 +16,42 @@
   background: var(--glass-bg-hover);
 }
 
-/* Company logo circle (also used in the desktop table) */
+/* Company logo: a small square with nearly straight corners, in one of six deep colors,
+   with a white letter (also used in the desktop table) */
 .company-logo {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-ink);
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: var(--radius-logo);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-inverse);
 }
 
-.company-logo.tone-peach {
-  background: var(--color-peach);
+.company-logo.tone-navy {
+  background: var(--logo-navy);
 }
 
-.company-logo.tone-butter {
-  background: var(--color-butter);
+.company-logo.tone-olive {
+  background: var(--logo-olive);
 }
 
-.company-logo.tone-blush {
-  background: var(--color-blush);
+.company-logo.tone-mustard {
+  background: var(--logo-mustard);
+}
+
+.company-logo.tone-bordeaux {
+  background: var(--logo-bordeaux);
+}
+
+.company-logo.tone-teal {
+  background: var(--logo-teal);
+}
+
+.company-logo.tone-plum {
+  background: var(--logo-plum);
 }
 
 .application-card-text {

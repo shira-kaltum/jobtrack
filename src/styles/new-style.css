@@ -1,48 +1,66 @@
-/* JobTrack – the app's look: no boxes, see-through surfaces, soft motion.
+/* JobTrack – the app's look: warm paper, black and greys, pink only for what matters,
+   thin grey lines, no boxes, quiet motion.
    Everything here is inside .app-layout, so the landing page and the login / register /
-   forgot-password pages keep their look. Content, layout, colors and fonts come from the
-   components; this file only changes the shape of the parts and adds motion.
-   All values are variables in globals.css. */
+   forgot-password pages keep their look. Content, layout and fonts come from the components;
+   this file changes colors, shapes and motion. All values are variables in globals.css. */
 
-/* ---------- Background: the same two soft blobs, now drifting very slowly ---------- */
+/* ---------- Colors inside the app ----------
+   The component styles keep using their usual variables; inside the app those variables point
+   to the new palette. Pink (--color-accent) is used only for "זיהוי ועדכון", the current page
+   in the sidebar, today in the calendar and the ראיון stage – see the rules further down. */
+.app-layout {
+  /* Everything that was pink becomes black */
+  --color-primary: var(--color-ink);
+  --color-primary-hover: var(--color-ink-hover);
 
-/* The blobs move with the app; the still ones (body::before) stay for the pages outside it */
+  /* The pastels become light greys */
+  --color-blush: var(--color-fill);
+  --color-peach: var(--color-fill);
+  --color-butter: var(--color-fill);
+  --color-lavender: var(--color-fill);
+  --color-bg-soft: var(--color-surface);
+  --color-border: var(--color-line);
+  --color-app-bg: var(--color-paper);
+  --color-success: var(--color-text-muted);
+  --color-success-bg: var(--color-fill);
+
+  /* Stage colors that are still used as backgrounds (ראיון keeps its pink) */
+  --stage-submitted-bg: var(--color-fill);
+  --stage-submitted-text: var(--color-text);
+  --stage-call-bg: var(--color-fill);
+  --stage-call-text: var(--color-text);
+  --stage-offer-bg: var(--color-fill);
+  --stage-offer-text: var(--color-text);
+  --stage-rejected-bg: var(--color-fill);
+  --stage-rejected-text: var(--color-text-muted);
+
+  /* No glass, no blur, no shadows, no gradients */
+  --glass-bg: var(--color-surface);
+  --glass-bg-hover: var(--color-fill);
+  --glass-bg-strong: var(--color-surface);
+  --glass-border-color: var(--color-line);
+  --glass-blur: 0px;
+  --glass-shadow: none;
+  --shadow-note: none;
+  --shadow-fab: none;
+  --gradient-progress: linear-gradient(var(--color-ink), var(--color-ink));
+  --focus-ring: 2px solid var(--color-ink);
+
+  /* Inputs and small controls: the same small corners as the buttons */
+  --radius-input: var(--radius-button);
+}
+
+/* ---------- Background: one warm paper color, no blobs ---------- */
+
+html:has(.app-layout) {
+  background: var(--color-paper);
+}
+
 body:has(.app-layout)::before {
   display: none;
 }
 
-.app-blobs {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.7;
-}
-
-/* Each blob is a layer a little larger than the screen, so its edges never show while it moves */
-.app-blob {
-  position: absolute;
-  inset: calc(var(--blob-drift) * -1);
-}
-
-.app-blob-peach {
-  background: radial-gradient(
-    ellipse 70vmax 60vmax at calc(100% - var(--blob-drift)) var(--blob-drift),
-    var(--color-peach) 0,
-    transparent 70%
-  );
-}
-
-.app-blob-blush {
-  background: radial-gradient(
-    ellipse 70vmax 60vmax at var(--blob-drift) calc(100% - var(--blob-drift)),
-    var(--color-blush) 0,
-    transparent 70%
-  );
-}
-
-/* ---------- No boxes: the parts stand on the background, split by thin lines ---------- */
+/* ---------- No boxes: the parts stand on the background, split by thin grey lines ---------- */
 
 .app-layout
   :is(
@@ -73,18 +91,23 @@ body:has(.app-layout)::before {
   ) {
   padding-inline: 0;
   border: 0;
-  border-bottom: var(--border-width) solid var(--line-soft);
+  border-bottom: var(--border-width) solid var(--color-line);
   border-radius: 0;
   background: none;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
-/* Round controls (back, bell, search, week days) keep their shape, without a shadow.
-   The Footer on the phone stays exactly as it is. */
-.app-layout .glass:not(.footer) {
-  box-shadow: none;
+.app-layout .app-page-stats {
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.app-layout .home-empty-art {
+  border-radius: 0;
+}
+
+/* Rows that are links: a light grey background under the mouse */
+.app-layout :is(.application-card.is-link, .update-sample, a.archive-item, .not-found-place):hover {
+  background: var(--color-fill);
 }
 
 /* Profile: more room between the stage counts, now that they are dots and not pills */
@@ -92,92 +115,66 @@ body:has(.app-layout)::before {
   gap: var(--space-1) var(--space-3);
 }
 
-/* Inside a part, small framed areas lose their frame too */
-.app-layout :is(.event-card-art, .event-card-info, .home-empty-art) {
-  border-radius: 0;
-}
-
-.app-layout .event-card-info {
-  padding-inline: 0;
-  background: none;
-}
-
-.app-layout .app-page-stats {
-  border-top: var(--border-width) solid var(--line-soft);
-}
-
-/* Rows that are links (mobile list, samples, archive, places): a soft white background under the mouse */
-.app-layout :is(.application-card.is-link, .update-sample, a.archive-item, .not-found-place):hover {
-  background: var(--hover-bg);
-}
-
-/* The "מחכות לבירור" number keeps its butter color, as a marker line under the number */
-.app-layout .stat-card.is-highlight .stat-card-value {
-  align-self: flex-start;
-  background: linear-gradient(transparent 60%, var(--color-butter) 60%);
-}
-
-/* In the update window: the colored band and the body sit on the window's surface */
+/* The update window's header: plain, no color blobs */
 .app-layout .update-sheet-band {
-  background:
-    radial-gradient(circle at 90% 10%, var(--color-peach) 0, transparent 55%),
-    radial-gradient(circle at 10% 100%, var(--color-blush) 0, transparent 55%);
-  border-bottom-color: var(--line-soft);
+  background: none;
+  border-bottom-color: var(--color-line);
 }
 
 .app-layout .update-sheet-body {
   background: none;
 }
 
-/* ---------- See-through surfaces: table, sidebar, windows and pop-ups ---------- */
+.app-layout .update-sheet-logo {
+  box-shadow: none;
+}
+
+/* ---------- Surfaces: the table, the sidebar, windows and pop-ups ----------
+   One flat color a little darker than the paper, thin grey lines, no blur, no corners */
 
 .app-layout :is(.home-table-card, .notifications-panel, .mini-cal-popover, .modal) {
-  border: 0;
-  border-top: var(--border-width) solid var(--surface-line-top);
-  border-bottom: var(--border-width) solid var(--line-soft);
+  border: var(--border-width) solid var(--color-line);
   border-radius: 0;
-  background: var(--surface-bg);
+  background: var(--color-surface);
   box-shadow: none;
-  -webkit-backdrop-filter: blur(var(--surface-blur));
-  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-/* Pop-ups are more solid, so their text is easy to read over anything */
-.app-layout :is(.notifications-panel, .mini-cal-popover, .modal) {
-  background: var(--surface-bg-popup);
+/* The table is open on its sides, like a table in a document */
+.app-layout .home-table-card {
+  border-inline: 0;
 }
 
-/* The sidebar: the blur sits on a layer behind it, so the calendar's day window can still
-   open next to the sidebar (a blurred element would hold its fixed pop-ups inside it) */
 .app-layout .sidebar {
-  border-top: var(--border-width) solid var(--surface-line-top);
-  border-bottom: var(--border-width) solid var(--line-soft);
-  border-inline-end: var(--border-width) solid var(--line-soft);
-  background: none;
+  border-inline-end: var(--border-width) solid var(--color-line);
+  background: var(--color-surface);
 }
 
-.app-layout .sidebar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--surface-bg);
-  -webkit-backdrop-filter: blur(var(--surface-blur));
-  backdrop-filter: blur(var(--surface-blur));
+.app-layout .sidebar-logo-mark {
+  border-radius: var(--radius-logo);
 }
 
-/* Sidebar links: the current page is dark pink text with a line under it, no background */
+.app-layout .sidebar-count {
+  background: var(--color-fill);
+}
+
+/* Sidebar links: the current page is pink text with a pink line under it, no background */
 .app-layout .sidebar-link {
   border-radius: 0;
 }
 
 .app-layout .sidebar-link:hover {
-  background: var(--hover-bg);
+  background: var(--color-fill);
 }
 
 .app-layout .sidebar-link.is-active {
   background: none;
-  color: var(--color-primary);
+  color: var(--color-accent-text);
+}
+
+.app-layout .sidebar-link.is-active .icon {
+  color: var(--color-accent-text);
 }
 
 .app-layout .sidebar-link.is-active .sidebar-link-label {
@@ -186,12 +183,24 @@ body:has(.app-layout)::before {
   text-underline-offset: var(--underline-offset);
 }
 
-/* Table rows: a soft white background under the mouse */
-.app-layout .home-table tbody tr:hover {
-  background: var(--hover-bg);
+/* ---------- Pink only for what matters ---------- */
+
+/* "זיהוי ועדכון" (sidebar, update page, update window, the round button in the phone's Footer) */
+.app-layout :is(.button-accent, .footer-fab) {
+  background: var(--color-accent);
 }
 
-/* ---------- Stage tags: a small dot in the stage color next to the stage name ---------- */
+.app-layout :is(.button-accent:hover, .footer-fab:hover, .footer-fab.active) {
+  background: var(--color-accent-text);
+}
+
+/* Today in the calendar */
+.app-layout
+  :is(.mini-cal-day.is-today, button.mini-cal-day.is-today:hover, button.mini-cal-day.is-today.is-open) {
+  background: var(--color-accent);
+}
+
+/* ---------- Stage tags: a small dot next to the stage name ---------- */
 
 .app-layout .stage-tag {
   gap: var(--space-1);
@@ -227,24 +236,38 @@ body:has(.app-layout)::before {
   --stage-dot: var(--stage-offer-dot);
 }
 
+/* נדחה: an empty grey ring and grey text */
 .app-layout .stage-tag-rejected {
-  --stage-dot: var(--stage-rejected-dot);
   color: var(--color-text-muted);
 }
 
-/* Tags that sit on a picture get a see-through white backing, so they stay easy to read */
-.app-layout :is(.event-card-tag, .home-empty-here) {
-  padding: var(--space-half) var(--space-2);
-  background: var(--surface-bg-popup);
+.app-layout .stage-tag-rejected::before {
+  border: var(--border-width-strong) solid var(--stage-rejected-dot);
+  background: none;
 }
 
-/* ---------- Stage filter above the table: plain text, a line under the current one ---------- */
+/* "את כאן" sits on a picture: a flat backing keeps it easy to read */
+.app-layout .home-empty-here {
+  padding: var(--space-half) var(--space-2);
+  background: var(--color-paper);
+}
 
+/* ---------- Home ---------- */
+
+/* The heading: black, large and heavy, no decoration */
+@media (min-width: 1024px) {
+  .app-layout .home-title {
+    font-size: var(--font-size-title);
+  }
+}
+
+/* Stage filter above the table: plain text, a black line under the current one */
 .app-layout .home-filters {
   gap: 0 var(--space-2);
 }
 
 .app-layout .home-filter {
+  min-width: var(--touch-target); /* short labels ("הכל") still get a 44px target */
   padding: 0 var(--space-1);
   border-bottom: var(--underline-width) solid transparent;
   border-radius: 0;
@@ -257,24 +280,57 @@ body:has(.app-layout)::before {
 }
 
 .app-layout .home-filter.is-active {
-  border-bottom-color: var(--color-primary);
+  border-bottom-color: var(--color-ink);
   background: none;
   color: var(--color-text);
   font-weight: var(--font-weight-medium);
 }
 
-/* ---------- Motion (only when the computer does not ask for less motion) ---------- */
+/* The table, like a table in a document: small grey column headings, the dates column
+   aligned to the end of the line with even-width digits */
+.app-layout .home-table th {
+  font-size: var(--font-size-table-head);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.app-layout .home-table :is(th, td):last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-layout .home-table tbody tr:hover {
+  background: var(--color-fill);
+}
+
+/* ---------- Buttons and small controls: small rounded corners ("זיהוי ועדכון" stays a pill) ---------- */
+
+.app-layout
+  :is(
+    .button:not(.button-accent),
+    .navbar-button,
+    .notifications-button,
+    .home-search,
+    .home-add,
+    .home-day,
+    .event-card-prep,
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .app-followup-day,
+    .app-contacts-add,
+    .app-contact-button,
+    .update-sheet-close,
+    .mini-cal-arrow,
+    .mini-cal-close
+  ) {
+  border-radius: var(--radius-button);
+}
+
+/* ---------- Motion: short and quiet (only when the computer does not ask for less motion) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The background blobs drift very slowly, each in its own direction */
-  .app-blob-peach {
-    animation: blob-drift-peach var(--blob-duration) ease-in-out infinite alternate;
-  }
-
-  .app-blob-blush {
-    animation: blob-drift-blush var(--blob-duration) ease-in-out infinite alternate-reverse;
-  }
-
   /* A new page fades in. "backwards": the animation leaves nothing behind when it ends,
      so windows inside the page still cover the sidebar */
   .app-main {
@@ -362,11 +418,6 @@ body:has(.app-layout)::before {
     transform: translateY(var(--hover-lift));
   }
 
-  /* Today in the calendar pulses softly */
-  .app-layout .mini-cal-day.is-today {
-    animation: today-pulse var(--pulse-duration) ease-out infinite;
-  }
-
   /* Pop-ups open and close with a short slide (closing: see hooks/useExitAnimation.js) */
   .app-layout .notifications-panel {
     animation: popup-down var(--motion-popup) var(--motion-ease) backwards;
@@ -384,7 +435,6 @@ body:has(.app-layout)::before {
     animation: popup-side-out var(--motion-popup) ease forwards;
   }
 
-  /* "backwards": once open, the window's animation leaves nothing behind, so its blur reaches the page */
   .app-layout :is(.modal-overlay, .modal) {
     animation-duration: var(--motion-popup);
     animation-fill-mode: backwards;
@@ -420,28 +470,6 @@ body:has(.app-layout)::before {
   from {
     opacity: 0;
     transform: translateY(var(--enter-distance));
-  }
-}
-
-@keyframes blob-drift-peach {
-  to {
-    transform: translate(calc(var(--blob-drift) * -1), var(--blob-drift)) scale(1.05);
-  }
-}
-
-@keyframes blob-drift-blush {
-  to {
-    transform: translate(var(--blob-drift), calc(var(--blob-drift) * -1)) scale(1.05);
-  }
-}
-
-@keyframes today-pulse {
-  from {
-    box-shadow: 0 0 0 0 var(--pulse-color);
-  }
-  70%,
-  to {
-    box-shadow: 0 0 0 var(--pulse-ring) transparent;
   }
 }
 
@@ -489,6 +517,6 @@ body:has(.app-layout)::before {
 @keyframes dialog-out {
   to {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.98);
   }
 }

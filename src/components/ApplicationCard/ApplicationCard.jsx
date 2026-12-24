@@ -2,16 +2,17 @@ import { Link } from 'react-router-dom'
 import StageTag from '../StageTag/StageTag.jsx'
 import './ApplicationCard.css'
 
-// Pastel logo colors, chosen by the company name so each company always gets the same one
-const LOGO_TONES = ['peach', 'butter', 'blush']
+// Six deep, quiet logo colors. Each company always gets the same one, chosen from its name
+// by a simple string hash (the multiplier spreads the sample companies over all six colors).
+const LOGO_TONES = ['navy', 'olive', 'mustard', 'bordeaux', 'teal', 'plum']
 
 function logoTone(company = '') {
-  let sum = 0
-  for (const char of company) sum += char.charCodeAt(0)
-  return LOGO_TONES[sum % LOGO_TONES.length]
+  let hash = 0
+  for (const char of company) hash = (hash * 124 + char.charCodeAt(0)) % 1000003
+  return LOGO_TONES[hash % LOGO_TONES.length]
 }
 
-// Round pastel circle with the company's first letter
+// Small square in the company's color with its first letter in white
 export function CompanyLogo({ company }) {
   return (
     <span className={`company-logo tone-${logoTone(company)}`} aria-hidden="true">
@@ -21,7 +22,7 @@ export function CompanyLogo({ company }) {
 }
 
 /**
- * One application row: logo circle, company · role, optional meta line, and stage tag.
+ * One application row: logo square, company · role, optional meta line, and stage tag.
  *
  * Props:
  * - company, role: text

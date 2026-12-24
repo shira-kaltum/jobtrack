@@ -248,9 +248,6 @@ export default function AddApplicationPage() {
 
           {/* A short tip for the current step */}
           <p className="wizard-tip">
-            <span className="wizard-tip-icon" aria-hidden="true">
-              <Icon name="note" strokeWidth={1.8} />
-            </span>
             <span>
               <strong className="wizard-tip-label">טיפ: </strong>
               {STEPS[step].tip}

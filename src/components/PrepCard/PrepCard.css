@@ -14,17 +14,6 @@
   gap: var(--space-1);
 }
 
-.prep-card-icon {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: var(--ai-icon-size);
-  height: var(--ai-icon-size);
-  border-radius: var(--radius-pill);
-  background: var(--color-blush);
-  color: var(--color-primary);
-}
-
 .prep-card-title {
   flex: 1;
   margin: 0;

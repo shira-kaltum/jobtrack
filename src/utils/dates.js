@@ -69,6 +69,20 @@ export function eventWhen(date, now = new Date()) {
   return `${d.getDate()}.${d.getMonth() + 1} · ${time}`
 }
 
+// "היום", "מחר", or the weekday ("יום ה'")
+export function relativeDay(date, now = new Date()) {
+  const days = daysBetween(now, date)
+  if (days === 0) return 'היום'
+  if (days === 1) return 'מחר'
+  return `יום ${dayLetter(date)}'`
+}
+
+// "23 בדצמבר"
+const LONG_DATE = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long' })
+export function longDate(date) {
+  return LONG_DATE.format(new Date(date))
+}
+
 // Six days (Sunday–Friday) of the current week; on Saturday, the coming week
 export function workWeek(now = new Date()) {
   const start = startOfDay(now)

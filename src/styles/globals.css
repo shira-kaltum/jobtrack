@@ -167,40 +167,53 @@
   --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
   --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
 
-  /* New style inside the app (src/styles/new-style.css): no boxes, open parts on the background,
-     thin lines, see-through blurred surfaces, and soft motion */
-  --line-soft: rgba(201, 61, 120, 0.18);           /* thin pink see-through line between parts */
-  --surface-bg: rgba(255, 255, 255, 0.55);         /* the applications table and the sidebar */
-  --surface-bg-popup: rgba(255, 255, 255, 0.92);   /* windows and small pop-ups (more solid, for easy reading) */
-  --surface-blur: 24px;
-  --surface-line-top: rgba(255, 255, 255, 0.95);   /* thin white line on top of a surface */
-  --hover-bg: rgba(255, 255, 255, 0.6);            /* table rows and sidebar links under the mouse */
-  --underline-width: 2px;                          /* current filter and current sidebar link */
+  /* New style inside the app (src/styles/new-style.css): warm paper, black and greys,
+     pink only for what matters, thin grey lines, no boxes, quiet motion */
+  --color-paper: #FAF7F2;          /* the app background: one warm paper color */
+  --color-surface: #F3EEE7;        /* a little darker: the table, the sidebar, windows and pop-ups */
+  --color-line: #E4DED6;           /* thin grey lines between parts and around surfaces */
+  --color-fill: #EBE5DD;           /* light grey for small shapes (date boxes, icon circles) and rows under the mouse */
+  --color-grey-light: #B5AEA6;     /* light grey marks */
+  --color-accent: var(--color-primary);          /* pink, only for: "זיהוי ועדכון", the current page, today, ראיון */
+  --color-accent-text: var(--color-primary-hover); /* pink text on the surfaces (5:1) */
+  --underline-width: 2px;          /* current filter and current sidebar link */
   --underline-offset: 6px;
 
-  /* Stage dots (StageTag): the stage colors, deep enough to see as a small dot */
-  --stage-dot-size: 8px;
-  --stage-submitted-dot: #E2AE2F;  /* הוגש – butter */
-  --stage-call-dot: #EC86AE;       /* שיחה – blush */
-  --stage-interview-dot: #C93D78;  /* ראיון – raspberry */
-  --stage-offer-dot: #35A06E;      /* הצעה – mint */
-  --stage-rejected-dot: #A9A2A6;   /* נדחה – soft grey */
+  /* Company logos: small squares in six deep, quiet colors, with a white letter (5:1 or more) */
+  --logo-size: 36px;
+  --radius-logo: 3px;
+  --logo-navy: #2F4A6D;
+  --logo-olive: #5E6B3A;
+  --logo-mustard: #8A6914;
+  --logo-bordeaux: #7A2E3A;
+  --logo-teal: #1F6B6B;
+  --logo-plum: #5F5873;
 
-  /* Motion: short and soft (all off under prefers-reduced-motion) */
-  --motion-hover: 200ms;           /* rows and links slide, buttons rise */
-  --motion-popup: 250ms;           /* windows and pop-ups open and close */
-  --motion-page: 350ms;            /* a new page fades in */
-  --motion-enter: 550ms;           /* each part rises and fades in */
-  --motion-stagger: 70ms;          /* the delay between one part and the next */
-  --enter-distance: 12px;          /* how far a part rises when it appears */
-  --hover-shift: 4px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */
-  --hover-lift: -2px;              /* buttons rise a little */
-  --popup-shift: 8px;              /* pop-ups slide this far when they open and close */
-  --pulse-ring: 6px;               /* today in the calendar: a soft ring that grows and fades */
-  --pulse-color: rgba(201, 61, 120, 0.35);
-  --blob-drift: 6vmax;             /* the two background blobs move this far … */
-  --blob-duration: 48s;            /* … very slowly, back and forth */
-}
+  /* Buttons: small rounded corners; "זיהוי ועדכון" stays a pill */
+  --radius-button: 6px;
+
+  /* Type */
+  --font-size-title: 34px;         /* the home heading on desktop: large, black, no decoration */
+  --font-size-table-head: 14px;    /* table column headings – the only text under 16px */
+
+  /* Stage dots (StageTag): pink only for ראיון, the others in black and greys */
+  --stage-dot-size: 8px;
+  --stage-submitted-dot: var(--color-grey-light);   /* הוגש – light grey */
+  --stage-call-dot: var(--color-text-muted);        /* שיחה – dark grey */
+  --stage-interview-dot: var(--color-primary);      /* ראיון – pink */
+  --stage-offer-dot: var(--color-ink);              /* הצעה – black */
+  --stage-rejected-dot: var(--color-grey-light);    /* נדחה – a light grey ring */
+
+  /* Motion: short and quiet (all off under prefers-reduced-motion) */
+  --motion-hover: 150ms;           /* rows and links slide, buttons rise */
+  --motion-popup: 160ms;           /* windows and pop-ups open and close */
+  --motion-page: 200ms;            /* a new page fades in */
+  --motion-enter: 300ms;           /* each part rises and fades in */
+  --motion-stagger: 40ms;          /* the delay between one part and the next */
+  --enter-distance: 4px;           /* how far a part rises when it appears */
+  --hover-shift: 2px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */
+  --hover-lift: -1px;              /* buttons rise a little */
+  --popup-shift: 4px;              /* pop-ups slide this far when they open and close */}
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
    The landing page and the login / register / forgot-password pages are not inside AppLayout,

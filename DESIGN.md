@@ -80,22 +80,31 @@ Never below 16px text, and touch targets stay 44px (--touch-target) everywhere.
 - In code: the `.glass` class and the `--glass-*` variables in globals.css.
 - Inside the app, the glass cards are replaced by the new style below. The landing page and the login / register / forgot-password pages keep the glass style.
 
-## New style inside the app: no boxes, see-through surfaces, soft motion
-Only the shape of the parts and the motion change. Content, layout, colors, fonts and what every page does stay the same. Everything lives in src/styles/new-style.css, scoped to `.app-layout`, so the landing and login pages are not touched. All values are variables in globals.css.
-- **No boxes:** no white cards with rounded corners and shadows on any app page. The parts (the upcoming interview, the big numbers, "כדאי לבדוק", "השבוע", "עדכונים אחרונים", the application details and path, the prep list, contacts, the profile, the update page, the add-application wizard, the archive, the 404 places) stand right on the background: a heading, the content and a thin pink see-through line under it (`--line-soft`), with space between the parts. Small framed areas inside them lose their frame too. The "מחכות לבירור" number keeps its butter color as a marker line under the number.
-- **See-through surfaces** (the applications table, the sidebar, windows and small pop-ups): see-through white with a blur (`--surface-bg`, `--surface-blur`), a thin white line on top (`--surface-line-top`) and a thin pink see-through line at the bottom (`--line-soft`). No rounded corners, no shadow. Windows and pop-ups (the update window, the bell list, the calendar day window) are more solid (`--surface-bg-popup`, 92% white), so their text is easy to read over anything. The sidebar's blur sits on a layer behind it (`::before`), so the calendar's day window can still open next to it.
-- **Stage tags:** no colored pill. A small dot in the stage color (`--stage-dot-size`, `--stage-*-dot`) next to the stage name in dark text (נדחה: grey dot, muted text). A tag that sits on a picture (the event card, "את כאן") gets a see-through white backing.
-- **Stage filter above the table:** plain text, the current one dark with a 2px raspberry line under it (`--underline-width`).
-- **Sidebar:** the current page is dark pink (raspberry) text with a line under it, no background.
-- **Buttons** keep their pill shape. Round controls (back, bell, search, week days) keep their shape, without a shadow. The Footer on the phone stays exactly as it was.
-- **Background:** the same light base and two blobs (peach and blush), now two layers that drift very slowly back and forth (`--blob-drift`, `--blob-duration` 48s).
-- **Motion** (short, 0.2–0.7s; off under prefers-reduced-motion):
-  - A new page fades in (`--motion-page`, 350ms), and its parts appear one after another: each rises a little and fades in (`--motion-enter` 550ms, `--enter-distance`, `--motion-stagger` 70ms between neighbors).
-  - Table rows and sidebar links: under the mouse they slide a little to the right (`--hover-shift`, toward the start of the line in RTL, so no scrollbar appears) and get a see-through white background (`--hover-bg`). Buttons rise a little (`--hover-lift`). `--motion-hover`, 200ms.
-  - Today in the calendar pulses softly: a ring that grows and fades (`--pulse-ring`, `--pulse-color`, every 2.4s).
-  - Windows and pop-ups open and close with a short slide or fade (`--motion-popup`, 250ms, `--popup-shift`). Closing uses hooks/useExitAnimation.js: when React removes a pop-up, a still copy stays for a moment with the class `is-leaving`, plays the closing animation and is removed (hidden from screen readers, cannot be clicked).
-  - The two slow loops (the background blobs and today's pulse) are longer on purpose, so they stay calm.
-  - Animations use `backwards` fill, so nothing stays behind when they end (otherwise a window's blur could not reach the page, and windows inside a page could not cover the sidebar).
+## New style inside the app: paper, black and greys, no boxes, quiet motion
+Content, layout and what every page does stay the same. The look lives in src/styles/new-style.css, scoped to `.app-layout`, so the landing page and the login / register / forgot-password pages are not touched (they keep the glass style above). All values are variables in globals.css.
+
+- **Background:** one warm paper color (`--color-paper`, #FAF7F2). No color blobs and no gradients.
+- **Color:** black (#1B1820), dark grey (#5B5560) and light greys. Pink (`--color-accent`, #C93D78) only for four things: the "זיהוי ועדכון" button (sidebar, update page, update window, the round button in the phone's Footer), the current page in the sidebar, today in the calendar, and the ראיון stage. Inside the app the old pink and pastel variables point to black and greys (`--color-primary` → black, blush / peach / butter / lavender → `--color-fill`), so every other place that was pink or pastel is now black or grey.
+  - Pink text on the surfaces uses `--color-accent-text` (#B03268, about 5:1); white on pink is about 4.7:1.
+- **Lines:** thin grey lines (`--color-line`, #E4DED6) between parts and around surfaces.
+- **No boxes:** no cards with rounded corners or shadows. The parts (the upcoming interview, the big numbers, "כדאי לבדוק", "השבוע", "עדכונים אחרונים", the application details and path, the prep list, contacts, the profile, the update page, the add-application wizard, the archive, the 404 places) stand on the paper: a heading, the content and a thin grey line under it.
+- **Surfaces** (the applications table, the sidebar, windows and pop-ups): one flat color a little darker than the paper (`--color-surface`, #F3EEE7), thin grey lines, no blur, no corners, no shadow. The table is open on its sides, like a table in a document.
+- **Company logos:** a small square (`--logo-size` 36px, `--radius-logo` 3px) with a white letter, in one of six deep, quiet colors: navy, olive, mustard, bordeaux, dark teal, grey-purple (`--logo-*`, all 5:1 or more with white). Each company always gets the same color (a simple hash of its name).
+- **Upcoming interview:** no picture. The type and day as a stage tag ("● ראיון · היום"), then the date large ("23 בדצמבר", `--font-size-big-number`) and the time ("10:00", `--font-size-heading`), then the company and role, the details and "איך להתכונן". Aligned to the start of the line.
+- **Headings:** the home heading is black, large and heavy (`--font-size-title`, 34px on desktop), with no highlight behind "ראיון היום".
+- **Big numbers:** black, no colored line. Under each one: its label and a short sentence that explains it ("כל מה שעוד לא נסגר", "עבר הזמן שבחרת בלי עדכון"; on the profile "מכל המועמדויות ששלחת", "ראיון או הצעת עבודה", "מההגשה ועד התשובה הראשונה").
+- **Icons:** fewer. Only where they help (navigation, channels, place / source / job type, links, actions). Removed decorative ones: the bell next to "כדאי לבדוק", the clipboard next to the prep list, the pencil next to the wizard tip, the icons on the 404 places.
+- **Stage tags:** a small dot next to the stage name in dark text: הוגש light grey, שיחה dark grey, ראיון pink, הצעה black, נדחה an empty grey ring with grey text.
+- **Stage filter above the table:** plain text, the current one with a 2px black line under it (each at least 44px wide).
+- **Table:** column headings in grey at 14px (`--font-size-table-head`, the only text under 16px); the "עודכן" column is aligned to the end of the line with even-width digits.
+- **Sidebar:** the current page is pink text with a pink line under it, no background. The logo mark is a small black square.
+- **Buttons and small controls:** small rounded corners (`--radius-button`, 6px); inputs too. Only "זיהוי ועדכון" stays a pill.
+- **Motion** (short and quiet; off under prefers-reduced-motion):
+  - A new page fades in (`--motion-page`, 200ms); its parts appear one after another, rising 4px (`--motion-enter` 300ms, `--enter-distance`, `--motion-stagger` 40ms).
+  - Table rows and sidebar links slide 2px to the right under the mouse (`--hover-shift`; to the right, the start of the line in RTL, so no scrollbar appears) and get a light grey background (`--color-fill`). Buttons rise 1px (`--hover-lift`). `--motion-hover`, 150ms.
+  - Windows and pop-ups open and close with a short slide or fade (`--motion-popup`, 160ms, `--popup-shift` 4px). Closing uses hooks/useExitAnimation.js: when React removes a pop-up, a still copy stays for a moment with the class `is-leaving`, plays the closing animation and is removed (hidden from screen readers, cannot be clicked).
+  - No pulse on today in the calendar, and no moving background.
+  - Animations use `backwards` fill, so nothing stays behind when they end (otherwise windows inside a page could not cover the sidebar).
 ## Layout
 - **Mobile (up to 1023px):** one column (max 640px), Navbar on top, Footer at the bottom.
 - **Desktop (from 1024px):**
@@ -104,7 +113,7 @@ Only the shape of the parts and the motion change. Content, layout, colors, font
     - Top: a dark pink circle with "ג" and next to it "ג'ובטרק" in the display font (Secular One).
     - Below: a pink "זיהוי ועדכון" button.
     - Links: המסלול שלי (with a small count pill of open applications), הוספת מועמדות, ארכיון. פרופיל sits alone at the bottom.
-    - The current page's link is dark pink text with a line under it (see New style).
+    - The current page's link is pink text with a line under it (see New style).
     - Under the links, after a thin line: a small month calendar (MiniCalendar). Header: the month and year with small arrows for the previous and next month. Then the weekday letters (א–ש) and the days, 7 columns, each day a 32px tap area (`--calendar-day-size`). Today has a dark pink (primary) circle with white text. A day with an interview or call has a small dot under the number (`--calendar-dot-size`) and is a button; other days are plain text.
     - Clicking a day with a dot opens a small white window next to the sidebar (`--calendar-popover-width`), level with the top of the calendar: the day ("היום · יום ד' 23.12"), an X, and one row per event: time, company and stage tag. A row opens the application. The window closes with X, Escape or a click outside it. No company list or extra cards in the sidebar.
   - The content fills the rest of the screen, up to 1200px wide.
@@ -185,5 +194,5 @@ Only the shape of the parts and the motion change. Content, layout, colors, font
 - --switch-width, --switch-height, --switch-knob
 
 ## Accessibility
-- Text contrast at least 4.5:1 (dark text on pastel, white text on dark or raspberry). On the see-through surfaces the text stays dark on near-white (the surfaces are 55–92% white over a light background); raspberry text (the current sidebar link) is about 4.9:1.
+- Text contrast at least 4.5:1 (dark text on pastel, white text on dark or raspberry). Inside the app: black and dark grey text on paper and on the surfaces (6:1 or more), pink text on the surfaces about 5:1, white on pink about 4.7:1, white letters on the company colors 5:1 or more.
 - Touch targets at least 44×44px.
