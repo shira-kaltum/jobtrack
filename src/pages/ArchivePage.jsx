@@ -40,7 +40,8 @@ export default function ArchivePage() {
               <CompanyLogo company={item.company} />
               <span className="archive-text">
                 <span className="archive-title">
-                  {item.company} · {item.role}
+                  {item.company}
+                  <span className="role-line">{item.role}</span>
                 </span>
                 <span className="archive-note">{item.note}</span>
                 <span className="archive-meta">

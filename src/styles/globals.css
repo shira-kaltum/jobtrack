@@ -1,7 +1,7 @@
 /* JobTrack – design tokens from DESIGN.md.
    All colors, fonts, spacing and radius live here. Components use only these variables. */
 
-/* Fonts (Rubik + Secular One) are loaded in index.html */
+/* Fonts (Rubik + Frank Ruhl Libre) are loaded in index.html */
 
 :root {
   /* Colors */
@@ -25,7 +25,6 @@
   --color-disabled-bg: #E6E1DE;
   --color-disabled-text: #8E8890;
   --color-lavender: #E9DDFF;
-  --color-app-bg: #FCF9F7;        /* light base under the color blobs */
 
   /* Glass surfaces (cards, tables, sidebar, Footer) */
   --glass-bg: rgba(255, 255, 255, 0.6);
@@ -50,9 +49,9 @@
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
-  /* Big headings only: page titles, company name, big numbers. Secular One has one weight. */
-  --font-family-display: 'Secular One', 'Rubik', system-ui, sans-serif;
-  --font-weight-display: 400;
+  /* Big headings only: page titles, company name, big numbers – a Hebrew serif, like a magazine */
+  --font-family-display: 'Frank Ruhl Libre', 'David', serif;
+  --font-weight-display: 700;
   --font-size-display: 36px;
   --font-size-heading: 28px;
   --font-size-subheading: 18px;
@@ -189,8 +188,12 @@
   --logo-teal: #1F6B6B;
   --logo-plum: #5F5873;
 
-  /* Buttons: small rounded corners; "זיהוי ועדכון" stays a pill */
+  /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
   --radius-button: 6px;
+  --button-height-accent: 40px;
+
+  /* Form fields on the login pages: a thin frame dark enough to see (3:1 on the surface) */
+  --color-field-line: #8E867D;
 
   /* Type */
   --font-size-title: 34px;         /* the home heading on desktop: large, black, no decoration */
@@ -268,7 +271,7 @@
 
 html {
   font-size: var(--font-size-body);
-  background: var(--color-app-bg);
+  background: var(--color-paper); /* one warm paper color on every page */
 }
 
 body {
@@ -282,18 +285,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Two large, soft color blobs, fixed behind all content: peach at the top right, blush at the bottom left */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70vmax 60vmax at 100% 0%, var(--color-peach) 0, transparent 70%),
-    radial-gradient(ellipse 70vmax 60vmax at 0% 100%, var(--color-blush) 0, transparent 70%);
-  opacity: 0.7;
-}
 
 
 /* Icon.jsx: SVG icons never shrink in a flex row */
@@ -361,6 +352,13 @@ body::before {
   .switch::after {
     transition: none;
   }
+}
+
+/* A second, grey line under a name, e.g. the role under the company (instead of "Wix · role") */
+.role-line {
+  display: block;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
 }
 
 /* Text for screen readers only */

@@ -11,11 +11,11 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 - All colors, fonts, spacing and radius come from CSS variables in src/styles/globals.css. No hardcoded hex values or pixel sizes inside components.
 - Hebrew UI, right-to-left: set dir="rtl" and lang="he" on the html element.
 - Mobile first. Must look good at 375px width.
-- Minimum text size 16px, touch targets at least 44px.
+- Minimum text size 16px, touch targets at least 44px. Two approved exceptions: the table column headings are 14px, and the days of the sidebar calendar have a 32px touch target (desktop only).
 
 ## Folder structure
 - src/styles/globals.css – CSS variables and base styles
-- src/styles/new-style.css – the app's look (no boxes, see-through surfaces, motion), only inside AppLayout
+- src/styles/new-style.css – the look of every page (paper, thin lines, no boxes, quiet motion): inside AppLayout and on the landing and login pages
 - src/hooks/ – shared React hooks (useExitAnimation.js)
 - src/components/<ComponentName>/ – one folder per component (ComponentName.jsx + ComponentName.css)
 - src/pages/ – one file per page (HomePage.jsx, ApplicationPage.jsx, …)

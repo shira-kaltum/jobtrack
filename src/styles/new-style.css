@@ -1,13 +1,15 @@
-/* JobTrack – the app's look: warm paper, black and greys, pink only for what matters,
-   thin grey lines, no boxes, quiet motion.
-   Everything here is inside .app-layout, so the landing page and the login / register /
-   forgot-password pages keep their look. Content, layout and fonts come from the components;
-   this file changes colors, shapes and motion. All values are variables in globals.css. */
+/* JobTrack – the look of every page: warm paper, black and greys, pink only for what matters,
+   thin grey lines, no boxes, quiet motion, a Hebrew serif for the big headings.
+   Content and layout come from the components; this file changes colors, shapes and motion.
+   All values are variables in globals.css.
 
-/* ---------- Colors inside the app ----------
-   The component styles keep using their usual variables; inside the app those variables point
-   to the new palette. Pink (--color-accent) is used only for "זיהוי ועדכון", the current page
-   in the sidebar, today in the calendar and the ראיון stage – see the rules further down. */
+   ---------- Colors ----------
+   The component styles keep using their usual variables; here those variables point to the
+   new palette. Pink (--color-accent) is used only for: in the app, "זיהוי ועדכון", the current
+   page in the sidebar, today in the calendar and the ראיון stage; on the landing and login pages,
+   the main button and the links. Set on body (every page) and again on .app-layout, so it also
+   wins over the compact desktop values that globals.css sets there. */
+body,
 .app-layout {
   /* Everything that was pink becomes black */
   --color-primary: var(--color-ink);
@@ -50,15 +52,6 @@
   --radius-input: var(--radius-button);
 }
 
-/* ---------- Background: one warm paper color, no blobs ---------- */
-
-html:has(.app-layout) {
-  background: var(--color-paper);
-}
-
-body:has(.app-layout)::before {
-  display: none;
-}
 
 /* ---------- No boxes: the parts stand on the background, split by thin grey lines ---------- */
 
@@ -151,9 +144,6 @@ body:has(.app-layout)::before {
   background: var(--color-surface);
 }
 
-.app-layout .sidebar-logo-mark {
-  border-radius: var(--radius-logo);
-}
 
 .app-layout .sidebar-count {
   background: var(--color-fill);
@@ -261,6 +251,24 @@ body:has(.app-layout)::before {
   }
 }
 
+/* The search field: no background and no frame, only a thin line under it */
+.app-layout .home-search {
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-field-line);
+  border-radius: 0;
+  background: none;
+}
+
+.app-layout .home-search:focus-within {
+  border-bottom-color: var(--color-ink);
+}
+
+/* "כל המועמדויות 6": the number in grey instead of after a dot */
+.app-layout .home-list-count {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
 /* Stage filter above the table: plain text, a black line under the current one */
 .app-layout .home-filters {
   gap: 0 var(--space-2);
@@ -303,11 +311,27 @@ body:has(.app-layout)::before {
   background: var(--color-fill);
 }
 
-/* ---------- Buttons and small controls: small rounded corners ("זיהוי ועדכון" stays a pill) ---------- */
+/* ---------- Buttons and small controls: small rounded corners ---------- */
+
+.button {
+  border-radius: var(--radius-button);
+}
+
+/* "זיהוי ועדכון": pink, a little lower than the other buttons. The pink area is 40px high;
+   an invisible strip above and below keeps the click area at 44px */
+.sidebar .button-accent {
+  position: relative;
+  min-height: var(--button-height-accent);
+}
+
+.sidebar .button-accent::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--touch-target) - var(--button-height-accent)) / -2) 0;
+}
 
 .app-layout
   :is(
-    .button:not(.button-accent),
     .navbar-button,
     .notifications-button,
     .home-search,
@@ -326,6 +350,91 @@ body:has(.app-layout)::before {
     .mini-cal-close
   ) {
   border-radius: var(--radius-button);
+}
+
+/* ---------- The landing page and the login / register / forgot-password pages ---------- */
+
+/* Pink only for the main button and the links */
+:is(.landing, .auth) .button-primary {
+  background: var(--color-accent);
+}
+
+:is(.landing, .auth) .button-primary:hover {
+  background: var(--color-accent-text);
+}
+
+:is(.landing-login-link, .auth-inline-link, .auth-footer a) {
+  color: var(--color-accent-text);
+}
+
+/* Landing: the top area is one flat surface with a thin line, no shapes */
+.landing-hero {
+  border-bottom: var(--border-width) solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-surface);
+}
+
+.landing-shape {
+  display: none;
+}
+
+/* The example notes: flat paper with a thin line, small corners, no shadow, not tilted */
+.landing-note {
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-paper);
+  box-shadow: none;
+  transform: none;
+}
+
+.landing-note-monday {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+/* The company name in a note: bold, in the note's own text color (no pink) */
+.landing-note-company {
+  color: inherit;
+}
+
+@media (min-width: 1024px) {
+  .landing-hero {
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-button);
+  }
+}
+
+/* What JobTrack does: the icons sit in small grey squares */
+.feature-icon {
+  border-radius: var(--radius-button);
+}
+
+/* The login form: a flat surface a little darker than the paper, a thin line around it,
+   small corners, no shadow */
+.auth-card {
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+/* The fields: no background, a thin grey frame (dark enough to see, 3:1); black when in use */
+.auth .form-field-control {
+  border: var(--border-width) solid var(--color-field-line);
+  background: none;
+}
+
+.auth .form-field-control:focus {
+  border-color: var(--color-ink);
+}
+
+/* Desktop: what JobTrack does sits on the paper, split from the form by a thin line */
+@media (min-width: 1024px) {
+  .auth-side {
+    border-inline-start: var(--border-width) solid var(--color-line);
+    border-radius: 0;
+    background: none;
+  }
 }
 
 /* ---------- Motion: short and quiet (only when the computer does not ask for less motion) ---------- */
@@ -372,26 +481,45 @@ body:has(.app-layout)::before {
     animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
   }
 
+  /* The landing and login pages: the page fades in, and its parts appear one after another */
+  :is(.landing, .auth) {
+    animation: page-in var(--motion-page) ease backwards;
+  }
+
+  :is(
+      .landing-hero,
+      .landing-title,
+      .landing-text,
+      .landing-features,
+      .landing-actions,
+      .auth-card,
+      .auth-footer,
+      .auth-side
+    ) {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
   /* The order: each part's place among its neighbors */
-  .app-main :where(*) {
+  :is(.app-main, .landing, .auth) :where(*) {
     --part-order: 0;
   }
-  .app-main :where(:nth-child(2)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(2)) {
     --part-order: 1;
   }
-  .app-main :where(:nth-child(3)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(3)) {
     --part-order: 2;
   }
-  .app-main :where(:nth-child(4)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(4)) {
     --part-order: 3;
   }
-  .app-main :where(:nth-child(5)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(5)) {
     --part-order: 4;
   }
-  .app-main :where(:nth-child(6)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(6)) {
     --part-order: 5;
   }
-  .app-main :where(:nth-child(n + 7)) {
+  :is(.app-main, .landing, .auth) :where(:nth-child(n + 7)) {
     --part-order: 6;
   }
 
@@ -406,15 +534,15 @@ body:has(.app-layout)::before {
     transform: translateX(var(--hover-shift));
   }
 
-  /* Buttons rise a little under the mouse */
-  .app-layout .button {
+  /* Buttons rise a little under the mouse (every page) */
+  .button {
     transition:
       background-color var(--motion-hover) ease,
       border-color var(--motion-hover) ease,
       transform var(--motion-hover) var(--motion-ease);
   }
 
-  .app-layout .button:not(:disabled, [aria-disabled='true']):hover {
+  .button:not(:disabled, [aria-disabled='true']):hover {
     transform: translateY(var(--hover-lift));
   }
 

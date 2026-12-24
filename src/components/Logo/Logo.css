@@ -1,0 +1,28 @@
+/* The logo: a small pink square with ג, and the name in the heading font */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  min-height: var(--touch-target);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: var(--radius-logo);
+  background: var(--color-accent);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-inverse);
+}

@@ -1,11 +1,11 @@
-import { Link } from 'react-router-dom'
 import FeatureList from '../FeatureList/FeatureList.jsx'
+import Logo from '../Logo/Logo.jsx'
 import './AuthCard.css'
 
 /**
- * Glass card in the middle of the screen for the login, register and forgot-password pages:
- * the ג'ובטרק logo, a title, a subtitle, the form (children) and links to the other pages below.
- * Desktop: a glass panel next to the card says what JobTrack does, so the screen is not empty around the card.
+ * The form in the middle of the screen for the login, register and forgot-password pages, on a flat
+ * surface with a thin line around it: the ג'ובטרק logo, a title, a subtitle, the form (children)
+ * and links to the other pages below. Desktop: next to it, what JobTrack does.
  *
  * Props: title, subtitle, footer (links under the card), children
  */
@@ -14,9 +14,8 @@ export default function AuthCard({ title, subtitle, footer, children }) {
     <main className="auth">
       <div className="auth-column">
         <div className="auth-card glass">
-          <Link to="/" className="auth-logo">
-            ג'ובטרק
-          </Link>
+          <Logo to="/" className="auth-logo" />
+
           <h1 className="auth-title">{title}</h1>
           {subtitle && <p className="auth-subtitle">{subtitle}</p>}
           {children}

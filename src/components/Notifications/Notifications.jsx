@@ -5,7 +5,7 @@ import useExitAnimation from '../../hooks/useExitAnimation.js'
 import './Notifications.css'
 
 /**
- * The bell: a round glass button with a pink dot showing how many reminders there are.
+ * The bell: a button with the number of reminders as plain text next to it.
  * A click opens a small list under it; each reminder links to its application.
  * Closes with Escape (focus goes back to the bell), a click outside, or a second click on the bell.
  *

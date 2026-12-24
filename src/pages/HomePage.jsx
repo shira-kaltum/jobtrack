@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { applications as allApplications, currentUser, needsFollowUp, SOURCES } from '../data/applications.js'
+import { applications as allApplications, needsFollowUp, SOURCES } from '../data/applications.js'
 import { dayLetter, daysSince, isSameDay, longDate, relativeDay, startOfDay, timeAgo, timeOf, workWeek } from '../utils/dates.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
@@ -42,9 +42,7 @@ export default function HomePage() {
     <div className="home">
       <header className="home-header">
         <div>
-          <p className="home-hello">
-            {greeting(now)} {currentUser.name}
-          </p>
+          <p className="home-hello">{todayLine(now)}</p>
           <h1 className="home-title">
             <PersonalTitle interviewToday={interviewToday} waiting={waiting} />
           </h1>
@@ -65,12 +63,10 @@ export default function HomePage() {
   )
 }
 
-// "בוקר טוב" until 12:00, "צהריים טובים" until 17:00, then "ערב טוב"
-function greeting(date) {
-  const hour = date.getHours()
-  if (hour >= 5 && hour < 12) return 'בוקר טוב'
-  if (hour >= 12 && hour < 17) return 'צהריים טובים'
-  return 'ערב טוב'
+// Today's date above the heading: "יום חמישי, 24 בדצמבר"
+const TODAY_LINE = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long' })
+function todayLine(date) {
+  return TODAY_LINE.format(date)
 }
 
 // The heading talks to the user: an interview today comes first, then applications that wait for a check
@@ -139,7 +135,9 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
     </div>
   )
 
-  const listTitle = <h2 className="home-list-title">כל המועמדויות · {applications.length}</h2>
+  const listTitle = <h2 className="home-list-title">
+      כל המועמדויות <span className="home-list-count">{applications.length}</span>
+    </h2>
 
   /* Desktop: wide column with filters + table, narrow column with the event and the week */
   if (isDesktop) {
@@ -167,7 +165,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
               label="מועמדויות פתוחות"
               note="כל מה שעוד לא נסגר"
             />
-            <StatCard value={toCheck.length} label="מחכות לבירור" note="עבר הזמן שבחרת בלי עדכון" />
+            <StatCard value={toCheck.length} label="מחכות לבירור" note="בלי עדכון זמן רב" />
           </div>
           {checkCard}
           <WeekCard events={events} />
@@ -292,7 +290,6 @@ function ApplicationsTable({ applications }) {
                   <CompanyLogo company={app.company} />
                   {app.company}
                 </Link>
-                {needsFollowUp(app) && <CheckMark />}
               </td>
               <td>{app.role}</td>
               <td>
@@ -344,7 +341,8 @@ function CheckCard({ applications }) {
               <CompanyLogo company={app.company} />
               <span className="check-item-text">
                 <span className="check-item-title">
-                  {app.company} · {app.role}
+                  {app.company}
+                  <span className="role-line">{app.role}</span>
                 </span>
                 <span className="check-item-meta">{daysSince(app.updatedAt)} ימים בלי עדכון</span>
               </span>
@@ -367,7 +365,7 @@ function EventCard({ event }) {
       {/* The date first, in large type: what, when and at what time */}
       <div className="event-card-when">
         <StageTag stage={event.type} className="event-card-tag">
-          {EVENT_LABELS[event.type]} · {relativeDay(event.at)}
+          {EVENT_LABELS[event.type]} {relativeDay(event.at)}
         </StageTag>
         <p className="event-card-date">{longDate(event.at)}</p>
         <p className="event-card-time">{timeOf(event.at)}</p>
@@ -376,7 +374,8 @@ function EventCard({ event }) {
       <div className="event-card-body">
         <h2 className="event-card-title">
           <Link to={`/applications/${app.id}`} className="event-card-link">
-            {app.company} · {app.role}
+            {app.company}
+            <span className="role-line">{app.role}</span>
           </Link>
         </h2>
         <p className="event-card-sub">הוגש {timeAgo(app.appliedAt)}</p>
@@ -431,11 +430,9 @@ function WeekCard({ events }) {
                   <span className="week-item-number">{new Date(event.at).getDate()}</span>
                 </span>
                 <span className="week-item-text">
-                  <span className="week-item-title">
-                    {event.app.company} · {EVENT_LABELS[event.type]}
-                  </span>
+                  <span className="week-item-title">{event.app.company}</span>
                   <span className="week-item-meta">
-                    {timeOf(event.at)} · {event.location}
+                    {EVENT_LABELS[event.type]} ב-{timeOf(event.at)}, {event.location}
                   </span>
                 </span>
               </Link>

@@ -5,11 +5,13 @@
 
 .notifications-button {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-half);
+  min-width: var(--touch-target);
   height: var(--touch-target);
-  padding: 0;
+  padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
   color: var(--color-ink);
   cursor: pointer;
@@ -24,23 +26,13 @@
   height: var(--icon-size);
 }
 
-/* Pink dot with the number of reminders, on the top corner of the bell */
+/* The number of reminders, as plain text next to the bell */
 .notifications-badge {
-  position: absolute;
-  top: calc(var(--space-half) * -1);
-  inset-inline-start: calc(var(--space-half) * -1);
-  display: grid;
-  place-items: center;
-  min-width: var(--icon-size);
-  height: var(--icon-size);
-  padding: 0 var(--space-half);
-  border: var(--border-width-selected) solid var(--color-bg);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
   font-size: var(--font-size-label);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
-  color: var(--color-text-inverse);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
 }
 
 /* The list opens under the bell, toward the page (the bell is on the left side) */

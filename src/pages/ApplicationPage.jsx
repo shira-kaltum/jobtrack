@@ -455,7 +455,7 @@ function History({ app }) {
                 {entry.ai && (
                   <p className="app-history-ai">
                     <Icon name="check" strokeWidth={2} />
-                    הוצע ע״י AI · אושר על ידך
+                    הוצע ע״י AI ואושר על ידך
                   </p>
                 )}
               </div>

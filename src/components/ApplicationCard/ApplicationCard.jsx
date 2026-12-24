@@ -22,7 +22,7 @@ export function CompanyLogo({ company }) {
 }
 
 /**
- * One application row: logo square, company · role, optional meta line, and stage tag.
+ * One application row: logo square, the company with the role on a grey line under it, optional meta line, and stage tag.
  *
  * Props:
  * - company, role: text
@@ -38,7 +38,7 @@ export default function ApplicationCard({ company, role, stage, meta, to, classN
       <span className="application-card-text">
         <span className="application-card-title">
           <span className="application-card-company">{company}</span>
-          {role && <> · {role}</>}
+          {role && <span className="role-line">{role}</span>}
         </span>
         {meta && <span className="application-card-meta">{meta}</span>}
       </span>

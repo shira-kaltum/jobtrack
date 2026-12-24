@@ -56,7 +56,8 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
       <ul className="ai-list" aria-labelledby={unclear ? undefined : 'suggestion-found-title'}>
         <AiRow icon="briefcase" label="מועמדות">
           <span className="ai-row-value">
-            {app.company} · {app.role}
+            {app.company}
+            <span className="role-line">{app.role}</span>
           </span>
           {choosing && onChangeApp && (
             <button type="button" className="ai-row-action" onClick={onChangeApp}>
