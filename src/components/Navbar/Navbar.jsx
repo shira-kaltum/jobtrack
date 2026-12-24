@@ -11,7 +11,7 @@ import './Navbar.css'
  * - showBack: show the back button (default true)
  * - backTo: where to go when there is no history to go back to (default /home)
  * - action: { icon, label, onClick, tone } – optional button on the other side;
- *   tone: 'primary' colors the icon raspberry (like the heart on the application screen)
+ *   tone: 'primary' colors the icon blue (like the heart on the application screen)
  */
 export default function Navbar({ title, showBack = true, backTo = '/home', action }) {
   const navigate = useNavigate()

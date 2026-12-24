@@ -5,47 +5,53 @@
 
 :root {
   /* Colors */
-  --color-primary: #C93D78;
-  --color-primary-hover: #B03268;
-  --color-ink: #1B1820;
-  --color-ink-hover: #000000;
-  --color-peach: #FFE0B8;
-  --color-butter: #FFF6C9;
-  --color-blush: #FFD3E2;
+  /* The light-blue palette. Contrast (WCAG): text 14.6:1 on the background and 13.4:1 on the
+     surfaces; secondary text 4.95 / 4.55; white on the blue 4.65 */
+  --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo, today, ראיון) */
+  --color-primary-hover: #2560CF;  /* darker blue: hover, and blue text (4.9:1 on the surfaces, 5.4:1 on the background) */
+  --color-primary-light: #8DB4F2;  /* light blue: the שיחה dot */
+  --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with dark text 7:1) */
+  --color-warm-text: #8A6400;      /* dark mustard for text (5:1 on the background) – #E0A21B itself is only 2:1 */
+  --color-green: #2E9E6B;          /* the הצעה dot */
+  --color-ink: #14233D;            /* very dark blue: the main text */
+  --color-ink-hover: #0B1526;
+  --color-peach: #E5EEFB;          /* the old pastels, now light blue */
+  --color-butter: #E5EEFB;
+  --color-blush: #E5EEFB;
   --color-bg: #FFFFFF;
-  --color-bg-soft: #F6F1EE;
-  --color-text: #1B1820;
-  --color-text-muted: #5B5560;
+  --color-bg-soft: #E5EEFB;
+  --color-text: #14233D;
+  --color-text-muted: #5A6C8A;
   --color-text-inverse: #FFFFFF;
-  --color-border: #EEE6E2;
-  --color-error: #A4231B;
-  --color-error-bg: #FDECEA;
+  --color-border: #D6E2F5;
+  --color-error: #A4231B;          /* errors stay red (6.3:1 on the surfaces), on a light-blue background */
+  --color-error-bg: #E5EEFB;
   --color-success: #1D6B47;
-  --color-success-bg: #D5F2E4;
-  --color-disabled-bg: #E6E1DE;
-  --color-disabled-text: #8E8890;
-  --color-lavender: #E9DDFF;
+  --color-success-bg: #E5EEFB;
+  --color-disabled-bg: #D6E2F5;
+  --color-disabled-text: #74859F;
+  --color-lavender: #E5EEFB;
 
   /* Glass surfaces (cards, tables, sidebar, Footer) */
   --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-bg-hover: rgba(255, 255, 255, 0.8);
   --glass-border-color: rgba(255, 255, 255, 0.9);
   --glass-blur: 20px;
-  --glass-shadow: 0 8px 24px rgba(27, 24, 32, 0.06);
+  --glass-shadow: 0 8px 24px rgba(20, 35, 61, 0.06);
   --glass-bg-strong: rgba(255, 255, 255, 0.96); /* sheets and dialogs over the dark overlay */
-  --overlay-bg: rgba(27, 24, 32, 0.45);
+  --overlay-bg: rgba(20, 35, 61, 0.45);
 
   /* Stage colors (StageTag) */
-  --stage-submitted-bg: #FFF6C9;   /* הוגש */
-  --stage-submitted-text: #7A5A12;
-  --stage-call-bg: #FFD3E2;        /* שיחה */
-  --stage-call-text: #8C2D55;
-  --stage-interview-bg: #C93D78;   /* ראיון */
+  --stage-submitted-bg: #E5EEFB;   /* הוגש */
+  --stage-submitted-text: #14233D;
+  --stage-call-bg: #E5EEFB;        /* שיחה */
+  --stage-call-text: #14233D;
+  --stage-interview-bg: #2F6FE4;   /* ראיון */
   --stage-interview-text: #FFFFFF;
-  --stage-offer-bg: #D5F2E4;       /* הצעה */
+  --stage-offer-bg: #E5EEFB;       /* הצעה */
   --stage-offer-text: #1D6B47;
-  --stage-rejected-bg: #F6F1EE;    /* נדחה */
-  --stage-rejected-text: #5B5560;
+  --stage-rejected-bg: #E5EEFB;    /* נדחה */
+  --stage-rejected-text: #5A6C8A;
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
@@ -136,14 +142,14 @@
   --progress-dot-ring: 4px;
   --progress-line: 3px;
   --progress-bar: 12px;          /* thick rounded bar of the add-application steps */
-  --progress-halo: 6px;          /* light pink halo around the current step */
-  --gradient-progress: linear-gradient(to left, var(--color-peach), var(--color-primary)); /* RTL: peach on the right */
+  --progress-halo: 6px;          /* light halo around the current step */
+  --gradient-progress: linear-gradient(to left, var(--color-primary-light), var(--color-primary)); /* RTL: light on the right */
   --wizard-max-width: 960px;
 
   /* Update page: the text box looks like the chosen channel */
-  --chat-bg: #EFE7DD;            /* WhatsApp chat background */
-  --chat-dot: rgba(27, 24, 32, 0.05);
-  --notepad-line: #E8DCC2;       /* lines on the call-notes paper */
+  --chat-bg: #E5EEFB;            /* WhatsApp chat background */
+  --chat-dot: rgba(20, 35, 61, 0.05);
+  --notepad-line: #D6E2F5;       /* lines on the call-notes paper */
   --tab-line: 3px;
 
   /* Application page path */
@@ -163,49 +169,54 @@
   --switch-knob: 24px;
 
   /* Shadows */
-  --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
-  --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
+  --shadow-fab: 0 6px 16px rgba(47, 111, 228, 0.3);
+  --shadow-note: 0 4px 12px rgba(20, 35, 61, 0.08);
 
-  /* New style inside the app (src/styles/new-style.css): warm paper, black and greys,
-     pink only for what matters, thin grey lines, no boxes, quiet motion */
-  --color-paper: #FAF7F2;          /* the app background: one warm paper color */
-  --color-surface: #F3EEE7;        /* a little darker: the table, the sidebar, windows and pop-ups */
-  --color-line: #E4DED6;           /* thin grey lines between parts and around surfaces */
-  --color-fill: #EBE5DD;           /* light grey for small shapes (date boxes, icon circles) and rows under the mouse */
-  --color-grey-light: #B5AEA6;     /* light grey marks */
-  --color-accent: var(--color-primary);          /* pink, only for: "זיהוי ועדכון", the current page, today, ראיון */
-  --color-accent-text: var(--color-primary-hover); /* pink text on the surfaces (5:1) */
+  /* New style (src/styles/new-style.css): a very light blue background, dark-blue text,
+     blue only for what matters, thin light-blue lines, no boxes, quiet motion */
+  --color-paper: #F3F7FD;          /* the background of every page: very light blue */
+  --color-surface: #E5EEFB;        /* a little darker: the table, the sidebar, windows, pop-ups, the login form */
+  --color-surface-line: #CCDCF5;   /* the thin line around the surfaces */
+  --color-line: #D6E2F5;           /* thin lines between parts */
+  --color-fill: #EBF1FC;           /* small shapes and rows under the mouse: between the background and the surfaces,
+                                      so it shows on both, and secondary text stays readable on it (4.7:1) */
+  --color-grey-light: #9AA9C2;     /* grey-blue marks: the הוגש dot, the נדחה ring */
+  --color-accent: var(--color-primary);          /* blue, for: the logo, "זיהוי ועדכון", main buttons, links, the current page, today, event days, ראיון */
+  --color-accent-text: var(--color-primary-hover); /* blue text (links, the current page): 4.9:1 on the surfaces */
   --underline-width: 2px;          /* current filter and current sidebar link */
   --underline-offset: 6px;
 
-  /* Company logos: small squares in six deep, quiet colors, with a white letter (5:1 or more) */
+  /* Company logos: small squares in six fixed colors. The letter is bold 19px (large text, 3:1 needed):
+     white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; dark blue on orange 7.05 and mustard 6.99 */
   --logo-size: 36px;
   --radius-logo: 3px;
-  --logo-navy: #2F4A6D;
-  --logo-olive: #5E6B3A;
-  --logo-mustard: #8A6914;
-  --logo-bordeaux: #7A2E3A;
-  --logo-teal: #1F6B6B;
-  --logo-plum: #5F5873;
+  --font-size-logo-letter: 19px;
+  --logo-blue: #2F6FE4;
+  --logo-orange: #F2994A;
+  --logo-green: #2E9E6B;
+  --logo-navy: #14233D;
+  --logo-indigo: #6B7FD7;
+  --logo-mustard: #E0A21B;
+  --logo-letter-dark: #14233D;     /* the letter on orange and mustard */
 
   /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
   --radius-button: 6px;
   --button-height-accent: 40px;
 
   /* Form fields on the login pages: a thin frame dark enough to see (3:1 on the surface) */
-  --color-field-line: #8E867D;
+  --color-field-line: #74859F;     /* 3.2:1 on the surfaces */
 
   /* Type */
   --font-size-title: 34px;         /* the home heading on desktop: large, black, no decoration */
   --font-size-table-head: 14px;    /* table column headings – the only text under 16px */
 
-  /* Stage dots (StageTag): pink only for ראיון, the others in black and greys */
+  /* Stage dots (StageTag) */
   --stage-dot-size: 8px;
-  --stage-submitted-dot: var(--color-grey-light);   /* הוגש – light grey */
-  --stage-call-dot: var(--color-text-muted);        /* שיחה – dark grey */
-  --stage-interview-dot: var(--color-primary);      /* ראיון – pink */
-  --stage-offer-dot: var(--color-ink);              /* הצעה – black */
-  --stage-rejected-dot: var(--color-grey-light);    /* נדחה – a light grey ring */
+  --stage-submitted-dot: var(--color-grey-light);   /* הוגש – grey-blue */
+  --stage-call-dot: var(--color-primary-light);     /* שיחה – light blue */
+  --stage-interview-dot: var(--color-primary);      /* ראיון – blue */
+  --stage-offer-dot: var(--color-green);            /* הצעה – green */
+  --stage-rejected-dot: var(--color-grey-light);    /* נדחה – an empty grey ring */
 
   /* Motion: short and quiet (all off under prefers-reduced-motion) */
   --motion-hover: 150ms;           /* rows and links slide, buttons rise */
@@ -223,7 +234,7 @@
   --demo-width: 460px;             /* the preview is never wider than this */
   --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
   --demo-check-size: 24px;         /* the approval check mark */
-  --shadow-layer: 0 1px 2px rgba(27, 24, 32, 0.04), 0 6px 16px rgba(27, 24, 32, 0.05); /* very soft, for depth */
+  --shadow-layer: 0 1px 2px rgba(20, 35, 61, 0.04), 0 6px 16px rgba(20, 35, 61, 0.05); /* very soft, for depth */
 }
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
@@ -265,9 +276,9 @@
     --border-width-selected: 1.5px;
     --progress-halo: 3px;
     --progress-dot-ring: 2px;
-    --glass-shadow: 0 2px 8px rgba(27, 24, 32, 0.04);
-    --shadow-note: 0 1px 4px rgba(27, 24, 32, 0.06);
-    --shadow-fab: 0 2px 8px rgba(201, 61, 120, 0.2);
+    --glass-shadow: 0 2px 8px rgba(20, 35, 61, 0.04);
+    --shadow-note: 0 1px 4px rgba(20, 35, 61, 0.06);
+    --shadow-fab: 0 2px 8px rgba(47, 111, 228, 0.2);
   }
 }
 /* Base styles */

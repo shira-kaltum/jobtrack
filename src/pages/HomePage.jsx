@@ -165,7 +165,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
               label="מועמדויות פתוחות"
               note="כל מה שעוד לא נסגר"
             />
-            <StatCard value={toCheck.length} label="מחכות לבירור" note="בלי עדכון זמן רב" />
+            <StatCard value={toCheck.length} label="מחכות לבירור" note="בלי עדכון זמן רב" tone="warm" />
           </div>
           {checkCard}
           <WeekCard events={events} />
@@ -305,9 +305,9 @@ function ApplicationsTable({ applications }) {
 }
 
 // Small desktop part with one big number, its label and a short sentence that explains it
-function StatCard({ value, label, note }) {
+function StatCard({ value, label, note, tone }) {
   return (
-    <p className="stat-card glass">
+    <p className={`stat-card glass${tone ? ` is-${tone}` : ''}`}>
       <span className="stat-card-value">{value}</span>
       <span className="stat-card-label">{label}</span>
       <span className="stat-card-note">{note}</span>

@@ -4,7 +4,7 @@ import './Footer.css'
 
 /**
  * Bottom navigation: בית (start side), פרופיל (end side),
- * and a big round raspberry button in the middle for "זיהוי ועדכון" (/update).
+ * and a big round blue button in the middle for "זיהוי ועדכון" (/update).
  */
 export default function Footer() {
   return (

@@ -45,7 +45,7 @@
   color: var(--color-text);
 }
 
-/* Stats bar (glass): days · current stage, big and pink · contacts */
+/* Stats bar (glass): days · current stage, big and blue · contacts */
 .app-page-stats {
   display: grid;
   grid-template-columns: 1fr 1.4fr 1fr;
@@ -132,7 +132,7 @@
   stroke-linecap: round;
 }
 
-/* The way so far: a thin peach → dark pink line that draws itself in */
+/* The way so far: a thin light blue → blue line that draws itself in */
 .stage-path-line {
   fill: none;
   stroke-width: var(--path-line-width);
@@ -190,7 +190,7 @@
   height: var(--icon-size-sm);
 }
 
-/* Current: full dark pink, white icon, a softly pulsing halo */
+/* Current: full blue, white icon, a softly pulsing halo */
 .stage-path-station.is-current .stage-path-dot {
   border-color: var(--color-primary);
   background: var(--color-primary);

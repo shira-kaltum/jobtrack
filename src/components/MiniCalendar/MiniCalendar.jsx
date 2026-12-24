@@ -14,7 +14,7 @@ const dayName = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long'
 const EVENT_LABELS = { interview: 'ראיון', screening: 'שיחה' }
 
 /**
- * A small month calendar for the sidebar. Today has a dark pink circle; a day with an interview or call
+ * A small month calendar for the sidebar. Today has a blue circle; a day with an interview or call
  * has a dot under its number. Clicking such a day opens a small window next to the sidebar with
  * that day's events (time, company, stage); an event opens its application.
  * The window closes with X, Escape, or a click outside it.

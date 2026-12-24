@@ -37,7 +37,7 @@
   border-radius: var(--radius-card);
 }
 
-/* Tabs: the chosen one has a pink line under it */
+/* Tabs: the chosen one has a blue line under it */
 .update-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

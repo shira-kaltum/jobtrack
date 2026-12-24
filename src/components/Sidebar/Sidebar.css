@@ -61,7 +61,7 @@
   color: var(--color-text);
 }
 
-/* The current page: light pink background */
+/* The current page: light blue background */
 .sidebar-link.is-active {
   background: var(--color-blush);
   color: var(--color-text);

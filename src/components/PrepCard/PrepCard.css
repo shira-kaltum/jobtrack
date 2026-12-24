@@ -29,7 +29,7 @@
   color: var(--color-text-muted);
 }
 
-/* Progress: the same peach → raspberry gradient as the other progress lines */
+/* Progress: the same light blue → blue gradient as the other progress lines */
 .prep-card-bar {
   display: block;
   height: var(--space-1);

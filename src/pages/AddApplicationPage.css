@@ -15,7 +15,7 @@
   background: var(--color-disabled-bg);
 }
 
-/* The completed part: peach → dark pink, grows from the right (RTL start) */
+/* The completed part: light blue → blue, grows from the right (RTL start) */
 .step-path-fill {
   position: absolute;
   inset: 0;
@@ -71,7 +71,7 @@
   color: var(--color-primary);
 }
 
-/* Current: full dark pink, white icon, light pink halo */
+/* Current: full blue, white icon, light blue halo */
 .step-path-station.is-current .step-path-dot {
   border-color: var(--color-primary);
   background: var(--color-primary);

@@ -7,7 +7,7 @@ import './LandingDemo.css'
  * A live preview of the app for the landing page (for show only: sample data, no clicks, no real AI).
  * A small home screen (a few table rows and the upcoming-interview card) tells the app's story
  * in one loop of about 9 seconds: a WhatsApp message slides in, the AI's suggestion appears under it,
- * a check mark as if the user approved, the company's row moves to ראיון (pink dot), and the
+ * a check mark as if the user approved, the company's row moves to ראיון (blue dot), and the
  * upcoming-interview card changes to the new date. Then everything quietly returns to the start
  * and the same happens with the next company.
  *

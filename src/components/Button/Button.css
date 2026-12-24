@@ -41,7 +41,7 @@
   background: var(--color-ink-hover);
 }
 
-/* Accent – raspberry */
+/* Accent – blue */
 .button-accent {
   background: var(--color-primary);
   color: var(--color-text-inverse);

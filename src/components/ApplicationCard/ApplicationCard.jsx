@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom'
 import StageTag from '../StageTag/StageTag.jsx'
 import './ApplicationCard.css'
 
-// Six deep, quiet logo colors. Each company always gets the same one, chosen from its name
+// Six fixed logo colors. Each company always gets the same one, chosen from its name
 // by a simple string hash (the multiplier spreads the sample companies over all six colors).
-const LOGO_TONES = ['navy', 'olive', 'mustard', 'bordeaux', 'teal', 'plum']
+const LOGO_TONES = ['blue', 'orange', 'green', 'navy', 'indigo', 'mustard']
 
 function logoTone(company = '') {
   let hash = 0

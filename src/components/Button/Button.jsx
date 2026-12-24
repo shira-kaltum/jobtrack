@@ -5,7 +5,7 @@ import './Button.css'
  * Rounded button, 52px high.
  *
  * Props:
- * - variant: 'primary' (dark, default) | 'accent' (raspberry) | 'secondary' (white with border)
+ * - variant: 'primary' (dark, default) | 'accent' (blue) | 'secondary' (white with border)
  * - to: if given, renders a router Link instead of a <button>
  * - fullWidth: stretch to the full width of the container
  * - icon: optional element shown next to the text

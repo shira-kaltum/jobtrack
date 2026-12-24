@@ -9,7 +9,7 @@ import './Sidebar.css'
  * Desktop side navigation (from 1024px): a plain panel, 260px wide and the full height of the screen,
  * fixed on the right – the same on every app page. Hidden on mobile, where the Footer is used.
  * Logo, "זיהוי ועדכון", text links (המסלול שלי with a small counter), a small month calendar,
- * and פרופיל at the bottom. The current page's link is pink with a line under it.
+ * and פרופיל at the bottom. The current page's link is blue with a line under it.
  */
 export default function Sidebar() {
   const { pathname } = useLocation()

@@ -29,7 +29,7 @@
   color: var(--color-text);
 }
 
-/* "ראיון היום": a light pink highlight behind the words */
+/* "ראיון היום": a light blue highlight behind the words */
 /* "ראיון היום" is part of the plain heading: no highlight behind it */
 .home-title-mark {
   background: none;

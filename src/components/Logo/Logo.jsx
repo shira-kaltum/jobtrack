@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import './Logo.css'
 
 /**
- * The ג'ובטרק logo: a small pink square with ג, and the name in the heading font.
+ * The ג'ובטרק logo: a small blue square with ג, and the name in the heading font.
  * Used in the sidebar and on the login / register / forgot-password pages.
  *
  * Props: to (where it links), className

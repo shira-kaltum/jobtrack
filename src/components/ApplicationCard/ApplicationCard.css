@@ -16,8 +16,8 @@
   background: var(--glass-bg-hover);
 }
 
-/* Company logo: a small square with nearly straight corners, in one of six deep colors,
-   with a white letter (also used in the desktop table) */
+/* Company logo: a small square with nearly straight corners, in one of six fixed colors,
+   with a large bold letter: white, or dark blue on the light colors (also used in the desktop table) */
 .company-logo {
   flex-shrink: 0;
   display: grid;
@@ -25,35 +25,36 @@
   width: var(--logo-size);
   height: var(--logo-size);
   border-radius: var(--radius-logo);
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-logo-letter);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-inverse);
+}
+
+.company-logo.tone-blue {
+  background: var(--logo-blue);
+}
+
+.company-logo.tone-orange {
+  background: var(--logo-orange);
+  color: var(--logo-letter-dark);
+}
+
+.company-logo.tone-green {
+  background: var(--logo-green);
 }
 
 .company-logo.tone-navy {
   background: var(--logo-navy);
 }
 
-.company-logo.tone-olive {
-  background: var(--logo-olive);
+.company-logo.tone-indigo {
+  background: var(--logo-indigo);
 }
 
 .company-logo.tone-mustard {
   background: var(--logo-mustard);
+  color: var(--logo-letter-dark);
 }
-
-.company-logo.tone-bordeaux {
-  background: var(--logo-bordeaux);
-}
-
-.company-logo.tone-teal {
-  background: var(--logo-teal);
-}
-
-.company-logo.tone-plum {
-  background: var(--logo-plum);
-}
-
 .application-card-text {
   flex: 1;
   min-width: 0;

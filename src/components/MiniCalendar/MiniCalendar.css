@@ -84,7 +84,7 @@ button.mini-cal-day.is-open {
   background: var(--color-blush);
 }
 
-/* Today: always the dark pink circle, also on hover and while its window is open */
+/* Today: always the blue circle, also on hover and while its window is open */
 .mini-cal-day.is-today,
 button.mini-cal-day.is-today:hover,
 button.mini-cal-day.is-today.is-open {

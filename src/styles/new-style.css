@@ -1,21 +1,22 @@
-/* JobTrack – the look of every page: warm paper, black and greys, pink only for what matters,
-   thin grey lines, no boxes, quiet motion, a Hebrew serif for the big headings.
+/* JobTrack – the look of every page: a very light blue background, dark-blue text, blue only for
+   what matters, mustard for reminders, thin light-blue lines, no boxes, quiet motion, a Hebrew serif
+   for the big headings.
    Content and layout come from the components; this file changes colors, shapes and motion.
    All values are variables in globals.css.
 
    ---------- Colors ----------
    The component styles keep using their usual variables; here those variables point to the
-   new palette. Pink (--color-accent) is used only for: in the app, "זיהוי ועדכון", the current
-   page in the sidebar, today in the calendar and the ראיון stage; on the landing and login pages,
-   the main button and the links. Set on body (every page) and again on .app-layout, so it also
-   wins over the compact desktop values that globals.css sets there. */
+   new palette. Blue (--color-accent) is used only for: the logo, "זיהוי ועדכון", the main buttons,
+   the links, the current page in the sidebar, today and the event days in the calendar, and the
+   ראיון stage. Mustard (--color-warm) only for reminders and "מחכות לבירור". Set on body (every page)
+   and again on .app-layout, so it also wins over the compact desktop values that globals.css sets there. */
 body,
 .app-layout {
-  /* Everything that was pink becomes black */
+  /* Every other place that used the main color becomes dark-blue text color */
   --color-primary: var(--color-ink);
   --color-primary-hover: var(--color-ink-hover);
 
-  /* The pastels become light greys */
+  /* The pastels become the light fill */
   --color-blush: var(--color-fill);
   --color-peach: var(--color-fill);
   --color-butter: var(--color-fill);
@@ -26,7 +27,7 @@ body,
   --color-success: var(--color-text-muted);
   --color-success-bg: var(--color-fill);
 
-  /* Stage colors that are still used as backgrounds (ראיון keeps its pink) */
+  /* Stage colors that are still used as backgrounds (ראיון keeps its blue) */
   --stage-submitted-bg: var(--color-fill);
   --stage-submitted-text: var(--color-text);
   --stage-call-bg: var(--color-fill);
@@ -53,7 +54,7 @@ body,
 }
 
 
-/* ---------- No boxes: the parts stand on the background, split by thin grey lines ---------- */
+/* ---------- No boxes: the parts stand on the background, split by thin lines ---------- */
 
 .app-layout
   :is(
@@ -98,7 +99,7 @@ body,
   border-radius: 0;
 }
 
-/* Rows that are links: a light grey background under the mouse */
+/* Rows that are links: a light background under the mouse */
 .app-layout :is(.application-card.is-link, .update-sample, a.archive-item, .not-found-place):hover {
   background: var(--color-fill);
 }
@@ -123,10 +124,10 @@ body,
 }
 
 /* ---------- Surfaces: the table, the sidebar, windows and pop-ups ----------
-   One flat color a little darker than the paper, thin grey lines, no blur, no corners */
+   One flat color a little darker than the background, a thin line around, no blur, no corners */
 
 .app-layout :is(.home-table-card, .notifications-panel, .mini-cal-popover, .modal) {
-  border: var(--border-width) solid var(--color-line);
+  border: var(--border-width) solid var(--color-surface-line);
   border-radius: 0;
   background: var(--color-surface);
   box-shadow: none;
@@ -140,7 +141,7 @@ body,
 }
 
 .app-layout .sidebar {
-  border-inline-end: var(--border-width) solid var(--color-line);
+  border-inline-end: var(--border-width) solid var(--color-surface-line);
   background: var(--color-surface);
 }
 
@@ -149,7 +150,7 @@ body,
   background: var(--color-fill);
 }
 
-/* Sidebar links: the current page is pink text with a pink line under it, no background */
+/* Sidebar links: the current page is blue text with a blue line under it, no background */
 .app-layout .sidebar-link {
   border-radius: 0;
 }
@@ -173,7 +174,7 @@ body,
   text-underline-offset: var(--underline-offset);
 }
 
-/* ---------- Pink only for what matters ---------- */
+/* ---------- Blue only for what matters, mustard for reminders ---------- */
 
 /* "זיהוי ועדכון" (sidebar, update page, update window, the round button in the phone's Footer) */
 .app-layout :is(.button-accent, .footer-fab) {
@@ -184,10 +185,30 @@ body,
   background: var(--color-accent-text);
 }
 
-/* Today in the calendar */
+/* Today in the calendar, and the dots of days with events */
 .app-layout
   :is(.mini-cal-day.is-today, button.mini-cal-day.is-today:hover, button.mini-cal-day.is-today.is-open) {
   background: var(--color-accent);
+}
+
+.app-layout .mini-cal-dot {
+  background: var(--color-accent);
+}
+
+/* "מחכות לבירור": the number in dark mustard (the bright mustard is too light for text) */
+.app-layout .stat-card.is-warm .stat-card-value {
+  color: var(--color-warm-text);
+}
+
+/* Reminders: the number next to the bell in dark mustard; the reminder icons and the small bells
+   next to applications on a mustard circle with dark-blue drawing (7:1) */
+.app-layout .notifications-badge {
+  color: var(--color-warm-text);
+}
+
+.app-layout :is(.notifications-icon.is-bell, .home-check-mark) {
+  background: var(--color-warm);
+  color: var(--color-ink);
 }
 
 /* ---------- Stage tags: a small dot next to the stage name ---------- */
@@ -226,7 +247,7 @@ body,
   --stage-dot: var(--stage-offer-dot);
 }
 
-/* נדחה: an empty grey ring and grey text */
+/* נדחה: an empty grey ring and secondary-color text */
 .app-layout .stage-tag-rejected {
   color: var(--color-text-muted);
 }
@@ -244,7 +265,7 @@ body,
 
 /* ---------- Home ---------- */
 
-/* The heading: black, large and heavy, no decoration */
+/* The heading: dark blue, large and heavy, no decoration */
 @media (min-width: 1024px) {
   .app-layout .home-title {
     font-size: var(--font-size-title);
@@ -263,13 +284,13 @@ body,
   border-bottom-color: var(--color-ink);
 }
 
-/* "כל המועמדויות 6": the number in grey instead of after a dot */
+/* "כל המועמדויות 6": the number in the secondary color instead of after a dot */
 .app-layout .home-list-count {
   font-weight: var(--font-weight-regular);
   color: var(--color-text-muted);
 }
 
-/* Stage filter above the table: plain text, a black line under the current one */
+/* Stage filter above the table: plain text, a dark line under the current one */
 .app-layout .home-filters {
   gap: 0 var(--space-2);
 }
@@ -294,7 +315,7 @@ body,
   font-weight: var(--font-weight-medium);
 }
 
-/* The table, like a table in a document: small grey column headings, the dates column
+/* The table, like a table in a document: small secondary-color column headings, the dates column
    aligned to the end of the line with even-width digits */
 .app-layout .home-table th {
   font-size: var(--font-size-table-head);
@@ -317,7 +338,7 @@ body,
   border-radius: var(--radius-button);
 }
 
-/* "זיהוי ועדכון": pink, a little lower than the other buttons. The pink area is 40px high;
+/* "זיהוי ועדכון": blue, a little lower than the other buttons. The blue area is 40px high;
    an invisible strip above and below keeps the click area at 44px */
 .sidebar .button-accent {
   position: relative;
@@ -354,7 +375,7 @@ body,
 
 /* ---------- The landing page and the login / register / forgot-password pages ---------- */
 
-/* Pink only for the main button and the links */
+/* Blue only for the main button and the links */
 :is(.landing, .auth) .button-primary {
   background: var(--color-accent);
 }
@@ -367,7 +388,7 @@ body,
   color: var(--color-accent-text);
 }
 
-/* What JobTrack does: the icons sit in small grey squares */
+/* What JobTrack does: the icons sit in small light squares */
 .feature-icon {
   border-radius: var(--radius-button);
 }
@@ -375,13 +396,13 @@ body,
 /* The login form: a flat surface a little darker than the paper, a thin line around it,
    small corners, no shadow */
 .auth-card {
-  border: var(--border-width) solid var(--color-line);
+  border: var(--border-width) solid var(--color-surface-line);
   border-radius: var(--radius-button);
   background: var(--color-surface);
   box-shadow: none;
 }
 
-/* The fields: no background, a thin grey frame (dark enough to see, 3:1); black when in use */
+/* The fields: no background, a thin grey-blue frame (dark enough to see, 3:1); dark blue when in use */
 .auth .form-field-control {
   border: var(--border-width) solid var(--color-field-line);
   background: none;
