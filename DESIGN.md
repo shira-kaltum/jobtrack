@@ -1,7 +1,7 @@
 # JobTrack (ג'ובטרק) – Design System
 
 Mobile-first app, Hebrew, right-to-left (dir="rtl").
-Style: a very light blue background, dark-blue text, thin light-blue lines, no boxes. Blue is used only for what matters right now; mustard only for reminders.
+Style: a very light blue background, black text (#111111), thin light-blue lines, no boxes. Blue is used only for what matters right now; mustard only for reminders.
 
 ## Colors
 All colors are variables in src/styles/globals.css. There is no pink anywhere. Contrast is WCAG: 4.5:1 for text, 3:1 for large text (24px, or bold from 18.66px) and for lines that must be seen.
@@ -13,13 +13,13 @@ All colors are variables in src/styles/globals.css. There is no pink anywhere. C
 | Surface line | `--color-surface-line` | #CCDCF5 | The thin line around the surfaces | – |
 | Lines | `--color-line` | #D6E2F5 | Thin lines between parts | – |
 | Fill | `--color-fill` | #EBF1FC | Small shapes and rows under the mouse (between the background and the surfaces, so it shows on both) | secondary text on it 4.7:1 |
-| Text | `--color-ink`, `--color-text` | #14233D | Main text, headings, dark buttons | 14.6:1 on the background, 13.4:1 on the surfaces |
+| Text | `--color-ink`, `--color-text` | #111111 | Main text, headings, dark buttons (hover #000000) | 17.6:1 on the background, 16.1:1 on the surfaces |
 | Secondary text | `--color-text-muted` | #5A6C8A | Secondary text, table headings | 4.95:1 / 4.55:1 |
 | Blue (main) | `--color-primary`, `--color-accent` | #2F6FE4 | The logo "ג", "זיהוי ועדכון", the main buttons (landing and login pages), today and the event-day dots in the calendar, the ראיון dot | white on it 4.65:1 |
 | Dark blue | `--color-primary-hover`, `--color-accent-text` | #2560CF | Hover on blue buttons, and blue text: links and the current page in the sidebar (#2F6FE4 is only 4.0–4.3:1 as text) | 4.9:1 on the surfaces, 5.4:1 on the background |
 | Light blue | `--color-primary-light` | #8DB4F2 | The שיחה dot | – |
-| Mustard | `--color-warm` | #E0A21B | Reminders: the circle behind the reminder bells, with dark-blue drawing | dark blue on it 7:1 |
-| Dark mustard | `--color-warm-text` | #8A6400 | Mustard text: the "מחכות לבירור" number and the reminder count next to the bell (#E0A21B is only 2:1 as text) | 5:1 on the background |
+| Mustard | `--color-warm` | #E0A21B | Reminders: the circle behind the reminder bells, with black drawing | black on it 8.4:1 |
+| Dark mustard | `--color-warm-text` | #8A6400 | Mustard text: the "מחכות לתשובה" number and the reminder count next to the bell (#E0A21B is only 2:1 as text) | 5:1 on the background |
 | Green | `--color-green` | #2E9E6B | The הצעה dot | – |
 | Grey-blue | `--color-grey-light` | #9AA9C2 | The הוגש dot and the נדחה ring | – |
 | Field frame | `--color-field-line` | #74859F | The frame of the login fields, the line under the search field | 3.2:1 on the surfaces |
@@ -36,7 +36,7 @@ The older pastel variables (peach, butter, blush, lavender, soft background) are
 | הצעה | #2E9E6B (green) |
 | נדחה | an empty grey ring (#9AA9C2) and secondary-color text |
 
-The stage name is always written next to the dot in dark text, so the dot never carries the meaning alone (the light dots are under 3:1 against the background, and do not need to be).
+The stage name is always written next to the dot in black text, so the dot never carries the meaning alone (the light dots are under 3:1 against the background, and do not need to be).
 
 ### Company logos
 Six fixed colors (`--logo-*`); each company always gets the same one (a simple hash of its name). The letter is bold 19px (`--font-size-logo-letter`), which counts as large text (3:1).
@@ -44,11 +44,11 @@ Six fixed colors (`--logo-*`); each company always gets the same one (a simple h
 | Color | Hex | Letter | Contrast |
 |---|---|---|---|
 | Blue | #2F6FE4 | white | 4.65:1 |
-| Orange | #F2994A | dark blue #14233D | 7.05:1 |
+| Orange | #F2994A | black #111111 | 8.48:1 |
 | Green | #2E9E6B | white | 3.38:1 |
 | Dark blue | #14233D | white | 15.7:1 |
 | Indigo | #6B7FD7 | white | 3.72:1 |
-| Mustard | #E0A21B | dark blue #14233D | 6.99:1 |
+| Mustard | #E0A21B | black #111111 | 8.41:1 |
 ## Typography
 Two fonts from Google Fonts (loaded in index.html):
 - **Frank Ruhl Libre** – a Hebrew serif, for big headings only: page titles, the company name, big numbers (stats), the logo name. One weight (700); --font-family-display, --font-weight-display.
@@ -101,39 +101,57 @@ Never below 16px text, and touch targets stay 44px (--touch-target) everywhere.
 Content, layout and what every page does stay the same. The look lives in src/styles/new-style.css, on every page: inside the app (`.app-layout`) and on the landing and login / register / forgot-password pages. All values are variables in globals.css.
 
 - **Background:** one very light blue (`--color-paper`, #F3F7FD) on every page. No color blobs and no gradients.
-- **Color:** dark-blue text (#14233D), secondary text (#5A6C8A), light-blue lines and surfaces (see Colors). Blue (`--color-accent`, #2F6FE4) only for: the logo "ג", the "זיהוי ועדכון" button (sidebar, update page, update window, the round button in the phone's Footer), the main buttons and the links on the landing and login pages, the current page in the sidebar, today and the event-day dots in the calendar, and the ראיון stage. Mustard (`--color-warm`) only for reminders and "מחכות לבירור". Inside the app the old main-color and pastel variables point to dark blue and the light fill (`--color-primary` → `--color-ink`, blush / peach / butter / lavender → `--color-fill`), so every other place that used them is dark blue or light blue.
+- **Color:** black text (#111111), secondary text (#5A6C8A), light-blue lines and surfaces (see Colors). Blue (`--color-accent`, #2F6FE4) only for: the logo "ג", the "זיהוי ועדכון" button (sidebar, update page, update window, the round button in the phone's Footer), the main buttons and the links on the landing and login pages, the current page in the sidebar, today and the event-day dots in the calendar, and the ראיון stage. Mustard (`--color-warm`) only for reminders and "מחכות לבירור". Inside the app the old main-color and pastel variables point to dark blue and the light fill (`--color-primary` → `--color-ink`, blush / peach / butter / lavender → `--color-fill`), so every other place that used them is black or light blue.
   - Blue text (links, the current page) uses `--color-accent-text` (#2560CF, 4.9:1 on the surfaces); white on blue is 4.65:1.
 - **Lines:** thin light-blue lines (`--color-line`, #D6E2F5) between parts; around the surfaces `--color-surface-line` (#CCDCF5).
 - **No boxes:** no cards with rounded corners or shadows. The parts (the upcoming interview, the big numbers, "כדאי לבדוק", "השבוע", "עדכונים אחרונים", the application details and path, the prep list, contacts, the profile, the update page, the add-application wizard, the archive, the 404 places) stand on the background: a heading, the content and a thin line under it.
 - **Surfaces** (the applications table, the sidebar, windows and pop-ups): one flat color a little darker than the background (`--color-surface`, #E5EEFB), a thin line around (#CCDCF5), no blur, no corners, no shadow. The table is open on its sides, like a table in a document.
-- **Company logos:** a small square (`--logo-size` 36px, `--radius-logo` 3px) in one of six fixed colors with a bold 19px letter: white, or dark blue on orange and mustard (see Colors). Each company always gets the same color (a simple hash of its name).
-- **Upcoming interview:** no picture. The type and day as a stage tag ("● ראיון היום"), then the date large ("23 בדצמבר", `--font-size-big-number`) and the time ("10:00", `--font-size-heading`), then the company and role, the details and "איך להתכונן". Aligned to the start of the line.
-- **Headings:** big headings in Frank Ruhl Libre (a Hebrew serif); the rest of the text stays in Rubik. The home heading is dark blue and large (`--font-size-title`, 34px on desktop), with no highlight behind "ראיון היום". Above it, instead of a greeting, today's date in the secondary color ("יום חמישי, 24 בדצמבר").
+- **Company logos:** a small square (`--logo-size` 36px, `--radius-logo` 3px) in one of six fixed colors with a bold 19px letter: white, or black on orange and mustard (see Colors). Each company always gets the same color (a simple hash of its name).
+- **Upcoming interview:** no picture. The type and day as a stage tag ("● ראיון היום"), then the date large ("24 בדצמבר") and the time from–to ("10:00–10:45"), then the company with the role under it, a short list of facts (עם: the interviewer, איפה: the address or Zoom, הגשה: "לפני 28 ימים") and "איך להתכונן". Aligned to the start of the line.
+- **Newspaper layout on home (desktop):** not every part is the same size. At the top, the upcoming interview is the lead: wide, with its date at `--font-size-lead` (64px), and next to it the two big numbers in one narrow column. Under them the table and "עדכונים אחרונים" on the wide side, and "כדאי לבדוק" and "השבוע" small on the narrow side. Big headings, small grey labels and big numbers are mixed on purpose. 1024–1279px: the narrow column sits above the table as two columns.
+- **Headings:** big headings in Frank Ruhl Libre (a Hebrew serif); the rest of the text stays in Rubik. The home heading is black and large (`--font-size-title`, 34px on desktop), with no highlight behind "ראיון היום". Above it, instead of a greeting, today's date in the secondary color ("יום חמישי, 24 בדצמבר").
 - **Fewer separators (•):** a company and its role are not joined with a dot: the company on one line and the role in the secondary color on the line under it (the `.role-line` class), in "כדאי לבדוק", the upcoming interview, the archive, the cards on the phone, "מה ה-AI הבין" and the application picker.
-- **Big numbers:** dark blue, no colored line; the "מחכות לבירור" number in dark mustard (`--color-warm-text`). Under each one: its label and a short sentence that explains it ("כל מה שעוד לא נסגר", "בלי עדכון זמן רב"; on the profile "מכל המועמדויות ששלחת", "ראיון או הצעת עבודה", "מההגשה ועד התשובה הראשונה").
-- **Icons:** fewer. Only where they help (navigation, channels, place / source / job type, links, actions). Removed decorative ones: the bell next to "כדאי לבדוק", the clipboard next to the prep list, the pencil next to the wizard tip, the icons on the 404 places, the small bells next to company names in the table, the icons next to the sidebar links, and the icon on the "זיהוי ועדכון" button.
+- **Big numbers:** black, no colored line, counting up from 0; the "מחכות לתשובה" number in dark mustard (`--color-warm-text`). Under each one: its label and a specific sentence ("1 בשלב ראיון, 1 עם הצעה", "Fiverr ואלביט מערכות לא ענו"; on the profile "X מתוך Y חברות חזרו אלייך", the companies' names, "מהיום שהגשת ועד שמישהו חזר אלייך").
+- **Icons:** only where they help understand: navigation (back, the Footer), channels (mail, WhatsApp, phone), alerts and the reminder bells, check marks, and the call / write buttons of contacts. No icons in headings and none for decoration. Removed: the bell next to "כדאי לבדוק", the clipboard next to the prep list, the pencil next to the wizard tip, the icons on the 404 places, the small bells in the table, the sidebar link icons, the icon on "זיהוי ועדכון", the eye next to "מה ה-AI הבין" and the icons of its rows, the shield next to "שום דבר לא נשמר בלי האישור שלך", the feature icons on the landing and login pages, the arrow on "בואי נתחיל", the info icons in the upcoming interview, the arrows in "כדאי לבדוק", the edit icon on the profile and the arrows in the archive. The add-application steps show their number (1–4) instead of an icon.
+- **Copy that sounds like a person:** short and specific, with the company's name and the real number of days ("Fiverr לא ענו כבר שבוע. אולי שווה לשלוח להם הודעה קצרה?"). No generic sentences and no exclamation marks.
+- **Real-looking sample details:** an interview has a start and end time ("10:00–10:45", `timeRange` in utils/dates.js), the interviewer's name, a short address and the days since applying ("הגשת לפני 28 ימים"); waiting times are written in words ("שבוע", "יומיים", `daysText`).
+- **Empty states:** one short personal sentence and one button, no illustration ("עוד אין כאן מועמדויות, אז נתחיל מהמשרה האחרונה ששלחת אליה קורות חיים." + "הוספת מועמדות"). The same for no search results, an empty "השבוע", an empty archive and an empty reminders list (there, only the sentence).
+- **Keyboard shortcuts** (hooks/useShortcuts.js, inside the app): **N** opens "הוספת מועמדות" (/applications/new) and **U** opens "זיהוי ועדכון" (/update). They work by key position, so also with a Hebrew keyboard; not while typing in a field, not with Ctrl / Alt / Cmd, and not while a window is open. In the sidebar a small grey key (Kbd, `--kbd-size` 24px, thin frame, 16px letter) stands next to each of the two; on the blue button it is white. The links also carry `aria-keyshortcuts`.
 - **Notifications (reminders):** the bell at the top has no colored circle; the number of reminders stands next to it as plain text in dark mustard (16px, the minimum). In the reminders list the bell icons sit on a mustard circle, and so do the small bells next to applications on the phone.
-- **Search field:** no background and no frame, only a thin line under it (`--color-field-line`), dark blue while typing.
+- **Search field:** no background and no frame, only a thin line under it (`--color-field-line`), black while typing.
 - **Stage tags:** a small dot next to the stage name in dark text: הוגש grey-blue, שיחה light blue, ראיון blue, הצעה green, נדחה an empty grey ring with secondary-color text.
-- **Stage filter above the table:** plain text, the current one with a 2px dark-blue line under it (each at least 44px wide).
-- **Table:** column headings in the secondary color at 14px (`--font-size-table-head`, the only text under 16px); the "עודכן" column is aligned to the end of the line with even-width digits.
-- **Sidebar:** the links are text only, no icons. The current page is blue text with a blue line under it, no background.
+- **Stage filter above the table:** plain text, the current one with a 2px black line under it that slides to a new choice (each at least 44px wide).
+- **Table:** column headings in the secondary color at 14px (`--font-size-table-head`, the only text under 16px); the "עודכן" column is aligned to the end of the line with even-width digits. The rows are in two groups, "השבוע" (updated since Sunday) and "קודם", each under a small grey heading (16px, a `th scope="colgroup"`); on the phone the cards are grouped the same way. Under the mouse (or keyboard focus) a small "לפתיחה ←" appears on the left end of the row (`--table-open-width`).
+- **Sidebar:** the links are text only, no icons. The current page is blue text with a blue line under it that slides to the new page, no background. Next to "הוספת מועמדות" and "זיהוי ועדכון" a small key: N and U.
 - **Logo** (the Logo component, in the sidebar and on the login pages): a blue square (`--color-accent`, the same blue as "זיהוי ועדכון", `--radius-logo`) with a white "ג", and next to it "ג'ובטרק" in Frank Ruhl Libre. The landing page has no logo, as before.
 - **Buttons and small controls:** small rounded corners (`--radius-button`, 6px) on every button, "זיהוי ועדכון" too; inputs too. The "זיהוי ועדכון" button in the sidebar has no icon and is a little lower (`--button-height-accent`, 40px), but its tap area stays 44px. The round blue button in the phone's Footer stays round with its icon.
-- **Landing page:** the same background, lines and fonts. The feature icons sit in small light squares. Blue only on the main button ("בואי נתחיל") and the "כניסה" link (and the ראיון dots in the preview).
+- **Landing page:** the same background, lines and fonts. The three features are a bold title and one line each, no icons. Blue only on the main button ("בואי נתחיל") and the "כניסה" link (and the ראיון dots in the preview).
 - **Live preview on the landing page** (LandingDemo, for show only: sample data, no clicks, no real AI): one flat panel (`--color-surface`, thin line, 6px corners) with a small home screen in the new style: "כל המועמדויות" with four rows (company square, company and role, stage dot) and the upcoming-interview card with the date large. The cards lie in layers, a little over each other, each paper with a thin line and a very soft shadow (`--shadow-layer`): the screen at the back, the interview card over its bottom corner, the message and the AI's suggestion in front over its top corner.
   - The story, one loop of about 9 seconds (`--demo-loop`): a WhatsApp message slides in ("היי שירה, נשמח לזמן אותך לראיון ביום שני ב-10:00"); under it the AI's suggestion ("Wix · מעבר לשלב ראיון", black); a check mark ✓ as if the user approved; the Wix row gets a light background, its dot turns blue and its stage changes to "ראיון"; the interview card changes to the new date. After a short pause everything goes back to the start, and the next loop tells the same story with Monday (Wednesday at 14:00).
   - Soft and staggered: only sliding (`--demo-slide`, 8px) and fading. An old text always leaves before the new one comes in, so two texts never show on top of each other.
   - Under prefers-reduced-motion nothing moves: the end of the Wix story is shown, still.
   - The panel is `role="img"` with an aria-label that tells the story, so screen readers get it in one sentence.
   - Phone: the panel is under the title and text, smaller (three rows, without the role), and the story plays there too. Desktop: it is on the other side of the text, centered in height, up to `--demo-width` (460px) wide.
-- **Login / register / forgot password:** the form is on one flat surface a little darker than the background (`--color-surface`), a thin line around it (#CCDCF5), 6px corners, no shadow. The fields have no background and a thin grey-blue frame (`--color-field-line`, #74859F, 3.2:1), dark blue while typing. On desktop the features stand on the background, split from the form by a thin line. Blue only on the main button and the links (`--color-accent-text`).
-- **Motion** (short and quiet; off under prefers-reduced-motion):
-  - A new page fades in (`--motion-page`, 200ms), the landing and login pages too; its parts appear one after another, rising 4px (`--motion-enter` 300ms, `--enter-distance`, `--motion-stagger` 40ms).
-  - Table rows and sidebar links slide 2px to the right under the mouse (`--hover-shift`; to the right, the start of the line in RTL, so no scrollbar appears) and get a light background (`--color-fill`). Buttons rise 1px (`--hover-lift`). `--motion-hover`, 150ms.
-  - Windows and pop-ups open and close with a short slide or fade (`--motion-popup`, 160ms, `--popup-shift` 4px). Closing uses hooks/useExitAnimation.js: when React removes a pop-up, a still copy stays for a moment with the class `is-leaving`, plays the closing animation and is removed (hidden from screen readers, cannot be clicked).
-  - No pulse on today in the calendar, and no moving background.
-  - Animations use `backwards` fill, so nothing stays behind when they end (otherwise windows inside a page could not cover the sidebar).
+- **Login / register / forgot password:** the form is on one flat surface a little darker than the background (`--color-surface`), a thin line around it (#CCDCF5), 6px corners, no shadow. The fields have no background and a thin grey-blue frame (`--color-field-line`, #74859F, 3.2:1), black while typing. On desktop the features stand on the background, split from the form by a thin line. Blue only on the main button and the links (`--color-accent-text`).
+- **Motion** (smooth and quiet). One curve everywhere: `--motion-ease`, cubic-bezier(0.2, 0.8, 0.2, 1). Every animation lasts 0.2–0.4 seconds; the only longer one is the count-up (0.6s). JS animations read their timing from the same variables (utils/motion.js).
+
+  | Variable | Time | Used for |
+  |---|---|---|
+  | `--motion-hover` | 200ms | Rows and links under the mouse, buttons, the "לפתיחה ←" hint |
+  | `--motion-popup` | 250ms | Windows and pop-ups open and close |
+  | `--motion-page` | 300ms | Page change |
+  | `--motion-slide` | 300ms | The line under the current filter / sidebar link, table rows moving |
+  | `--motion-enter` | 400ms | The parts of a new page rise and fade in (`--motion-stagger` 40ms between them) |
+  | `--motion-count` | 600ms | The big numbers count up from 0 |
+
+  - **Page change:** with the View Transitions API (`document.startViewTransition`, hooks/useViewTransitionLocation.js) the old page fades out and the new one fades in. The sidebar and the Footer have their own transition name and do not move. Browsers without it get the old fade-in of the new page (the `has-view-transitions` class on html turns that one off where the API exists).
+  - **Sliding lines** (hooks/useSlidingLine.js): the line under the current stage filter slides to the new choice, and the line under the current sidebar link slides to the new page. The line is one element measured to the width of the text.
+  - **Table rows** (hooks/useFlip.js): when filtering, rows that stay slide to their new place and new rows fade in (FLIP, `data-flip`).
+  - **Count-up** (CountUp, hooks/useCountUp.js): the big numbers on home ("מועמדויות פתוחות", "מחכות לתשובה") and on the profile (the total and the three figures) count up from 0. Screen readers get only the final number.
+  - **Pop-ups** (the reminders list, the calendar window, the update window and other windows): open from 96% of their size (`--popup-scale`) with a fade, and close in reverse. Closing uses hooks/useExitAnimation.js: when React removes a pop-up, a still copy stays for a moment with the class `is-leaving`, plays the closing animation and is removed (hidden from screen readers, cannot be clicked).
+  - Table rows and sidebar links slide 2px to the right under the mouse (`--hover-shift`) and get a light background (`--color-fill`). Buttons rise 1px (`--hover-lift`).
+  - No pulse anywhere (not on today in the calendar, not on the current station of the path), and no moving background.
+  - **Reduced motion:** under prefers-reduced-motion every animation and transition is off, the view transitions too, and the numbers show their final value at once.
 ## Layout
 - **Mobile (up to 1023px):** one column (max 640px), Navbar on top, Footer at the bottom.
 - **Desktop (from 1024px):**
@@ -149,7 +167,7 @@ Content, layout and what every page does stay the same. The look lives in src/st
   - Home ("המסלול שלי"): title on one side, search and notifications on the other. Below, two columns: a wide one with "כל המועמדויות", stage filter tags and a table (company, role, stage, updated), and a narrow one (360px) with the upcoming event card and a "השבוע" card listing this week's interviews and calls. Between 1024 and 1279px there is not enough room for two columns, so the two cards sit side by side above a full-width table.
   - Application page ("פרטי מועמדות"): from 1024px the path card sits above the details (the path is limited to 360px high). From 1280px two columns: the details on one side, the path card on the other, sticky while scrolling.
   - Archive ("ארכיון", /archive): rejected or closed applications as soft grey cards (grey logo, grey tag, never red), with the last update, "נדחתה" or "נסגרה" and the date. Rejected applications from the main data open their page; three extra archive-only samples (src/data/archive.js) are plain cards, so the home screen does not change.
-  - Empty states: illustration and text side by side, at a reasonable size (illustration up to 420px).
+  - Empty states: one sentence and one button, no illustration (see New style).
   - **No large empty areas.** Every page was checked at 1440 and 1024px; where a column ended early, it got useful content for that page, never decoration:
     - Home: "עדכונים אחרונים" (RecentUpdates, 4 rows) under the applications table.
     - Update page: "אין הודעה בהישג יד? נסי דוגמה" under the message card – three sample messages; a click fills the text box and picks the channel.
@@ -157,11 +175,10 @@ Content, layout and what every page does stay the same. The look lives in src/st
     - Profile: a full-width row with the avatar, name, email and "עריכת פרטים"; then the numbers (with three figures: % answered, reached an interview, average days to an answer) and settings on one side, "עדכונים אחרונים" and "התנתקות" on the other. 1024–1279px: one column.
     - Landing: the live preview of the app on one side (LandingDemo, see New style), the title (52px), text, three features (FeatureList) and the actions on the other.
     - Login / register / forgot password: the form on one side, "כל החיפוש. מקום אחד." with the three features on the other, on the paper behind a thin line.
-    - Empty home: "איך זה עובד" – three numbered glass cards in a row under the empty state.
-    - 404 (NotFoundPage): a big dark-blue "404", a short message, three link cards (המסלול שלי, זיהוי ועדכון, הוספת מועמדות) and "עדכונים אחרונים".
+    - 404 (NotFoundPage): a big black "404", a short message, three link cards (המסלול שלי, זיהוי ועדכון, הוספת מועמדות) and "עדכונים אחרונים".
 
 ## Components
-The descriptions below come from the original design. Their color words (raspberry, peach, blush, butter, white) name the old variables; with the new style those variables are dark blue (`--color-primary` inside the app), blue (`--color-accent`) or light blue (the pastels → `--color-fill`). The current colors are in Colors and New style.
+The descriptions below come from the original design. Their color words (raspberry, peach, blush, butter, white) name the old variables; with the new style those variables are black (`--color-primary` inside the app), blue (`--color-accent`) or light blue (the pastels → `--color-fill`). The current colors are in Colors and New style.
 
 - **Buttons:** height 52px (44px inside the app on desktop), fully rounded. Primary: #1B1820 with white text. Accent ("זיהוי ועדכון"): #C93D78 with white text. Secondary: white with 1.5px #1B1820 border.
 - **Icon buttons:** round, 44×44px.
@@ -173,12 +190,12 @@ The descriptions below come from the original design. Their color words (raspber
 - **Gradient progress:** progress lines go from peach to raspberry (--gradient-progress, right to left).
 
 ### Add application – step path
-- A 12px grey bar with the gradient fill up to the current step, and four 44px round stations with an icon each (building, briefcase, flag, phone).
-- Done: white with a gradient ring. Current: raspberry with a white icon and a soft blush halo. Future: grey.
+- A 12px grey bar with the gradient fill up to the current step, and four 44px round stations with the step's number (1–4, bold 16px).
+- Done: white with a gradient ring. Current: black with a white number and a soft halo. Future: light, with the number in the secondary color (4.5:1).
 - The current step's label is bold raspberry.
 
 ### "מה ה-AI הבין" (update suggestion)
-- Heading with an eye icon. Below, a list of rows: a 36px round icon, a short label (64px column) and the value: מועמדות (with an "החלפה" link to pick another application), שלב (with the stage track), and מועד / מקום / ערוץ only when found.
+- A heading, no icon. Below, a list of rows: a short label (64px column) and the value: מועמדות (with an "החלפה" link to pick another application), שלב (with the stage track), and מועד / מקום / ערוץ only when found.
 - This is a confirm window that always opens after "זיהוי ועדכון" (on the update page and in "עדכון ל-…"), even when the AI is sure. Nothing is saved automatically.
 - Then the quoted message, a clear question in 18px ("לעדכן את **<company>** לשלב **<stage>**?", names in bold) and the buttons: "כן, לעדכן" (dark, full width – the only one that saves), and under it "תיקון" (opens the stage choice and "החלפה" of the application) and "ביטול" (closes without saving) side by side.
 - When the company or the stage is not clear, a red alert replaces the heading and the manual choice is open; "כן, לעדכן" stays disabled until a stage is chosen.
@@ -194,20 +211,19 @@ The descriptions below come from the original design. Their color words (raspber
 - **History:** a timeline – a thin blush line with a round channel icon per update, the date · channel and stage tag on one line, and a green tag "הוצע ע״י AI · אושר על ידך" for updates that came from the AI.
 
 ### Home – a heading that talks to the user
-- Above the heading, a muted greeting by the hour: "בוקר טוב" (5:00–11:59), "צהריים טובים" (12:00–16:59), "ערב טוב" (otherwise), and the user's name.
-- The heading (Frank Ruhl Libre): "יש לך ראיון היום" when there is an interview today, with a light blush highlight (--radius-small) behind "ראיון היום"; otherwise "2 מועמדויות מחכות לבירור" when applications wait for a check; otherwise "המסלול שלי".
+- Above the heading, today's date in the secondary color ("יום חמישי, 24 בדצמבר").
+- The heading (Frank Ruhl Libre) says the one thing that matters today, with real details: "היום ב-10:00 יש לך ראיון ב-Wix" when there is an interview today; otherwise "Fiverr לא ענו כבר שבוע" when one application waits; otherwise "2 מועמדויות מחכות לתשובה"; otherwise "המסלול שלי".
 
 ### Home – reminders (the bell)
 - A round glass bell button with a raspberry badge (white number, 24px, white ring) showing how many reminders there are.
 - A click opens a small glass list under the bell (340px, --notifications-width, never wider than the screen): heading "תזכורות", then one row per reminder: a round icon (blush calendar for interviews and calls in the coming week, butter bell for applications that wait for a check), the text ("ראיון ב-Wix היום ב-10:00", "אין עדכון מאלביט מערכות כבר 5 ימים") and a muted line. Each row opens its application.
 - Closes with Escape (focus back on the bell), a click outside, or the bell again. The reminders are built from the sample data (src/utils/reminders.js).
 
-### Home – cards in different sizes (desktop)
-- The side column mixes sizes: the big upcoming-event card, then two small stat cards side by side, each with one big number (Frank Ruhl Libre, 52px) and a muted label: "מועמדויות פתוחות" (all but נדחה) and "מחכות לבירור" (butter background when above 0). Then "כדאי לבדוק" and "השבוע".
-- 1024–1279px: the event card on one side, as tall as the stat cards and "השבוע" next to it (its colored area grows); "כדאי לבדוק" below, full width.
+### Home – parts in different sizes (desktop)
+- See "Newspaper layout on home" in New style: the upcoming interview is the lead, the two big numbers ("מועמדויות פתוחות" with "1 בשלב ראיון, 1 עם הצעה", and "מחכות לתשובה" with the companies' names) stand next to it, and "כדאי לבדוק" and "השבוע" are small in the narrow column.
 
 ### Home – "כדאי לבדוק"
-- A glass card shown only when some application waited longer than its reminder: a bell in a butter circle, a short line of text, and a row per application (logo, company · role, "X ימים בלי עדכון", arrow). Mobile: under the event card. Desktop: in the narrow column, between the event card and "השבוע".
+- Shown only when some application waited longer than its reminder: one sentence that names the company that waited longest ("Fiverr לא ענו כבר שבוע. אולי שווה לשלוח להם הודעה קצרה?"), and a row per application (logo, company with the role under it, "בלי תשובה שבוע"). Mobile: under the event card. Desktop: in the narrow column, between the event card and "השבוע".
 - The upcoming-event card has a small raspberry link "איך להתכונן" that opens the application page at its tips card (#prep). The rest of the card still opens the application (its title link covers the card).
 - In the table (and on mobile cards) those applications get a small bell in a butter circle next to the name.
 
@@ -215,15 +231,16 @@ The descriptions below come from the original design. Their color words (raspber
 - Default: the component's color
 - Hover: slightly darker shade
 - Disabled: light grey background, grey text
-- Focus: 2px dark-blue (#14233D) outline
+- Focus: 2px black (#111111) outline
 - Error: red border and a text message under the field
 
 ## Tokens added for these components (globals.css)
 - --gradient-progress, --progress-bar (12px), --progress-halo (6px)
 - --ai-icon-size (36px), --ai-label-width (64px)
-- --path-line-width (4px), --path-draw-duration (1200ms), --pulse-duration (2400ms), --path-max-height (360px)
+- --path-line-width (4px), --path-draw-duration (400ms), --pulse-duration (2400ms, no longer used: no pulse), --path-max-height (360px)
+- --kbd-size (24px), --table-open-width (88px), --font-size-lead (64px), and the motion variables (see Motion)
 - --switch-width, --switch-height, --switch-knob
 
 ## Accessibility
-- Text contrast at least 4.5:1 (3:1 for large text). The palette was checked in the browser on every page at 1440 and 375px (every visible text against its real background): no text under the minimum. Dark-blue text 14.6:1 on the background and 13.4:1 on the surfaces, secondary text 4.95:1 / 4.55:1, blue text (#2560CF) 4.9:1 or more, white on blue 4.65:1, dark mustard text 5:1, logo letters 3.38:1 or more at bold 19px (see Colors).
+- Text contrast at least 4.5:1 (3:1 for large text). The palette was checked in the browser on every page at 1440 and 375px (every visible text against its real background): no text under the minimum. Black text (#111111) 17.6:1 on the background and 16.1:1 on the surfaces, secondary text 4.95:1 / 4.55:1, blue text (#2560CF) 4.9:1 or more, white on blue 4.65:1, dark mustard text 5:1, logo letters 3.38:1 or more at bold 19px (black on orange 8.48:1, on mustard 8.41:1; see Colors).
 - Touch targets at least 44×44px.
