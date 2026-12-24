@@ -5,22 +5,22 @@
 
 :root {
   /* Colors */
-  /* The light-blue palette. Contrast (WCAG): text 14.6:1 on the background and 13.4:1 on the
+  /* The light-blue palette. Contrast (WCAG): text 17.6:1 on the background and 16.1:1 on the
      surfaces; secondary text 4.95 / 4.55; white on the blue 4.65 */
   --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo, today, ראיון) */
   --color-primary-hover: #2560CF;  /* darker blue: hover, and blue text (4.9:1 on the surfaces, 5.4:1 on the background) */
   --color-primary-light: #8DB4F2;  /* light blue: the שיחה dot */
-  --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with dark text 7:1) */
+  --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with black drawing 8.4:1) */
   --color-warm-text: #8A6400;      /* dark mustard for text (5:1 on the background) – #E0A21B itself is only 2:1 */
   --color-green: #2E9E6B;          /* the הצעה dot */
-  --color-ink: #14233D;            /* very dark blue: the main text */
-  --color-ink-hover: #0B1526;
+  --color-ink: #111111;            /* black: the main text (17.6:1 on the background, 16.1:1 on the surfaces) */
+  --color-ink-hover: #000000;
   --color-peach: #E5EEFB;          /* the old pastels, now light blue */
   --color-butter: #E5EEFB;
   --color-blush: #E5EEFB;
   --color-bg: #FFFFFF;
   --color-bg-soft: #E5EEFB;
-  --color-text: #14233D;
+  --color-text: #111111;
   --color-text-muted: #5A6C8A;
   --color-text-inverse: #FFFFFF;
   --color-border: #D6E2F5;
@@ -37,15 +37,15 @@
   --glass-bg-hover: rgba(255, 255, 255, 0.8);
   --glass-border-color: rgba(255, 255, 255, 0.9);
   --glass-blur: 20px;
-  --glass-shadow: 0 8px 24px rgba(20, 35, 61, 0.06);
+  --glass-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
   --glass-bg-strong: rgba(255, 255, 255, 0.96); /* sheets and dialogs over the dark overlay */
-  --overlay-bg: rgba(20, 35, 61, 0.45);
+  --overlay-bg: rgba(17, 17, 17, 0.45);
 
   /* Stage colors (StageTag) */
   --stage-submitted-bg: #E5EEFB;   /* הוגש */
-  --stage-submitted-text: #14233D;
+  --stage-submitted-text: #111111;
   --stage-call-bg: #E5EEFB;        /* שיחה */
-  --stage-call-text: #14233D;
+  --stage-call-text: #111111;
   --stage-interview-bg: #2F6FE4;   /* ראיון */
   --stage-interview-text: #FFFFFF;
   --stage-offer-bg: #E5EEFB;       /* הצעה */
@@ -148,7 +148,7 @@
 
   /* Update page: the text box looks like the chosen channel */
   --chat-bg: #E5EEFB;            /* WhatsApp chat background */
-  --chat-dot: rgba(20, 35, 61, 0.05);
+  --chat-dot: rgba(17, 17, 17, 0.05);
   --notepad-line: #D6E2F5;       /* lines on the call-notes paper */
   --tab-line: 3px;
 
@@ -170,9 +170,9 @@
 
   /* Shadows */
   --shadow-fab: 0 6px 16px rgba(47, 111, 228, 0.3);
-  --shadow-note: 0 4px 12px rgba(20, 35, 61, 0.08);
+  --shadow-note: 0 4px 12px rgba(17, 17, 17, 0.08);
 
-  /* New style (src/styles/new-style.css): a very light blue background, dark-blue text,
+  /* New style (src/styles/new-style.css): a very light blue background, black text,
      blue only for what matters, thin light-blue lines, no boxes, quiet motion */
   --color-paper: #F3F7FD;          /* the background of every page: very light blue */
   --color-surface: #E5EEFB;        /* a little darker: the table, the sidebar, windows, pop-ups, the login form */
@@ -187,7 +187,7 @@
   --underline-offset: 6px;
 
   /* Company logos: small squares in six fixed colors. The letter is bold 19px (large text, 3:1 needed):
-     white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; dark blue on orange 7.05 and mustard 6.99 */
+     white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; black on orange 8.48 and mustard 8.41 */
   --logo-size: 36px;
   --radius-logo: 3px;
   --font-size-logo-letter: 19px;
@@ -197,7 +197,7 @@
   --logo-navy: #14233D;
   --logo-indigo: #6B7FD7;
   --logo-mustard: #E0A21B;
-  --logo-letter-dark: #14233D;     /* the letter on orange and mustard */
+  --logo-letter-dark: #111111;     /* the black letter on orange (8.5:1) and mustard (8.4:1) */
 
   /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
   --radius-button: 6px;
@@ -234,7 +234,7 @@
   --demo-width: 460px;             /* the preview is never wider than this */
   --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
   --demo-check-size: 24px;         /* the approval check mark */
-  --shadow-layer: 0 1px 2px rgba(20, 35, 61, 0.04), 0 6px 16px rgba(20, 35, 61, 0.05); /* very soft, for depth */
+  --shadow-layer: 0 1px 2px rgba(17, 17, 17, 0.04), 0 6px 16px rgba(17, 17, 17, 0.05); /* very soft, for depth */
 }
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
@@ -276,8 +276,8 @@
     --border-width-selected: 1.5px;
     --progress-halo: 3px;
     --progress-dot-ring: 2px;
-    --glass-shadow: 0 2px 8px rgba(20, 35, 61, 0.04);
-    --shadow-note: 0 1px 4px rgba(20, 35, 61, 0.06);
+    --glass-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+    --shadow-note: 0 1px 4px rgba(17, 17, 17, 0.06);
     --shadow-fab: 0 2px 8px rgba(47, 111, 228, 0.2);
   }
 }

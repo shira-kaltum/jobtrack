@@ -1,4 +1,4 @@
-/* JobTrack – the look of every page: a very light blue background, dark-blue text, blue only for
+/* JobTrack – the look of every page: a very light blue background, black text, blue only for
    what matters, mustard for reminders, thin light-blue lines, no boxes, quiet motion, a Hebrew serif
    for the big headings.
    Content and layout come from the components; this file changes colors, shapes and motion.
@@ -12,7 +12,7 @@
    and again on .app-layout, so it also wins over the compact desktop values that globals.css sets there. */
 body,
 .app-layout {
-  /* Every other place that used the main color becomes dark-blue text color */
+  /* Every other place that used the main color becomes the black text color */
   --color-primary: var(--color-ink);
   --color-primary-hover: var(--color-ink-hover);
 
@@ -201,7 +201,7 @@ body,
 }
 
 /* Reminders: the number next to the bell in dark mustard; the reminder icons and the small bells
-   next to applications on a mustard circle with dark-blue drawing (7:1) */
+   next to applications on a mustard circle with black drawing (8.4:1) */
 .app-layout .notifications-badge {
   color: var(--color-warm-text);
 }
@@ -265,7 +265,7 @@ body,
 
 /* ---------- Home ---------- */
 
-/* The heading: dark blue, large and heavy, no decoration */
+/* The heading: black, large and heavy, no decoration */
 @media (min-width: 1024px) {
   .app-layout .home-title {
     font-size: var(--font-size-title);
@@ -402,7 +402,7 @@ body,
   box-shadow: none;
 }
 
-/* The fields: no background, a thin grey-blue frame (dark enough to see, 3:1); dark blue when in use */
+/* The fields: no background, a thin grey-blue frame (dark enough to see, 3:1); black when in use */
 .auth .form-field-control {
   border: var(--border-width) solid var(--color-field-line);
   background: none;
