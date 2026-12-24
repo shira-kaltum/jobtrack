@@ -7,76 +7,12 @@
   margin: 0 auto;
 }
 
-/* ---------- Top: peach area ---------- */
+/* ---------- The live preview of the app (LandingDemo): under the title on the phone ---------- */
 .landing-hero {
-  position: relative;
-  flex: 0 0 auto;
-  height: 55vh;
-  height: 55dvh;
-  overflow: hidden;
-  background: var(--color-peach);
-  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  width: 100%;
+  margin-top: var(--space-3);
 }
-
-.landing-shape {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-}
-
-/* In RTL, inset-inline-end is the left side */
-.landing-shape-blush {
-  width: 64%;
-  top: -9%;
-  inset-inline-end: -15%;
-  background: var(--color-blush);
-}
-
-.landing-shape-butter {
-  width: 70%;
-  bottom: -24%;
-  inset-inline-start: -20%;
-  background: var(--color-butter);
-}
-
-.landing-note {
-  position: absolute;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-input);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
-  white-space: nowrap;
-  box-shadow: var(--shadow-note);
-}
-
-.landing-note-company {
-  color: var(--color-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.landing-note-wix {
-  top: 25%;
-  inset-inline-start: 10%;
-  transform: rotate(-3deg);
-}
-
-.landing-note-monday {
-  top: 44%;
-  inset-inline-end: 9%;
-  background: var(--color-ink);
-  color: var(--color-text-inverse);
-  transform: rotate(3deg);
-}
-
-.landing-note-fiverr {
-  top: 64%;
-  inset-inline-start: 18%;
-  transform: rotate(-2deg);
-}
-
-/* ---------- Bottom: text and actions ---------- */
+/* ---------- Text and actions ---------- */
 .landing-body {
   flex: 1;
   display: flex;
@@ -140,41 +76,55 @@
   display: none;
 }
 
-/* ---------- Desktop (from 1024px): the art on one side, text and actions on the other ---------- */
+/* ---------- Desktop (from 1024px): the preview fills one side, text and actions on the other ---------- */
 @media (min-width: 1024px) {
   .landing {
-    flex-direction: row;
-    align-items: stretch;
-    gap: var(--space-4);
     max-width: var(--desktop-max-width);
     padding: var(--space-3);
   }
 
-  .landing-hero {
-    flex: 1 1 0;
-    height: auto;
-    min-height: calc(100dvh - var(--space-3) * 2);
-    border-radius: var(--radius-sheet);
-  }
-
   .landing-body {
-    flex: 1 1 0;
-    justify-content: center;
-    align-items: flex-start;
-    padding: var(--space-4) var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: var(--space-4);
+    align-items: start;
+    justify-items: start;
+    min-height: calc(100dvh - var(--space-3) * 2);
+    padding: 0;
     text-align: start;
   }
 
+  .landing-body > :not(.landing-hero) {
+    grid-column: 2;
+    padding-inline: var(--space-3);
+  }
+
+  .landing-hero {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+    padding: var(--space-4);
+  }
+
   .landing-title {
+    grid-row: 2;
     font-size: var(--font-size-big-number);
   }
 
+  .landing-text {
+    grid-row: 3;
+  }
+
   .landing-features {
+    grid-row: 4;
     display: flex;
     margin-top: var(--space-4);
   }
 
   .landing-actions {
+    grid-row: 5;
     align-items: flex-start;
     max-width: var(--dialog-max-width);
     margin-top: 0;

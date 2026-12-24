@@ -1,0 +1,434 @@
+/* ---------- The panel: one flat surface with a thin line (the cards lie on it in layers) ---------- */
+.demo-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--space-3) var(--space-2);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--demo-width);
+  text-align: start;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+/* Every card: paper with a thin line, small corners and a very soft shadow */
+.demo-message,
+.demo-screen,
+.demo-card {
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-layer);
+}
+
+/* ---------- Front layer: the message and the AI's suggestion (on the left, like an incoming message) ---------- */
+.demo-chat {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.demo-message {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-start-end-radius: 0;
+}
+
+.demo-message-source {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.demo-suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-button);
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-layer);
+}
+
+.demo-check {
+  display: grid;
+  place-items: center;
+  width: var(--demo-check-size);
+  height: var(--demo-check-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.demo-check .icon {
+  width: 70%;
+  height: 70%;
+}
+
+/* ---------- Back layer: a small home screen with the applications table ---------- */
+.demo-screen {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--space-3) * -1);
+  margin-inline-end: var(--space-4);
+  padding: var(--space-4) var(--space-2);
+}
+
+.demo-screen-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-tight);
+}
+
+.demo-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.demo-row-company {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+/* The stage: a small dot and the stage name (pink only for ראיון) */
+.demo-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.demo-dot {
+  flex-shrink: 0;
+  width: var(--stage-dot-size);
+  height: var(--stage-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--dot);
+}
+
+.dot-submitted {
+  --dot: var(--stage-submitted-dot);
+}
+
+.dot-call {
+  --dot: var(--stage-call-dot);
+}
+
+.dot-interview {
+  --dot: var(--color-accent);
+}
+
+.dot-offer {
+  --dot: var(--stage-offer-dot);
+}
+
+/* Two texts in the same place: the old one leaves while the new one comes in */
+.demo-swap {
+  display: grid;
+}
+
+.demo-swap > * {
+  grid-area: 1 / 1;
+}
+
+/* ---------- Middle layer: the upcoming-interview card (on the left, over the bottom of the screen) ---------- */
+.demo-card {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  width: 62%;
+  margin-top: calc(var(--space-4) * -1);
+  padding: var(--space-2);
+}
+
+.demo-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.demo-card-old,
+.demo-card-new,
+.demo-card-date,
+.demo-card-when {
+  display: block;
+}
+
+.demo-card-date {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+}
+
+.demo-card-when {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Still (also under prefers-reduced-motion): the end of the story ---------- */
+.is-updating .demo-dot {
+  background: var(--color-accent);
+}
+
+.is-updating .demo-stage-old,
+.demo-card-old {
+  opacity: 0;
+}
+
+/* Phone: a smaller preview, three rows without the role */
+@media (max-width: 1023px) {
+  .demo-row:nth-child(n + 4),
+  .demo-row .role-line {
+    display: none;
+  }
+
+  .demo-card {
+    width: 72%;
+  }
+}
+
+/* ---------- The story, one loop of --demo-loop (about 9 seconds) ----------
+   Every part has the whole loop as its animation, and its moments are percentages of it:
+   message 6–12%, suggestion 18–24%, approval 32–38%, row 42–53%, card 55–64%,
+   still until 84%, then everything goes back to the start (84–94%) and rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .demo {
+    animation: demo-loop var(--demo-loop) linear both;
+  }
+
+  .demo-message {
+    animation: demo-message var(--demo-loop) ease-in-out both;
+  }
+
+  .demo-suggestion {
+    animation: demo-suggestion var(--demo-loop) ease-in-out both;
+  }
+
+  .demo-check {
+    animation: demo-check var(--demo-loop) ease-in-out both;
+  }
+
+  .demo-row.is-updating {
+    animation: demo-row var(--demo-loop) ease-in-out both;
+  }
+
+  .is-updating .demo-dot {
+    animation: demo-dot var(--demo-loop) ease-in-out both;
+  }
+
+  .is-updating .demo-stage-old,
+  .demo-card-old {
+    animation: demo-old var(--demo-loop) ease-in-out both;
+  }
+
+  .demo-card-old {
+    animation-name: demo-card-old;
+  }
+
+  .demo-stage-new {
+    animation: demo-stage-new var(--demo-loop) ease-in-out both;
+  }
+
+  .demo-card-new {
+    animation: demo-card-new var(--demo-loop) ease-in-out both;
+  }
+}
+
+/* Only a clock for the loop: when it ends, the next story starts */
+@keyframes demo-loop {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes demo-message {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+  12%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--demo-slide) * -1));
+  }
+}
+
+@keyframes demo-suggestion {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+  24%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--demo-slide) * -1));
+  }
+}
+
+@keyframes demo-check {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  38%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* The row gets a light grey background while it changes */
+@keyframes demo-row {
+  0%,
+  42% {
+    background: transparent;
+  }
+  48%,
+  72% {
+    background: var(--color-fill);
+  }
+  80%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes demo-dot {
+  0%,
+  44% {
+    background: var(--dot);
+  }
+  50%,
+  84% {
+    background: var(--color-accent);
+  }
+  90%,
+  100% {
+    background: var(--dot);
+  }
+}
+
+/* Old and new never show at the same time: the old one leaves first, then the new one comes in;
+   at the end the new one leaves first, then the old one comes back */
+
+/* The old stage slides up and out, and comes back down at the end */
+@keyframes demo-old {
+  0%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  48%,
+  88% {
+    opacity: 0;
+    transform: translateY(calc(var(--demo-slide) * -1));
+  }
+  94%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes demo-stage-new {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+  53%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+}
+
+@keyframes demo-card-old {
+  0%,
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+  59%,
+  88% {
+    opacity: 0;
+    transform: translateY(calc(var(--demo-slide) * -1));
+  }
+  94%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes demo-card-new {
+  0%,
+  59% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+  64%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(var(--demo-slide));
+  }
+}

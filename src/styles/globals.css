@@ -216,7 +216,15 @@
   --enter-distance: 4px;           /* how far a part rises when it appears */
   --hover-shift: 2px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */
   --hover-lift: -1px;              /* buttons rise a little */
-  --popup-shift: 4px;              /* pop-ups slide this far when they open and close */}
+  --popup-shift: 4px;              /* pop-ups slide this far when they open and close */
+
+  /* The live preview on the landing page (LandingDemo): small layered cards, one story every 9 seconds */
+  --demo-loop: 9s;                 /* one whole story: message, suggestion, approval, row, card, back to the start */
+  --demo-width: 460px;             /* the preview is never wider than this */
+  --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
+  --demo-check-size: 24px;         /* the approval check mark */
+  --shadow-layer: 0 1px 2px rgba(27, 24, 32, 0.04), 0 6px 16px rgba(27, 24, 32, 0.05); /* very soft, for depth */
+}
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
    The landing page and the login / register / forgot-password pages are not inside AppLayout,

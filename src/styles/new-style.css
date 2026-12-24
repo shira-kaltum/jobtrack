@@ -367,43 +367,6 @@ body,
   color: var(--color-accent-text);
 }
 
-/* Landing: the top area is one flat surface with a thin line, no shapes */
-.landing-hero {
-  border-bottom: var(--border-width) solid var(--color-line);
-  border-radius: 0;
-  background: var(--color-surface);
-}
-
-.landing-shape {
-  display: none;
-}
-
-/* The example notes: flat paper with a thin line, small corners, no shadow, not tilted */
-.landing-note {
-  border: var(--border-width) solid var(--color-line);
-  border-radius: var(--radius-button);
-  background: var(--color-paper);
-  box-shadow: none;
-  transform: none;
-}
-
-.landing-note-monday {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-}
-
-/* The company name in a note: bold, in the note's own text color (no pink) */
-.landing-note-company {
-  color: inherit;
-}
-
-@media (min-width: 1024px) {
-  .landing-hero {
-    border: var(--border-width) solid var(--color-line);
-    border-radius: var(--radius-button);
-  }
-}
-
 /* What JobTrack does: the icons sit in small grey squares */
 .feature-icon {
   border-radius: var(--radius-button);
