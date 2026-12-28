@@ -61,19 +61,21 @@ Two fonts from Google Fonts (loaded in index.html):
 | Subheading | 18px | 500 |
 | Body | 16px | 400 |
 | Label / tag | 16px | 400 |
-| Big number (Frank Ruhl Libre) | 52px | 700 |
+| Big number (Frank Ruhl Libre) | 48px | 700 |
+
+**Type scale:** every text size is one step of the scale 14, 16, 18, 20, 24, 28, 36, 48, 64 (`--text-14` … `--text-64` in globals.css). The role variables (`--font-size-display`, `--font-size-title`, `--font-size-lead`, `--font-size-logo-letter` …) only point to these steps; no component sets a size of its own.
 
 Minimum text size: 16px. Two approved exceptions: the table column headings are 14px, and the days of the sidebar calendar have a 32px tap area (desktop only).
 
 ## Spacing
-Base unit 8px: 8, 16, 24, 32 (mobile, and the landing / login / register / forgot-password pages at every width).
+**Spacing scale:** 4, 8, 12, 16, 24, 32, 48 – every gap, padding and margin is one of these steps (`--space-half`, `--space-1`, `--space-1-5`, `--space-2`, `--space-3`, `--space-4`, `--space-6`). Mobile, and the landing / login / register / forgot-password pages at every width, use the steps as they are; the compact desktop uses smaller steps of the same scale (below). All parts of a page start and end on the same lines: the content's edges, the page heading and the sections share one start line.
 
 ## Compact desktop (inside the app, from 1024px)
 The app screens (everything inside AppLayout: home, application, add, update, profile, 404, and their windows) are compact on desktop. It is done only with variable values on .app-layout in globals.css – no component has its own sizes for it. The landing page and the login / register / forgot-password pages are not inside AppLayout and stay exactly as they were.
 
 | Variable | Mobile / outside the app | App, from 1024px |
 |---|---|---|
-| Spacing (--space-half … --space-4) | 4, 8, 16, 24, 32 | 3, 6, 11, 16, 22 (about a third less) |
+| Spacing (--space-half, -1, -1-5, -2, -3, -4, -6) | 4, 8, 12, 16, 24, 32, 48 | 4, 8, 8, 12, 16, 24, 32 (one step less, still on the scale) |
 | Card radius (--radius-card) | 24px | 16px |
 | Input radius / sheet radius | 16px / 32px | 12px / 20px |
 | Button and input height | 52px | 44px (buttons stay fully rounded) |
@@ -137,26 +139,50 @@ Content, layout and what every page does stay the same. The look lives in src/st
   - The panel is `role="img"` with an aria-label that tells the story, so screen readers get it in one sentence.
   - Phone: the panel is under the title and text, smaller (three rows, without the role), and the story plays there too. Desktop: it is on the other side of the text, centered in height, up to `--demo-width` (460px) wide.
 - **Login / register / forgot password:** the form is on one flat surface a little darker than the background (`--color-surface`), a thin line around it (#CCDCF5), 6px corners, no shadow. The fields have no background and a thin grey-blue frame (`--color-field-line`, #74859F, 3.2:1), black while typing. On desktop the features stand on the background, split from the form by a thin line. Blue only on the main button and the links (`--color-accent-text`).
-- **Motion** (smooth and quiet). One curve everywhere: `--motion-ease`, cubic-bezier(0.2, 0.8, 0.2, 1). Every animation lasts 0.2–0.4 seconds; the only longer one is the count-up (0.6s). JS animations read their timing from the same variables (utils/motion.js).
+- **Motion** (smooth, quick, never in the way). The rules:
+  - **One curve everywhere:** `--motion-ease`, cubic-bezier(0.2, 0.8, 0.2, 1). JS animations read their timing from the same variables (utils/motion.js).
+  - **Times:** small changes 150–250ms, big changes between screens 300–450ms. Nothing longer, except loops while something is loading.
+  - **Only transform and opacity move.** Colors and backgrounds change through a layer that fades in (opacity); lines grow with scaleX. Two exceptions: a check mark or path being drawn (stroke-dashoffset), and the size of the View Transition groups, which the browser animates itself.
+  - **Reduced motion:** under prefers-reduced-motion everything is off: no animations, no transitions, no view transitions, no parallax, no shrinking heading. Numbers show their final value, check marks are drawn at once.
+  - Text stays at least 16px and targets 44px during every animation.
 
   | Variable | Time | Used for |
   |---|---|---|
-  | `--motion-hover` | 200ms | Rows and links under the mouse, buttons, the "לפתיחה ←" hint |
-  | `--motion-popup` | 250ms | Windows and pop-ups open and close |
-  | `--motion-page` | 300ms | Page change |
+  | `--motion-press` | 150ms | A button or small control sinks in; a field's line fills |
+  | `--motion-hover` | 200ms | Hover layers, the small arrows, a changing number slides |
+  | `--motion-popup` | 250ms | Pop-ups open and close; a check mark is drawn (`--check-draw`) |
+  | `--motion-page` | 350ms | Sidebar pages slide sideways (`--page-shift` 24px); the toast rises |
+  | `--motion-grow` | 350ms | The update window grows out of the button that opened it |
+  | `--motion-shared` | 400ms | A table row opens into the application's page |
   | `--motion-slide` | 300ms | The line under the current filter / sidebar link, table rows moving |
-  | `--motion-enter` | 400ms | The parts of a new page rise and fade in (`--motion-stagger` 40ms between them) |
-  | `--motion-count` | 600ms | The big numbers count up from 0 |
+  | `--motion-enter` | 400ms | The parts of a page rise and fade in (`--motion-stagger` 40ms between parts, `--motion-stagger-row` 35ms between rows) |
+  | `--motion-count` | 450ms | The big numbers count up from 0 |
+  | `--motion-loop` | 1200ms | Loops while loading: the reading line, the three dots, the skeleton's shimmer |
 
-  - **Page change:** with the View Transitions API (`document.startViewTransition`, hooks/useViewTransitionLocation.js) the old page fades out and the new one fades in. The sidebar and the Footer have their own transition name and do not move. Browsers without it get the old fade-in of the new page (the `has-view-transitions` class on html turns that one off where the API exists).
-  - **Sliding lines** (hooks/useSlidingLine.js): the line under the current stage filter slides to the new choice, and the line under the current sidebar link slides to the new page. The line is one element measured to the width of the text.
-  - **Table rows** (hooks/useFlip.js): when filtering, rows that stay slide to their new place and new rows fade in (FLIP, `data-flip`).
-  - **Count-up** (CountUp, hooks/useCountUp.js): the big numbers on home ("מועמדויות פתוחות", "מחכות לתשובה") and on the profile (the total and the three figures) count up from 0. Screen readers get only the final number.
-  - **Pop-ups** (the reminders list, the calendar window, the update window and other windows): open from 96% of their size (`--popup-scale`) with a fade, and close in reverse. Closing uses hooks/useExitAnimation.js: when React removes a pop-up, a still copy stays for a moment with the class `is-leaving`, plays the closing animation and is removed (hidden from screen readers, cannot be clicked).
-  - Table rows and sidebar links slide 2px to the right under the mouse (`--hover-shift`) and get a light background (`--color-fill`). Buttons rise 1px (`--hover-lift`).
-  - No pulse anywhere (not on today in the calendar, not on the current station of the path), and no moving background.
-  - **Reduced motion:** under prefers-reduced-motion every animation and transition is off, the view transitions too, and the numbers show their final value at once.
-## Layout
+  **Between screens** (View Transitions API, hooks/useViewTransitionLocation.js, utils/pageMotion.js)
+  - **A row opens:** clicking a row of the home table (or a card on mobile) opens it into the application's page: the row becomes the page, and the company's square and name move into the page heading (shared transition names `shared-card`, `shared-logo`, `shared-name`). Back on home, they move back into the row.
+  - **Sidebar pages** slide sideways by the menu's order (זיהוי ועדכון, המסלול שלי, הוספת מועמדות, ארכיון, פרופיל): a page lower in the menu comes in from the left, a higher one from the right. Other changes fade. The sidebar and the Footer do not move.
+  - **The update window** grows out of the button that opened it and closes back into it (Modal, Web Animations). Without a button (a shortcut key) it opens like other pop-ups: from 96% (`--popup-scale`) with a fade.
+
+  **Inside screens**
+  - Page parts appear one after another; table rows come in one after another.
+  - **Reading a message:** a thin blue line passes over the text again and again (ReadingLine), and the button shows three dots ("מזהה"). The suggestion then appears line by line.
+  - **Approval:** the "עודכן" toast rises from the bottom and its check mark is drawn. On the application's page the path's line fills from the old stage to the new one, and the new station lights up once (a scale and a ring that fades).
+  - **Numbers** (CountUp) count up from 0 once; when they change later (after filtering, a tick in the checklist) the old number slides out and the new one in. Screen readers get only the final number.
+  - **Landing page:** parts are revealed as they scroll into view (hooks/useReveal.js, `data-reveal`), and the preview moves a little slower than the page (`--parallax-strength`, 8%).
+  - **Home heading** shrinks to 86% (`--header-shrink`) over the first 160px of scrolling; the date above it fades.
+  - **Loading:** before the app starts, a grey skeleton of the page with a soft shimmer (index.html, styles/skeleton.css) instead of a blank screen.
+  - **Pop-ups** (the reminders list, the calendar window): open from 96% with a fade, the calendar window also slides in from the side, and close in reverse. Closing uses hooks/useExitAnimation.js: a still copy plays the closing animation and is removed.
+  - **Sliding lines** (hooks/useSlidingLine.js): the line under the current filter and sidebar link is 1px wide and stretched with scaleX, so only transform moves. **Table rows** (hooks/useFlip.js) slide to their new place when filtering.
+
+  **Micro-interactions**
+  - Buttons get slightly lighter under the mouse (blue ones get a halo) and sink in when pressed.
+  - Table rows and sidebar links: a soft background fades in and a small arrow slides in (`--arrow-shift` 6px).
+  - Fields: on focus a blue line fills in from the side; on error the field shakes 4px (`--shake-distance`) and the red message slides in.
+  - Checklist: the check mark is drawn and a thin line strikes through the item from the right.
+  - Calendar days: a light circle under the mouse; the day's window slides in.
+  - The switch's color fades in as a layer while the knob moves.
+  - No pulse anywhere, and no moving background.## Layout
 - **Mobile (up to 1023px):** one column (max 640px), Navbar on top, Footer at the bottom.
 - **Desktop (from 1024px):**
   - No Footer. Instead, a simple, clean sidebar on the right (Sidebar), the same on every page:
@@ -207,7 +233,7 @@ The descriptions below come from the original design. Their color words (raspber
 - **Toast ("עודכן"):** a dark pill with a green check, bottom center (above the Footer on mobile), hides by itself after about 2.6 seconds.
 
 ### Application page
-- **Path card (glass, with color blobs):** a winding SVG path with four stations (הוגש, שיחה, ראיון, הצעה). A faint dashed road for the whole path, and a 4px gradient line drawn (1.2s) up to the current station. Stations are 44px circles with an icon: past = white with a raspberry icon, current = raspberry with a slow pulse and the label "את כאן", future = grey. Every reached station shows its date. Animations are turned off with reduced motion.
+- **Path card (glass, with color blobs):** a winding SVG path with four stations (הוגש, שיחה, ראיון, הצעה). A faint dashed road for the whole path, and a 4px ink line drawn up to the current station (after an update it fills from the old stage); the labels are plain text, only the current one is a dark pill. Stations are 44px circles with an icon: past = white with a raspberry icon, current = raspberry with a slow pulse and the label "את כאן", future = grey. Every reached station shows its date. Animations are turned off with reduced motion.
 - **Stats:** three numbers – days since the last update, the current stage (big, raspberry) and the number of contacts.
 - **Follow-up reminder:** a switch "תזכירי לי לברר אם אין עדכון" and three pill buttons (3 / 7 / 14 ימים; chosen = blush with raspberry text). A muted note explains when it will appear; when the time has passed the note turns into a butter box with a bell. Hidden for rejected applications.
 - **Contacts:** a card per person: a peach circle with the first letter, name and role, and an edit button. Each phone and email gets its own line with a round 44px raspberry button – call (tel:) or write (mailto:). Phone numbers and emails are shown left to right. Editing opens an inline form (name, phone, email) with a dark border.
@@ -232,11 +258,14 @@ The descriptions below come from the original design. Their color words (raspber
 - In the table (and on mobile cards) those applications get a small bell in a butter circle next to the name.
 
 ### Component states
-- Default: the component's color
-- Hover: slightly darker shade
-- Disabled: light grey background, grey text
-- Focus: 2px black (#111111) outline
-- Error: red border and a text message under the field
+Every interactive component has all of these:
+- Normal: the component's color.
+- Hover: a layer fades in over it (only opacity moves): a light layer on black buttons, `--color-fill` on light buttons, rows, links, icon buttons and calendar days. The blue buttons get a soft blue halo instead (`--color-button-halo`), because a lighter blue would lower the white text's contrast.
+- Pressed: it sinks in to 97% (`--press-scale`).
+- Focus (keyboard): a 2px blue outline (`--focus-ring`, `--color-accent`) 2px away, on everything clickable. Fields show a blue line that fills in from the side instead.
+- Disabled: buttons and fields get a light grey background and grey text; small controls (tabs, tags, icon buttons) fade to half (`--disabled-opacity`). Not clickable, no hover, no press.
+- Loading: the button keeps its color and shows three dots (it is busy, not unavailable); the text being read gets the reading line.
+- Error: the field shakes a little, its line turns red and a short, plain message slides in under it ("חסרה כתובת מייל", "לאיזו חברה שלחת?").
 
 ## Tokens added for these components (globals.css)
 - --gradient-progress, --progress-bar (12px), --progress-halo (6px)
