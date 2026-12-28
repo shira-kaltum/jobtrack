@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { cssEase, cssTime, prefersReducedMotion } from '../utils/motion.js'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   CHANNELS,
@@ -23,6 +24,7 @@ import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import Toast from '../components/Toast/Toast.jsx'
 import PrepCard from '../components/PrepCard/PrepCard.jsx'
+import CountUp from '../components/CountUp/CountUp.jsx'
 import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
@@ -34,6 +36,8 @@ export default function ApplicationPage() {
   const location = useLocation()
   // After "כן, לעדכן" (here or on the update page) the page opens with state.updated → a small "עודכן"
   const updated = Boolean(location.state?.updated)
+  // The stage before that update: the path's line fills from there to the new stage
+  const fromStage = location.state?.fromStage ?? null
   const hideToast = () => navigate(location.pathname, { replace: true, state: null })
 
   // "איך להתכונן" on the home screen links to /applications/:id#prep
@@ -80,7 +84,7 @@ export default function ApplicationPage() {
         <div className="app-page-side">
           {/* Glass card with soft color blobs and the winding path */}
           <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
-            <StagePath app={app} />
+            <StagePath app={app} fromStage={fromStage} />
           </section>
           <PrepCard key={app.stage} stage={app.stage} id="prep" />
         </div>
@@ -102,7 +106,9 @@ export default function ApplicationPage() {
           <dl className="app-page-stats">
             <div className="app-page-stat">
               <dt>ימים מהעדכון</dt>
-              <dd>{daysSince(app.updatedAt)}</dd>
+              <dd>
+                <CountUp value={daysSince(app.updatedAt)} />
+              </dd>
             </div>
             <div className="app-page-stat is-main">
               <dt>שלב נוכחי</dt>
@@ -110,7 +116,9 @@ export default function ApplicationPage() {
             </div>
             <div className="app-page-stat">
               <dt>אנשי קשר</dt>
-              <dd>{app.contacts.length}</dd>
+              <dd>
+                <CountUp value={app.contacts.length} />
+              </dd>
             </div>
           </dl>
 
@@ -145,10 +153,11 @@ export default function ApplicationPage() {
         <UpdateModal
           app={app}
           onClose={() => setUpdateOpen(false)}
-          onSaved={(savedId) => {
+          onSaved={(savedId, fromStage) => {
             setUpdateOpen(false)
-            // The same page re-renders with the new data; another application opens its page
-            navigate(`/applications/${savedId}`, { replace: savedId === app.id, state: { updated: true } })
+            // The same page re-renders with the new data; another application opens its page.
+            // fromStage: the path fills from the old stage to the new one
+            navigate(`/applications/${savedId}`, { replace: savedId === app.id, state: { updated: true, fromStage } })
           }}
         />
       )}
@@ -220,8 +229,12 @@ const START = 'M60 60'
 const SEGMENTS = ['C 140 30, 260 30, 326 95', 'C 400 165, 340 225, 250 250', 'C 170 275, 100 290, 70 320']
 const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', offer: 'gift' }
 
-function StagePath({ app }) {
+// fromStage: the stage before an update that was just saved. The line then fills from that station
+// to the new one, and the new station lights up when the line reaches it.
+function StagePath({ app, fromStage = null }) {
   const isRejected = app.stage === 'rejected'
+  const lineRef = useRef(null)
+  const fromRef = useRef(null)
 
   // When a stage was reached. A skipped stage (e.g. שיחה → הצעה) counts as reached
   // on the date of the jump, so every completed station has a date.
@@ -256,6 +269,23 @@ function StagePath({ app }) {
 
   const fullPath = [START, ...SEGMENTS].join(' ')
   const donePath = [START, ...SEGMENTS.slice(0, currentIndex)].join(' ')
+  // The update moved the application forward on the path: from this station
+  const fromIndex = TRACK.indexOf(fromStage)
+  const moved = !isRejected && fromIndex !== -1 && fromIndex < currentIndex
+  const fromPath = [START, ...SEGMENTS.slice(0, Math.max(fromIndex, 0))].join(' ')
+
+  useLayoutEffect(() => {
+    const line = lineRef.current
+    if (!moved || !line || prefersReducedMotion()) return
+    // How much of the line was already there before the update (0–1 of the line to the new station)
+    const before = fromIndex > 0 ? fromRef.current.getTotalLength() / line.getTotalLength() : 0
+    line.animate([{ strokeDashoffset: 1 - before }, { strokeDashoffset: 0 }], {
+      duration: cssTime('--path-draw-duration'),
+      delay: cssTime('--motion-page'),
+      easing: cssEase(),
+      fill: 'both',
+    })
+  }, [moved, fromIndex, currentIndex])
 
   return (
     <div className="stage-path">
@@ -267,8 +297,16 @@ function StagePath({ app }) {
           </linearGradient>
         </defs>
         <path className="stage-path-road" d={fullPath} />
+        {/* Not drawn: only measured, to know where the line was before the update */}
+        {moved && fromIndex > 0 && <path ref={fromRef} className="stage-path-measure" d={fromPath} />}
         {currentIndex > 0 && (
-          <path className="stage-path-line" d={donePath} pathLength="1" stroke="url(#stage-path-gradient)" />
+          <path
+            ref={lineRef}
+            className="stage-path-line"
+            d={donePath}
+            pathLength="1"
+            stroke="url(#stage-path-gradient)"
+          />
         )}
       </svg>
 
@@ -276,7 +314,7 @@ function StagePath({ app }) {
         {stations.map((s) => (
           <li
             key={s.stage}
-            className={`stage-path-station is-${s.state}`}
+            className={`stage-path-station is-${s.state}${moved && s.state === 'current' ? ' is-arriving' : ''}`}
             // The station's center, in % of the SVG box (physical left, the SVG is not mirrored)
             style={{ left: `${(s.x / 390) * 100}%`, top: `${(s.y / 400) * 100}%` }}
             aria-current={s.state === 'current' ? 'step' : undefined}

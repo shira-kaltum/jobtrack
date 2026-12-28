@@ -10,6 +10,7 @@ import PickApplication from '../components/PickApplication/PickApplication.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { HOW_STEPS } from '../data/howItWorks.js'
 import Icon from '../components/Icon.jsx'
+import ReadingLine from '../components/ReadingLine/ReadingLine.jsx'
 import './UpdatePage.css'
 
 const TITLE = 'זיהוי ועדכון'
@@ -131,6 +132,7 @@ export default function UpdatePage() {
                 onChange={(e) => flow.setText(e.target.value)}
                 disabled={flow.loading}
               />
+              {flow.loading && <ReadingLine />}
             </div>
 
             <div className="update-card-foot">
@@ -138,7 +140,7 @@ export default function UpdatePage() {
                 שום דבר לא נשמר בלי האישור שלך
               </p>
               <Button type="submit" variant="accent" loading={flow.loading} className="update-submit">
-                {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
+                {flow.loading ? 'מזהה' : 'זיהוי ועדכון'}
               </Button>
             </div>
           </form>
@@ -187,8 +189,10 @@ export default function UpdatePage() {
             onCancel={flow.backToCompose}
             onChangeApp={flow.changeApp}
             onSave={(approved) => {
+              const fromStage = flow.result.fromStage
               flow.save(approved)
-              navigate(`/applications/${approved.app.id}`, { state: { updated: true } })
+              // The application's page shows "עודכן" and fills its path from the old stage to the new one
+              navigate(`/applications/${approved.app.id}`, { state: { updated: true, fromStage } })
             }}
           />
         </UpdateSheet>

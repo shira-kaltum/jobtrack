@@ -242,9 +242,9 @@ html[data-page-motion='back']::view-transition-new(root) {
   display: inline-block;
 }
 
-/* (doubled class: stronger than the entrance rules further down) */
-.app-layout .is-shared.is-shared {
-  animation: none;
+/* (!important: stronger than every entrance rule, e.g. the rows of the table) */
+.app-layout .is-shared {
+  animation: none !important;
 }
 
 @keyframes page-out-right {
@@ -601,18 +601,31 @@ html[data-page-motion='back']::view-transition-new(root) {
     animation: page-in var(--motion-page) var(--motion-ease) backwards;
   }
 
-  :is(
-      .landing-hero,
-      .landing-title,
-      .landing-text,
-      .landing-features,
-      .landing-actions,
-      .auth-card,
-      .auth-footer,
-      .auth-side
-    ) {
+  :is(.auth-card, .auth-footer, .auth-side) {
     animation: part-in var(--motion-enter) var(--motion-ease) backwards;
     animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  /* The landing page: each part rises and fades in when it comes into view (hooks/useReveal.js);
+     the parts in view at the start come in one after another */
+  .is-revealing [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity var(--motion-enter) var(--motion-ease),
+      transform var(--motion-enter) var(--motion-ease);
+    transition-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  .is-revealing [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Parallax: the preview panel moves a little against the scroll (--parallax-y, LandingPage.jsx).
+     translate, not transform, so it adds to the reveal */
+  .landing-hero {
+    translate: 0 var(--parallax-y, 0);
   }
 
   /* The order: each part's place among its neighbors */
@@ -636,6 +649,24 @@ html[data-page-motion='back']::view-transition-new(root) {
   }
   :is(.app-main, .landing, .auth) :where(:nth-child(n + 7)) {
     --part-order: 6;
+  }
+
+  /* When the home page opens, the table rows come in one after another, a little after the table */
+  .app-layout .home-table.is-entering tbody tr {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * 3 + var(--motion-stagger-row) * var(--row-order, 0));
+  }
+
+  /* Scrolling down, the home heading shrinks a little and the date above it fades
+     (--shrink goes from 0 to 1 over the first --header-shrink-distance px, set in HomePage.jsx) */
+  .app-layout .home-title {
+    transform: scale(calc(1 - (1 - var(--header-shrink)) * var(--shrink, 0)));
+    transform-origin: top right;
+  }
+
+  .app-layout .home-hello {
+    opacity: calc(1 - var(--shrink, 0));
+    transform: translateY(calc(var(--space-1) * var(--shrink, 0)));
   }
 
   /* Table rows and sidebar links slide a little under the mouse */

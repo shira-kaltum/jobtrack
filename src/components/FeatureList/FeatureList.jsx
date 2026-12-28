@@ -16,10 +16,10 @@ const FEATURES = [
   },
 ]
 
-/** Three features, a bold title and one line each (no decorative icons). Props: className */
-export default function FeatureList({ className = '' }) {
+/** Three features, a bold title and one line each (no decorative icons). Props: className (others go to the list) */
+export default function FeatureList({ className = '', ...rest }) {
   return (
-    <ul className={`features ${className}`}>
+    <ul className={`features ${className}`} {...rest}>
       {FEATURES.map((f) => (
         <li key={f.title} className="feature">
           <span className="feature-text">

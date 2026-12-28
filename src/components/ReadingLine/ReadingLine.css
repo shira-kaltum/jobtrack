@@ -1,0 +1,46 @@
+/* Covers the text and clips the line to it */
+.reading-line {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* As tall as the text: its bottom edge is the line, with a soft blue trail above it.
+   It moves from just above the text to its bottom (only transform and opacity). */
+.reading-line-scan {
+  position: absolute;
+  inset: 0;
+  border-bottom: var(--underline-width) solid var(--color-accent);
+  background: linear-gradient(to bottom, transparent 70%, var(--color-reading-trail));
+  transform: translateY(-100%);
+  animation: reading-scan var(--motion-loop) var(--motion-ease) infinite;
+}
+
+@keyframes reading-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+/* Less motion: a still, light wash over the text instead */
+@media (prefers-reduced-motion: reduce) {
+  .reading-line-scan {
+    border-bottom: 0;
+    background: var(--color-reading-trail);
+    transform: none;
+  }
+}

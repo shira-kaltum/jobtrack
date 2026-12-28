@@ -10,7 +10,13 @@
   line-height: var(--line-height-tight);
 }
 
+.form-field-box {
+  position: relative;
+  border-radius: var(--radius-input);
+}
+
 .form-field-control {
+  display: block;
   width: 100%;
   min-height: var(--input-height);
   padding: 0 var(--space-2);

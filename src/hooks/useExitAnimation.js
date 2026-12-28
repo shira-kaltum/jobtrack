@@ -37,7 +37,8 @@ export default function useExitAnimation(ref, active = true, animate = null) {
         const remove = () => ghost.remove()
         const animation = animateRef.current?.(ghost)
         if (animation) animation.finished.then(remove, remove)
-        else ghost.addEventListener('animationend', remove, { once: true })
+        // Only its own closing animation counts (not one of the parts inside it)
+        else ghost.addEventListener('animationend', (e) => e.target === ghost && remove())
         setTimeout(remove, 1000) // in case no animation runs
       })
     }

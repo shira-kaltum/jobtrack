@@ -48,7 +48,8 @@ function InterviewCardText({ date, time, company }) {
   )
 }
 
-export default function LandingDemo({ className = '' }) {
+// Other props (e.g. data-reveal) go to the panel
+export default function LandingDemo({ className = '', ...rest }) {
   const [loop, setLoop] = useState(0)
   const story = STORIES[loop % STORIES.length]
 
@@ -60,7 +61,7 @@ export default function LandingDemo({ className = '' }) {
   }
 
   return (
-    <div className={`demo-panel ${className}`} role="img" aria-label={DESCRIPTION}>
+    <div className={`demo-panel ${className}`} role="img" aria-label={DESCRIPTION} {...rest}>
       <div key={loop} className="demo" onAnimationEnd={handleAnimationEnd}>
         {/* Front layer: the message and the AI's suggestion */}
         <div className="demo-chat">

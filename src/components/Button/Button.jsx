@@ -10,7 +10,7 @@ import './Button.css'
  * - fullWidth: stretch to the full width of the container
  * - icon: optional element shown next to the text
  * - iconPosition: 'start' (before the text, default) | 'end' (after the text, e.g. a "forward" arrow)
- * - loading: shows a spinner instead of the icon and disables the button
+ * - loading: shows three soft dots instead of the icon and disables the button
  * - any other prop (onClick, type, disabled, …) is passed to the element
  */
 export default function Button({
@@ -32,7 +32,13 @@ export default function Button({
 
   const content = (
     <>
-      {loading && <span className="button-spinner" aria-hidden="true" />}
+      {loading && (
+        <span className="button-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      )}
       {!loading && icon && iconPosition === 'start' && <span className="button-icon">{icon}</span>}
       <span>{children}</span>
       {!loading && icon && iconPosition === 'end' && <span className="button-icon">{icon}</span>}

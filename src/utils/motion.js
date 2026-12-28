@@ -13,6 +13,30 @@ export function cssTime(name) {
   return value.endsWith('ms') ? number : number * 1000
 }
 
+// A plain number variable, e.g. cssNumber('--parallax-strength') → 0.08
+export function cssNumber(name) {
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0
+}
+
+// Calls update() at most once per frame while the page scrolls (and once right away).
+// Returns the function that stops listening.
+export function onScrollFrame(update) {
+  let frame = 0
+  const onScroll = () => {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      update(window.scrollY)
+    })
+  }
+  update(window.scrollY)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  return () => {
+    window.removeEventListener('scroll', onScroll)
+    cancelAnimationFrame(frame)
+  }
+}
+
 // The curve as text, for element.animate(): "cubic-bezier(0.2, 0.8, 0.2, 1)"
 export function cssEase() {
   return getComputedStyle(document.documentElement).getPropertyValue('--motion-ease').trim() || 'ease-out'

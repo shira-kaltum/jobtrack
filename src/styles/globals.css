@@ -235,7 +235,21 @@
   --page-shift: 24px;              /* how far the content moves to the side when the page changes */
   --motion-enter: 400ms;           /* each part rises and fades in */
   --motion-slide: 300ms;           /* the line under the current filter / sidebar link slides; table rows move to their new place */
-  --motion-count: 600ms;           /* the big numbers count up from 0 (the only longer one, as asked) */
+  --motion-count: 450ms;           /* the numbers count up from 0 (a big change: at most 450ms) */
+  --count-shift: 0.6em;            /* a changing number slides this far out and in */
+  --motion-stagger-row: 35ms;      /* table rows and the suggestion's lines come in one after another */
+  --motion-loop: 1200ms;           /* loops while something is loading: the reading line, the skeleton's shimmer, the dots */
+  --reveal-distance: 16px;         /* landing page: parts rise this far as they are revealed by scrolling */
+  --parallax-strength: 0.08;       /* landing page: the preview moves 8% of the scroll, the other way */
+  --header-shrink: 0.86;           /* home: the heading shrinks to 86% while scrolling down */
+  --header-shrink-distance: 160;   /* … over the first 160px of scrolling (a number, read by JavaScript) */
+  --check-draw: 250ms;             /* a check mark is drawn */
+
+  /* Loading: the reading line over a message, and the grey skeleton before the app has loaded */
+  --color-reading-trail: rgba(47, 111, 228, 0.12); /* the soft blue trail above the reading line */
+  --color-skeleton: #E5EEFB;       /* skeleton shapes on the background (on the sidebar: --color-line) */
+  --color-skeleton-shine: rgba(255, 255, 255, 0.7);
+  --skeleton-block-height: 160px;  /* the big shape (the upcoming interview) */
   --popup-scale: 0.96;             /* pop-ups open from 96% of their size */
 
   /* Keyboard shortcuts: the small key letter next to הוספת מועמדות (N) and זיהוי ועדכון (U) */

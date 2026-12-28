@@ -149,6 +149,53 @@
   animation: stage-path-draw var(--path-draw-duration) var(--motion-ease) var(--motion-duration) forwards;
 }
 
+/* Only measured (where the line was before an update), never drawn */
+.stage-path-measure {
+  fill: none;
+  stroke: none;
+}
+
+/* After an update: when the filling line reaches the new station, the station lights up – it grows
+   a little and a soft ring spreads from it and fades (only transform and opacity) */
+@media (prefers-reduced-motion: no-preference) {
+  /* (.app-layout … .is-current: stronger than the "no pulse" rule in new-style.css) */
+  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot {
+    animation: station-light var(--motion-page) var(--motion-ease)
+      calc(var(--motion-page) + var(--path-draw-duration)) backwards;
+  }
+
+  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-selected) solid var(--color-accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: station-ring var(--motion-page) var(--motion-ease)
+      calc(var(--motion-page) + var(--path-draw-duration)) both;
+  }
+}
+
+/* scale, not transform: the circle is already centered with transform */
+@keyframes station-light {
+  from {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}
+
+@keyframes station-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
 .stage-path-stop-start {
   stop-color: var(--color-peach);
 }

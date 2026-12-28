@@ -302,3 +302,22 @@
     animation: none;
   }
 }
+
+/* ---------- Appearing: the suggestion comes in line after line, after the window has grown ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .suggestion > *,
+  .ai-row {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-grow) / 2 + var(--motion-stagger-row) * var(--line, 0));
+  }
+
+  .ai-row:nth-child(1) { --line: 1; }
+  .ai-row:nth-child(2) { --line: 2; }
+  .ai-row:nth-child(3) { --line: 3; }
+  .ai-row:nth-child(4) { --line: 4; }
+  .ai-row:nth-child(5) { --line: 5; }
+  .suggestion > .ai-list { --line: 1; }
+  .suggestion > .suggestion-quote { --line: 6; }
+  .suggestion > .suggestion-question { --line: 7; }
+  .suggestion > .suggestion-confirm { --line: 8; }
+}

@@ -9,9 +9,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+    <!-- Which skeleton to show until the app loads: with the sidebar (app) or one column (landing, login) -->
+    <script>
+      document.documentElement.dataset.boot = /^\/(login|register|forgot-password)?$/.test(location.pathname)
+        ? 'public'
+        : 'app'
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Until the app has loaded: a grey skeleton of the page instead of an empty screen
+           (src/styles/skeleton.css). React replaces it. -->
+      <div class="boot" aria-busy="true">
+        <p class="visually-hidden">ג'ובטרק נטען</p>
+        <div class="boot-side" aria-hidden="true">
+          <span class="skeleton boot-logo"></span>
+          <span class="skeleton boot-button"></span>
+          <span class="skeleton boot-link"></span>
+          <span class="skeleton boot-link"></span>
+          <span class="skeleton boot-link"></span>
+        </div>
+        <div class="boot-main" aria-hidden="true">
+          <span class="skeleton boot-line"></span>
+          <span class="skeleton boot-title"></span>
+          <span class="skeleton boot-block"></span>
+          <span class="skeleton boot-row"></span>
+          <span class="skeleton boot-row"></span>
+          <span class="skeleton boot-row"></span>
+          <span class="skeleton boot-row"></span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

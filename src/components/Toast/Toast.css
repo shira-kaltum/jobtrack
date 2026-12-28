@@ -21,7 +21,13 @@
   box-shadow: var(--shadow-note);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-inverse);
-  animation: toast-in var(--motion-duration) var(--motion-ease) both;
+  animation: toast-in var(--motion-page) var(--motion-ease) both;
+}
+
+/* Going: it slides back down and fades (the copy made by useExitAnimation) */
+.toast.is-leaving {
+  position: absolute;
+  animation: toast-out var(--motion-popup) var(--motion-ease) forwards;
 }
 
 .toast-check {
@@ -39,10 +45,41 @@
   height: var(--icon-size-sm);
 }
 
+/* The check mark: its circle pops in, then the mark is written (stroke drawn from start to end) */
+.toast-check {
+  animation: toast-check-in var(--motion-popup) var(--motion-ease) var(--motion-press) backwards;
+}
+
+.toast-check .icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: check-draw var(--check-draw) var(--motion-ease) var(--motion-popup) forwards;
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(var(--space-2));
+    transform: translateY(calc(100% + var(--space-3)));
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(100% + var(--space-3)));
+  }
+}
+
+@keyframes toast-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -57,5 +94,10 @@
 @media (prefers-reduced-motion: reduce) {
   .toast {
     animation: none;
+  }
+
+  /* No drawing: the check mark is simply there */
+  .toast-check .icon path {
+    stroke-dashoffset: 0;
   }
 }

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { applications as allApplications, needsFollowUp, STAGE_LABELS } from '../data/applications.js'
 import {
@@ -15,6 +15,7 @@ import {
 } from '../utils/dates.js'
 import { withPrefix } from '../utils/reminders.js'
 import { rememberSharedSource } from '../utils/pageMotion.js'
+import { cssNumber, cssTime, onScrollFrame, prefersReducedMotion } from '../utils/motion.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import { useFlip } from '../hooks/useFlip.js'
 import { useSlidingLine } from '../hooks/useSlidingLine.js'
@@ -48,10 +49,19 @@ export default function HomePage() {
   const applications = searchParams.get('empty') === '1' ? [] : allApplications
   const isEmpty = applications.length === 0
   const now = new Date()
+  const headerRef = useRef(null)
+
+  // Scrolling down, the heading shrinks a little and the date above it fades (--header-shrink)
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header || prefersReducedMotion()) return undefined
+    const distance = cssNumber('--header-shrink-distance')
+    return onScrollFrame((y) => header.style.setProperty('--shrink', Math.min(1, y / distance).toFixed(3)))
+  }, [])
 
   return (
     <div className="home">
-      <header className="home-header">
+      <header className="home-header" ref={headerRef}>
         <div>
           <p className="home-hello">{todayLine(now)}</p>
           <h1 className="home-title">
@@ -177,7 +187,8 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
   const listTitle = (
     <h2 className="home-list-title">
-      כל המועמדויות <span className="home-list-count">{applications.length}</span>
+      {/* The number of rows shown: it slides to the new number when the filter or the search changes */}
+      כל המועמדויות <span className="home-list-count"><CountUp value={visible.length} /></span>
     </h2>
   )
 
@@ -323,9 +334,21 @@ function ApplicationsTable({ groups, flipKey }) {
   const tableRef = useRef(null)
   useFlip(tableRef, flipKey)
 
+  // When the page opens the rows come in one after another; later (filtering) they move with useFlip
+  const rowCount = groups.reduce((n, group) => n + group.apps.length + 1, 0)
+  const [entering, setEntering] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setEntering(false),
+      cssTime('--motion-enter') + cssTime('--motion-stagger-row') * rowCount + cssTime('--motion-page'),
+    )
+    return () => clearTimeout(timer)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- only when the table first appears
+  let order = 0
+
   return (
     <div className="home-table-card glass" ref={tableRef} onClickCapture={rememberSharedSource}>
-      <table className="home-table">
+      <table className={`home-table ${entering ? 'is-entering' : ''}`}>
         <thead>
           <tr>
             <th scope="col">חברה</th>
@@ -337,7 +360,7 @@ function ApplicationsTable({ groups, flipKey }) {
         {groups.map((group) => (
           <tbody key={group.id}>
             {/* A small grey heading for each group: "השבוע", "קודם" */}
-            <tr className="home-table-group" data-flip={`group-${group.id}`}>
+            <tr className="home-table-group" data-flip={`group-${group.id}`} style={{ '--row-order': order++ }}>
               <th scope="colgroup" colSpan={4}>
                 {group.label}
               </th>
@@ -350,6 +373,7 @@ function ApplicationsTable({ groups, flipKey }) {
                 data-flip={app.id}
                 data-shared-id={app.id}
                 data-shared="card"
+                style={{ '--row-order': order++ }}
                 onClick={(e) => {
                   // A click on the company link already opens the page (one history entry, not two)
                   if (!e.target.closest('a')) navigate(`/applications/${app.id}`)

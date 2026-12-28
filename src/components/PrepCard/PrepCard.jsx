@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PREP_TIPS } from '../../data/prep.js'
 import Icon from '../Icon.jsx'
+import CountUp from '../CountUp/CountUp.jsx'
 import './PrepCard.css'
 
 /**
@@ -27,7 +28,8 @@ export default function PrepCard({ stage, id }) {
           {tips.title}
         </h2>
         <span className="prep-card-count">
-          {done.length} מתוך {tips.items.length}
+          {/* The number slides to the new one when an item is ticked */}
+          <CountUp value={done.length} /> מתוך {tips.items.length}
         </span>
       </header>
 

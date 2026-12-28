@@ -37,7 +37,8 @@ const PATHS = {
   ),
   back: <path d="M5 12h14M13 6l6 6-6 6" />,
   forward: <path d="M19 12H5M11 6l-6 6 6 6" />,
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  // pathLength: the check mark can be "written" with a stroke animation (toast, prep checklist)
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" />,
   edit: (
     <>
       <path d="M4 20h4L19.2 8.8a2 2 0 0 0 0-2.8L18 4.8a2 2 0 0 0-2.8 0L4 16v4Z" />
