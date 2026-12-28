@@ -430,12 +430,12 @@
   text-align: start;
   font-weight: var(--font-weight-regular);
   color: var(--color-text-muted);
-  border-bottom: var(--border-width) solid var(--glass-border-color);
+  border-bottom: var(--border-width) solid var(--color-surface-line); /* a little darker than the lines between rows */
 }
 
 .home-table td {
   padding: var(--space-1) var(--space-2);
-  border-bottom: var(--border-width) solid var(--glass-border-color);
+  border-bottom: var(--border-width) solid var(--color-line);
   color: var(--color-text);
 }
 
@@ -449,22 +449,22 @@
 
 /* Under the mouse (or keyboard focus) a light background fades in behind the row's cells:
    a layer in each cell, so only its opacity moves */
-.home-table tbody tr:not(.home-table-group) td {
+.home-table tbody tr td {
   position: relative;
   isolation: isolate;
 }
 
-.home-table tbody tr:not(.home-table-group) td::before {
+.home-table tbody tr td::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-fill);
+  background: var(--color-surface);
   opacity: 0;
   pointer-events: none;
 }
 
-.home-table tbody tr:not(.home-table-group):is(:hover, :focus-within) td::before {
+.home-table tbody tr:is(:hover, :focus-within) td::before {
   opacity: 1;
 }
 
@@ -484,20 +484,6 @@
   white-space: nowrap;
 }
 
-/* A small grey heading above each group of rows: "השבוע", "קודם" */
-.home-table .home-table-group th {
-  padding: var(--space-2) var(--space-2) var(--space-half);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-medium);
-  text-align: start;
-  color: var(--color-text-muted);
-  cursor: default;
-}
-
-.home-table tbody tr.home-table-group:hover {
-  background: none;
-  transform: none;
-}
 
 /* "לפתיחה ←": appears at the end of the row (the left side) under the mouse or keyboard focus.
    The last cell keeps room for it, so it never covers the date. */
@@ -522,7 +508,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-table tbody tr:not(.home-table-group) td::before,
+  .home-table tbody tr td::before,
   .home-table-open {
     transition:
       opacity var(--motion-hover) var(--motion-ease),

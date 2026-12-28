@@ -137,8 +137,10 @@ body,
 }
 
 /* The table is open on its sides, like a table in a document */
+/* The applications table stands right on the page: no surface, no frame, only thin lines between the rows */
 .app-layout .home-table-card {
-  border-inline: 0;
+  border: 0;
+  background: none;
 }
 
 .app-layout .sidebar {
@@ -484,11 +486,6 @@ html[data-page-motion='back']::view-transition-new(root) {
   font-variant-numeric: tabular-nums;
 }
 
-/* The group headings in the table ("השבוע", "קודם"): small and grey, at the start of the line */
-.app-layout .home-table .home-table-group th {
-  font-size: var(--font-size-label);
-  text-align: start;
-}
 
 /* ---------- Buttons and small controls: small rounded corners ---------- */
 
@@ -756,11 +753,11 @@ html[data-page-motion='back']::view-transition-new(root) {
   }
 
   /* Table rows and sidebar links slide a little under the mouse (their background: a fading layer) */
-  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link) {
+  .app-layout :is(.home-table tbody tr, .sidebar-link) {
     transition: transform var(--motion-hover) var(--motion-ease);
   }
 
-  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link):hover {
+  .app-layout :is(.home-table tbody tr, .sidebar-link):hover {
     transform: translateX(var(--hover-shift));
   }
 

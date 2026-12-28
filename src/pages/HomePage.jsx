@@ -227,7 +227,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
             <section className="home-list">
               {listTitle}
               {filters}
-              {visible.length > 0 ? <ApplicationsTable groups={groups} flipKey={visible.map((a) => a.id).join()} /> : noResults}
+              {visible.length > 0 ? <ApplicationsTable apps={visible} flipKey={visible.map((a) => a.id).join()} /> : noResults}
             </section>
             {/* Under the table: what happened lately */}
             <RecentUpdates limit={4} id="home-recent-title" />
@@ -329,13 +329,14 @@ function NoResults({ query, stage, onClear }) {
   )
 }
 
-function ApplicationsTable({ groups, flipKey }) {
+// One list, newest update first (the order of `apps`)
+function ApplicationsTable({ apps, flipKey }) {
   const navigate = useNavigate()
   const tableRef = useRef(null)
   useFlip(tableRef, flipKey)
 
   // When the page opens the rows come in one after another; later (filtering) they move with useFlip
-  const rowCount = groups.reduce((n, group) => n + group.apps.length + 1, 0)
+  const rowCount = apps.length
   const [entering, setEntering] = useState(true)
   useEffect(() => {
     const timer = setTimeout(
@@ -357,15 +358,8 @@ function ApplicationsTable({ groups, flipKey }) {
             <th scope="col">עודכן</th>
           </tr>
         </thead>
-        {groups.map((group) => (
-          <tbody key={group.id}>
-            {/* A small grey heading for each group: "השבוע", "קודם" */}
-            <tr className="home-table-group" data-flip={`group-${group.id}`} style={{ '--row-order': order++ }}>
-              <th scope="colgroup" colSpan={4}>
-                {group.label}
-              </th>
-            </tr>
-            {group.apps.map((app) => (
+        <tbody>
+            {apps.map((app) => (
               // The company link is the accessible target; clicking anywhere on the row also opens it
               // data-shared: the row opens into the application's page (utils/pageMotion.js)
               <tr
@@ -398,8 +392,7 @@ function ApplicationsTable({ groups, flipKey }) {
                 </td>
               </tr>
             ))}
-          </tbody>
-        ))}
+        </tbody>
       </table>
     </div>
   )
