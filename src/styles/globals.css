@@ -224,10 +224,15 @@
   --stage-offer-dot: var(--color-green);            /* הצעה – green */
   --stage-rejected-dot: var(--color-grey-light);    /* נדחה – an empty grey ring */
 
-  /* Motion: the same curve (--motion-ease) everywhere, 0.2–0.4 seconds (all off under prefers-reduced-motion) */
-  --motion-hover: 200ms;           /* rows and links slide, buttons rise, the "לפתיחה" hint appears */
-  --motion-popup: 250ms;           /* windows and pop-ups open (grow a little and fade in) and close (the reverse) */
-  --motion-page: 300ms;            /* one page fades out and the next fades in */
+  /* Motion: the same curve (--motion-ease) everywhere. Small changes 150–250ms, big changes between
+     screens 300–450ms. Only transform and opacity move. All off under prefers-reduced-motion. */
+  --motion-press: 150ms;           /* a button is pressed in, a field's line fills */
+  --motion-hover: 200ms;           /* rows and links under the mouse, the small arrows, the "לפתיחה" hint */
+  --motion-popup: 250ms;           /* small pop-ups open (grow a little and fade in) and close (the reverse) */
+  --motion-page: 350ms;            /* between screens: the old content leaves to one side, the new one comes in */
+  --motion-shared: 400ms;          /* a row of the table opens into the application's page (and back) */
+  --motion-grow: 350ms;            /* the update window grows out of the button that opened it, and back into it */
+  --page-shift: 24px;              /* how far the content moves to the side when the page changes */
   --motion-enter: 400ms;           /* each part rises and fades in */
   --motion-slide: 300ms;           /* the line under the current filter / sidebar link slides; table rows move to their new place */
   --motion-count: 600ms;           /* the big numbers count up from 0 (the only longer one, as asked) */

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 /**
  * Lets a pop-up close smoothly even though React removes it at once:
@@ -8,8 +8,13 @@ import { useLayoutEffect } from 'react'
  *
  * ref: the pop-up's outer element. active: true while it is shown (for pop-ups that the same
  * component shows and hides); leave it out for a component that unmounts with its pop-up.
+ * animate(copy): optional – plays the closing in JavaScript instead (e.g. the update window shrinking
+ * back into its button) and returns the Animation; the copy is removed when it ends.
  */
-export default function useExitAnimation(ref, active = true) {
+export default function useExitAnimation(ref, active = true, animate = null) {
+  const animateRef = useRef(animate)
+  animateRef.current = animate
+
   useLayoutEffect(() => {
     const node = ref.current
     if (!active || !node) return undefined
@@ -30,7 +35,9 @@ export default function useExitAnimation(ref, active = true) {
         if (node.isConnected || !parent?.isConnected) return
         parent.appendChild(ghost)
         const remove = () => ghost.remove()
-        ghost.addEventListener('animationend', remove, { once: true })
+        const animation = animateRef.current?.(ghost)
+        if (animation) animation.finished.then(remove, remove)
+        else ghost.addEventListener('animationend', remove, { once: true })
         setTimeout(remove, 1000) // in case no animation runs
       })
     }

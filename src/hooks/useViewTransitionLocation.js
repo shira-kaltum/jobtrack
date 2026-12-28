@@ -2,12 +2,20 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import { prefersReducedMotion } from '../utils/motion.js'
+import { clearShared, directionFor, nameShared, sharedIdFor } from '../utils/pageMotion.js'
+
+// Counts the changes, so the end of an old change does not clean up after a newer one
+let changeCount = 0
 
 /**
- * Soft page changes. Returns the location to draw: when the address changes, the old page
- * fades out and the new one fades in with the View Transitions API (times and curve in
- * new-style.css). Browsers without it, or with prefers-reduced-motion, change at once;
- * there the new page still fades in with its own CSS animation (page-in).
+ * Page changes with the View Transitions API. Returns the location to draw.
+ * - A row of the home table (or a card on the phone) opens into the application's page: the company
+ *   square, the name and the row move to the page's heading and details, and back again.
+ * - Between the pages of the menu the old content leaves a little to one side and the new one comes
+ *   in from the other side, by the order in the menu (html[data-page-motion] = forward | back).
+ * - Other changes fade. Times and curve in new-style.css.
+ * Browsers without the API, or with prefers-reduced-motion, change at once; there the new page
+ * still fades in with its own CSS animation.
  */
 export function useViewTransitionLocation() {
   const location = useLocation()
@@ -19,10 +27,24 @@ export function useViewTransitionLocation() {
       setShown(location)
       return
     }
-    document.startViewTransition(() => {
+
+    const root = document.documentElement
+    const id = ++changeCount
+    const sharedId = sharedIdFor(shown.pathname, location.pathname)
+    root.dataset.pageMotion = sharedId ? 'shared' : directionFor(shown.pathname, location.pathname)
+    if (sharedId) nameShared(sharedId) // the old page: the row (or the application page's heading)
+
+    const transition = document.startViewTransition(() => {
+      clearShared()
       flushSync(() => setShown(location))
+      if (sharedId) nameShared(sharedId) // the new page
     })
-  }, [location, shown.key])
+    transition.finished.finally(() => {
+      if (id !== changeCount) return
+      clearShared()
+      delete root.dataset.pageMotion
+    })
+  }, [location, shown.key, shown.pathname])
 
   return shown
 }

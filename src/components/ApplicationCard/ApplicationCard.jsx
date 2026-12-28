@@ -12,10 +12,10 @@ function logoTone(company = '') {
   return LOGO_TONES[hash % LOGO_TONES.length]
 }
 
-// Small square in the company's color with its first letter in white
-export function CompanyLogo({ company }) {
+// Small square in the company's color with its first letter in white (other props, e.g. data-shared, go to the square)
+export function CompanyLogo({ company, ...rest }) {
   return (
-    <span className={`company-logo tone-${logoTone(company)}`} aria-hidden="true">
+    <span className={`company-logo tone-${logoTone(company)}`} aria-hidden="true" {...rest}>
       {company?.charAt(0).toUpperCase()}
     </span>
   )
@@ -29,15 +29,18 @@ export function CompanyLogo({ company }) {
  * - stage: stage id or Hebrew name (see StageTag)
  * - meta: optional muted line under the title, e.g. "עודכן לפני יומיים"
  * - to: if given, the whole card is a link (e.g. `/applications/${id}`)
+ * - sharedId: the application's id, when the card opens into the application's page with a shared
+ *   move of its square and name (see utils/pageMotion.js)
  */
-export default function ApplicationCard({ company, role, stage, meta, to, className = '' }) {
+export default function ApplicationCard({ company, role, stage, meta, to, sharedId, className = '' }) {
+  const shared = sharedId ? { 'data-shared-id': sharedId, 'data-shared': 'card' } : {}
   const content = (
     <>
-      <CompanyLogo company={company} />
+      <CompanyLogo company={company} data-shared={sharedId ? 'logo' : undefined} />
 
       <span className="application-card-text">
         <span className="application-card-title">
-          <span className="application-card-company">{company}</span>
+          <span className="application-card-company" data-shared={sharedId ? 'name' : undefined}>{company}</span>
           {role && <span className="role-line">{role}</span>}
         </span>
         {meta && <span className="application-card-meta">{meta}</span>}
@@ -51,7 +54,7 @@ export default function ApplicationCard({ company, role, stage, meta, to, classN
 
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <Link to={to} className={classes} {...shared}>
         {content}
       </Link>
     )

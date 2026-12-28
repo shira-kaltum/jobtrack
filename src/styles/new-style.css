@@ -182,12 +182,97 @@ body,
     width var(--motion-slide) var(--motion-ease);
 }
 
-/* The page changes with a soft fade between the old and the new page (View Transitions).
-   The sidebar and the phone's Footer stay still: only the content fades. */
+/* Page changes (View Transitions, hooks/useViewTransitionLocation.js). The sidebar and the phone's
+   Footer stay still; only the content moves.
+   - Between the pages of the menu (html[data-page-motion]): forward (further down the menu, or into an
+     application) – the old content leaves to the right and fades, the new one comes in from the left
+     (in RTL forward is to the left, like the add-application steps); back – the other way.
+   - A row of the home table opens into the application's page (data-page-motion="shared"): the rest
+     of the page fades, and the row, its square and its name move to the page's details part. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: var(--motion-page);
   animation-timing-function: var(--motion-ease);
+}
+
+html[data-page-motion='forward']::view-transition-old(root) {
+  animation-name: page-out-right;
+}
+
+html[data-page-motion='forward']::view-transition-new(root) {
+  animation-name: page-in-from-left;
+}
+
+html[data-page-motion='back']::view-transition-old(root) {
+  animation-name: page-out-left;
+}
+
+html[data-page-motion='back']::view-transition-new(root) {
+  animation-name: page-in-from-right;
+}
+
+::view-transition-group(shared-card),
+::view-transition-group(shared-logo),
+::view-transition-group(shared-name) {
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The row grows into the page: its picture and the page's part cross-fade while the box grows */
+::view-transition-old(shared-card),
+::view-transition-new(shared-card) {
+  height: 100%;
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The square and the name keep their shape while they move (no stretching) */
+::view-transition-old(shared-logo),
+::view-transition-new(shared-logo),
+::view-transition-old(shared-name),
+::view-transition-new(shared-name) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The moving parts and the name text keep a tight box, and skip their own entrance animation */
+[data-shared='name'] {
+  display: inline-block;
+}
+
+/* (doubled class: stronger than the entrance rules further down) */
+.app-layout .is-shared.is-shared {
+  animation: none;
+}
+
+@keyframes page-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(var(--page-shift));
+  }
+}
+
+@keyframes page-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--page-shift) * -1));
+  }
+}
+
+@keyframes page-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--page-shift) * -1));
+  }
+}
+
+@keyframes page-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--page-shift));
+  }
 }
 
 .app-layout :is(.sidebar, .footer) {
@@ -603,6 +688,17 @@ body,
 
   .app-layout .modal-overlay.is-leaving {
     animation: fade-out var(--motion-popup) var(--motion-ease) forwards;
+  }
+
+  /* The update window grows out of its button and shrinks back into it (in JavaScript, Modal.jsx):
+     no CSS motion on the window itself, and the dark overlay fades for the same time */
+  .app-layout .modal.is-grown,
+  .app-layout .modal-overlay.is-leaving .modal.is-grown {
+    animation: none;
+  }
+
+  .app-layout .modal-overlay:has(.modal.is-grown) {
+    animation-duration: var(--motion-grow);
   }
 
   .app-layout .is-leaving {

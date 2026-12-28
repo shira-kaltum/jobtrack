@@ -17,6 +17,7 @@ import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
+import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import Icon from '../components/Icon.jsx'
 import UpdateModal from '../components/UpdateModal/UpdateModal.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
@@ -85,10 +86,18 @@ export default function ApplicationPage() {
         </div>
 
         {/* Card with the details */}
-        <section className="app-page-sheet glass">
-          {/* h2: the Navbar title is the page's h1 */}
-          <h2 className="app-page-company">{app.company}</h2>
-          <p className="app-page-role">{app.role}</p>
+        {/* data-shared: the row of the home table opens into this part (utils/pageMotion.js) */}
+        <section className="app-page-sheet glass" data-shared-id={app.id} data-shared="card">
+          <div className="app-page-heading">
+            <CompanyLogo company={app.company} data-shared="logo" />
+            <div>
+              {/* h2: the Navbar title is the page's h1 */}
+              <h2 className="app-page-company">
+                <span data-shared="name">{app.company}</span>
+              </h2>
+              <p className="app-page-role">{app.role}</p>
+            </div>
+          </div>
 
           <dl className="app-page-stats">
             <div className="app-page-stat">

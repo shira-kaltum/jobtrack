@@ -14,6 +14,7 @@ import {
   workWeek,
 } from '../utils/dates.js'
 import { withPrefix } from '../utils/reminders.js'
+import { rememberSharedSource } from '../utils/pageMotion.js'
 import { useIsDesktop } from '../hooks/useMediaQuery.js'
 import { useFlip } from '../hooks/useFlip.js'
 import { useSlidingLine } from '../hooks/useSlidingLine.js'
@@ -323,7 +324,7 @@ function ApplicationsTable({ groups, flipKey }) {
   useFlip(tableRef, flipKey)
 
   return (
-    <div className="home-table-card glass" ref={tableRef}>
+    <div className="home-table-card glass" ref={tableRef} onClickCapture={rememberSharedSource}>
       <table className="home-table">
         <thead>
           <tr>
@@ -343,11 +344,21 @@ function ApplicationsTable({ groups, flipKey }) {
             </tr>
             {group.apps.map((app) => (
               // The company link is the accessible target; clicking anywhere on the row also opens it
-              <tr key={app.id} data-flip={app.id} onClick={() => navigate(`/applications/${app.id}`)}>
+              // data-shared: the row opens into the application's page (utils/pageMotion.js)
+              <tr
+                key={app.id}
+                data-flip={app.id}
+                data-shared-id={app.id}
+                data-shared="card"
+                onClick={(e) => {
+                  // A click on the company link already opens the page (one history entry, not two)
+                  if (!e.target.closest('a')) navigate(`/applications/${app.id}`)
+                }}
+              >
                 <td>
                   <Link to={`/applications/${app.id}`} className="home-table-company">
-                    <CompanyLogo company={app.company} />
-                    {app.company}
+                    <CompanyLogo company={app.company} data-shared="logo" />
+                    <span data-shared="name">{app.company}</span>
                   </Link>
                 </td>
                 <td>{app.role}</td>
@@ -376,7 +387,7 @@ function ApplicationCards({ groups, flipKey }) {
   useFlip(listRef, flipKey)
 
   return (
-    <div className="home-groups" ref={listRef}>
+    <div className="home-groups" ref={listRef} onClickCapture={rememberSharedSource}>
       {groups.map((group) => (
         <section key={group.id} className="home-group" aria-label={group.label}>
           <h3 className="home-group-title" data-flip={`group-${group.id}`}>
@@ -396,6 +407,7 @@ function ApplicationCards({ groups, flipKey }) {
                     </>
                   }
                   to={`/applications/${app.id}`}
+                  sharedId={app.id}
                 />
               </li>
             ))}

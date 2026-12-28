@@ -29,6 +29,13 @@
   border-radius: var(--radius-card);
 }
 
+/* The company square next to the name and role (the same square as in the home table) */
+.app-page-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .app-page-company {
   font-family: var(--font-family-display);
   font-weight: var(--font-weight-display);
