@@ -6,6 +6,7 @@ import FormField from '../FormField/FormField.jsx'
 import Button from '../Button/Button.jsx'
 import UpdateSuggestion from '../UpdateSuggestion/UpdateSuggestion.jsx'
 import PickApplication from '../PickApplication/PickApplication.jsx'
+import ReadingLine from '../ReadingLine/ReadingLine.jsx'
 import './UpdateModal.css'
 
 /**
@@ -13,7 +14,8 @@ import './UpdateModal.css'
  * "מה ה-AI הבין" with "כן, לעדכן" / "תיקון" / "ביטול". "תיקון" can also switch to another application.
  * Used by "עדכון שלב" on the application page. DUMMY: the save is in memory only.
  *
- * Props: app, onClose, onSaved(appId) (called right after "כן, לעדכן"; the page closes the window and shows "עודכן")
+ * Props: app, onClose, onSaved(appId, fromStage) (called right after "כן, לעדכן"; the page closes the window,
+ *   shows "עודכן" and fills the path from fromStage to the new stage)
  */
 export default function UpdateModal({ app, onClose, onSaved }) {
   const flow = useUpdateFlow({ app })
@@ -51,8 +53,9 @@ export default function UpdateModal({ app, onClose, onSaved }) {
           onCancel={flow.backToCompose}
           onChangeApp={flow.changeApp}
           onSave={(approved) => {
+            const fromStage = flow.result.fromStage
             flow.save(approved)
-            onSaved(approved.app.id)
+            onSaved(approved.app.id, fromStage)
           }}
         />
       ) : (
@@ -71,10 +74,11 @@ export default function UpdateModal({ app, onClose, onSaved }) {
             value={flow.text}
             onChange={(e) => flow.setText(e.target.value)}
             disabled={flow.loading}
+            overlay={flow.loading && <ReadingLine />}
           />
           <p className="update-modal-note">ה-AI רק מציע. שום דבר לא נשמר בלי האישור שלך.</p>
           <Button type="submit" variant="accent" fullWidth loading={flow.loading}>
-            {flow.loading ? 'מזהה…' : 'זיהוי ועדכון'}
+            {flow.loading ? 'מזהה' : 'זיהוי ועדכון'}
           </Button>
         </form>
       )}

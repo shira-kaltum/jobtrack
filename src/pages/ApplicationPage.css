@@ -1,30 +1,48 @@
-/* ---------- Mobile: path card, then details card ---------- */
+/* ---------- Mobile: path card, details card, then the tips ---------- */
+.app-page-columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Below 1280px the side column is not a box of its own: the tips move after the details */
+.app-page-side {
+  display: contents;
+}
+
+.app-page-side .prep-card {
+  order: 1;
+}
 
 /* Glass card with soft color blobs behind the winding path */
 .app-page-hero {
   padding: var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-card);
   background:
-    radial-gradient(circle at 88% 12%, var(--color-peach) 0, transparent 42%),
-    radial-gradient(circle at 8% 38%, var(--color-lavender) 0, transparent 40%),
-    radial-gradient(circle at 75% 78%, var(--color-blush) 0, transparent 40%),
-    radial-gradient(circle at 18% 95%, var(--color-butter) 0, transparent 38%),
+    radial-gradient(circle at 90% 8%, var(--color-peach) 0, transparent 55%),
+    radial-gradient(circle at 10% 95%, var(--color-blush) 0, transparent 55%),
     var(--glass-bg);
 }
 
 .app-page-sheet {
-  margin-top: var(--space-3);
   padding: var(--space-3) var(--space-2) var(--space-4);
   border-radius: var(--radius-card);
 }
 
+/* The company square next to the name and role (the same square as in the home table) */
+.app-page-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .app-page-company {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 
@@ -34,7 +52,7 @@
   color: var(--color-text);
 }
 
-/* Stats bar (glass): days · current stage, big and pink · contacts */
+/* Stats bar (glass): days · current stage, big and blue · contacts */
 .app-page-stats {
   display: grid;
   grid-template-columns: 1fr 1.4fr 1fr;
@@ -63,9 +81,11 @@
 }
 
 .app-page-stat dd {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
   margin: 0;
   font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   color: var(--color-text);
 }
@@ -76,8 +96,10 @@
 }
 
 .app-page-stat.is-main dd {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
   font-size: var(--font-size-display);
-  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
 }
 
@@ -117,7 +139,7 @@
   stroke-linecap: round;
 }
 
-/* The way so far: a thin peach → dark pink line that draws itself in */
+/* The way so far: a thin light blue → blue line that draws itself in */
 .stage-path-line {
   fill: none;
   stroke-width: var(--path-line-width);
@@ -125,6 +147,53 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: stage-path-draw var(--path-draw-duration) var(--motion-ease) var(--motion-duration) forwards;
+}
+
+/* Only measured (where the line was before an update), never drawn */
+.stage-path-measure {
+  fill: none;
+  stroke: none;
+}
+
+/* After an update: when the filling line reaches the new station, the station lights up – it grows
+   a little and a soft ring spreads from it and fades (only transform and opacity) */
+@media (prefers-reduced-motion: no-preference) {
+  /* (.app-layout … .is-current: stronger than the "no pulse" rule in new-style.css) */
+  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot {
+    animation: station-light var(--motion-page) var(--motion-ease)
+      calc(var(--motion-page) + var(--path-draw-duration)) backwards;
+  }
+
+  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-selected) solid var(--color-accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: station-ring var(--motion-page) var(--motion-ease)
+      calc(var(--motion-page) + var(--path-draw-duration)) both;
+  }
+}
+
+/* scale, not transform: the circle is already centered with transform */
+@keyframes station-light {
+  from {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}
+
+@keyframes station-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
 }
 
 .stage-path-stop-start {
@@ -175,7 +244,7 @@
   height: var(--icon-size-sm);
 }
 
-/* Current: full dark pink, white icon, a softly pulsing halo */
+/* Current: full blue, white icon, a softly pulsing halo */
 .stage-path-station.is-current .stage-path-dot {
   border-color: var(--color-primary);
   background: var(--color-primary);
@@ -609,9 +678,11 @@
     max-width: none;
   }
 
-  .app-page-hero {
-    position: sticky;
-    top: var(--space-2);
+  /* The path card with the tips under it, so the column is not empty below the path */
+  .app-page-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .stage-path {

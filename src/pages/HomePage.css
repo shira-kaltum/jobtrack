@@ -20,13 +20,20 @@
 }
 
 .home-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
+}
+
+/* "ראיון היום": a light blue highlight behind the words */
+/* "ראיון היום" is part of the plain heading: no highlight behind it */
+.home-title-mark {
+  background: none;
+  color: inherit;
 }
 
 .home-header-actions {
@@ -35,21 +42,6 @@
   gap: var(--space-2);
 }
 
-.home-icon-button {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  padding: 0;
-  border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
-.home-icon-button:hover {
-  background: var(--glass-bg-hover);
-}
 
 .home .icon {
   width: var(--icon-size);
@@ -83,6 +75,7 @@
   flex: 1;
   align-self: stretch;
   min-width: 0;
+  min-height: var(--touch-target); /* the input itself is a full 44px target, inside the field's border */
   padding: 0;
   border: none;
   background: transparent;
@@ -171,66 +164,90 @@
 
 /* ---------- Upcoming event card ---------- */
 .event-card {
+  position: relative;
   display: block;
   padding: var(--space-1);
   border-radius: var(--radius-card);
   color: var(--color-text);
+}
+
+/* The title link covers the whole card (one tab stop, the whole card is clickable) */
+.event-card-link {
+  color: inherit;
   text-decoration: none;
 }
 
-.event-card-art {
+.event-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.event-card-link:focus-visible {
+  outline: none;
+}
+
+.event-card:has(.event-card-link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* "איך להתכונן": a small link above the covering link */
+.event-card-prep {
   position: relative;
-  height: var(--event-art-height);
-  overflow: hidden;
-  border-radius: var(--radius-input);
-  background: var(--color-blush);
-}
-
-/* Concentric pastel rings (decorative) */
-.event-ring {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  min-height: var(--touch-target);
+  margin-top: var(--space-half);
+  padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  text-decoration: none;
 }
 
-.event-ring-outer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70%;
-  transform: translate(-50%, -50%);
-  background: var(--color-peach);
-}
-
-.event-ring-gap {
-  width: 76%;
+.event-card-prep:hover {
   background: var(--color-blush);
 }
 
-.event-ring-inner {
-  width: 74%;
-  background: var(--color-butter);
+.event-card-prep .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
 }
 
-.event-ring-center {
-  width: 72%;
-  background: var(--color-blush);
+.event-card-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-half);
 }
 
-.event-card-tag {
-  position: absolute;
-  bottom: var(--space-1);
-  inset-inline-start: var(--space-1);
+.event-card-date,
+.event-card-time {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
 }
 
+.event-card-date {
+  font-size: var(--font-size-big-number);
+}
+
+.event-card-time {
+  font-size: var(--font-size-heading);
+  font-variant-numeric: tabular-nums;
+}
 .event-card-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-half);
-  padding-top: var(--space-1);
-  text-align: center;
+  padding-top: var(--space-2);
 }
 
 .event-card-title {
@@ -242,36 +259,27 @@
   letter-spacing: normal;
 }
 
-.event-card-sub {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.event-card-info {
+/* The facts: a small grey label and a short value on each line ("עם", "איפה", "הגשת") */
+.event-card-facts {
   align-self: stretch;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-2);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-half) var(--space-2);
   margin: var(--space-1) 0 0;
-  padding: var(--space-1) var(--space-2);
-  list-style: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-soft);
+}
+
+.event-card-facts > div {
+  display: contents;
+}
+
+.event-card-facts dt {
   color: var(--color-text-muted);
 }
 
-.event-card-info li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-half);
+.event-card-facts dd {
+  margin: 0;
+  color: var(--color-text);
 }
-
-.home .event-card-info .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-}
-
 /* ---------- Application list ---------- */
 .home-list {
   display: flex;
@@ -306,9 +314,24 @@
 }
 
 .home-filters {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+}
+
+/* The line under the current filter: one line that slides to the new filter (useSlidingLine) */
+.home-filters-line {
+  position: absolute;
+  top: calc(var(--underline-offset) / 2);
+  left: 0;
+  width: 1px; /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
+  height: var(--underline-width);
+  background: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform var(--motion-slide) var(--motion-ease);
 }
 
 .home-filter {
@@ -337,98 +360,60 @@
   list-style: none;
 }
 
+/* Nothing matches: one sentence and one button */
 .home-no-results {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   padding: var(--space-3) 0;
-  text-align: center;
   color: var(--color-text-muted);
 }
 
-/* ---------- Empty state ---------- */
+.home-no-results p {
+  margin: 0;
+}
+
+/* Phone: the cards in two groups, each with a small grey heading ("השבוע", "קודם") */
+.home-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.home-group-title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Empty state: one short sentence and one button, no picture ---------- */
 .home-empty {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.home-empty-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 350 / 380;
-  border-radius: var(--radius-card);
-  background: var(--color-peach);
-}
-
-.home-empty-path {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.path-road {
-  fill: none;
-  stroke: var(--color-butter);
-  stroke-width: 44;
-  stroke-linecap: round;
-}
-
-.path-line {
-  fill: none;
-  stroke: var(--color-text-muted);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 5;
-}
-
-.path-stop {
-  fill: var(--color-bg);
-  stroke: var(--color-text-muted);
-  stroke-width: 2;
-}
-
-.path-here {
-  fill: var(--color-primary);
-  stroke: var(--color-bg);
-  stroke-width: 4;
-}
-
-/* Position matches the SVG coordinates (physical left, not RTL) */
-.home-empty-here {
-  position: absolute;
-  left: 14%;
-  top: 75%;
-}
-
-.home-empty-title {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  letter-spacing: normal;
-  color: var(--color-text);
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--dialog-max-width);
+  padding: var(--space-4) 0;
 }
 
 .home-empty-text {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
 }
-
-.home-empty-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-.home-empty-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  width: 100%;
-  margin-top: var(--space-3);
-}
-
 /* ---------- Desktop: table ---------- */
 .home-table-card {
   overflow-x: auto;
@@ -462,8 +447,25 @@
   cursor: pointer;
 }
 
-.home-table tbody tr:hover {
-  background: var(--glass-bg-hover);
+/* Under the mouse (or keyboard focus) a light background fades in behind the row's cells:
+   a layer in each cell, so only its opacity moves */
+.home-table tbody tr:not(.home-table-group) td {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-table tbody tr:not(.home-table-group) td::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-fill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-table tbody tr:not(.home-table-group):is(:hover, :focus-within) td::before {
+  opacity: 1;
 }
 
 .home-table-company {
@@ -480,6 +482,52 @@
 .home-table-muted {
   color: var(--color-text-muted);
   white-space: nowrap;
+}
+
+/* A small grey heading above each group of rows: "השבוע", "קודם" */
+.home-table .home-table-group th {
+  padding: var(--space-2) var(--space-2) var(--space-half);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.home-table tbody tr.home-table-group:hover {
+  background: none;
+  transform: none;
+}
+
+/* "לפתיחה ←": appears at the end of the row (the left side) under the mouse or keyboard focus.
+   The last cell keeps room for it, so it never covers the date. */
+.home-table :is(th, td):last-child {
+  position: relative;
+  padding-inline-end: calc(var(--table-open-width) + var(--space-2));
+}
+
+.home-table-open {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-2);
+  transform: translate(var(--arrow-shift), -50%); /* slides in to the left, the way the arrow points */
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.home-table tbody tr:is(:hover, :focus-within) .home-table-open {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-table tbody tr:not(.home-table-group) td::before,
+  .home-table-open {
+    transition:
+      opacity var(--motion-hover) var(--motion-ease),
+      transform var(--motion-hover) var(--motion-ease);
+  }
 }
 
 /* ---------- "כדאי לבדוק": applications that wait for a follow-up ---------- */
@@ -501,20 +549,6 @@
   font-weight: var(--font-weight-bold);
   letter-spacing: normal;
   color: var(--color-text);
-}
-
-.check-card-icon {
-  display: grid;
-  place-items: center;
-  width: calc(var(--icon-size) + var(--space-1));
-  height: calc(var(--icon-size) + var(--space-1));
-  border-radius: var(--radius-pill);
-  background: var(--color-butter);
-}
-
-.check-card-icon .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
 }
 
 .check-card-text {
@@ -572,6 +606,39 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- Desktop: two small cards with a big number ---------- */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+}
+
+.stat-card-value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-big-number);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.stat-card-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.stat-card-note {
+  color: var(--color-text-muted);
+}
+
 /* Small bell next to an application in the table / list */
 .home-check-mark {
   display: inline-grid;
@@ -609,8 +676,15 @@
 }
 
 .week-card-empty {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   color: var(--color-text-muted);
+}
+
+.week-card-empty p {
+  margin: 0;
 }
 
 .week-card-list {
@@ -671,7 +745,10 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Desktop layout (from 1024px) ---------- */
+/* ---------- Desktop layout (from 1024px) ----------
+   Not every part is the same size: the upcoming interview leads the page, wide and large
+   (its date is the largest text on the page); the two numbers are small next to it.
+   Under them, the table takes the wide side and "כדאי לבדוק" / "השבוע" the narrow side. */
 @media (min-width: 1024px) {
   .home {
     padding-top: var(--space-3);
@@ -681,6 +758,34 @@
   .home-header .home-search {
     width: calc(var(--desktop-aside-width) - var(--touch-target) - var(--space-2));
     flex: none;
+  }
+
+  .home-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  /* The lead: the date block on one side, the company and the facts on the other */
+  .event-card.is-lead {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .event-card.is-lead .event-card-date {
+    font-size: var(--font-size-lead);
+  }
+
+  .event-card.is-lead .event-card-body {
+    padding-top: var(--space-4);
+  }
+
+  /* The numbers: small, one under the other */
+  .home-lead .home-stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-columns {
@@ -696,31 +801,26 @@
     gap: var(--space-3);
   }
 
-  /* Empty state: illustration and text side by side */
-  .home-empty {
-    display: grid;
-    grid-template-columns: var(--empty-art-max-width) minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: center;
-    text-align: start;
-  }
-
-  .home-empty-content {
-    align-items: flex-start;
-  }
-
-  .home-empty-title {
-    margin-top: 0;
-  }
-
-  .home-empty-actions {
-    max-width: var(--empty-art-max-width);
+  .home-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
   }
 }
 
-/* Narrow desktop (1024–1279px): not enough room for a table next to the aside,
-   so the event and week cards sit side by side above a full-width table */
+/* Narrow desktop (1024–1279px): the table takes the full width; "כדאי לבדוק" and "השבוע"
+   sit side by side above it */
 @media (min-width: 1024px) and (max-width: 1279px) {
+  /* The interview keeps the full width (its date and facts side by side); the two numbers sit side by side under it */
+  .home-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-lead .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .home-columns {
     grid-template-columns: minmax(0, 1fr);
   }

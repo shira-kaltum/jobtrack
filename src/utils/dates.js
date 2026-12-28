@@ -27,6 +27,20 @@ export function timeOf(date) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
+// '10:00–10:45' (or just '10:00' when there is no end time)
+export function timeRange(start, end) {
+  return end ? `${timeOf(start)}–${timeOf(end)}` : timeOf(start)
+}
+
+// How long, in words: 'יום', 'יומיים', 'שבוע', 'שבועיים', '5 ימים'
+export function daysText(days) {
+  if (days === 1) return 'יום'
+  if (days === 2) return 'יומיים'
+  if (days === 7) return 'שבוע'
+  if (days === 14) return 'שבועיים'
+  return `${days} ימים`
+}
+
 // '12.11'
 export function shortDate(date) {
   const d = new Date(date)
@@ -67,6 +81,20 @@ export function eventWhen(date, now = new Date()) {
   if (days > 1 && days < 7) return `יום ${dayLetter(date)}' ${time}`
   const d = new Date(date)
   return `${d.getDate()}.${d.getMonth() + 1} · ${time}`
+}
+
+// "היום", "מחר", or the weekday ("יום ה'")
+export function relativeDay(date, now = new Date()) {
+  const days = daysBetween(now, date)
+  if (days === 0) return 'היום'
+  if (days === 1) return 'מחר'
+  return `יום ${dayLetter(date)}'`
+}
+
+// "23 בדצמבר"
+const LONG_DATE = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long' })
+export function longDate(date) {
+  return LONG_DATE.format(new Date(date))
 }
 
 // Six days (Sunday–Friday) of the current week; on Saturday, the coming week

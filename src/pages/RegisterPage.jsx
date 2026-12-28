@@ -10,7 +10,7 @@ const MIN_PASSWORD = 6
 export default function RegisterPage() {
   const navigate = useNavigate()
   const { field, submit } = useAuthForm({
-    name: { validate: required('צריך למלא שם') },
+    name: { validate: required('איך קוראים לך?') },
     email: { validate: emailCheck },
     password: {
       validate: (value) => {
@@ -23,7 +23,7 @@ export default function RegisterPage() {
   return (
     <AuthCard
       title="הרשמה"
-      subtitle="כל המועמדויות שלך במקום אחד"
+      subtitle="שתי דקות, ואפשר להוסיף את המועמדות הראשונה"
       footer={
         <>
           <span>כבר יש לך חשבון?</span>

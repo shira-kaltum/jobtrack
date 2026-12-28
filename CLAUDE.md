@@ -11,17 +11,28 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 - All colors, fonts, spacing and radius come from CSS variables in src/styles/globals.css. No hardcoded hex values or pixel sizes inside components.
 - Hebrew UI, right-to-left: set dir="rtl" and lang="he" on the html element.
 - Mobile first. Must look good at 375px width.
-- Minimum text size 16px, touch targets at least 44px.
+- Minimum text size 16px, touch targets at least 44px. Two approved exceptions: the table column headings are 14px, and the days of the sidebar calendar have a 32px touch target (desktop only).
+- Palette: a very light blue background (#F3F7FD), black text (#111111), secondary text #5A6C8A, thin light-blue lines and surfaces. Blue (#2F6FE4, as text #2560CF) only for what matters right now; mustard (#E0A21B, as text #8A6400) only for reminders. Company squares in six fixed colors; the letter is white, or black (#111111) on orange and mustard. No pink. Details and contrast in DESIGN.md.
+- Motion: one curve, cubic-bezier(0.2, 0.8, 0.2, 1) (--motion-ease), small changes 150–250ms, screen changes 300–450ms, all from the --motion-* variables; only transform and opacity move; everything off under prefers-reduced-motion. Spacing and text sizes only from the scales in globals.css (4, 8, 12, 16, 24, 32, 48 / 14–64). Details in DESIGN.md.
+- Copy: short, specific and human (company names, real days), no generic sentences, no exclamation marks. Icons only where they help understand, never in headings or for decoration. Empty states: one sentence and one button.
+
+## Keyboard shortcuts
+Inside the app (hooks/useShortcuts.js), by key position so they work with a Hebrew keyboard too; not while typing in a field, not with Ctrl / Alt / Cmd, not while a window is open:
+- N – הוספת מועמדות (/applications/new)
+- U – זיהוי ועדכון (/update)
+A small grey key (Kbd component) next to each in the sidebar shows them.
 
 ## Folder structure
 - src/styles/globals.css – CSS variables and base styles
+- src/styles/new-style.css – the look of every page (paper, thin lines, no boxes, quiet motion): inside AppLayout and on the landing and login pages
+- src/hooks/ – shared React hooks (useExitAnimation, useShortcuts, useViewTransitionLocation, useSlidingLine, useFlip, useCountUp, useReveal)
 - src/components/<ComponentName>/ – one folder per component (ComponentName.jsx + ComponentName.css)
 - src/pages/ – one file per page (HomePage.jsx, ApplicationPage.jsx, …)
 - src/data/ – dummy data (applications.js)
 
 ## Shared components
 - Navbar – top bar with back button and title
-- Footer – bottom navigation: בית, זיהוי ועדכון (round raspberry button in the middle), פרופיל
+- Footer – bottom navigation: בית, זיהוי ועדכון (round blue button in the middle), פרופיל
 
 ## Routes
 | URL | Page |
@@ -34,6 +45,7 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 | /applications/:id | ApplicationPage |
 | /applications/new | AddApplicationPage |
 | /update | UpdatePage |
+| /archive | ArchivePage |
 | /profile | ProfilePage |
 
 ## Stages

@@ -1,75 +1,96 @@
 /* JobTrack – design tokens from DESIGN.md.
    All colors, fonts, spacing and radius live here. Components use only these variables. */
 
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap');
+/* Fonts (Rubik + Frank Ruhl Libre) are loaded in index.html */
 
 :root {
   /* Colors */
-  --color-primary: #C93D78;
-  --color-primary-hover: #B03268;
-  --color-ink: #1B1820;
+  /* The light-blue palette. Contrast (WCAG): text 17.6:1 on the background and 16.1:1 on the
+     surfaces; secondary text 4.95 / 4.55; white on the blue 4.65 */
+  --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo dot, today, ראיון) */
+  --color-primary-hover: #2560CF;  /* darker blue: hover, and blue text (4.9:1 on the surfaces, 5.4:1 on the background) */
+  --color-primary-light: #8DB4F2;  /* light blue: the שיחה dot */
+  --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with black drawing 8.4:1) */
+  --color-warm-text: #8A6400;      /* dark mustard for text (5:1 on the background) – #E0A21B itself is only 2:1 */
+  --color-green: #2E9E6B;          /* the הצעה dot */
+  --color-ink: #111111;            /* black: the main text (17.6:1 on the background, 16.1:1 on the surfaces) */
   --color-ink-hover: #000000;
-  --color-peach: #FFE0B8;
-  --color-butter: #FFF6C9;
-  --color-blush: #FFD3E2;
+  --color-peach: #E5EEFB;          /* the old pastels, now light blue */
+  --color-butter: #E5EEFB;
+  --color-blush: #E5EEFB;
   --color-bg: #FFFFFF;
-  --color-bg-soft: #F6F1EE;
-  --color-text: #1B1820;
-  --color-text-muted: #5B5560;
+  --color-bg-soft: #E5EEFB;
+  --color-text: #111111;
+  --color-text-muted: #5A6C8A;
   --color-text-inverse: #FFFFFF;
-  --color-border: #EEE6E2;
-  --color-error: #A4231B;
-  --color-error-bg: #FDECEA;
+  --color-border: #D6E2F5;
+  --color-error: #A4231B;          /* errors stay red (6.3:1 on the surfaces), on a light-blue background */
+  --color-error-bg: #E5EEFB;
   --color-success: #1D6B47;
-  --color-success-bg: #D5F2E4;
-  --color-disabled-bg: #E6E1DE;
-  --color-disabled-text: #8E8890;
-  --color-lavender: #E9DDFF;
-  --color-app-bg: #FCF9F7;        /* light base under the color blobs */
+  --color-success-bg: #E5EEFB;
+  --color-disabled-bg: #D6E2F5;
+  --color-disabled-text: #74859F;
+  --color-lavender: #E5EEFB;
 
   /* Glass surfaces (cards, tables, sidebar, Footer) */
   --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-bg-hover: rgba(255, 255, 255, 0.8);
   --glass-border-color: rgba(255, 255, 255, 0.9);
   --glass-blur: 20px;
-  --glass-shadow: 0 8px 24px rgba(27, 24, 32, 0.06);
+  --glass-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
   --glass-bg-strong: rgba(255, 255, 255, 0.96); /* sheets and dialogs over the dark overlay */
-  --overlay-bg: rgba(27, 24, 32, 0.45);
+  --overlay-bg: rgba(17, 17, 17, 0.45);
 
   /* Stage colors (StageTag) */
-  --stage-submitted-bg: #FFF6C9;   /* הוגש */
-  --stage-submitted-text: #7A5A12;
-  --stage-call-bg: #FFD3E2;        /* שיחה */
-  --stage-call-text: #8C2D55;
-  --stage-interview-bg: #C93D78;   /* ראיון */
+  --stage-submitted-bg: #E5EEFB;   /* הוגש */
+  --stage-submitted-text: #111111;
+  --stage-call-bg: #E5EEFB;        /* שיחה */
+  --stage-call-text: #111111;
+  --stage-interview-bg: #2F6FE4;   /* ראיון */
   --stage-interview-text: #FFFFFF;
-  --stage-offer-bg: #D5F2E4;       /* הצעה */
+  --stage-offer-bg: #E5EEFB;       /* הצעה */
   --stage-offer-text: #1D6B47;
-  --stage-rejected-bg: #F6F1EE;    /* נדחה */
-  --stage-rejected-text: #5B5560;
+  --stage-rejected-bg: #E5EEFB;    /* נדחה */
+  --stage-rejected-text: #5A6C8A;
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
-  --font-size-display: 36px;
-  --font-size-heading: 28px;
-  --font-size-subheading: 18px;
-  --font-size-body: 16px;
-  --font-size-label: 16px;
-  --font-size-big-number: 52px;
+  /* Big headings only: page titles, company name, big numbers – a Hebrew serif, like a magazine */
+  --font-family-display: 'Frank Ruhl Libre', 'David', serif;
+  --font-weight-display: 700;
+  /* Type scale: every text size is one of these steps (14 only for the table column headings) */
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-28: 28px;
+  --text-36: 36px;
+  --text-48: 48px;
+  --text-64: 64px;
+  --font-size-display: var(--text-36);
+  --font-size-heading: var(--text-28);
+  --font-size-subheading: var(--text-18);
+  --font-size-body: var(--text-16);
+  --font-size-label: var(--text-16);
+  --font-size-big-number: var(--text-48);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 800;
   --line-height-tight: 1.15;
   --line-height-body: 1.5;
 
-  /* Spacing (base unit 8px) */
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48 – every gap, padding and margin is one of these steps */
   --space-half: 4px;
   --space-1: 8px;
+  --space-1-5: 12px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
+  --space-6: 48px;
 
   /* Radius */
+  --radius-small: 8px;           /* text highlight */
   --radius-input: 16px;
   --radius-card: 24px;
   --radius-sheet: 32px;
@@ -81,7 +102,8 @@
   --touch-target: 44px;
   --border-width: 1px;
   --border-width-strong: 1.5px;
-  --focus-ring: 2px solid var(--color-primary);
+  --focus-width: 2px;
+  --focus-ring: var(--focus-width) solid var(--color-primary);
   --focus-offset: 2px;
   --avatar-size: 48px;
   --tag-min-height: 32px;
@@ -103,7 +125,11 @@
 
   /* Layout: desktop (from 1024px – the media queries use this number directly,
      because CSS variables can't be used inside @media) */
-  --sidebar-width: 240px;
+  --archive-card-min: 420px;       /* archive cards on desktop: as many columns as fit, each at least this wide */
+  --sidebar-width: 260px;          /* desktop side menu: fixed, full height */
+  --calendar-day-size: 32px;       /* sidebar month calendar: one day cell (tap area) */
+  --calendar-dot-size: 5px;        /* dot under a day with an interview or call */
+  --calendar-popover-width: 260px; /* the day window next to the sidebar */
   --desktop-max-width: 1200px;
   --desktop-aside-width: 360px;
   --empty-art-max-width: 420px;
@@ -111,6 +137,7 @@
   --dialog-max-width: 480px;
   --z-overlay: 30;
   --z-toast: 40;
+  --notifications-width: 340px;
 
   /* Sheets, inputs, loading */
   --sheet-handle-width: 40px;
@@ -119,9 +146,10 @@
   --spinner-size: 20px;
   --spinner-width: 2px;
 
-  /* Motion (turned off by components under prefers-reduced-motion) */
+  /* Motion: one soft curve for every animation, and times between 0.2 and 0.4 seconds
+     (all motion is off under prefers-reduced-motion, see new-style.css) */
   --motion-duration: 300ms;
-  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Step progress path (add application) */
   --progress-dot: 28px;
@@ -129,19 +157,19 @@
   --progress-dot-ring: 4px;
   --progress-line: 3px;
   --progress-bar: 12px;          /* thick rounded bar of the add-application steps */
-  --progress-halo: 6px;          /* light pink halo around the current step */
-  --gradient-progress: linear-gradient(to left, var(--color-peach), var(--color-primary)); /* RTL: peach on the right */
+  --progress-halo: 6px;          /* light halo around the current step */
+  --gradient-progress: linear-gradient(to left, var(--color-primary-light), var(--color-primary)); /* RTL: light on the right */
   --wizard-max-width: 960px;
 
   /* Update page: the text box looks like the chosen channel */
-  --chat-bg: #EFE7DD;            /* WhatsApp chat background */
-  --chat-dot: rgba(27, 24, 32, 0.05);
-  --notepad-line: #E8DCC2;       /* lines on the call-notes paper */
+  --chat-bg: #E5EEFB;            /* WhatsApp chat background */
+  --chat-dot: rgba(17, 17, 17, 0.05);
+  --notepad-line: #D6E2F5;       /* lines on the call-notes paper */
   --tab-line: 3px;
 
   /* Application page path */
   --path-line-width: 4px;
-  --path-draw-duration: 1200ms;
+  --path-draw-duration: 400ms;
   --pulse-duration: 2400ms;
   --path-max-height: 360px;      /* 1024–1279: the path card is not too tall */
 
@@ -156,10 +184,164 @@
   --switch-knob: 24px;
 
   /* Shadows */
-  --shadow-fab: 0 6px 16px rgba(201, 61, 120, 0.3);
-  --shadow-note: 0 4px 12px rgba(27, 24, 32, 0.08);
+  --shadow-fab: 0 6px 16px rgba(47, 111, 228, 0.3);
+  --shadow-note: 0 4px 12px rgba(17, 17, 17, 0.08);
+
+  /* New style (src/styles/new-style.css): a very light blue background, black text,
+     blue only for what matters, thin light-blue lines, no boxes, quiet motion */
+  --color-paper: #F3F7FD;          /* the background of every page: very light blue */
+  --color-surface: #E5EEFB;        /* a little darker: the table, the sidebar, windows, pop-ups, the login form */
+  --color-surface-line: #CCDCF5;   /* the thin line around the surfaces */
+  --color-line: #D6E2F5;           /* thin lines between parts */
+  --color-fill: #EBF1FC;           /* small shapes and rows under the mouse: between the background and the surfaces,
+                                      so it shows on both, and secondary text stays readable on it (4.7:1) */
+  --color-grey-light: #9AA9C2;     /* grey-blue marks: the הוגש dot, the נדחה ring */
+  --color-accent: var(--color-primary);          /* blue, for: the logo, "זיהוי ועדכון", main buttons, links, the current page, today, event days, ראיון */
+  --color-accent-text: var(--color-primary-hover); /* blue text (links, the current page): 4.9:1 on the surfaces */
+  --underline-width: 2px;          /* current filter and current sidebar link */
+  --underline-offset: 6px;
+
+  /* Company logos: small squares in six fixed colors. The letter is bold 20px (large text, 3:1 needed):
+     white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; black on orange 8.48 and mustard 8.41 */
+  --logo-size: 36px;
+  --radius-logo: 3px;
+  --font-size-logo-letter: var(--text-20);
+  --logo-blue: #2F6FE4;
+  --logo-orange: #F2994A;
+  --logo-green: #2E9E6B;
+  --logo-navy: #14233D;
+  --logo-indigo: #6B7FD7;
+  --logo-mustard: #E0A21B;
+  --logo-letter-dark: #111111;     /* the black letter on orange (8.5:1) and mustard (8.4:1) */
+
+  /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, mustard geresh, blue dot) */
+  --logo-word-size: var(--text-28);
+  --logo-word-fluid: 8vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
+  --font-weight-logo: 900;
+
+  /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
+  --radius-button: 6px;
+  --button-height-accent: 40px;
+
+  /* Form fields on the login pages: a thin frame dark enough to see (3:1 on the surface) */
+  --color-field-line: #74859F;     /* 3.2:1 on the surfaces */
+
+  /* Type */
+  --font-size-title: var(--text-36);         /* the home heading on desktop: large, black, no decoration */
+  --font-size-table-head: var(--text-14);    /* table column headings – the only text under 16px */
+
+  /* Stage dots (StageTag) */
+  --stage-dot-size: 8px;
+  --stage-submitted-dot: var(--color-grey-light);   /* הוגש – grey-blue */
+  --stage-call-dot: var(--color-primary-light);     /* שיחה – light blue */
+  --stage-interview-dot: var(--color-primary);      /* ראיון – blue */
+  --stage-offer-dot: var(--color-green);            /* הצעה – green */
+  --stage-rejected-dot: var(--color-grey-light);    /* נדחה – an empty grey ring */
+
+  /* Motion: the same curve (--motion-ease) everywhere. Small changes 150–250ms, big changes between
+     screens 300–450ms. Only transform and opacity move. All off under prefers-reduced-motion. */
+  --motion-press: 150ms;           /* a button is pressed in, a field's line fills */
+  --motion-hover: 200ms;           /* rows and links under the mouse, the small arrows, the "לפתיחה" hint */
+  --motion-popup: 250ms;           /* small pop-ups open (grow a little and fade in) and close (the reverse) */
+  --motion-page: 350ms;            /* between screens: the old content leaves to one side, the new one comes in */
+  --motion-shared: 400ms;          /* a row of the table opens into the application's page (and back) */
+  --motion-grow: 350ms;            /* the update window grows out of the button that opened it, and back into it */
+  --page-shift: 24px;              /* how far the content moves to the side when the page changes */
+  --motion-enter: 400ms;           /* each part rises and fades in */
+  --motion-slide: 300ms;           /* the line under the current filter / sidebar link slides; table rows move to their new place */
+  --motion-count: 450ms;           /* the numbers count up from 0 (a big change: at most 450ms) */
+  --count-shift: 0.6em;            /* a changing number slides this far out and in */
+  --motion-stagger-row: 35ms;      /* table rows and the suggestion's lines come in one after another */
+  --motion-loop: 1200ms;           /* loops while something is loading: the reading line, the skeleton's shimmer, the dots */
+  --reveal-distance: 16px;         /* landing page: parts rise this far as they are revealed by scrolling */
+  --parallax-strength: 0.08;       /* landing page: the preview moves 8% of the scroll, the other way */
+  --header-shrink: 0.86;           /* home: the heading shrinks to 86% while scrolling down */
+  --header-shrink-distance: 160;   /* … over the first 160px of scrolling (a number, read by JavaScript) */
+  --check-draw: 250ms;             /* a check mark is drawn */
+  --press-scale: 0.97;             /* a pressed button (or small control) sinks in to 97% */
+  --color-button-lighten: rgba(255, 255, 255, 0.14); /* hover: a light layer over the black buttons */
+  --color-button-halo: rgba(47, 111, 228, 0.22);     /* hover on the blue buttons: a soft blue halo around them */
+  --button-halo: 4px;
+  --arrow-shift: 6px;              /* the small arrows slide in from this far */
+  --shake-distance: 4px;
+  --disabled-opacity: 0.5;        /* small controls that can't be used right now */           /* a field with an error shakes this far, left and right */
+
+  /* Loading: the reading line over a message, and the grey skeleton before the app has loaded */
+  --color-reading-trail: rgba(47, 111, 228, 0.12); /* the soft blue trail above the reading line */
+  --color-skeleton: #E5EEFB;       /* skeleton shapes on the background (on the sidebar: --color-line) */
+  --color-skeleton-shine: rgba(255, 255, 255, 0.7);
+  --skeleton-block-height: 160px;  /* the big shape (the upcoming interview) */
+  --popup-scale: 0.96;             /* pop-ups open from 96% of their size */
+
+  /* Keyboard shortcuts: the small key letter next to הוספת מועמדות (N) and זיהוי ועדכון (U) */
+  --kbd-size: 24px;
+
+  /* Home table: room at the end of each row for the "לפתיחה ←" hint that appears under the mouse */
+  --table-open-width: 88px;
+
+  /* The upcoming interview, the most important part of the home page: its date is the largest text */
+  --font-size-lead: var(--text-64);
+  --motion-stagger: 40ms;          /* the delay between one part and the next */
+  --enter-distance: 4px;           /* how far a part rises when it appears */
+  --hover-shift: 2px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */
+  --hover-lift: -1px;              /* buttons rise a little */
+  --popup-shift: 4px;              /* pop-ups slide this far when they open and close */
+
+  /* The live preview on the landing page (LandingDemo): small layered cards, one story every 9 seconds */
+  --demo-loop: 9s;                 /* one whole story: message, suggestion, approval, row, card, back to the start */
+  --demo-width: 460px;             /* the preview is never wider than this */
+  --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
+  --demo-check-size: 24px;         /* the approval check mark */
+  --shadow-layer: 0 1px 2px rgba(17, 17, 17, 0.04), 0 6px 16px rgba(17, 17, 17, 0.05); /* very soft, for depth */
 }
 
+/* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------
+   The landing page and the login / register / forgot-password pages are not inside AppLayout,
+   so they keep the values above. */
+
+/* All widths: page titles up to 28px, big numbers up to 36px (card titles are 18px) */
+.app-layout {
+  --font-size-display: var(--text-28);
+  --font-size-big-number: var(--text-36);
+}
+
+/* Desktop (from 1024px): compact – one step less space on the same scale, smaller buttons and icons,
+   less rounded cards, lighter shadows and halos, thinner borders.
+   Text stays 16px or more, and touch targets stay 44px (--touch-target). Mobile keeps the values above. */
+@media (min-width: 1024px) {
+  .app-layout {
+    /* every value is still a step of the spacing scale, only smaller steps are used */
+    --space-half: 4px;
+    --space-1: 8px;
+    --space-1-5: 8px;
+    --space-2: 12px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-6: 32px;
+
+    --radius-input: 12px;
+    --radius-card: 16px;
+    --radius-sheet: 20px;
+
+    --button-height: 44px;
+    --input-height: 44px;
+    --icon-size: 20px;
+    --icon-size-sm: 18px;
+    --ai-icon-size: 32px;
+    --avatar-size-lg: 72px;
+    --event-art-height: 120px;
+    --textarea-min-height: 140px;
+    --desktop-aside-width: 320px;
+
+    --border-width-strong: 1px;
+    --border-width-selected: 1.5px;
+    --progress-halo: 3px;
+    --progress-dot-ring: 2px;
+    --glass-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+    --shadow-note: 0 1px 4px rgba(17, 17, 17, 0.06);
+    --shadow-fab: 0 2px 8px rgba(47, 111, 228, 0.2);
+  }
+}
 /* Base styles */
 *,
 *::before,
@@ -169,7 +351,7 @@
 
 html {
   font-size: var(--font-size-body);
-  background: var(--color-app-bg);
+  background: var(--color-paper); /* one warm paper color on every page */
 }
 
 body {
@@ -183,31 +365,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Large soft color blobs, fixed behind all content */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 90% 8%, var(--color-peach) 0, transparent 38%),
-    radial-gradient(circle at 8% 28%, var(--color-lavender) 0, transparent 36%),
-    radial-gradient(circle at 75% 62%, var(--color-blush) 0, transparent 34%),
-    radial-gradient(circle at 15% 92%, var(--color-butter) 0, transparent 40%);
-}
+
 
 /* Icon.jsx: SVG icons never shrink in a flex row */
 .icon {
   display: block;
   flex-shrink: 0;
-}
-
-/* A short message in the middle of the page, e.g. the 404 page */
-.page-message {
-  padding: var(--space-4) 0;
-  text-align: center;
-  color: var(--color-text-muted);
 }
 
 /* On/off switch: <button role="switch" aria-checked class="switch-row">label<span class="switch" /></button> */
@@ -239,7 +402,17 @@ body::before {
   height: var(--switch-height);
   border-radius: var(--radius-pill);
   background: var(--color-disabled-bg);
-  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+
+/* On: the main color fades in over the grey (a layer, so only opacity moves) */
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity var(--motion-hover) var(--motion-ease);
 }
 
 /* The knob sits at the start (right) when off and moves to the end (left) when on */
@@ -256,8 +429,8 @@ body::before {
   transition: transform var(--motion-duration) var(--motion-ease);
 }
 
-.switch-row[aria-checked='true'] .switch {
-  background: var(--color-primary);
+.switch-row[aria-checked='true'] .switch::before {
+  opacity: 1;
 }
 
 .switch-row[aria-checked='true'] .switch::after {
@@ -265,10 +438,17 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch,
+  .switch::before,
   .switch::after {
     transition: none;
   }
+}
+
+/* A second, grey line under a name, e.g. the role under the company (instead of "Wix · role") */
+.role-line {
+  display: block;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
 }
 
 /* Text for screen readers only */

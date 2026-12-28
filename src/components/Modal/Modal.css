@@ -104,6 +104,11 @@
   }
 }
 
+/* Growing out of its button is done in Modal.jsx */
+.modal.is-grown {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal-overlay,
   .modal {

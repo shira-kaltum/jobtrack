@@ -10,7 +10,37 @@
   line-height: var(--line-height-tight);
 }
 
+.form-field-box {
+  position: relative;
+  border-radius: var(--radius-input);
+}
+
+/* Focus: a blue line fills in along the bottom of the field, from the start side (right).
+   It is the field's focus sign (so the field has no extra frame); with an error it is red. */
+.form-field-box::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: var(--underline-width);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+.form-field-box:focus-within::after {
+  transform: scaleX(1);
+}
+
+.form-field.has-error .form-field-box::after {
+  background: var(--color-error);
+}
+
 .form-field-control {
+  display: block;
   width: 100%;
   min-height: var(--input-height);
   padding: 0 var(--space-2);
@@ -38,9 +68,9 @@
   box-shadow: none;
 }
 
+/* The blue line is the focus sign (see .form-field-box::after) */
 .form-field-control:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 0;
+  outline: none;
 }
 
 .form-field-control:disabled {
@@ -57,4 +87,37 @@
   margin: 0;
   font-size: var(--font-size-body);
   color: var(--color-error);
+}
+
+/* An error: the field shakes a little, and the red text slides in under it */
+@media (prefers-reduced-motion: no-preference) {
+  .form-field-box::after {
+    transition: transform var(--motion-hover) var(--motion-ease);
+  }
+
+  .form-field.has-error .form-field-box {
+    animation: field-shake var(--motion-page) var(--motion-ease);
+  }
+
+  .form-field-error {
+    animation: error-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+}
+
+@keyframes field-shake {
+  20%,
+  60% {
+    transform: translateX(calc(var(--shake-distance) * -1));
+  }
+  40%,
+  80% {
+    transform: translateX(var(--shake-distance));
+  }
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-1) * -1));
+  }
 }

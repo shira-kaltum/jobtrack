@@ -1,0 +1,121 @@
+/* Skeleton: grey shapes of the content with a soft shimmer, shown instead of an empty screen.
+   index.html draws one inside #root until the app has loaded (React then replaces it).
+   html[data-boot] (set in index.html): 'app' – with the sidebar on desktop; 'public' – the landing
+   and login pages, one narrow column. All values are variables in globals.css. */
+
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background: var(--color-skeleton);
+}
+
+/* The shimmer: a light band that crosses the shape from right to left (the reading direction).
+   Only transform moves; off under prefers-reduced-motion. */
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, transparent, var(--color-skeleton-shine), transparent);
+  transform: translateX(100%);
+  animation: skeleton-shine var(--motion-loop) var(--motion-ease) infinite;
+}
+
+@keyframes skeleton-shine {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+}
+
+/* ---------- The page before the app has loaded ---------- */
+.boot {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-paper);
+}
+
+.boot-side {
+  display: none;
+}
+
+.boot-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+.boot-line {
+  width: 40%;
+  height: var(--font-size-body);
+}
+
+.boot-title {
+  width: 70%;
+  height: var(--font-size-heading);
+  margin-bottom: var(--space-2);
+}
+
+.boot-block {
+  height: var(--skeleton-block-height);
+  margin-bottom: var(--space-2);
+}
+
+.boot-row {
+  height: var(--touch-target);
+}
+
+/* The landing and login pages: one narrow column, no sidebar */
+html[data-boot='public'] .boot-main {
+  max-width: var(--dialog-max-width);
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  html[data-boot='app'] .boot-side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: var(--sidebar-width);
+    padding: var(--space-3) var(--space-2);
+    border-inline-end: var(--border-width) solid var(--color-surface-line);
+    background: var(--color-surface);
+    --color-skeleton: var(--color-line);
+  }
+
+  html[data-boot='app'] .boot-main {
+    max-width: var(--desktop-max-width);
+    margin: 0;
+    margin-inline-start: var(--sidebar-width);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .boot-logo {
+    width: 50%;
+    height: var(--font-size-heading);
+  }
+
+  .boot-button {
+    height: var(--touch-target);
+    margin-bottom: var(--space-2);
+  }
+
+  .boot-link {
+    width: 70%;
+    height: var(--font-size-body);
+  }
+}

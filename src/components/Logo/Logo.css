@@ -1,0 +1,26 @@
+/* The logo: the word ג'ובטרק in Frank Ruhl Libre, heaviest weight, black; the geresh mustard and a blue dot.
+   On a narrow phone it gets a little smaller (never cut): the size is the smaller of --logo-word-size
+   and a share of the screen width (--logo-word-fluid). */
+.logo {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--touch-target);
+  font-family: var(--font-family-display);
+  font-size: min(var(--logo-word-size), var(--logo-word-fluid));
+  font-weight: var(--font-weight-logo);
+  letter-spacing: normal;
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo-geresh {
+  color: var(--color-warm);
+}
+
+.logo-dot {
+  color: var(--color-accent);
+}

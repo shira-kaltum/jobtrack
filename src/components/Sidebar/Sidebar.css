@@ -3,32 +3,34 @@
   display: none;
 }
 
+/* Desktop: a plain panel, 260px wide, the full height of the screen, fixed on the right (RTL start).
+   The same on every page; AppLayout keeps the content at the same distance from it. */
 @media (min-width: 1024px) {
+  /* Same spot on every page, whether or not the page scrolls */
+  html:has(.sidebar) {
+    scrollbar-gutter: stable;
+  }
+
   .sidebar {
     position: fixed;
-    top: var(--space-2);
-    bottom: var(--space-2);
-    inset-inline-start: var(--space-2);
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
     z-index: var(--z-bars);
     width: var(--sidebar-width);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    overflow-y: auto;
     padding: var(--space-3) var(--space-2);
-    border-radius: var(--radius-card);
+    border-inline-end: var(--border-width) solid var(--color-border);
+    background: var(--glass-bg-strong);
   }
 }
 
+/* The logo sits a little in from the edge, like the links */
 .sidebar-logo {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch-target);
   padding: 0 var(--space-1);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--color-primary);
-  text-decoration: none;
 }
 
 .sidebar-nav {
@@ -38,29 +40,92 @@
 }
 
 .sidebar-link {
+  position: relative;
+  isolation: isolate; /* the hover layer (::before) sits behind the text */
   display: flex;
   align-items: center;
   gap: var(--space-1);
   min-height: var(--touch-target);
   padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-input);
   font-size: var(--font-size-body);
   color: var(--color-text-muted);
   text-decoration: none;
 }
 
-.sidebar-link .icon {
-  width: var(--icon-size);
-  height: var(--icon-size);
+.sidebar-link-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Under the mouse: a light background fades in (a layer, only its opacity moves), the text gets
+   darker and a small arrow slides in after it */
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fill);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .sidebar-link:hover {
-  background: var(--glass-bg-hover);
   color: var(--color-text);
 }
 
-.sidebar-link.active {
-  background: var(--color-ink);
-  color: var(--color-text-inverse);
+.sidebar-link:hover::before {
+  opacity: 1;
+}
+
+.sidebar-link-arrow {
+  display: inline-block;
+  margin-inline-start: var(--space-1);
+  opacity: 0;
+  transform: translateX(var(--arrow-shift));
+}
+
+.sidebar-link:not(.is-active):is(:hover, :focus-visible) .sidebar-link-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-link::before,
+  .sidebar-link-arrow {
+    transition:
+      opacity var(--motion-hover) var(--motion-ease),
+      transform var(--motion-hover) var(--motion-ease);
+  }
+}
+
+/* The current page: light blue background */
+.sidebar-link.is-active {
+  background: var(--color-blush);
+  color: var(--color-text);
   font-weight: var(--font-weight-medium);
+}
+
+/* Small counter at the end of a link */
+.sidebar-count {
+  flex-shrink: 0;
+  min-width: var(--icon-size);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  font-size: var(--font-size-label);
+  line-height: var(--icon-size);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.sidebar-link.is-active .sidebar-count {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* פרופיל sits at the bottom of the panel */
+.sidebar-profile {
+  margin-top: auto;
 }

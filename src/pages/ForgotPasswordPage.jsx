@@ -14,7 +14,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard
       title="שכחתי סיסמה"
-      subtitle="נשלח לך קישור לבחירת סיסמה חדשה"
+      subtitle="נשלח למייל שלך קישור לבחירת סיסמה חדשה"
       footer={
         <>
           <Link to="/login">חזרה להתחברות</Link>

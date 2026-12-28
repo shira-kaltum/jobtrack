@@ -1,0 +1,75 @@
+/* A number that changes: the old one slides out and the new one slides in, in the same spot
+   (up when it grows, down when it shrinks). Only transform and opacity move. */
+.count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.count-old,
+.count-new {
+  grid-area: 1 / 1;
+}
+
+.count-old {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .count-roll.is-up .count-old {
+    animation: count-out-up var(--motion-hover) var(--motion-ease) both;
+  }
+
+  .count-roll.is-up .count-new {
+    animation: count-in-up var(--motion-hover) var(--motion-ease) both;
+  }
+
+  .count-roll.is-down .count-old {
+    animation: count-out-down var(--motion-hover) var(--motion-ease) both;
+  }
+
+  .count-roll.is-down .count-new {
+    animation: count-in-down var(--motion-hover) var(--motion-ease) both;
+  }
+}
+
+@keyframes count-out-up {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--count-shift) * -1));
+  }
+}
+
+@keyframes count-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--count-shift));
+  }
+}
+
+@keyframes count-out-down {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--count-shift));
+  }
+}
+
+@keyframes count-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--count-shift) * -1));
+  }
+}

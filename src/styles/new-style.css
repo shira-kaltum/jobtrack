@@ -1,0 +1,945 @@
+/* JobTrack – the look of every page: a very light blue background, black text, blue only for
+   what matters, mustard for reminders, thin light-blue lines, no boxes, quiet motion, a Hebrew serif
+   for the big headings.
+   Content and layout come from the components; this file changes colors, shapes and motion.
+   All values are variables in globals.css.
+
+   ---------- Colors ----------
+   The component styles keep using their usual variables; here those variables point to the
+   new palette. Blue (--color-accent) is used only for: the logo, "זיהוי ועדכון", the main buttons,
+   the links, the current page in the sidebar, today and the event days in the calendar, and the
+   ראיון stage. Mustard (--color-warm) only for reminders and "מחכות לבירור". Set on body (every page)
+   and again on .app-layout, so it also wins over the compact desktop values that globals.css sets there. */
+body,
+.app-layout {
+  /* Every other place that used the main color becomes the black text color */
+  --color-primary: var(--color-ink);
+  --color-primary-hover: var(--color-ink-hover);
+
+  /* The pastels become the light fill */
+  --color-blush: var(--color-fill);
+  --color-peach: var(--color-fill);
+  --color-butter: var(--color-fill);
+  --color-lavender: var(--color-fill);
+  --color-bg-soft: var(--color-surface);
+  --color-border: var(--color-line);
+  --color-app-bg: var(--color-paper);
+  --color-success: var(--color-text-muted);
+  --color-success-bg: var(--color-fill);
+
+  /* Stage colors that are still used as backgrounds (ראיון keeps its blue) */
+  --stage-submitted-bg: var(--color-fill);
+  --stage-submitted-text: var(--color-text);
+  --stage-call-bg: var(--color-fill);
+  --stage-call-text: var(--color-text);
+  --stage-offer-bg: var(--color-fill);
+  --stage-offer-text: var(--color-text);
+  --stage-rejected-bg: var(--color-fill);
+  --stage-rejected-text: var(--color-text-muted);
+
+  /* No glass, no blur, no shadows, no gradients */
+  --glass-bg: var(--color-surface);
+  --glass-bg-hover: var(--color-fill);
+  --glass-bg-strong: var(--color-surface);
+  --glass-border-color: var(--color-line);
+  --glass-blur: 0px;
+  --glass-shadow: none;
+  --shadow-note: none;
+  --shadow-fab: none;
+  --gradient-progress: linear-gradient(var(--color-ink), var(--color-ink));
+  /* Keyboard focus: a clear blue frame (3:1 or more on every background), a little away from the element */
+  --focus-ring: var(--focus-width) solid var(--color-accent);
+
+  /* Inputs and small controls: the same small corners as the buttons */
+  --radius-input: var(--radius-button);
+}
+
+
+/* ---------- No boxes: the parts stand on the background, split by thin lines ---------- */
+
+.app-layout
+  :is(
+    .event-card,
+    .stat-card,
+    .check-card,
+    .week-card,
+    .recent,
+    .home-how-step,
+    .application-card,
+    .app-page-hero,
+    .app-page-sheet,
+    .app-page-stats,
+    .prep-card,
+    .app-contact,
+    .app-contact-editor,
+    .profile-card,
+    .update-card,
+    .update-samples,
+    .update-how,
+    .update-sample,
+    .wizard-card,
+    .wizard-tracked,
+    .wizard-preview,
+    .wizard-tip,
+    .not-found-place,
+    .archive-item
+  ) {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.app-layout .app-page-stats {
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.app-layout .home-empty-art {
+  border-radius: 0;
+}
+
+/* Rows that are links: a light background under the mouse */
+.app-layout :is(.application-card.is-link, .update-sample, a.archive-item, .not-found-place):hover {
+  background: var(--color-fill);
+}
+
+/* Profile: more room between the stage counts, now that they are dots and not pills */
+.app-layout .profile-stats {
+  gap: var(--space-1) var(--space-3);
+}
+
+/* The update window's header: plain, no color blobs */
+.app-layout .update-sheet-band {
+  background: none;
+  border-bottom-color: var(--color-line);
+}
+
+.app-layout .update-sheet-body {
+  background: none;
+}
+
+.app-layout .update-sheet-logo {
+  box-shadow: none;
+}
+
+/* ---------- Surfaces: the table, the sidebar, windows and pop-ups ----------
+   One flat color a little darker than the background, a thin line around, no blur, no corners */
+
+.app-layout :is(.home-table-card, .notifications-panel, .mini-cal-popover, .modal) {
+  border: var(--border-width) solid var(--color-surface-line);
+  border-radius: 0;
+  background: var(--color-surface);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The table is open on its sides, like a table in a document */
+.app-layout .home-table-card {
+  border-inline: 0;
+}
+
+.app-layout .sidebar {
+  border-inline-end: var(--border-width) solid var(--color-surface-line);
+  background: var(--color-surface);
+}
+
+
+.app-layout .sidebar-count {
+  background: var(--color-fill);
+}
+
+/* Sidebar links: the current page is blue text with a blue line under it, no background */
+.app-layout .sidebar-link {
+  border-radius: 0;
+}
+
+/* (Hover: a fading layer and a small arrow, Sidebar.css) */
+.app-layout .sidebar-link:hover {
+  background: none;
+}
+
+.app-layout .sidebar-link.is-active {
+  background: none;
+  color: var(--color-accent-text);
+}
+
+.app-layout .sidebar-link.is-active .icon {
+  color: var(--color-accent-text);
+}
+
+/* The line under the current page: one line that slides from page to page (useSlidingLine) */
+.sidebar-line {
+  position: absolute;
+  top: calc(var(--underline-offset) / 2);
+  left: 0;
+  width: 1px; /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
+  height: var(--underline-width);
+  background: var(--color-accent-text);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform var(--motion-slide) var(--motion-ease);
+}
+
+/* Page changes (View Transitions, hooks/useViewTransitionLocation.js). The sidebar and the phone's
+   Footer stay still; only the content moves.
+   - Between the pages of the menu (html[data-page-motion]): forward (further down the menu, or into an
+     application) – the old content leaves to the right and fades, the new one comes in from the left
+     (in RTL forward is to the left, like the add-application steps); back – the other way.
+   - A row of the home table opens into the application's page (data-page-motion="shared"): the rest
+     of the page fades, and the row, its square and its name move to the page's details part. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+
+html[data-page-motion='forward']::view-transition-old(root) {
+  animation-name: page-out-right;
+}
+
+html[data-page-motion='forward']::view-transition-new(root) {
+  animation-name: page-in-from-left;
+}
+
+html[data-page-motion='back']::view-transition-old(root) {
+  animation-name: page-out-left;
+}
+
+html[data-page-motion='back']::view-transition-new(root) {
+  animation-name: page-in-from-right;
+}
+
+::view-transition-group(shared-card),
+::view-transition-group(shared-logo),
+::view-transition-group(shared-name) {
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The row grows into the page: its picture and the page's part cross-fade while the box grows */
+::view-transition-old(shared-card),
+::view-transition-new(shared-card) {
+  height: 100%;
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The square and the name keep their shape while they move (no stretching) */
+::view-transition-old(shared-logo),
+::view-transition-new(shared-logo),
+::view-transition-old(shared-name),
+::view-transition-new(shared-name) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: var(--motion-shared);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The moving parts and the name text keep a tight box, and skip their own entrance animation */
+[data-shared='name'] {
+  display: inline-block;
+}
+
+/* (!important: stronger than every entrance rule, e.g. the rows of the table) */
+.app-layout .is-shared {
+  animation: none !important;
+}
+
+@keyframes page-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(var(--page-shift));
+  }
+}
+
+@keyframes page-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--page-shift) * -1));
+  }
+}
+
+@keyframes page-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--page-shift) * -1));
+  }
+}
+
+@keyframes page-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--page-shift));
+  }
+}
+
+.app-layout :is(.sidebar, .footer) {
+  view-transition-name: var(--vt-name);
+}
+
+.app-layout .sidebar {
+  --vt-name: sidebar;
+}
+
+.app-layout .footer {
+  --vt-name: footer;
+}
+
+::view-transition-group(sidebar),
+::view-transition-group(footer),
+::view-transition-new(sidebar),
+::view-transition-new(footer) {
+  animation: none;
+}
+
+::view-transition-old(sidebar),
+::view-transition-old(footer) {
+  display: none;
+}
+
+/* ---------- Blue only for what matters, mustard for reminders ---------- */
+
+/* "זיהוי ועדכון" (sidebar, update page, update window, the round button in the phone's Footer) */
+.app-layout :is(.button-accent, .footer-fab) {
+  background: var(--color-accent);
+}
+
+/* (Hover on the buttons: a light layer, see Button.css) */
+.app-layout :is(.footer-fab:hover, .footer-fab.active) {
+  background: var(--color-accent-text);
+}
+
+/* Today in the calendar, and the dots of days with events */
+.app-layout
+  :is(.mini-cal-day.is-today, button.mini-cal-day.is-today:hover, button.mini-cal-day.is-today.is-open) {
+  background: var(--color-accent);
+}
+
+.app-layout .mini-cal-dot {
+  background: var(--color-accent);
+}
+
+/* "מחכות לבירור": the number in dark mustard (the bright mustard is too light for text) */
+.app-layout .stat-card.is-warm .stat-card-value {
+  color: var(--color-warm-text);
+}
+
+/* Reminders: the number next to the bell in dark mustard; the reminder icons and the small bells
+   next to applications on a mustard circle with black drawing (8.4:1) */
+.app-layout .notifications-badge {
+  color: var(--color-warm-text);
+}
+
+.app-layout :is(.notifications-icon.is-bell, .home-check-mark) {
+  background: var(--color-warm);
+  color: var(--color-ink);
+}
+
+/* ---------- Stage tags: a small dot next to the stage name ---------- */
+
+.app-layout .stage-tag {
+  gap: var(--space-1);
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.app-layout .stage-tag::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--stage-dot-size);
+  height: var(--stage-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--stage-dot);
+}
+
+.app-layout .stage-tag-applied {
+  --stage-dot: var(--stage-submitted-dot);
+}
+
+.app-layout .stage-tag-screening {
+  --stage-dot: var(--stage-call-dot);
+}
+
+.app-layout .stage-tag-interview {
+  --stage-dot: var(--stage-interview-dot);
+}
+
+.app-layout .stage-tag-offer {
+  --stage-dot: var(--stage-offer-dot);
+}
+
+/* נדחה: an empty grey ring and secondary-color text */
+.app-layout .stage-tag-rejected {
+  color: var(--color-text-muted);
+}
+
+.app-layout .stage-tag-rejected::before {
+  border: var(--border-width-strong) solid var(--stage-rejected-dot);
+  background: none;
+}
+
+/* "את כאן" sits on a picture: a flat backing keeps it easy to read */
+.app-layout .home-empty-here {
+  padding: var(--space-half) var(--space-2);
+  background: var(--color-paper);
+}
+
+/* ---------- Home ---------- */
+
+/* The heading: black, large and heavy, no decoration */
+@media (min-width: 1024px) {
+  .app-layout .home-title {
+    font-size: var(--font-size-title);
+  }
+}
+
+/* The search field: no background and no frame, only a thin line under it */
+.app-layout .home-search {
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-field-line);
+  border-radius: 0;
+  background: none;
+}
+
+/* In use: a blue line fills in over the thin line, from the start side (like the form fields) */
+.app-layout .home-search {
+  position: relative;
+}
+
+.app-layout .home-search::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--border-width) * -1);
+  height: var(--underline-width);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+.app-layout .home-search:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* The line is its focus sign: no second frame around the field */
+.app-layout .home-search-input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout .home-search::after {
+    transition: transform var(--motion-hover) var(--motion-ease);
+  }
+}
+
+/* "כל המועמדויות 6": the number in the secondary color instead of after a dot */
+.app-layout .home-list-count {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+/* Stage filter above the table: plain text; the current one is darker, with a line under it
+   that slides from filter to filter (.home-filters-line in HomePage.css) */
+.app-layout .home-filters {
+  gap: 0 var(--space-2);
+}
+
+.app-layout .home-filter {
+  min-width: var(--touch-target); /* short labels ("הכל") still get a 44px target */
+  padding: 0 var(--space-1);
+  border-bottom: var(--underline-width) solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.app-layout .home-filter:hover {
+  color: var(--color-text);
+}
+
+.app-layout .home-filter.is-active {
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The table, like a table in a document: small secondary-color column headings, the dates column
+   aligned to the end of the line with even-width digits */
+.app-layout .home-table th {
+  font-size: var(--font-size-table-head);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.app-layout .home-table :is(th, td):last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The group headings in the table ("השבוע", "קודם"): small and grey, at the start of the line */
+.app-layout .home-table .home-table-group th {
+  font-size: var(--font-size-label);
+  text-align: start;
+}
+
+/* ---------- Buttons and small controls: small rounded corners ---------- */
+
+.button {
+  border-radius: var(--radius-button);
+}
+
+/* "זיהוי ועדכון": blue, a little lower than the other buttons. The blue area is 40px high;
+   an invisible strip above and below keeps the click area at 44px */
+.sidebar .button-accent {
+  position: relative;
+  min-height: var(--button-height-accent);
+}
+
+/* (::after: ::before is the hover layer, Button.css) */
+.sidebar .button-accent::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--touch-target) - var(--button-height-accent)) / -2) 0;
+}
+
+.app-layout
+  :is(
+    .navbar-button,
+    .notifications-button,
+    .home-search,
+    .home-add,
+    .home-day,
+    .event-card-prep,
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .app-followup-day,
+    .app-contacts-add,
+    .app-contact-button,
+    .update-sheet-close,
+    .mini-cal-arrow,
+    .mini-cal-close
+  ) {
+  border-radius: var(--radius-button);
+}
+
+/* Small controls (icon buttons, tags, tabs, days, filters): pressed, they sink in a little.
+   scale, not transform: it adds to any transform they already have */
+:is(
+    .navbar-button,
+    .notifications-button,
+    .home-add,
+    .home-day,
+    .home-filter,
+    .home-filter-toggle,
+    .event-card-prep,
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .app-followup-day,
+    .app-contacts-add,
+    .app-contact-button,
+    .update-tab,
+    .update-sheet-close,
+    .mini-cal-arrow,
+    .mini-cal-close,
+    .footer-fab,
+    .switch-row
+  ):not(:disabled):active {
+  scale: var(--press-scale);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .navbar-button,
+      .notifications-button,
+      .home-add,
+      .home-day,
+      .home-filter,
+      .home-filter-toggle,
+      .event-card-prep,
+      .channel-option,
+      .suggestion-stage,
+      .ai-row-action,
+      .wizard-stage,
+      .app-followup-day,
+      .app-contacts-add,
+      .app-contact-button,
+      .update-tab,
+      .update-sheet-close,
+      .mini-cal-arrow,
+      .mini-cal-close,
+      .footer-fab,
+      .switch-row
+    ) {
+    transition: scale var(--motion-press) var(--motion-ease);
+  }
+}
+
+/* Keyboard focus on everything that can be clicked: the same blue frame, following the element's corners */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- The landing page and the login / register / forgot-password pages ---------- */
+
+/* Blue only for the main button and the links */
+:is(.landing, .auth) .button-primary {
+  --button-hover-layer: transparent;
+  --button-hover-halo: 0 0 0 var(--button-halo) var(--color-button-halo);
+  background: var(--color-accent);
+}
+
+:is(.landing-login-link, .auth-inline-link, .auth-footer a) {
+  color: var(--color-accent-text);
+}
+
+/* The login form: a flat surface a little darker than the paper, a thin line around it,
+   small corners, no shadow */
+.auth-card {
+  border: var(--border-width) solid var(--color-surface-line);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+/* The fields: no background, a thin grey-blue frame (dark enough to see, 3:1); black when in use */
+.auth .form-field-control {
+  border: var(--border-width) solid var(--color-field-line);
+  background: none;
+}
+
+.auth .form-field-control:focus {
+  border-color: var(--color-ink);
+}
+
+/* Desktop: what JobTrack does sits on the paper, split from the form by a thin line */
+@media (min-width: 1024px) {
+  .auth-side {
+    border-inline-start: var(--border-width) solid var(--color-line);
+    border-radius: 0;
+    background: none;
+  }
+}
+
+/* ---------- Motion: short and quiet (only when the computer does not ask for less motion) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A new page fades in. "backwards": the animation leaves nothing behind when it ends,
+     so windows inside the page still cover the sidebar */
+  .app-main {
+    animation: page-in var(--motion-page) var(--motion-ease) backwards;
+  }
+
+  /* The parts appear one after another: each rises a little and fades in */
+  .app-layout
+    :is(
+      .home-header,
+      .home-lead,
+      .home-list,
+      .home-stats,
+      .home-search-row,
+      .home-days,
+      .home-cards > li,
+      .event-card,
+      .check-card,
+      .week-card,
+      .recent,
+      .home-empty,
+      .app-page-hero,
+      .app-page-sheet,
+      .prep-card,
+      .profile-card,
+      .update-intro,
+      .update-card,
+      .update-samples,
+      .update-how,
+      .wizard-card,
+      .wizard-tip,
+      .wizard-tracked,
+      .wizard-preview,
+      .not-found-place,
+      .archive-intro,
+      .archive-list > li
+    ) {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  /* With view transitions the browser already fades between pages: no second fade */
+  .has-view-transitions :is(.app-main, .landing, .auth) {
+    animation: none;
+  }
+
+  /* The landing and login pages: the page fades in, and its parts appear one after another */
+  :is(.landing, .auth) {
+    animation: page-in var(--motion-page) var(--motion-ease) backwards;
+  }
+
+  :is(.auth-card, .auth-footer, .auth-side) {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  /* The landing page: each part rises and fades in when it comes into view (hooks/useReveal.js);
+     the parts in view at the start come in one after another */
+  .is-revealing [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity var(--motion-enter) var(--motion-ease),
+      transform var(--motion-enter) var(--motion-ease);
+    transition-delay: calc(var(--motion-stagger) * var(--part-order, 0));
+  }
+
+  .is-revealing [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Parallax: the preview panel moves a little against the scroll (--parallax-y, LandingPage.jsx).
+     translate, not transform, so it adds to the reveal */
+  .landing-hero {
+    translate: 0 var(--parallax-y, 0);
+  }
+
+  /* The order: each part's place among its neighbors */
+  :is(.app-main, .landing, .auth) :where(*) {
+    --part-order: 0;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(2)) {
+    --part-order: 1;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(3)) {
+    --part-order: 2;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(4)) {
+    --part-order: 3;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(5)) {
+    --part-order: 4;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(6)) {
+    --part-order: 5;
+  }
+  :is(.app-main, .landing, .auth) :where(:nth-child(n + 7)) {
+    --part-order: 6;
+  }
+
+  /* When the home page opens, the table rows come in one after another, a little after the table */
+  .app-layout .home-table.is-entering tbody tr {
+    animation: part-in var(--motion-enter) var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-stagger) * 3 + var(--motion-stagger-row) * var(--row-order, 0));
+  }
+
+  /* Scrolling down, the home heading shrinks a little and the date above it fades
+     (--shrink goes from 0 to 1 over the first --header-shrink-distance px, set in HomePage.jsx) */
+  .app-layout .home-title {
+    transform: scale(calc(1 - (1 - var(--header-shrink)) * var(--shrink, 0)));
+    transform-origin: top right;
+  }
+
+  .app-layout .home-hello {
+    opacity: calc(1 - var(--shrink, 0));
+    transform: translateY(calc(var(--space-1) * var(--shrink, 0)));
+  }
+
+  /* Table rows and sidebar links slide a little under the mouse (their background: a fading layer) */
+  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link) {
+    transition: transform var(--motion-hover) var(--motion-ease);
+  }
+
+  .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link):hover {
+    transform: translateX(var(--hover-shift));
+  }
+
+  /* Pop-ups open by growing a little and fading in, and close the reverse way
+     (closing: see hooks/useExitAnimation.js) */
+  .app-layout .notifications-panel {
+    transform-origin: top left;
+    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  /* The calendar's day window slides out of the sidebar (from the right) and fades in */
+  .app-layout .mini-cal-popover {
+    transform-origin: top right;
+    animation: popup-slide-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout .modal {
+    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout .modal-overlay {
+    animation: page-in var(--motion-popup) var(--motion-ease) backwards;
+  }
+
+  .app-layout .mini-cal-popover.is-leaving {
+    animation: popup-slide-out var(--motion-popup) var(--motion-ease) forwards;
+  }
+
+  .app-layout .notifications-panel.is-leaving,
+  .app-layout .modal-overlay.is-leaving .modal {
+    animation: popup-out var(--motion-popup) var(--motion-ease) forwards;
+  }
+
+  .app-layout .modal-overlay.is-leaving {
+    animation: fade-out var(--motion-popup) var(--motion-ease) forwards;
+  }
+
+  /* The update window grows out of its button and shrinks back into it (in JavaScript, Modal.jsx):
+     no CSS motion on the window itself, and the dark overlay fades for the same time */
+  .app-layout .modal.is-grown,
+  .app-layout .modal-overlay.is-leaving .modal.is-grown {
+    animation: none;
+  }
+
+  .app-layout .modal-overlay:has(.modal.is-grown) {
+    animation-duration: var(--motion-grow);
+  }
+
+  .app-layout .is-leaving {
+    pointer-events: none;
+  }
+
+  /* The path on the application page: no endless pulse on the current station */
+  .app-layout .stage-path-station.is-current .stage-path-dot {
+    animation: none;
+  }
+}
+
+/* Less motion: every animation and transition is off, everywhere (also page changes) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes part-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-distance));
+  }
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--popup-scale));
+  }
+}
+
+@keyframes popup-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--popup-shift) * 2)) scale(var(--popup-scale));
+  }
+}
+
+@keyframes popup-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--popup-shift) * 2)) scale(var(--popup-scale));
+  }
+}
+
+@keyframes popup-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--popup-scale));
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Part D: quieter details ---------- */
+
+/* The top bar's back / favorite buttons and the bell: no box; under the mouse a soft fill fades in
+   (a layer, so only opacity moves) */
+.app-layout :is(.navbar-button, .notifications-button).glass {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fill);
+  opacity: 0;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass:hover {
+  background: none;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass:is(:hover, [aria-expanded='true'])::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout :is(.navbar-button, .notifications-button).glass::before {
+    transition: opacity var(--motion-hover) var(--motion-ease);
+  }
+}
+
+/* The application's path: one plain ink line, and plain text under the stations –
+   only the current station keeps its dark label */
+.app-layout .stage-path-stop-start {
+  stop-color: var(--color-primary);
+}
+
+.app-layout .stage-path-station:is(.is-past, .is-future) .stage-path-label {
+  background: none;
+}
+/* Disabled small controls (while a message is being read, for example): faded and not clickable.
+   (Buttons, fields, the update tabs and the sample messages have their own disabled look.) */
+.app-layout
+  :is(
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .navbar-button,
+    .notifications-button,
+    .mini-cal-arrow,
+    .app-contact-button,
+    .home-filter,
+    .switch-row
+  ):disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}

@@ -18,25 +18,16 @@
 }
 
 .auth-logo {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  width: fit-content;
   margin: 0 auto var(--space-3);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--color-primary);
-  text-decoration: none;
 }
 
 .auth-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   letter-spacing: normal;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
   text-align: center;
   color: var(--color-text);
 }
@@ -116,8 +107,52 @@
   text-decoration: underline;
 }
 
+.auth-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* The features panel is shown from 1024px only */
+.auth-side {
+  display: none;
+}
+
+.auth-side-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: normal;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+/* Desktop: the card on one side, a peach panel with the features on the other */
 @media (min-width: 1024px) {
+  .auth {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-4);
+    max-width: var(--desktop-max-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-3);
+  }
+
   .auth-card {
     padding: var(--space-4);
+  }
+
+  .auth-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-sheet);
+    background: var(--color-peach);
   }
 }

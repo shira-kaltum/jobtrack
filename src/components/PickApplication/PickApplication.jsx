@@ -37,7 +37,8 @@ export default function PickApplication({ text, current = null, onPick, onBack, 
             <CompanyLogo company={app.company} />
             <span className="pick-option-text">
               <span className="pick-option-title">
-                {app.company} · {app.role}
+                {app.company}
+                <span className="role-line">{app.role}</span>
               </span>
               <span className="pick-option-stage">שלב: {STAGE_LABELS[app.stage]}</span>
             </span>
