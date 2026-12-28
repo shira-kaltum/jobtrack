@@ -9,7 +9,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const { field, submit } = useAuthForm({
     email: { validate: emailCheck },
-    password: { validate: required('צריך למלא סיסמה') },
+    password: { validate: required('חסרה סיסמה') },
   })
 
   return (

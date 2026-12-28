@@ -465,7 +465,7 @@ function ContactEditor({ initial, onSave, onCancel }) {
       />
       {empty && (
         <p className="form-field-error" role="alert">
-          צריך למלא לפחות שם, טלפון או מייל
+          אפשר לשמור עם שם, טלפון או מייל, מספיק אחד מהם
         </p>
       )}
       <div className="app-contact-editor-actions">

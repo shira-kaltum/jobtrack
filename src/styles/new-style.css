@@ -880,3 +880,66 @@ html[data-page-motion='back']::view-transition-new(root) {
     opacity: 0;
   }
 }
+
+/* ---------- Part D: quieter details ---------- */
+
+/* The top bar's back / favorite buttons and the bell: no box; under the mouse a soft fill fades in
+   (a layer, so only opacity moves) */
+.app-layout :is(.navbar-button, .notifications-button).glass {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fill);
+  opacity: 0;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass:hover {
+  background: none;
+}
+
+.app-layout :is(.navbar-button, .notifications-button).glass:is(:hover, [aria-expanded='true'])::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout :is(.navbar-button, .notifications-button).glass::before {
+    transition: opacity var(--motion-hover) var(--motion-ease);
+  }
+}
+
+/* The application's path: one plain ink line, and plain text under the stations –
+   only the current station keeps its dark label */
+.app-layout .stage-path-stop-start {
+  stop-color: var(--color-primary);
+}
+
+.app-layout .stage-path-station:is(.is-past, .is-future) .stage-path-label {
+  background: none;
+}
+/* Disabled small controls (while a message is being read, for example): faded and not clickable.
+   (Buttons, fields, the update tabs and the sample messages have their own disabled look.) */
+.app-layout
+  :is(
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .navbar-button,
+    .notifications-button,
+    .mini-cal-arrow,
+    .app-contact-button,
+    .home-filter,
+    .switch-row
+  ):disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}

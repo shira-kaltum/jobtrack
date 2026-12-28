@@ -74,7 +74,7 @@ a.archive-item:hover {
 
 @media (min-width: 1024px) {
   .archive-list {
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--archive-card-min), 1fr));
   }
 }
 /* Nothing in the archive yet: one sentence and one button */

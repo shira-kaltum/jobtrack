@@ -58,24 +58,36 @@
   /* Big headings only: page titles, company name, big numbers – a Hebrew serif, like a magazine */
   --font-family-display: 'Frank Ruhl Libre', 'David', serif;
   --font-weight-display: 700;
-  --font-size-display: 36px;
-  --font-size-heading: 28px;
-  --font-size-subheading: 18px;
-  --font-size-body: 16px;
-  --font-size-label: 16px;
-  --font-size-big-number: 52px;
+  /* Type scale: every text size is one of these steps (14 only for the table column headings) */
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-28: 28px;
+  --text-36: 36px;
+  --text-48: 48px;
+  --text-64: 64px;
+  --font-size-display: var(--text-36);
+  --font-size-heading: var(--text-28);
+  --font-size-subheading: var(--text-18);
+  --font-size-body: var(--text-16);
+  --font-size-label: var(--text-16);
+  --font-size-big-number: var(--text-48);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 800;
   --line-height-tight: 1.15;
   --line-height-body: 1.5;
 
-  /* Spacing (base unit 8px) */
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48 – every gap, padding and margin is one of these steps */
   --space-half: 4px;
   --space-1: 8px;
+  --space-1-5: 12px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
+  --space-6: 48px;
 
   /* Radius */
   --radius-small: 8px;           /* text highlight */
@@ -113,6 +125,7 @@
 
   /* Layout: desktop (from 1024px – the media queries use this number directly,
      because CSS variables can't be used inside @media) */
+  --archive-card-min: 420px;       /* archive cards on desktop: as many columns as fit, each at least this wide */
   --sidebar-width: 260px;          /* desktop side menu: fixed, full height */
   --calendar-day-size: 32px;       /* sidebar month calendar: one day cell (tap area) */
   --calendar-dot-size: 5px;        /* dot under a day with an interview or call */
@@ -188,11 +201,11 @@
   --underline-width: 2px;          /* current filter and current sidebar link */
   --underline-offset: 6px;
 
-  /* Company logos: small squares in six fixed colors. The letter is bold 19px (large text, 3:1 needed):
+  /* Company logos: small squares in six fixed colors. The letter is bold 20px (large text, 3:1 needed):
      white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; black on orange 8.48 and mustard 8.41 */
   --logo-size: 36px;
   --radius-logo: 3px;
-  --font-size-logo-letter: 19px;
+  --font-size-logo-letter: var(--text-20);
   --logo-blue: #2F6FE4;
   --logo-orange: #F2994A;
   --logo-green: #2E9E6B;
@@ -202,7 +215,7 @@
   --logo-letter-dark: #111111;     /* the black letter on orange (8.5:1) and mustard (8.4:1) */
 
   /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, mustard geresh, blue dot) */
-  --logo-word-size: 28px;
+  --logo-word-size: var(--text-28);
   --logo-word-fluid: 8vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
   --font-weight-logo: 900;
 
@@ -214,8 +227,8 @@
   --color-field-line: #74859F;     /* 3.2:1 on the surfaces */
 
   /* Type */
-  --font-size-title: 34px;         /* the home heading on desktop: large, black, no decoration */
-  --font-size-table-head: 14px;    /* table column headings – the only text under 16px */
+  --font-size-title: var(--text-36);         /* the home heading on desktop: large, black, no decoration */
+  --font-size-table-head: var(--text-14);    /* table column headings – the only text under 16px */
 
   /* Stage dots (StageTag) */
   --stage-dot-size: 8px;
@@ -250,7 +263,8 @@
   --color-button-halo: rgba(47, 111, 228, 0.22);     /* hover on the blue buttons: a soft blue halo around them */
   --button-halo: 4px;
   --arrow-shift: 6px;              /* the small arrows slide in from this far */
-  --shake-distance: 4px;           /* a field with an error shakes this far, left and right */
+  --shake-distance: 4px;
+  --disabled-opacity: 0.5;        /* small controls that can't be used right now */           /* a field with an error shakes this far, left and right */
 
   /* Loading: the reading line over a message, and the grey skeleton before the app has loaded */
   --color-reading-trail: rgba(47, 111, 228, 0.12); /* the soft blue trail above the reading line */
@@ -266,7 +280,7 @@
   --table-open-width: 88px;
 
   /* The upcoming interview, the most important part of the home page: its date is the largest text */
-  --font-size-lead: 64px;
+  --font-size-lead: var(--text-64);
   --motion-stagger: 40ms;          /* the delay between one part and the next */
   --enter-distance: 4px;           /* how far a part rises when it appears */
   --hover-shift: 2px;              /* rows and links slide a little to the right (RTL start), so no scrollbar appears */
@@ -287,20 +301,23 @@
 
 /* All widths: page titles up to 28px, big numbers up to 36px (card titles are 18px) */
 .app-layout {
-  --font-size-display: 28px;
-  --font-size-big-number: 36px;
+  --font-size-display: var(--text-28);
+  --font-size-big-number: var(--text-36);
 }
 
-/* Desktop (from 1024px): compact – about a third less space, smaller buttons and icons,
+/* Desktop (from 1024px): compact – one step less space on the same scale, smaller buttons and icons,
    less rounded cards, lighter shadows and halos, thinner borders.
    Text stays 16px or more, and touch targets stay 44px (--touch-target). Mobile keeps the values above. */
 @media (min-width: 1024px) {
   .app-layout {
-    --space-half: 3px;
-    --space-1: 6px;
-    --space-2: 11px;
+    /* every value is still a step of the spacing scale, only smaller steps are used */
+    --space-half: 4px;
+    --space-1: 8px;
+    --space-1-5: 8px;
+    --space-2: 12px;
     --space-3: 16px;
-    --space-4: 22px;
+    --space-4: 24px;
+    --space-6: 32px;
 
     --radius-input: 12px;
     --radius-card: 16px;

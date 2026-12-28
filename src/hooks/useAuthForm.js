@@ -42,6 +42,6 @@ export function useAuthForm(fields) {
 // Common checks
 export const required = (message) => (value) => (value ? '' : message)
 export const emailCheck = (value) => {
-  if (!value) return 'צריך למלא כתובת מייל'
-  return /^\S+@\S+\.\S+$/.test(value) ? '' : 'כתובת המייל לא נראית תקינה'
+  if (!value) return 'חסרה כתובת מייל'
+  return /^\S+@\S+\.\S+$/.test(value) ? '' : 'חסר משהו בכתובת, למשל noa@gmail.com'
 }

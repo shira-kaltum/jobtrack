@@ -7,10 +7,10 @@ export function contactErrors({ phone = '', email = '' }) {
   const errors = {}
   const p = phone.trim()
   if (p && (!/^[\d\s()+-]+$/.test(p) || p.replace(/\D/g, '').length < MIN_PHONE_DIGITS)) {
-    errors.phone = 'מספר הטלפון לא נראה תקין'
+    errors.phone = 'מספר טלפון הוא לפחות 9 ספרות, למשל 052-1234567'
   }
   const e = email.trim()
-  if (e && !/^\S+@\S+\.\S+$/.test(e)) errors.email = 'כתובת המייל לא נראית תקינה'
+  if (e && !/^\S+@\S+\.\S+$/.test(e)) errors.email = 'חסר משהו בכתובת, למשל noa@gmail.com'
   return errors
 }
 
