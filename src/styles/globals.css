@@ -90,7 +90,8 @@
   --touch-target: 44px;
   --border-width: 1px;
   --border-width-strong: 1.5px;
-  --focus-ring: 2px solid var(--color-primary);
+  --focus-width: 2px;
+  --focus-ring: var(--focus-width) solid var(--color-primary);
   --focus-offset: 2px;
   --avatar-size: 48px;
   --tag-min-height: 32px;
@@ -244,6 +245,12 @@
   --header-shrink: 0.86;           /* home: the heading shrinks to 86% while scrolling down */
   --header-shrink-distance: 160;   /* … over the first 160px of scrolling (a number, read by JavaScript) */
   --check-draw: 250ms;             /* a check mark is drawn */
+  --press-scale: 0.97;             /* a pressed button (or small control) sinks in to 97% */
+  --color-button-lighten: rgba(255, 255, 255, 0.14); /* hover: a light layer over the black buttons */
+  --color-button-halo: rgba(47, 111, 228, 0.22);     /* hover on the blue buttons: a soft blue halo around them */
+  --button-halo: 4px;
+  --arrow-shift: 6px;              /* the small arrows slide in from this far */
+  --shake-distance: 4px;           /* a field with an error shakes this far, left and right */
 
   /* Loading: the reading line over a message, and the grey skeleton before the app has loaded */
   --color-reading-trail: rgba(47, 111, 228, 0.12); /* the soft blue trail above the reading line */
@@ -378,7 +385,17 @@ body {
   height: var(--switch-height);
   border-radius: var(--radius-pill);
   background: var(--color-disabled-bg);
-  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+
+/* On: the main color fades in over the grey (a layer, so only opacity moves) */
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity var(--motion-hover) var(--motion-ease);
 }
 
 /* The knob sits at the start (right) when off and moves to the end (left) when on */
@@ -395,8 +412,8 @@ body {
   transition: transform var(--motion-duration) var(--motion-ease);
 }
 
-.switch-row[aria-checked='true'] .switch {
-  background: var(--color-primary);
+.switch-row[aria-checked='true'] .switch::before {
+  opacity: 1;
 }
 
 .switch-row[aria-checked='true'] .switch::after {
@@ -404,7 +421,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch,
+  .switch::before,
   .switch::after {
     transition: none;
   }

@@ -40,6 +40,8 @@
 }
 
 .sidebar-link {
+  position: relative;
+  isolation: isolate; /* the hover layer (::before) sits behind the text */
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -56,9 +58,46 @@
   min-width: 0;
 }
 
+/* Under the mouse: a light background fades in (a layer, only its opacity moves), the text gets
+   darker and a small arrow slides in after it */
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fill);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .sidebar-link:hover {
-  background: var(--color-bg-soft);
   color: var(--color-text);
+}
+
+.sidebar-link:hover::before {
+  opacity: 1;
+}
+
+.sidebar-link-arrow {
+  display: inline-block;
+  margin-inline-start: var(--space-1);
+  opacity: 0;
+  transform: translateX(var(--arrow-shift));
+}
+
+.sidebar-link:not(.is-active):is(:hover, :focus-visible) .sidebar-link-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-link::before,
+  .sidebar-link-arrow {
+    transition:
+      opacity var(--motion-hover) var(--motion-ease),
+      transform var(--motion-hover) var(--motion-ease);
+  }
 }
 
 /* The current page: light blue background */

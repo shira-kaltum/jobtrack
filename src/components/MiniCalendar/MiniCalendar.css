@@ -73,15 +73,47 @@
   color: var(--color-text);
 }
 
-/* Only days with an interview or call are buttons */
+/* Only days with an interview or call are buttons. Under the mouse (and while its window is open)
+   a light circle grows in behind the number (a layer: only transform and opacity move) */
 button.mini-cal-day {
+  isolation: isolate;
   cursor: pointer;
   font-weight: var(--font-weight-medium);
 }
 
-button.mini-cal-day:hover,
-button.mini-cal-day.is-open {
-  background: var(--color-blush);
+button.mini-cal-day::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fill);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+button.mini-cal-day:is(:hover, .is-open)::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* Today keeps its blue circle: no light circle over its white number */
+button.mini-cal-day.is-today::before {
+  display: none;
+}
+
+button.mini-cal-day:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button.mini-cal-day,
+  button.mini-cal-day::before {
+    transition:
+      opacity var(--motion-hover) var(--motion-ease),
+      transform var(--motion-hover) var(--motion-ease);
+  }
 }
 
 /* Today: always the blue circle, also on hover and while its window is open */

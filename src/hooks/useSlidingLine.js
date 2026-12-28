@@ -10,9 +10,14 @@ const lastPlaces = new Map()
  * containerRef: the element that holds the items and the line (position: relative or fixed).
  * lineRef: the line element. activeSelector: finds the current item's text inside the container.
  * key: anything that changes when the current item changes.
- * The line moves with a CSS transition (--motion-slide and the shared curve), so it is off
- * under prefers-reduced-motion like every other transition.
+ * The line is 1px wide and stretched to the text with scaleX, so only transform moves (a CSS
+ * transition, --motion-slide and the shared curve; off under prefers-reduced-motion).
  */
+// Where the line is and how wide: a move and a horizontal stretch of the 1px line
+function toTransform({ x, y, width }) {
+  return `translate(${x}px, ${y}px) scaleX(${width})`
+}
+
 export function useSlidingLine({ name, containerRef, lineRef, activeSelector, key }) {
   const placed = useRef(false)
 
@@ -39,8 +44,7 @@ export function useSlidingLine({ name, containerRef, lineRef, activeSelector, ke
       }
       line.style.transition = animate ? '' : 'none'
       line.style.opacity = '1'
-      line.style.width = `${place.width}px`
-      line.style.transform = `translate(${place.x}px, ${place.y}px)`
+      line.style.transform = toTransform(place)
       lastPlaces.set(name, place)
     }
 
@@ -50,8 +54,7 @@ export function useSlidingLine({ name, containerRef, lineRef, activeSelector, ke
       if (last) {
         line.style.transition = 'none'
         line.style.opacity = '1'
-        line.style.width = `${last.width}px`
-        line.style.transform = `translate(${last.x}px, ${last.y}px)`
+        line.style.transform = toTransform(last)
         line.getBoundingClientRect() // apply the start place before sliding
         place(true)
       } else {

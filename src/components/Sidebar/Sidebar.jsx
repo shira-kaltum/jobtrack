@@ -66,6 +66,9 @@ export default function Sidebar() {
             >
               <span className="sidebar-link-label">
                 <span className="sidebar-link-text">{link.label}</span>
+                <span className="sidebar-link-arrow" aria-hidden="true">
+                  ←
+                </span>
               </span>
               {link.shortcut && <Kbd>{link.shortcut}</Kbd>}
               {link.count > 0 && <span className="sidebar-count">{link.count}</span>}
@@ -83,6 +86,9 @@ export default function Sidebar() {
       >
         <span className="sidebar-link-label">
           <span className="sidebar-link-text">פרופיל</span>
+          <span className="sidebar-link-arrow" aria-hidden="true">
+            ←
+          </span>
         </span>
       </Link>
 

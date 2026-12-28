@@ -47,7 +47,8 @@ body,
   --shadow-note: none;
   --shadow-fab: none;
   --gradient-progress: linear-gradient(var(--color-ink), var(--color-ink));
-  --focus-ring: 2px solid var(--color-ink);
+  /* Keyboard focus: a clear blue frame (3:1 or more on every background), a little away from the element */
+  --focus-ring: var(--focus-width) solid var(--color-accent);
 
   /* Inputs and small controls: the same small corners as the buttons */
   --radius-input: var(--radius-button);
@@ -155,8 +156,9 @@ body,
   border-radius: 0;
 }
 
+/* (Hover: a fading layer and a small arrow, Sidebar.css) */
 .app-layout .sidebar-link:hover {
-  background: var(--color-fill);
+  background: none;
 }
 
 .app-layout .sidebar-link.is-active {
@@ -173,13 +175,13 @@ body,
   position: absolute;
   top: calc(var(--underline-offset) / 2);
   left: 0;
+  width: 1px; /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
   height: var(--underline-width);
   background: var(--color-accent-text);
   opacity: 0;
   pointer-events: none;
-  transition:
-    transform var(--motion-slide) var(--motion-ease),
-    width var(--motion-slide) var(--motion-ease);
+  transform-origin: 0 0;
+  transition: transform var(--motion-slide) var(--motion-ease);
 }
 
 /* Page changes (View Transitions, hooks/useViewTransitionLocation.js). The sidebar and the phone's
@@ -306,7 +308,8 @@ html[data-page-motion='back']::view-transition-new(root) {
   background: var(--color-accent);
 }
 
-.app-layout :is(.button-accent:hover, .footer-fab:hover, .footer-fab.active) {
+/* (Hover on the buttons: a light layer, see Button.css) */
+.app-layout :is(.footer-fab:hover, .footer-fab.active) {
   background: var(--color-accent-text);
 }
 
@@ -405,8 +408,36 @@ html[data-page-motion='back']::view-transition-new(root) {
   background: none;
 }
 
-.app-layout .home-search:focus-within {
-  border-bottom-color: var(--color-ink);
+/* In use: a blue line fills in over the thin line, from the start side (like the form fields) */
+.app-layout .home-search {
+  position: relative;
+}
+
+.app-layout .home-search::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--border-width) * -1);
+  height: var(--underline-width);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+.app-layout .home-search:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* The line is its focus sign: no second frame around the field */
+.app-layout .home-search-input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout .home-search::after {
+    transition: transform var(--motion-hover) var(--motion-ease);
+  }
 }
 
 /* "כל המועמדויות 6": the number in the secondary color instead of after a dot */
@@ -453,10 +484,6 @@ html[data-page-motion='back']::view-transition-new(root) {
   font-variant-numeric: tabular-nums;
 }
 
-.app-layout .home-table tbody tr:not(.home-table-group):hover {
-  background: var(--color-fill);
-}
-
 /* The group headings in the table ("השבוע", "קודם"): small and grey, at the start of the line */
 .app-layout .home-table .home-table-group th {
   font-size: var(--font-size-label);
@@ -476,7 +503,8 @@ html[data-page-motion='back']::view-transition-new(root) {
   min-height: var(--button-height-accent);
 }
 
-.sidebar .button-accent::before {
+/* (::after: ::before is the hover layer, Button.css) */
+.sidebar .button-accent::after {
   content: '';
   position: absolute;
   inset: calc((var(--touch-target) - var(--button-height-accent)) / -2) 0;
@@ -504,15 +532,73 @@ html[data-page-motion='back']::view-transition-new(root) {
   border-radius: var(--radius-button);
 }
 
+/* Small controls (icon buttons, tags, tabs, days, filters): pressed, they sink in a little.
+   scale, not transform: it adds to any transform they already have */
+:is(
+    .navbar-button,
+    .notifications-button,
+    .home-add,
+    .home-day,
+    .home-filter,
+    .home-filter-toggle,
+    .event-card-prep,
+    .channel-option,
+    .suggestion-stage,
+    .ai-row-action,
+    .wizard-stage,
+    .app-followup-day,
+    .app-contacts-add,
+    .app-contact-button,
+    .update-tab,
+    .update-sheet-close,
+    .mini-cal-arrow,
+    .mini-cal-close,
+    .footer-fab,
+    .switch-row
+  ):not(:disabled):active {
+  scale: var(--press-scale);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .navbar-button,
+      .notifications-button,
+      .home-add,
+      .home-day,
+      .home-filter,
+      .home-filter-toggle,
+      .event-card-prep,
+      .channel-option,
+      .suggestion-stage,
+      .ai-row-action,
+      .wizard-stage,
+      .app-followup-day,
+      .app-contacts-add,
+      .app-contact-button,
+      .update-tab,
+      .update-sheet-close,
+      .mini-cal-arrow,
+      .mini-cal-close,
+      .footer-fab,
+      .switch-row
+    ) {
+    transition: scale var(--motion-press) var(--motion-ease);
+  }
+}
+
+/* Keyboard focus on everything that can be clicked: the same blue frame, following the element's corners */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
 /* ---------- The landing page and the login / register / forgot-password pages ---------- */
 
 /* Blue only for the main button and the links */
 :is(.landing, .auth) .button-primary {
+  --button-hover-layer: transparent;
+  --button-hover-halo: 0 0 0 var(--button-halo) var(--color-button-halo);
   background: var(--color-accent);
-}
-
-:is(.landing, .auth) .button-primary:hover {
-  background: var(--color-accent-text);
 }
 
 :is(.landing-login-link, .auth-inline-link, .auth-footer a) {
@@ -669,27 +755,13 @@ html[data-page-motion='back']::view-transition-new(root) {
     transform: translateY(calc(var(--space-1) * var(--shrink, 0)));
   }
 
-  /* Table rows and sidebar links slide a little under the mouse */
+  /* Table rows and sidebar links slide a little under the mouse (their background: a fading layer) */
   .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link) {
-    transition:
-      transform var(--motion-hover) var(--motion-ease),
-      background-color var(--motion-hover) var(--motion-ease);
+    transition: transform var(--motion-hover) var(--motion-ease);
   }
 
   .app-layout :is(.home-table tbody tr:not(.home-table-group), .sidebar-link):hover {
     transform: translateX(var(--hover-shift));
-  }
-
-  /* Buttons rise a little under the mouse (every page) */
-  .button {
-    transition:
-      background-color var(--motion-hover) var(--motion-ease),
-      border-color var(--motion-hover) var(--motion-ease),
-      transform var(--motion-hover) var(--motion-ease);
-  }
-
-  .button:not(:disabled, [aria-disabled='true']):hover {
-    transform: translateY(var(--hover-lift));
   }
 
   /* Pop-ups open by growing a little and fading in, and close the reverse way
@@ -699,9 +771,10 @@ html[data-page-motion='back']::view-transition-new(root) {
     animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
+  /* The calendar's day window slides out of the sidebar (from the right) and fades in */
   .app-layout .mini-cal-popover {
     transform-origin: top right;
-    animation: popup-in var(--motion-popup) var(--motion-ease) backwards;
+    animation: popup-slide-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
   .app-layout .modal {
@@ -712,7 +785,11 @@ html[data-page-motion='back']::view-transition-new(root) {
     animation: page-in var(--motion-popup) var(--motion-ease) backwards;
   }
 
-  .app-layout :is(.notifications-panel, .mini-cal-popover).is-leaving,
+  .app-layout .mini-cal-popover.is-leaving {
+    animation: popup-slide-out var(--motion-popup) var(--motion-ease) forwards;
+  }
+
+  .app-layout .notifications-panel.is-leaving,
   .app-layout .modal-overlay.is-leaving .modal {
     animation: popup-out var(--motion-popup) var(--motion-ease) forwards;
   }
@@ -775,6 +852,20 @@ html[data-page-motion='back']::view-transition-new(root) {
   from {
     opacity: 0;
     transform: scale(var(--popup-scale));
+  }
+}
+
+@keyframes popup-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--popup-shift) * 2)) scale(var(--popup-scale));
+  }
+}
+
+@keyframes popup-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--popup-shift) * 2)) scale(var(--popup-scale));
   }
 }
 

@@ -325,13 +325,13 @@
   position: absolute;
   top: calc(var(--underline-offset) / 2);
   left: 0;
+  width: 1px; /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
   height: var(--underline-width);
   background: var(--color-ink);
   opacity: 0;
   pointer-events: none;
-  transition:
-    transform var(--motion-slide) var(--motion-ease),
-    width var(--motion-slide) var(--motion-ease);
+  transform-origin: 0 0;
+  transition: transform var(--motion-slide) var(--motion-ease);
 }
 
 .home-filter {
@@ -447,8 +447,25 @@
   cursor: pointer;
 }
 
-.home-table tbody tr:hover {
-  background: var(--glass-bg-hover);
+/* Under the mouse (or keyboard focus) a light background fades in behind the row's cells:
+   a layer in each cell, so only its opacity moves */
+.home-table tbody tr:not(.home-table-group) td {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-table tbody tr:not(.home-table-group) td::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-fill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-table tbody tr:not(.home-table-group):is(:hover, :focus-within) td::before {
+  opacity: 1;
 }
 
 .home-table-company {
@@ -493,15 +510,24 @@
   position: absolute;
   top: 50%;
   inset-inline-end: var(--space-2);
-  transform: translateY(-50%);
+  transform: translate(var(--arrow-shift), -50%); /* slides in to the left, the way the arrow points */
   color: var(--color-text-muted);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity var(--motion-hover) var(--motion-ease);
 }
 
 .home-table tbody tr:is(:hover, :focus-within) .home-table-open {
   opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-table tbody tr:not(.home-table-group) td::before,
+  .home-table-open {
+    transition:
+      opacity var(--motion-hover) var(--motion-ease),
+      transform var(--motion-hover) var(--motion-ease);
+  }
 }
 
 /* ---------- "כדאי לבדוק": applications that wait for a follow-up ---------- */
