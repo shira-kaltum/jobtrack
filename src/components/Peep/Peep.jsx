@@ -562,38 +562,50 @@ const POSES = {
   // The archive: asleep, her head resting on a neat stack of closed folders on the desk, her arms
   // around it, a small "Z" floating up. Her neck and collar are hidden (she leans forward).
   sleep: {
+    // Her head lies sideways on her folded arms (her cheek on her arm), on a neat stack of closed
+    // folders; her rounded back behind, a strand of hair falling over her sleeve, eyes closed
     face: 'sleep',
-    head: 'translate(-4 76)',
-    tilt: -30,
-    hunch: true,
+    head: 'translate(24 55)',
+    tilt: -75,
     view: '0 64 200 168', // only the lower part of the drawing (her head is down)
     breath: true,
+    noPonytail: true,
+    torso: () => (
+      <>
+        <path className="peep-ink is-shirt" d="M38 210 C34 170 58 136 102 134 C146 136 168 170 162 210 Z" />
+        <path className="peep-ink is-strap" d="M60 146 C90 156 124 176 150 200 L144 208 C118 186 86 166 56 156 Z" />
+      </>
+    ),
     arms: () => (
       <>
         <g className="peep-stack">
-          <path className="peep-ink is-lilac" d="M58 210 H142 Q145 210 145 213 V225 Q145 228 142 228 H58 Q55 228 55 225 V213 Q55 210 58 210 Z" />
-          <path className="peep-ink is-yellow" d="M64 194 H140 Q143 194 143 197 V208 Q143 211 140 211 H64 Q61 211 61 208 V197 Q61 194 64 194 Z" />
-          <path className="peep-ink is-pink" d="M60 179 H136 Q139 179 139 182 V193 Q139 196 136 196 H60 Q57 196 57 193 V182 Q57 179 60 179 Z" />
-          <path className="peep-detail" d="M68 210 V206 H86 V210 M116 194 V190 H134 V194" />
+          <path className="peep-ink is-lilac" d="M46 214 H154 Q157 214 157 217 V227 Q157 230 154 230 H46 Q43 230 43 227 V217 Q43 214 46 214 Z" />
+          <path className="peep-ink is-pink" d="M52 201 H150 Q153 201 153 204 V212 Q153 215 150 215 H52 Q49 215 49 212 V204 Q49 201 52 201 Z" />
+          <path className="peep-detail" d="M60 214 V210 H80 V214 M120 230 V226 H140 V230" />
         </g>
+        {/* her arms folded on the folders: the far one under, the near one on top */}
         <path
           className="peep-ink is-shirt"
-          d="M52 138 C40 160 36 190 42 206 C50 216 66 216 78 214 L78 202 C68 204 58 200 56 194 C54 180 58 160 66 150 Z"
+          d="M40 196 C32 184 38 170 54 170 L146 175 C156 176 158 190 150 192 L56 200 C48 201 42 200 40 196 Z"
         />
+        <Hand d="M148 176 C156 174 162 180 160 186 C158 191 151 192 148 190 Z" fingers="M152 180 H158 M152 185 H158" />
         <path
           className="peep-ink is-shirt"
-          d="M148 138 C160 160 164 190 158 206 C150 216 134 216 122 214 L122 202 C132 204 142 200 144 194 C146 180 142 160 134 150 Z"
+          d="M162 198 C170 186 164 174 148 175 L52 182 C42 183 40 197 50 199 L146 205 C156 205 160 203 162 198 Z"
         />
-        <Hand d="M74 200 C82 197 87 203 85 211 C83 216 75 216 73 212 Z" fingers="M76 204 H83 M76 208 H84" />
-        <Hand d="M126 200 C118 197 113 203 115 211 C117 216 125 216 127 212 Z" fingers="M124 204 H117 M124 208 H116" />
+        <Hand d="M52 183 C44 181 38 187 40 193 C42 198 49 199 52 197 Z" fingers="M48 187 H42 M48 192 H42" />
       </>
     ),
     around: () => (
-      <g className="peep-zz">
-        <path className="peep-line" d="M118 118 H125 L118 126 H125" />
-        <path className="peep-line" d="M134 96 H144 L134 107 H144" />
-        <path className="peep-line" d="M152 70 H165 L152 84 H165" />
-      </g>
+      <>
+        {/* a strand of her hair falling over her sleeve */}
+        <path className="peep-ink is-hair" d="M72 150 C62 156 58 170 62 186 C66 180 70 173 78 166 Z" />
+        <g className="peep-zz">
+          <path className="peep-line" d="M124 126 H131 L124 134 H131" />
+          <path className="peep-line" d="M138 104 H148 L138 115 H148" />
+          <path className="peep-line" d="M156 78 H169 L156 92 H169" />
+        </g>
+      </>
     ),
   },
   // The profile: standing proudly next to her charts, one arm up pointing at them (to her right),
@@ -726,7 +738,7 @@ const POSES = {
 // Her head. .peep-head lifts a little after a form was sent, or turns to the form and tilts when a
 // field shows an error. .peep-face: her face for the pose, and the faces it can change to – hidden
 // by the opacity attribute too, so she never looks puzzled by mistake while the styles load.
-function Head({ part, face }) {
+function Head({ part, face, ponytail = true }) {
   // translate: her head sits a little higher, on a longer neck
   if (part === 'back') {
     return (
@@ -740,8 +752,8 @@ function Head({ part, face }) {
   return (
     <g className="peep-head">
       <g transform="translate(0 -4)">
-      <path className="peep-ink is-hair" d={PONYTAIL} />
-      <path className="peep-ink is-lilac" d={HAIR_BAND} />
+      {ponytail && <path className="peep-ink is-hair" d={PONYTAIL} />}
+      {ponytail && <path className="peep-ink is-lilac" d={HAIR_BAND} />}
       <ellipse className="peep-ink" cx="100" cy="84" rx="19" ry="23" />
       <path className="peep-ink is-hair" d={HAIR_CAP} />
       <path className="peep-detail" d={STRANDS} />
@@ -760,19 +772,19 @@ function Head({ part, face }) {
 }
 
 // Her torso: the blue shirt with its white collar and buttons, the open yellow jacket, the bag strap
-function Torso({ hunch }) {
+function Torso() {
   return (
     <g className="peep-body">
       <path className="peep-ink is-blouse" d={SHIRT} />
-      {!hunch && <path className="peep-ink" d={NECK} />}
+      <path className="peep-ink" d={NECK} />
       <path className="peep-detail" d={PLACKET} />
       {BUTTONS.map((y) => (
         <circle key={y} className="peep-ink" cx="100" cy={y} r="1.6" />
       ))}
       <path className="peep-ink is-shirt" d={JACKET_LEFT} />
       <path className="peep-ink is-shirt" d={JACKET_RIGHT} />
-      {!hunch && <path className="peep-ink" d={COLLAR_LEFT} />}
-      {!hunch && <path className="peep-ink" d={COLLAR_RIGHT} />}
+      <path className="peep-ink" d={COLLAR_LEFT} />
+      <path className="peep-ink" d={COLLAR_RIGHT} />
       <path className="peep-ink is-strap" d={STRAP} />
     </g>
   )
@@ -794,9 +806,9 @@ function Pose({ name, on, collect, legs }) {
         <g {...headProps}>
           <Head part="back" />
         </g>
-        <Torso hunch={p.hunch} />
+        {p.torso ? <g className="peep-body">{p.torso()}</g> : <Torso />}
         <g {...headProps}>
-          <Head face={p.face} />
+          <Head face={p.face} ponytail={!p.noPonytail} />
         </g>
         {/* her arms (the jacket's yellow sleeves) and what she holds, narrowed with her body */}
         <g className="peep-body">{p.arms({ collect })}</g>

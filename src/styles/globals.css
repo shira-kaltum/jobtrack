@@ -454,8 +454,8 @@
   --recorder-wave-height: 28px;
   --update-laptop-width: 200px;
   --suggestion-peep-height: 72px;   /* the suggestion window: she nods next to its heading */
-  --archive-peep-height: 130px;    /* the archive: she sleeps on the folders (phone) */
-  --archive-peep-height-lg: 180px; /* from 1024px */
+  --archive-peep-height: 195px;    /* the archive: she sleeps on the folders (phone) */
+  --archive-peep-height-lg: 270px; /* from 1024px */
   --archive-heading-width: 560px;
   --profile-peep-height: 150px;    /* the profile: she sits in her armchair with coffee (phone) */
   --profile-peep-height-lg: 300px; /* from 1024px, big, above the details card */
