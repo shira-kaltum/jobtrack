@@ -1,5 +1,5 @@
 /* The woman of the story (Peep): a black pen line – thicker outlines, thinner details – with flat
-   fills from the palette (coral shirt, yellow folder, notes in yellow, pink and lilac). All values
+   fills from the palette (a blue shirt, a yellow jacket, dark brown hair, a lilac bag strap). All values
    are --peep-* variables in globals.css. Only transform and opacity move, with the site's one curve. */
 
 .peep {
@@ -15,9 +15,35 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* The intentional flat fills */
+/* The intentional flat fills: her jacket and sleeves, her shirt, her hair, the bag strap */
 .peep .peep-ink.is-shirt {
   fill: var(--peep-shirt);
+}
+
+.peep .peep-ink.is-blouse {
+  fill: var(--peep-blouse);
+}
+
+.peep .peep-ink.is-hair {
+  fill: var(--peep-hair);
+}
+
+.peep .peep-ink.is-strap {
+  fill: var(--peep-strap);
+}
+
+/* Slim: her body and arms are narrowed around her middle (the lines keep their width) */
+.peep .peep-body {
+  transform-box: view-box;
+  transform-origin: 100px 0;
+  transform: scaleX(var(--peep-body-scale));
+}
+
+/* … and what must keep its own shape inside them (the register pieces) is widened back */
+.peep .peep-unnarrow {
+  transform-box: view-box;
+  transform-origin: 100px 0;
+  transform: scaleX(calc(1 / var(--peep-body-scale)));
 }
 
 .peep .peep-ink.is-yellow {

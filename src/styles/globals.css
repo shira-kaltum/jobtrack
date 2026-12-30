@@ -380,7 +380,11 @@
   --peep-fill: var(--color-paper);
   --peep-warm: var(--color-coral);
   --peep-blue: var(--color-blue);
-  --peep-shirt: var(--color-coral);
+  --peep-shirt: var(--color-yellow);  /* her light open jacket and its sleeves */
+  --peep-blouse: var(--color-blue);   /* her button-up shirt */
+  --peep-hair: #4A3426;               /* dark brown hair */
+  --peep-strap: var(--color-lilac);   /* the strap of her shoulder bag */
+  --peep-body-scale: 0.76;            /* slim: her body and arms are narrowed to 76% around her middle */
   --peep-yellow: var(--color-yellow);
   --peep-pink: var(--color-pink);
   --peep-lilac: var(--color-lilac);

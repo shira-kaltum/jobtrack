@@ -2,27 +2,45 @@ import { useId } from 'react'
 import './Peep.css'
 
 /*
- * The woman of JobTrack's story, drawn in a black pen line, a little imperfect (an SVG filter moves
- * the line a little): thicker outlines, thinner details. The same young woman everywhere on the site:
- * the landing page, the login pages and inside the app.
- * Flat fills from the palette, on purpose: her shirt in coral, the folder in yellow, the notes in
- * yellow, light pink and lilac; her face is white, drawn with lines. Every line has fill="none".
- * Decoration only: always aria-hidden.
- * Her hair is pulled back into a ponytail, with a few loose strands. She sits at a desk (desk: the
- * line under her) or stands (ready).
+ * The woman of JobTrack's story: a young, responsible student looking seriously for her first job.
+ * Drawn in a black pen line whose width changes a little (an SVG filter draws it twice, each a little
+ * moved): thicker outlines, thinner details. The same young woman everywhere on the site: the
+ * landing page, the login pages and inside the app.
+ * Slim, with narrow shoulders and a long neck (.peep-body is narrowed by --peep-body-scale); dark
+ * brown hair in a low ponytail over her shoulder, with a few loose strands; thin glasses; a blue
+ * button-up shirt under a light, open yellow jacket; the strap of a lilac shoulder bag.
+ * Flat fills from the palette, on purpose; her face is white, drawn with lines. Every line has
+ * fill="none". Decoration only: always aria-hidden.
+ * She sits at a desk (desk: the line under her) or stands (ready).
  */
 
 // ---------- Her body, the same in every pose ----------
 
-const PONYTAIL = 'M116 64 C127 60 135 68 134 82 C133 96 129 108 125 118 C122 106 122 94 118 82 Z'
+// Her hair behind her head: down to her nape, seen beside her face
+const HAIR_BACK =
+  'M78 92 C74 64 88 52 101 52 C116 52 128 64 123 92 C122 100 118 104 113 104 L87 104 C82 104 79 100 78 92 Z'
+// A low ponytail, falling forward over her shoulder, with its band
+const PONYTAIL = 'M110 100 C121 102 128 112 127 126 C126 136 122 143 117 148 C118 135 116 119 106 106 Z'
+const HAIR_BAND = 'M108 101 L113 99 L114 104 L109 106 Z'
 const SHIRT =
   'M44 232 C42 196 42 160 52 140 C60 126 78 119 93 117 L100 128 L107 117 C122 119 140 126 148 140 C158 160 158 196 156 232 Z'
-const NECK = 'M93 102 V119 L100 128 L107 119 V102 Z'
-const COLLAR = 'M93 117 L88 126 L99 130 M107 117 L112 126 L101 130'
+const NECK = 'M94 98 V119 L100 128 L106 119 V98 Z'
+// The white collar of her shirt, the buttons down its front, and her open jacket over it
+const COLLAR_LEFT = 'M93 116 L87 127 L99 131 Z'
+const COLLAR_RIGHT = 'M107 116 L113 127 L101 131 Z'
+const PLACKET = 'M100 131 V232'
+const BUTTONS = [152, 174, 196, 218]
+const JACKET_LEFT = 'M44 232 C42 196 42 160 52 140 C60 127 75 121 89 118 L78 147 L86 152 L84 232 Z'
+const JACKET_RIGHT = 'M156 232 C158 196 158 160 148 140 C140 127 125 121 111 118 L122 147 L114 152 L116 232 Z'
+// The strap of her shoulder bag, across her chest
+const STRAP = 'M128 121 L137 126 L68 232 L57 232 Z'
+// Thin glasses: two round lenses, the bridge, and the arms to her ears
+const GLASSES =
+  'M87.2 86.5 A5.3 5.3 0 1 0 97.8 86.5 A5.3 5.3 0 1 0 87.2 86.5 M102.2 86.5 A5.3 5.3 0 1 0 112.8 86.5 A5.3 5.3 0 1 0 102.2 86.5 M97.8 86 Q100 84.6 102.2 86 M87.2 85.6 L82 84.4 M112.8 85.6 L118 84.4'
 // The hair over her head, with a side part and a fringe swept to one side (not a closed cap)
 const HAIR_CAP = 'M80 90 C76 66 87 56 101 56 C116 56 125 66 121 88 C119 79 116 73 110 68 C103 74 92 76 85 75 C82 80 81 85 80 90 Z'
 const STRANDS =
-  'M108 58 C104 64 98 70 90 74 M112 60 C110 64 108 66 106 69 M81 88 C79 94 80 99 82 103 M121 86 C123 92 122 98 120 102 M126 72 C131 84 131 98 128 110'
+  'M108 58 C104 64 98 70 90 74 M112 60 C110 64 108 66 106 69 M81 88 C79 94 80 99 82 103 M121 86 C123 92 122 98 120 102'
 const NOSE = 'M100 88 Q98.5 92 101 93'
 
 // ---------- Her faces: brows, eyes and mouth that show what she feels ----------
@@ -243,6 +261,8 @@ function Folder({ collect }) {
       <g key={`back-${inside}`} className={`peep-folder${gulp}`}>
         <path className="peep-ink is-yellow" d="M44 150 H82 L90 142 H156 V214 H44 Z" />
       </g>
+      {/* The pieces keep their own shape: this group undoes her narrow body (--peep-body-scale) */}
+      <g className="peep-unnarrow">
       {PIECES.map((piece, i) => (
         <g key={piece.id} transform={`translate(${piece.x} ${piece.y}) scale(${piece.s})`}>
           <g
@@ -260,6 +280,7 @@ function Folder({ collect }) {
           </g>
         </g>
       ))}
+      </g>
       <g key={`front-${inside}`} className={`peep-folder${gulp}`}>
         <path className="peep-ink is-yellow" d="M38 164 H162 L156 222 H44 Z" />
         <path className="peep-detail" d="M86 194 H114" />
@@ -630,17 +651,23 @@ const POSES = {
 // field shows an error. .peep-face: her face for the pose, and the faces it can change to – hidden
 // by the opacity attribute too, so she never looks puzzled by mistake while the styles load.
 function Head({ part, face }) {
+  // translate: her head sits a little higher, on a longer neck
   if (part === 'back') {
     return (
       <g className="peep-head">
-        <path className="peep-ink" d={PONYTAIL} />
+        <g transform="translate(0 -4)">
+          <path className="peep-ink is-hair" d={HAIR_BACK} />
+        </g>
       </g>
     )
   }
   return (
     <g className="peep-head">
+      <g transform="translate(0 -4)">
+      <path className="peep-ink is-hair" d={PONYTAIL} />
+      <path className="peep-ink is-lilac" d={HAIR_BAND} />
       <ellipse className="peep-ink" cx="100" cy="84" rx="19" ry="23" />
-      <path className="peep-ink" d={HAIR_CAP} />
+      <path className="peep-ink is-hair" d={HAIR_CAP} />
       <path className="peep-detail" d={STRANDS} />
       {/* Her eyes, brows, nose and mouth move a little to where she looks (--look) */}
       <g className="peep-features">
@@ -649,7 +676,28 @@ function Head({ part, face }) {
         <path className="peep-line peep-face is-warm" d={FACES.warm} opacity="0" />
         <path className="peep-line peep-face is-bright" d={FACES.bright} opacity="0" />
         <path className="peep-line peep-face is-puzzled" d={FACES.puzzled} opacity="0" />
+        <path className="peep-detail peep-glasses" d={GLASSES} />
       </g>
+      </g>
+    </g>
+  )
+}
+
+// Her torso: the blue shirt with its white collar and buttons, the open yellow jacket, the bag strap
+function Torso({ hunch }) {
+  return (
+    <g className="peep-body">
+      <path className="peep-ink is-blouse" d={SHIRT} />
+      {!hunch && <path className="peep-ink" d={NECK} />}
+      <path className="peep-detail" d={PLACKET} />
+      {BUTTONS.map((y) => (
+        <circle key={y} className="peep-ink" cx="100" cy={y} r="1.6" />
+      ))}
+      <path className="peep-ink is-shirt" d={JACKET_LEFT} />
+      <path className="peep-ink is-shirt" d={JACKET_RIGHT} />
+      {!hunch && <path className="peep-ink" d={COLLAR_LEFT} />}
+      {!hunch && <path className="peep-ink" d={COLLAR_RIGHT} />}
+      <path className="peep-ink is-strap" d={STRAP} />
     </g>
   )
 }
@@ -670,13 +718,12 @@ function Pose({ name, on, collect, legs }) {
         <g {...headProps}>
           <Head part="back" />
         </g>
-        <path className="peep-ink is-shirt" d={SHIRT} />
-        {!p.hunch && <path className="peep-ink" d={NECK} />}
-        {!p.hunch && <path className="peep-detail" d={COLLAR} />}
+        <Torso hunch={p.hunch} />
         <g {...headProps}>
           <Head face={p.face} />
         </g>
-        {p.arms({ collect })}
+        {/* her arms (the jacket's yellow sleeves) and what she holds, narrowed with her body */}
+        <g className="peep-body">{p.arms({ collect })}</g>
         {p.around?.()}
       </g>
     </g>
@@ -739,9 +786,17 @@ export default function Peep({
       style={{ '--look': look, ...style }}
     >
       <defs>
+        {/* A pen line whose width changes: the drawing twice, each moved a little differently –
+            where the two meet the line is thin, where they part it gets thicker */}
         <filter id={pen} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
-          <feDisplacementMap in="SourceGraphic" scale="1.6" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="wave" />
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="1.6" result="one" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="1" seed="9" result="wave2" />
+          <feDisplacementMap in="SourceGraphic" in2="wave2" scale="2.2" result="two" />
+          <feMerge>
+            <feMergeNode in="two" />
+            <feMergeNode in="one" />
+          </feMerge>
         </filter>
       </defs>
       <g filter={`url(#${pen})`}>
