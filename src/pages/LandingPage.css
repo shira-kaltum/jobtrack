@@ -1,10 +1,31 @@
 .landing {
+  position: relative;
+  isolation: isolate; /* the flight line stays behind the page's parts */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
   max-width: var(--content-max-width);
   margin: 0 auto;
+}
+
+/* ---------- The flight line (FlightPath): behind everything, never in the way ---------- */
+.landing-flight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden; /* the plane never makes the page wider */
+}
+
+/* Phone: room above and below the preview for the line to cross, with its stops */
+@media (max-width: 1023px) {
+  .landing .landing-hero {
+    margin-top: var(--journey-crossing);
+  }
+
+  .landing .landing-actions {
+    padding-top: var(--journey-crossing);
+  }
 }
 
 /* ---------- The live preview of the app (LandingDemo): under the title on the phone ---------- */
@@ -97,7 +118,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 1fr repeat(4, auto) 1fr;
-    column-gap: var(--space-4);
+    column-gap: var(--journey-gap); /* room between the text and the preview for the flight line */
     align-items: start;
     justify-items: start;
     min-height: calc(100dvh - var(--space-3) * 2 - var(--touch-target));

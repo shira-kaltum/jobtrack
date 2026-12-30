@@ -236,3 +236,10 @@
     grid-template-rows: auto;
   }
 }
+
+/* The way so far: one short flight line with the stops (FlightPath); room under it for the labels */
+.profile-flight {
+  width: 100%;
+  max-width: var(--journey-profile-width);
+  margin-bottom: var(--space-4);
+}

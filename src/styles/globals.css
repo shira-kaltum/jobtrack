@@ -293,6 +293,44 @@
   --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
   --demo-check-size: 24px;         /* the approval check mark */
   --shadow-layer: 0 1px 2px rgba(17, 17, 17, 0.04), 0 6px 16px rgba(17, 17, 17, 0.05); /* very soft, for depth */
+
+  /* The journey (FlightPath, PaperPlane): every application is a paper plane sent on its way, and a thin
+     blue line, drawn as if by hand, follows it from the application to the answer. Decoration only. */
+  --journey-line: #2F6FE4;         /* the flight line */
+  --journey-line-width: 2px;       /* thin, like a pen (in the drawing's units, about 2px on the screen) */
+  --journey-road: #D6E2F5;         /* the way still ahead (application page) */
+  --journey-plane: #111111;        /* the plane: a thin black sketch */
+  --journey-plane-fill: #F3F7FD;   /* the plane is filled with the paper, so a line behind it does not show */
+  --journey-plane-stroke: 1.5px;
+  --journey-stop: #E0A21B;         /* stops on the way: small mustard dots; the offer's sparkle */
+  --journey-ground: #9AA9C2;       /* the ground under a plane that landed */
+  --journey-faint: 0.4;
+  --journey-dot-size: 12px;        /* the dots of the flight log (application page) */
+  --journey-dot-top: calc((var(--font-size-body) * var(--line-height-body) - var(--journey-dot-size)) / 2); /* level with the first line */            /* the faint middle line of a flat sheet */
+  --journey-plane-size: 40px;      /* the plane on its own (archive rows, the login form) */
+  --journey-plane-lg: 72px;        /* the sheet folding into a plane (add application, desktop) */
+  --journey-plane-md: 56px;        /* … on the phone */
+  --journey-circle-size: 160px;    /* the plane circling (empty screens, 404) */
+  --journey-crossing: calc(var(--space-6) + var(--space-2)); /* landing, phone: the room where the line crosses */
+  --journey-gap: calc(var(--space-6) * 2); /* landing, desktop: the room between the text and the preview */
+  --journey-auth-width: 104px;     /* the short line in the corner of the login form */
+  --journey-landing-width: 160px;  /* home: the line above the upcoming interview's date */
+  --journey-profile-width: 360px;  /* profile: the line of the whole way so far */
+  --font-size-stat: var(--text-28); /* home: the two big numbers, smaller now that a sentence tells the story */
+  --journey-takeoff-x: -34px;      /* take-off: how far the plane flies away (in its drawing's units) */
+  --journey-takeoff-y: -26px;
+  --journey-takeoff-turn: -14deg;
+  --journey-fold-turn: -8deg;      /* a fold comes in a little turned */
+  /* Times: the journey may take longer than the other motion, because it tells a story */
+  --journey-draw: 1400ms;          /* the line draws itself and the plane flies along it */
+  --journey-draw-page: 2400ms;     /* the landing page's long line, from the top to the button */
+  --journey-loop: 900ms;           /* the loop of joy (an invitation to a call or an interview) */
+  --journey-land: 1600ms;          /* the plane comes down slowly (rejected) */
+  --journey-sparkle: 600ms;        /* the offer's sparkle */
+  --journey-takeoff: 800ms;        /* take-off before the next screen (login, a new application) */
+  --journey-sent: 1400ms;          /* a new application: "נשלחה לדרך." stays this long before the home screen */
+  --journey-fold: 350ms;           /* the sheet folds into its next shape */
+  --journey-circle: 8s;            /* one round of the circling plane */
 }
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------

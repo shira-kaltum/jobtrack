@@ -95,9 +95,31 @@
 }
 /* ---------- The glass panel ---------- */
 .wizard-card {
+  position: relative;
   margin-top: var(--space-3);
   padding: var(--space-3) var(--space-2);
   border-radius: var(--radius-card);
+}
+
+/* The sheet folding into a plane, in the card's top corner (left, away from the title); decoration */
+.wizard-plane {
+  position: absolute;
+  top: var(--space-2);
+  left: 0;
+  width: var(--journey-plane-md);
+  height: var(--journey-plane-md);
+}
+
+/* The sentence after saving, where the buttons were, while the plane takes off */
+.wizard-sent {
+  display: flex;
+  align-items: center;
+  min-height: var(--button-height);
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-subheading);
+  color: var(--color-text);
 }
 
 /* Clips the sliding panels; the small padding keeps focus rings visible */
@@ -249,6 +271,11 @@
   .wizard {
     max-width: var(--wizard-max-width);
     margin: 0 auto;
+  }
+
+  .wizard-plane {
+    width: var(--journey-plane-lg);
+    height: var(--journey-plane-lg);
   }
 
 

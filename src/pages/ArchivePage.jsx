@@ -5,10 +5,12 @@ import { fullDate } from '../utils/dates.js'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import Button from '../components/Button/Button.jsx'
+import PaperPlane from '../components/PaperPlane/PaperPlane.jsx'
 import './ArchivePage.css'
 
 /**
- * ארכיון: applications that were rejected or closed, in a soft grey (never red).
+ * נחיתות (the archive): applications that were rejected or closed, in a soft grey (never red).
+ * Each one is a small plane that rests on the ground.
  * Rejected applications from the main data open their page; the archive-only samples are plain cards.
  */
 export default function ArchivePage() {
@@ -29,13 +31,14 @@ export default function ArchivePage() {
     <div className="archive">
       {items.length === 0 ? (
         <div className="archive-empty">
+          <PaperPlane pose="circle" />
           <p>עוד לא נסגרה אף מועמדות, כל התהליכים שלך עדיין פתוחים.</p>
           <Button variant="secondary" to="/home">
             חזרה למסלול שלי
           </Button>
         </div>
       ) : (
-        <p className="archive-intro">כאן נשמרות מועמדויות שנדחו או שסגרת, למקרה שתרצי לחזור לאחת מהן.</p>
+        <p className="archive-intro">לא כל טיסה מגיעה ליעד, אבל כל אחת מלמדת משהו.</p>
       )}
 
       <ul className="archive-list">
@@ -56,6 +59,7 @@ export default function ArchivePage() {
                   </span>
                 </span>
               </span>
+              <PaperPlane pose="rest" className="archive-plane" />
             </>
           )
           return (

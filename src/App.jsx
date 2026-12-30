@@ -42,7 +42,7 @@ export default function App() {
         element={<AppLayout navbar={false}><ApplicationPage /></AppLayout>}
       />
       <Route path="/update" element={<AppLayout navbar={false}><UpdatePage /></AppLayout>} />
-      <Route path="/archive" element={<AppLayout title="ארכיון" showBack={false}><ArchivePage /></AppLayout>} />
+      <Route path="/archive" element={<AppLayout title="נחיתות" showBack={false}><ArchivePage /></AppLayout>} />
       <Route path="/profile" element={<AppLayout title="פרופיל" showBack={false}><ProfilePage /></AppLayout>} />
       <Route
         path="*"

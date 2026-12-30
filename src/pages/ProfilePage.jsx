@@ -4,6 +4,7 @@ import Button from '../components/Button/Button.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import CountUp from '../components/CountUp/CountUp.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
+import FlightPath from '../components/FlightPath/FlightPath.jsx'
 import './ProfilePage.css'
 
 const SETTINGS = [
@@ -37,8 +38,36 @@ function searchFigures() {
   ]
 }
 
+// The whole way so far, as stops on one short flight line: how many applications reached each point
+// (a later stage counts too: an offer was also a call and an interview)
+const WAY = [
+  [285, 46],
+  [225, 26],
+  [160, 44],
+  [100, 24],
+  [40, 40],
+  [10, 28],
+]
+
+function wayStops() {
+  const reached = (stage) =>
+    applications.filter((app) =>
+      app.history.some(
+        (entry) => entry.stage && entry.stage !== 'rejected' && STAGE_ORDER.indexOf(entry.stage) >= STAGE_ORDER.indexOf(stage),
+      ),
+    ).length
+  const calls = reached('screening')
+  const interviews = reached('interview')
+  return [
+    { at: 0, label: `${applications.length} הגשות` },
+    { at: 2, label: calls === 1 ? 'שיחה אחת' : `${calls} שיחות` },
+    { at: 4, label: interviews === 1 ? 'ראיון אחד' : `${interviews} ראיונות` },
+  ]
+}
+
 /**
- * Profile: the user's details, how many applications are in each stage, and settings.
+ * Profile: the user's details, the way so far on a short flight line, how many applications are in
+ * each stage, and settings.
  * DUMMY: "עריכת פרטים" and the switches are not saved anywhere yet; "התנתקות" goes to the landing page.
  * Desktop: two columns. Mobile: one under the other.
  */
@@ -70,6 +99,20 @@ export default function ProfilePage() {
             </strong>{' '}
             מועמדויות ששלחת עד היום
           </p>
+          {/* The labels are real text (labelsHidden={false}); the line and the plane are decoration */}
+          <FlightPath
+            className="profile-flight"
+            width={320}
+            height={72}
+            points={WAY}
+            stops={wayStops()}
+            startAt={0}
+            delay="--motion-enter"
+            labelsHidden={false}
+            planeScale={0.8}
+            wobble={1.5}
+            seed={6}
+          />
           <ul className="profile-stats">
             {STAGE_ORDER.map((stage) => (
               <li key={stage}>

@@ -66,6 +66,11 @@ a.archive-item:hover {
   margin-top: var(--space-half);
 }
 
+/* The small plane that rests on the ground, at the end of the row */
+.archive-plane {
+  flex-shrink: 0;
+}
+
 .archive-item > .icon {
   flex-shrink: 0;
   width: var(--icon-size-sm);

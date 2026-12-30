@@ -24,6 +24,8 @@ import StageTag from '../components/StageTag/StageTag.jsx'
 import Button from '../components/Button/Button.jsx'
 import CountUp from '../components/CountUp/CountUp.jsx'
 import Icon from '../components/Icon.jsx'
+import FlightPath from '../components/FlightPath/FlightPath.jsx'
+import PaperPlane from '../components/PaperPlane/PaperPlane.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { getReminders } from '../utils/reminders.js'
@@ -67,6 +69,7 @@ export default function HomePage() {
           <h1 className="home-title">
             <PersonalTitle applications={applications} now={now} />
           </h1>
+          {!isEmpty && <p className="home-journey">{journeyLine(applications, now)}</p>}
         </div>
         <div className="home-header-actions">
           {/* Desktop: the search sits in the header, next to the notifications button */}
@@ -102,6 +105,39 @@ function PersonalTitle({ applications, now }) {
   if (waiting.length === 1) return `${waiting[0].company} לא ענו כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`
   if (waiting.length > 1) return `${waiting.length} מועמדויות מחכות לתשובה`
   return 'המסלול שלי'
+}
+
+// Under the heading, one sentence that tells where the search is on its way, instead of only numbers:
+// "שתי מועמדויות בדרך לראיון, ושתיים מחכות לתשובה, Fiverr כבר שבוע."
+const COUNTS = { 1: 'אחת', 2: 'שתי' }
+const COUNTS_ALONE = { 1: 'אחת', 2: 'שתיים' }
+const withAnd = (text) => (/^[0-9A-Za-z]/.test(text) ? `ו-${text}` : `ו${text}`)
+
+function journeyLine(applications, now) {
+  const count = (stage) => applications.filter((app) => app.stage === stage).length
+  const calls = count('screening')
+  const offers = count('offer')
+  const flying = applications.filter((app) => app.stage !== 'rejected').length
+  const waiting = applications
+    .filter((app) => needsFollowUp(app, now))
+    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+
+  const parts = []
+  if (calls === 1) parts.push('מועמדות אחת בדרך לראיון')
+  else if (calls > 1) parts.push(`${COUNTS[calls] ?? calls} מועמדויות בדרך לראיון`)
+  if (waiting.length === 1) {
+    parts.push(`אחת מחכה לתשובה כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`)
+  } else if (waiting.length > 1) {
+    const longest = `${waiting[0].company} כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`
+    parts.push(`${COUNTS_ALONE[waiting.length] ?? waiting.length} מחכות לתשובה, ${longest}`)
+  }
+  if (offers > 0) parts.push(offers === 1 ? 'אחת הגיעה להצעה' : `${offers} הגיעו להצעה`)
+
+  if (parts.length === 0) {
+    return flying === 1 ? 'מועמדות אחת בדרך, עוד בלי תשובה.' : `${flying} מועמדויות בדרך, עוד בלי תשובות.`
+  }
+  const [first, second] = parts
+  return `${first}${second ? `, ${withAnd(second)}` : ''}.`
 }
 
 /* ---------- With applications ---------- */
@@ -471,6 +507,15 @@ function CheckCard({ applications }) {
   )
 }
 
+// The upcoming event's landing line: from high on the right, down and level on the left
+const LANDING_WAY = [
+  [156, 3],
+  [118, 9],
+  [80, 22],
+  [42, 30],
+  [10, 32],
+]
+
 // The upcoming interview or call. On desktop it leads the page (`lead`): the date is the largest text.
 // Small grey labels and short values, like a newspaper.
 function EventCard({ event, lead = false }) {
@@ -480,6 +525,18 @@ function EventCard({ event, lead = false }) {
     // The title link covers the whole card; "איך להתכונן" sits above it and opens the tips
     <article className={`event-card glass${lead ? ' is-lead' : ''}`}>
       <div className="event-card-when">
+        {/* A short line: the plane comes down toward the day, as if landing */}
+        <FlightPath
+          className="event-card-flight"
+          width={160}
+          height={36}
+          points={LANDING_WAY}
+          startAt={0}
+          delay="--motion-enter"
+          planeScale={0.7}
+          wobble={1.2}
+          seed={3}
+        />
         <StageTag stage={event.type} className="event-card-tag">
           {EVENT_LABELS[event.type]} {relativeDay(event.at)}
         </StageTag>
@@ -565,12 +622,13 @@ function WeekCard({ events }) {
   )
 }
 
-/* ---------- Empty state: one short sentence and one button ---------- */
+/* ---------- Empty state: a plane circling, one short sentence and one button ---------- */
 
 function EmptyState() {
   return (
     <section className="home-empty">
-      <p className="home-empty-text">עוד אין כאן מועמדויות, אז נתחיל מהמשרה האחרונה ששלחת אליה קורות חיים.</p>
+      <PaperPlane pose="circle" className="home-empty-plane" />
+      <p className="home-empty-text">עוד לא שלחת אף מטוס. איפה הגשת?</p>
       <Button to="/applications/new">הוספת מועמדות</Button>
     </section>
   )

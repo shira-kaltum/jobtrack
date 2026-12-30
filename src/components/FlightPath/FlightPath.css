@@ -1,0 +1,130 @@
+/* The flight line: decoration only – it never takes clicks and never covers content.
+   All colors, sizes and times are variables in globals.css (--journey-*). */
+.flight {
+  position: relative;
+  pointer-events: none;
+}
+
+.flight-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* One thin blue line, round at its ends; drawn with stroke-dashoffset (FlightPath.jsx) */
+.flight-line {
+  fill: none;
+  stroke: var(--journey-line);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* The way still ahead: the same line, very light */
+.flight-road {
+  fill: none;
+  stroke: var(--journey-road);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+}
+
+/* Stops: small mustard dots – a ring until the line gets there, then full */
+.flight-stop {
+  fill: var(--journey-plane-fill);
+  stroke: var(--journey-stop);
+  stroke-width: var(--journey-line-width);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flight-stop.is-reached {
+  fill: var(--journey-stop);
+}
+
+/* Offer: a little mustard sparkle where the line ends */
+.flight-sparkle {
+  fill: none;
+  stroke: var(--journey-stop);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flight-sparkle.is-shown {
+  opacity: 1;
+}
+
+/* After landing: a short grey line under the plane */
+.flight-ground {
+  fill: none;
+  stroke: var(--journey-ground);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.flight-ground.is-shown {
+  opacity: 1;
+}
+
+/* Labels of the stops: real text, at least 16px, that appears when the line reaches its stop */
+.flight-labels {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flight-label {
+  position: absolute;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, var(--space-1));
+}
+
+.flight-label.is-above {
+  transform: translate(-50%, calc(-100% - var(--space-1)));
+}
+
+/* Next to the dot, on its left (physical, like the drawing) */
+.flight-label.is-left {
+  transform: translate(calc(-100% - var(--space-1-5)), -50%);
+}
+
+.flight-label.is-reached {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight-label {
+    transition: opacity var(--motion-enter) var(--motion-ease);
+  }
+
+  .flight-ground {
+    transition: opacity var(--motion-enter) var(--motion-ease);
+  }
+
+  .flight-sparkle.is-playing {
+    animation: flight-sparkle var(--journey-sparkle) var(--motion-ease) backwards;
+  }
+}
+
+@keyframes flight-sparkle {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2) rotate(0deg);
+  }
+}

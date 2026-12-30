@@ -810,10 +810,6 @@ html[data-page-motion='back']::view-transition-new(root) {
     pointer-events: none;
   }
 
-  /* The path on the application page: no endless pulse on the current station */
-  .app-layout .stage-path-station.is-current .stage-path-dot {
-    animation: none;
-  }
 }
 
 /* Less motion: every animation and transition is off, everywhere (also page changes) */
@@ -913,15 +909,7 @@ html[data-page-motion='back']::view-transition-new(root) {
   }
 }
 
-/* The application's path: one plain ink line, and plain text under the stations –
-   only the current station keeps its dark label */
-.app-layout .stage-path-stop-start {
-  stop-color: var(--color-primary);
-}
 
-.app-layout .stage-path-station:is(.is-past, .is-future) .stage-path-label {
-  background: none;
-}
 /* Disabled small controls (while a message is being read, for example): faded and not clickable.
    (Buttons, fields, the update tabs and the sample messages have their own disabled look.) */
 .app-layout

@@ -1,0 +1,145 @@
+/* The paper plane: a thin black sketch, filled with the paper so lines behind it do not show.
+   All colors, sizes and times are variables in globals.css (--journey-*). */
+.paper-plane {
+  overflow: visible;
+  pointer-events: none;
+}
+
+svg.paper-plane {
+  display: block;
+  width: var(--journey-plane-size);
+  height: var(--journey-plane-size);
+}
+
+.paper-plane-sheet {
+  fill: var(--journey-plane-fill);
+  stroke: var(--journey-plane);
+  stroke-width: var(--journey-plane-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.paper-plane-crease {
+  fill: none;
+  stroke: var(--journey-plane);
+  stroke-width: var(--journey-plane-stroke);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.paper-plane-crease.is-faint {
+  opacity: var(--journey-faint);
+}
+
+/* Landed (the archive): the plane rests on a short grey line */
+.paper-plane.is-rest {
+  height: calc(var(--journey-plane-size) * 0.7);
+}
+
+.paper-plane-ground {
+  fill: none;
+  stroke: var(--journey-ground);
+  stroke-width: var(--journey-plane-stroke);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Empty screens and 404: the plane flies around a blue circle it draws */
+.paper-plane.is-circle {
+  width: var(--journey-circle-size);
+  height: var(--journey-circle-size);
+}
+
+.paper-plane-trail {
+  fill: none;
+  stroke: var(--journey-line);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.paper-plane-orbit {
+  transform-origin: 0 0;
+}
+
+/* The sheet folding: one shape fades out while the next one comes in, a little turned */
+.paper-plane-fold {
+  opacity: 0;
+  transform: rotate(var(--journey-fold-turn)) scale(var(--popup-scale));
+  transform-origin: 0 0;
+}
+
+.paper-plane-fold.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* The line left behind at take-off: not there until the plane leaves */
+.paper-plane-wake {
+  fill: none;
+  stroke: var(--journey-line);
+  stroke-width: var(--journey-line-width);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.paper-plane.is-taking-off .paper-plane-wake {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* Reduced motion: the plane is already gone, its line is there */
+.paper-plane.is-taking-off .paper-plane-body {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-plane-fold {
+    transition:
+      opacity var(--journey-fold) var(--motion-ease),
+      transform var(--journey-fold) var(--motion-ease);
+  }
+
+  .paper-plane-orbit {
+    animation: paper-plane-orbit var(--journey-circle) linear infinite;
+  }
+
+  .paper-plane.is-taking-off .paper-plane-body {
+    animation: paper-plane-takeoff var(--journey-takeoff) var(--motion-ease) forwards;
+  }
+
+  .paper-plane.is-taking-off .paper-plane-wake {
+    animation: paper-plane-wake var(--journey-takeoff) var(--motion-ease) backwards;
+  }
+}
+
+/* Counter-clockwise: at the top of the circle the plane flies left, forward in RTL */
+@keyframes paper-plane-orbit {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes paper-plane-takeoff {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--journey-takeoff-x), var(--journey-takeoff-y)) rotate(var(--journey-takeoff-turn));
+  }
+}
+
+@keyframes paper-plane-wake {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

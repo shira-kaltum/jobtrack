@@ -11,6 +11,8 @@ import StageTag from '../components/StageTag/StageTag.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import { contactErrors } from '../utils/contact.js'
 import Icon from '../components/Icon.jsx'
+import PaperPlane from '../components/PaperPlane/PaperPlane.jsx'
+import { useTakeoff } from '../hooks/useTakeoff.js'
 import './AddApplicationPage.css'
 
 // Same as --motion-duration in globals.css
@@ -43,6 +45,9 @@ const STEPS = [
   },
 ]
 
+// With every step the sheet is folded a little more, until it is a plane ready to fly
+const FOLDS = ['flat', 'corners', 'dart', 'ready']
+
 // Today as YYYY-MM-DD (local time), for the date input
 function todayValue() {
   const d = new Date()
@@ -52,7 +57,7 @@ function todayValue() {
 
 /**
  * New application, step by step: החברה → תפקיד ומקור → שלב → איש קשר.
- * DUMMY: nothing is saved – the last step just goes to /home.
+ * DUMMY: nothing is saved – the last step just goes to /home, after the plane takes off ("נשלחה לדרך.").
  */
 export default function AddApplicationPage() {
   const navigate = useNavigate()
@@ -72,6 +77,8 @@ export default function AddApplicationPage() {
   const [direction, setDirection] = useState(null) // 'next' | 'prev' – null before the first move
   const [leaving, setLeaving] = useState(null) // the panel sliding out: { index, direction }
   const leaveTimer = useRef(null)
+  // Saving: the plane takes off and "נשלחה לדרך." shows for a moment before the home screen
+  const [sent, takeoff] = useTakeoff({ time: '--journey-sent', pause: true })
 
   // The first field of each step, focused when the step opens
   const firstField = useRef(null)
@@ -137,7 +144,7 @@ export default function AddApplicationPage() {
       return
     }
 
-    if (isLast) navigate('/home')
+    if (isLast) takeoff(() => navigate('/home'))
     else goTo(step + 1)
   }
 
@@ -227,19 +234,26 @@ export default function AddApplicationPage() {
       <div className="wizard-layout">
         <div className="wizard-main">
           <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
+            <PaperPlane fold={FOLDS[step]} takeoff={sent} className="wizard-plane" />
             <div className="wizard-panels">
               {leaving && panel(leaving.index, false, `leave-${leaving.direction}`)}
               {panel(step, true, direction && !reduceMotion ? `enter-${direction}` : '')}
             </div>
 
-            <div className={`wizard-actions ${step === 0 ? 'is-first' : ''}`}>
-              {step > 0 && (
-                <Button variant="secondary" onClick={() => goTo(step - 1)}>
-                  חזרה
-                </Button>
-              )}
-              <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
-            </div>
+            {sent ? (
+              <p className="wizard-sent" role="status">
+                נשלחה לדרך.
+              </p>
+            ) : (
+              <div className={`wizard-actions ${step === 0 ? 'is-first' : ''}`}>
+                {step > 0 && (
+                  <Button variant="secondary" onClick={() => goTo(step - 1)}>
+                    חזרה
+                  </Button>
+                )}
+                <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
+              </div>
+            )}
           </form>
 
           {/* A short tip for the current step */}

@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { cssEase, cssTime, prefersReducedMotion } from '../utils/motion.js'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   CHANNELS,
@@ -25,6 +24,7 @@ import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import Toast from '../components/Toast/Toast.jsx'
 import PrepCard from '../components/PrepCard/PrepCard.jsx'
 import CountUp from '../components/CountUp/CountUp.jsx'
+import FlightPath from '../components/FlightPath/FlightPath.jsx'
 import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
@@ -47,8 +47,12 @@ export default function ApplicationPage() {
 
   const app = getApplication(id)
   const isDesktop = useIsDesktop()
+  // The moment of an update that was just saved: the plane flies from the old station to the new one.
+  // Kept after the toast hides (that clears the address's state), until the page is left.
+  const [moment, setMoment] = useState(null)
+  if (updated && app && moment?.key !== location.key) setMoment({ key: location.key, from: fromStage })
   const [favorite, setFavorite] = useState(false)
-  // History is always open on desktop; on mobile it opens with the "היסטוריה" button
+  // The flight log is always open on desktop; on mobile it opens with the "יומן הטיסה" button
   const [historyOpen, setHistoryOpen] = useState(false)
   const showHistory = isDesktop || historyOpen
   const [updateOpen, setUpdateOpen] = useState(false)
@@ -84,7 +88,7 @@ export default function ApplicationPage() {
         <div className="app-page-side">
           {/* Glass card with soft color blobs and the winding path */}
           <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
-            <StagePath app={app} fromStage={fromStage} />
+            <StagePath app={app} moment={moment} />
           </section>
           <PrepCard key={app.stage} stage={app.stage} id="prep" />
         </div>
@@ -136,7 +140,7 @@ export default function ApplicationPage() {
                 }
               }}
             >
-              היסטוריה
+              יומן הטיסה
             </Button>
             <Button onClick={() => setUpdateOpen(true)}>עדכון שלב</Button>
           </div>
@@ -214,27 +218,41 @@ function FollowUp({ app, onChange }) {
   )
 }
 
-/* ---------- The winding path ---------- */
+/* ---------- The flight line: the application's path ---------- */
 
-// Station positions inside the SVG (viewBox 0 0 390 400).
-// shift: how far the label moves sideways (% of its width), so labels near the edges stay on screen
+// The way inside the drawing (viewBox 0 0 390 400): the four stations (even indices) and a bend
+// between every two. shift: how far a station's label moves sideways (% of its width), so labels
+// near the edges stay on screen.
 const STATIONS = [
   { x: 60, y: 60, shift: -20 },
   { x: 326, y: 95, shift: -65 },
   { x: 250, y: 250, shift: -75 },
   { x: 70, y: 320, shift: -30 },
 ]
-// The path is drawn from one station to the next, so the line can stop at the current station
-const START = 'M60 60'
-const SEGMENTS = ['C 140 30, 260 30, 326 95', 'C 400 165, 340 225, 250 250', 'C 170 275, 100 290, 70 320']
-const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', offer: 'gift' }
+const WAY = [
+  [60, 60],
+  [193, 38],
+  [326, 95],
+  [352, 178],
+  [250, 250],
+  [155, 282],
+  [70, 320],
+]
+const STOPS = STATIONS.map((_, i) => ({ at: i * 2, size: 6 }))
 
-// fromStage: the stage before an update that was just saved. The line then fills from that station
-// to the new one, and the new station lights up when the line reaches it.
-function StagePath({ app, fromStage = null }) {
+// A short sentence for the important moments, after an update was saved
+const MOMENT_TEXT = {
+  screening: 'יש! זומנת לשיחה.',
+  interview: 'יש! זומנת לראיון.',
+  offer: 'הגעת. מגיע לך.',
+  rejected: 'הטיסה הזו נחתה. יש עוד בדרך.',
+}
+
+// moment: an update that was just saved ({ key, from }). The plane then flies on the line from the
+// old station to the new one: a small loop of joy for a call or an interview, a mustard sparkle for
+// an offer; after a rejection it comes down slowly and rests.
+function StagePath({ app, moment = null }) {
   const isRejected = app.stage === 'rejected'
-  const lineRef = useRef(null)
-  const fromRef = useRef(null)
 
   // When a stage was reached. A skipped stage (e.g. שיחה → הצעה) counts as reached
   // on the date of the jump, so every completed station has a date.
@@ -267,68 +285,63 @@ function StagePath({ app, fromStage = null }) {
     return { ...STATIONS[i], stage, state, text }
   })
 
-  const fullPath = [START, ...SEGMENTS].join(' ')
-  const donePath = [START, ...SEGMENTS.slice(0, currentIndex)].join(' ')
-  // The update moved the application forward on the path: from this station
-  const fromIndex = TRACK.indexOf(fromStage)
+  // The update moved the application forward on the path: the plane flies from this station
+  const fromIndex = moment ? TRACK.indexOf(moment.from) : -1
   const moved = !isRejected && fromIndex !== -1 && fromIndex < currentIndex
-  const fromPath = [START, ...SEGMENTS.slice(0, Math.max(fromIndex, 0))].join(' ')
-
-  useLayoutEffect(() => {
-    const line = lineRef.current
-    if (!moved || !line || prefersReducedMotion()) return
-    // How much of the line was already there before the update (0–1 of the line to the new station)
-    const before = fromIndex > 0 ? fromRef.current.getTotalLength() / line.getTotalLength() : 0
-    line.animate([{ strokeDashoffset: 1 - before }, { strokeDashoffset: 0 }], {
-      duration: cssTime('--path-draw-duration'),
-      delay: cssTime('--motion-page'),
-      easing: cssEase(),
-      fill: 'both',
-    })
-  }, [moved, fromIndex, currentIndex])
+  const landed = Boolean(moment) && isRejected && moment.from !== 'rejected'
+  const play = moved || landed
+  let mood = null
+  if (isRejected) mood = 'land'
+  else if (app.stage === 'offer') mood = 'sparkle'
+  else if (moved && (app.stage === 'screening' || app.stage === 'interview')) mood = 'loop'
+  const sentence = play ? MOMENT_TEXT[app.stage] : null
 
   return (
     <div className="stage-path">
-      <svg viewBox="0 0 390 400" className="stage-path-svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="stage-path-gradient" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="70" y2="320">
-            <stop offset="0" className="stage-path-stop-start" />
-            <stop offset="1" className="stage-path-stop-end" />
-          </linearGradient>
-        </defs>
-        <path className="stage-path-road" d={fullPath} />
-        {/* Not drawn: only measured, to know where the line was before the update */}
-        {moved && fromIndex > 0 && <path ref={fromRef} className="stage-path-measure" d={fromPath} />}
-        {currentIndex > 0 && (
-          <path
-            ref={lineRef}
-            className="stage-path-line"
-            d={donePath}
-            pathLength="1"
-            stroke="url(#stage-path-gradient)"
-          />
-        )}
-      </svg>
+      <div className="stage-path-map">
+        {/* key: a new moment draws the line again from the old station */}
+        <FlightPath
+          key={play ? moment.key : 'still'}
+          className="stage-path-flight"
+          points={WAY}
+          width={390}
+          height={400}
+          road
+          stops={STOPS}
+          progressAt={currentIndex * 2}
+          startAt={moved ? fromIndex * 2 : undefined}
+          mood={mood}
+          play={play}
+          delay={play ? '--motion-page' : null}
+          planeScale={1.2}
+          land={[24, 4]}
+          wobble={3}
+          seed={4}
+        />
 
-      <ol className="stage-path-stations">
-        {stations.map((s) => (
-          <li
-            key={s.stage}
-            className={`stage-path-station is-${s.state}${moved && s.state === 'current' ? ' is-arriving' : ''}`}
-            // The station's center, in % of the SVG box (physical left, the SVG is not mirrored)
-            style={{ left: `${(s.x / 390) * 100}%`, top: `${(s.y / 400) * 100}%` }}
-            aria-current={s.state === 'current' ? 'step' : undefined}
-          >
-            <span className="stage-path-dot" aria-hidden="true">
-              <Icon name={STAGE_ICONS[s.stage]} strokeWidth={1.8} />
-            </span>
-            <span className="stage-path-label" style={{ transform: `translateX(${s.shift}%)` }}>
-              {s.text}
-              {s.state === 'past' && <span className="visually-hidden"> (הושלם)</span>}
-            </span>
-          </li>
-        ))}
-      </ol>
+        <ol className="stage-path-stations">
+          {stations.map((s) => (
+            <li
+              key={s.stage}
+              className={`stage-path-station is-${s.state}`}
+              // The station's center, in % of the drawing (physical left, the drawing is not mirrored)
+              style={{ left: `${(s.x / 390) * 100}%`, top: `${(s.y / 400) * 100}%` }}
+              aria-current={s.state === 'current' ? 'step' : undefined}
+            >
+              <span className="stage-path-label" style={{ transform: `translateX(${s.shift}%)` }}>
+                {s.text}
+                {s.state === 'past' && <span className="visually-hidden"> (הושלם)</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {sentence && (
+        <p className="stage-path-moment" role="status">
+          {sentence}
+        </p>
+      )}
     </div>
   )
 }
@@ -478,22 +491,20 @@ function ContactEditor({ initial, onSave, onCancel }) {
   )
 }
 
-/* ---------- History: a timeline ---------- */
+/* ---------- "יומן הטיסה": every update is a dot on a thin line ---------- */
 
 function History({ app }) {
   const entries = [...app.history].reverse() // newest first
 
   return (
     <section id="application-history" className="app-history">
-      <h2 className="app-history-title">היסטוריה</h2>
+      <h2 className="app-history-title">יומן הטיסה</h2>
       <ol className="app-history-list">
         {entries.map((entry) => {
           const channel = CHANNELS[entry.channel]
           return (
             <li key={entry.date} className="app-history-item">
-              <span className="app-history-icon" title={channel?.label}>
-                <Icon name={channel?.icon ?? 'note'} strokeWidth={1.8} />
-              </span>
+              <span className="app-history-dot" aria-hidden="true" />
               <div className="app-history-body">
                 <p className="app-history-text">{entry.text}</p>
                 <p className="app-history-meta">

@@ -29,6 +29,14 @@
   color: var(--color-text);
 }
 
+/* Under the heading: where the search is on its way, in one sentence */
+.home-journey {
+  margin: var(--space-1) 0 0;
+  max-width: 48ch;
+  font-size: var(--font-size-subheading);
+  color: var(--color-text);
+}
+
 /* "ראיון היום": a light blue highlight behind the words */
 /* "ראיון היום" is part of the plain heading: no highlight behind it */
 .home-title-mark {
@@ -238,6 +246,12 @@
   font-size: var(--font-size-big-number);
 }
 
+/* The landing line above the date: decoration, it takes no clicks */
+.event-card-flight {
+  width: var(--journey-landing-width);
+  margin-bottom: var(--space-1);
+}
+
 .event-card-time {
   font-size: var(--font-size-heading);
   font-variant-numeric: tabular-nums;
@@ -389,6 +403,10 @@
   gap: var(--space-3);
   max-width: var(--dialog-max-width);
   padding: var(--space-4) 0;
+}
+
+.home-empty-plane {
+  margin-inline-start: calc(var(--space-2) * -1);
 }
 
 .home-empty-text {
@@ -595,7 +613,7 @@
 
 .stat-card-value {
   font-family: var(--font-family-display);
-  font-size: var(--font-size-big-number);
+  font-size: var(--font-size-stat); /* smaller than before: the sentence under the heading tells the story */
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
   color: var(--color-text);
