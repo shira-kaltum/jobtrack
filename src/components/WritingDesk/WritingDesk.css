@@ -189,6 +189,14 @@
   }
 }
 
+/* From 1280px: bigger, she fills a good part of her side */
+@media (min-width: 1280px) {
+  .writing-desk {
+    --writing-height: var(--writing-peep-height-lg);
+  }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .writing-desk *,
   .writing-desk *::after {

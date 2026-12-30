@@ -170,7 +170,7 @@
   --progress-bar: 12px;          /* thick rounded bar of the add-application steps */
   --progress-halo: 6px;          /* light halo around the current step */
   --gradient-progress: linear-gradient(to left, var(--color-primary-light), var(--color-primary)); /* RTL: light on the right */
-  --wizard-max-width: 960px;
+  --wizard-max-width: 1120px;
 
   /* Update page: the text box looks like the chosen channel */
   --chat-bg: #F6F4FA;                /* WhatsApp chat background */
@@ -430,9 +430,10 @@
   --path-peep-height: 120px;       /* her height on the path */
   --path-peep-height-sm: 96px;
   --path-says-width: 200px;        /* her bubble on the path */
-  --writing-peep-height: 200px;    /* adding an application: she writes in her notebook (from 1024px) */
-  --writing-peep-height-sm: 120px; /* phone */
-  --writing-notebook-width: 220px;
+  --writing-peep-height: 230px;    /* adding an application: she writes in her notebook, big (1024–1279px) */
+  --writing-peep-height-lg: 300px; /* from 1280px */
+  --writing-peep-height-sm: 150px; /* phone */
+  --writing-notebook-width: 240px;
   --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
   --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
   --writing-rule: 28px;            /* ruled paper: the room of one line */
@@ -446,8 +447,8 @@
   --social-logo-size: 20px;
   --field-border: var(--color-text-muted); /* the add application form: a clear line around each field */
   --field-border-width: 1px;
-  --wizard-side-width: 300px;     /* her and "כבר במסלול שלך" next to the form (1024–1279px) */
-  --wizard-side-width-lg: 400px;  /* from 1280px */
+  --wizard-side-width: 360px;     /* her and the new card next to the form (1024–1279px) */
+  --wizard-side-width-lg: 460px;  /* from 1280px */
   --update-peep-height: 300px;     /* the update page: she stands big next to the message box (from 1024px) */
   --update-peep-height-sm: 120px;  /* phone */
   --update-side-width: 260px;      /* her column next to the box (1024–1279px) */

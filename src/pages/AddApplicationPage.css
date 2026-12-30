@@ -303,7 +303,7 @@
   }
 
 
-  /* The form on one side, her (with "כבר במסלול שלך" above her) on the other – the same height */
+  /* The form on one side, her (with the new card, live, above her) on the other – the same height */
   .wizard-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--wizard-side-width);
@@ -327,11 +327,6 @@
   .wizard-card {
     margin-top: 0;
     padding: var(--space-4);
-  }
-
-  .wizard-tracked {
-    padding: var(--space-3);
-    border-radius: var(--radius-card);
   }
 
   .wizard-side {
@@ -375,65 +370,47 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* ---------- Desktop: "כבר במסלול שלך" ---------- */
-.wizard-tracked-warning {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
-  margin: 0 0 var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-input);
-  background: var(--color-butter);
-  color: var(--color-text);
-}
-
-.wizard-tracked-warning .icon {
-  flex-shrink: 0;
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  margin-top: var(--space-half);
-}
-
-.wizard-tracked-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wizard-tracked-list li + li {
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.wizard-tracked-item {
+/* ---------- Desktop: the new card, live, as it will look in the list ---------- */
+.wizard-preview-card {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: calc(var(--touch-target) + var(--space-1));
-  padding: var(--space-1) 0;
-  color: var(--color-text);
-  text-decoration: none;
+  min-height: calc(var(--touch-target) + var(--space-2));
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
 }
 
-.wizard-tracked-item:hover .wizard-tracked-company {
-  text-decoration: underline;
-}
-
-.wizard-tracked-text {
+.wizard-preview-text {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.wizard-tracked-company {
+.wizard-preview-company {
+  overflow: hidden;
   font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.wizard-tracked-role {
+.wizard-preview-company.is-empty,
+.wizard-preview-role {
+  color: var(--color-text-muted);
+}
+
+.wizard-preview-role {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--color-text-muted);
+}
+
+.wizard-preview-note {
+  margin: var(--space-1-5) 0 0;
+  color: var(--color-text);
 }
 
 /* ---------- Desktop: the side column's titles ---------- */

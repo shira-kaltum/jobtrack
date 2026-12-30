@@ -278,7 +278,7 @@ export default function AddApplicationPage() {
 
         {isDesktop && (
           <div className="wizard-side">
-            <AlreadyTracked company={values.company} />
+            <NewCardPreview values={values} />
             <WritingDesk className="wizard-side-desk" lines={notebookLines(values)} saved={saved} />
           </div>
         )}
@@ -288,9 +288,6 @@ export default function AddApplicationPage() {
 }
 
 /* ---------- Progress path ---------- */
-
-// How many recent applications "כבר במסלול שלך" shows next to her, when nothing typed matches
-const TRACKED_SHOWN = 3
 
 function StepPath({ current }) {
   const progress = current / (STEPS.length - 1)
@@ -320,46 +317,29 @@ function StepPath({ current }) {
   )
 }
 
-/* ---------- Desktop: "כבר במסלול שלך" ---------- */
+/* ---------- Desktop: the new card, live ---------- */
 
-// The applications already in the path; when the typed company matches one, a warning about a double
-function AlreadyTracked({ company }) {
-  const typed = company.trim().toLowerCase()
-  const matches =
-    typed.length >= 2
-      ? applications.filter((app) =>
-          [app.company, ...(app.aliases ?? [])].some((name) => name.toLowerCase().includes(typed)),
-        )
-      : []
-  const list = matches.length
-    ? matches
-    : [...applications].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, TRACKED_SHOWN)
-
+// The new application as it will look in the list, filling in while the form is filled; under it
+// an encouraging line with its real number
+function NewCardPreview({ values }) {
+  const company = values.company.trim()
+  const role = values.role.trim()
   return (
-    <section className="wizard-tracked glass" aria-labelledby="wizard-tracked-title">
-      <h2 id="wizard-tracked-title" className="wizard-preview-title">
-        כבר במסלול שלך
+    <section className="wizard-preview" aria-labelledby="wizard-preview-title">
+      <h2 id="wizard-preview-title" className="wizard-preview-title">
+        ככה היא תיראה ברשימה
       </h2>
-      {matches.length > 0 && (
-        <p className="wizard-tracked-warning" role="status">
-          <Icon name="alert" strokeWidth={1.8} />
-          כבר יש לך מועמדות ב-{matches[0].company}. אולי כדאי לעדכן אותה במקום להוסיף חדשה.
-        </p>
-      )}
-      <ul className="wizard-tracked-list">
-        {list.map((app) => (
-          <li key={app.id}>
-            <Link to={`/applications/${app.id}`} className="wizard-tracked-item">
-              <CompanyLogo company={app.company} />
-              <span className="wizard-tracked-text">
-                <span className="wizard-tracked-company">{app.company}</span>
-                <span className="wizard-tracked-role">{app.role}</span>
-              </span>
-              <StageTag stage={app.stage} />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="wizard-preview-card">
+        <CompanyLogo company={company || '?'} />
+        <span className="wizard-preview-text">
+          <span className={`wizard-preview-company ${company ? '' : 'is-empty'}`}>{company || 'שם החברה'}</span>
+          <span className="wizard-preview-role">{role || 'התפקיד'}</span>
+        </span>
+        <StageTag stage={values.stage} />
+      </div>
+      <p className="wizard-preview-note">
+        זו תהיה המועמדות ה-{applications.length + 1} שלך. כל אחת מקרבת אותך.
+      </p>
     </section>
   )
 }
