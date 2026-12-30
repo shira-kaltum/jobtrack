@@ -20,7 +20,7 @@ JobTrack is one place for all of a job seeker's applications. The user pastes a 
 Inside the app (hooks/useShortcuts.js), by key position so they work with a Hebrew keyboard too; not while typing in a field, not with Ctrl / Alt / Cmd, not while a window is open:
 - N – הוספת מועמדות (/applications/new)
 - U – זיהוי ועדכון (/update)
-A small grey key (Kbd component) next to each in the sidebar shows them.
+No key labels are shown on the buttons; the shortcuts just work.
 
 ## Folder structure
 - src/styles/globals.css – CSS variables and base styles

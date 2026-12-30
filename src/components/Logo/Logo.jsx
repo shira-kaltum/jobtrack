@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import './Logo.css'
 
 /**
- * The ג'ובטרק logo: the word only, no symbol. Frank Ruhl Libre at its heaviest weight, black,
+ * The ג'ובטרק logo: the word only, no symbol. Rubik (the site's one font) at its heaviest weight, black,
  * with the geresh in coral and a blue dot at the end of the word.
  * It is a link: to the landing page (landing and login pages) or to the home screen (inside the app).
  * Screen readers hear "ג'ובטרק, לעמוד הראשי"; the colored parts are hidden from them.

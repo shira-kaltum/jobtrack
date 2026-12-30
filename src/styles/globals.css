@@ -1,7 +1,7 @@
 /* JobTrack – design tokens from DESIGN.md.
    All colors, fonts, spacing and radius live here. Components use only these variables. */
 
-/* Fonts (Rubik + Frank Ruhl Libre) are loaded in index.html */
+/* One font everywhere: Rubik (loaded in index.html), for the text, the headings and the logo */
 
 :root {
   /* Colors */
@@ -65,9 +65,9 @@
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
-  /* Big headings only: page titles, company name, big numbers – a Hebrew serif, like a magazine */
-  --font-family-display: 'Frank Ruhl Libre', 'David', serif;
-  --font-weight-display: 700;
+  /* Big headings: the same font as the text (Rubik), big and bold */
+  --font-family-display: var(--font-family);
+  --font-weight-display: 800;
   /* Type scale: every text size is one of these steps (14 only for the table column headings) */
   --text-14: 14px;
   --text-16: 16px;
@@ -223,9 +223,9 @@
   --logo-yellow: #FFF98F;
   --logo-letter-dark: #111111;     /* the black letter on coral, lilac, pink and yellow */
 
-  /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, coral geresh, blue dot) */
-  --logo-word-size: var(--text-28);
-  --logo-word-fluid: 8vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
+  /* The ג'ובטרק logo: the word only (Rubik 900, black, coral geresh, blue dot), big and bold */
+  --logo-word-size: var(--text-36);
+  --logo-word-fluid: 10vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
   --font-weight-logo: 900;
 
   /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
@@ -282,8 +282,6 @@
   --skeleton-block-height: 160px;  /* the big shape (the upcoming interview) */
   --popup-scale: 0.96;             /* pop-ups open from 96% of their size */
 
-  /* Keyboard shortcuts: the small key letter next to הוספת מועמדות (N) and זיהוי ועדכון (U) */
-  --kbd-size: 24px;
 
   /* Home table: room at the end of each row for the "לפתיחה ←" hint that appears under the mouse */
   --table-open-width: 88px;

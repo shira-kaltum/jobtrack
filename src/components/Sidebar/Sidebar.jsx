@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { applications } from '../../data/applications.js'
 import { useSlidingLine } from '../../hooks/useSlidingLine.js'
 import Button from '../Button/Button.jsx'
-import Kbd from '../Kbd/Kbd.jsx'
 import Logo from '../Logo/Logo.jsx'
 import MiniCalendar from '../MiniCalendar/MiniCalendar.jsx'
 import './Sidebar.css'
@@ -11,8 +10,8 @@ import './Sidebar.css'
 /**
  * Desktop side navigation (from 1024px): a plain panel, 260px wide and the full height of the screen,
  * fixed on the right – the same on every app page. Hidden on mobile, where the Footer is used.
- * Logo, "זיהוי ועדכון" (shortcut U), text links (המסלול שלי with a small counter, הוספת מועמדות with
- * shortcut N), a small month calendar, and פרופיל at the bottom. The current page's link is blue,
+ * Logo, "זיהוי ועדכון", text links (המסלול שלי with a small counter, הוספת מועמדות; the keys U and N
+ * still work, without labels), a small month calendar, and פרופיל at the bottom. The current page's link is blue,
  * with a blue line under it that slides to the new page when the page changes.
  */
 export default function Sidebar() {
@@ -46,8 +45,6 @@ export default function Sidebar() {
         to="/update"
         variant="accent"
         fullWidth
-        icon={<Kbd>U</Kbd>}
-        iconPosition="end"
         aria-keyshortcuts="U"
       >
         זיהוי ועדכון
@@ -70,7 +67,6 @@ export default function Sidebar() {
                   ←
                 </span>
               </span>
-              {link.shortcut && <Kbd>{link.shortcut}</Kbd>}
               {link.count > 0 && <span className="sidebar-count">{link.count}</span>}
             </Link>
           )

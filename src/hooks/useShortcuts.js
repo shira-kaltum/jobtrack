@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 // Keyboard shortcuts inside the app. The physical key is used (event.code), so they also work
-// when the keyboard is set to Hebrew. Shown next to their links as a small grey letter (Kbd).
+// when the keyboard is set to Hebrew. No labels are shown for them.
 export const SHORTCUTS = {
   KeyN: '/applications/new', // N – הוספת מועמדות
   KeyU: '/update', // U – זיהוי ועדכון
