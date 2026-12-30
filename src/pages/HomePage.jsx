@@ -104,17 +104,6 @@ function PersonalTitle({ applications, now }) {
   return 'המסלול שלי'
 }
 
-// Rows of the list in two groups by their last update: this week (from Sunday) and before
-function groupByWeek(applications, now = new Date()) {
-  const weekStart = startOfDay(now)
-  weekStart.setDate(weekStart.getDate() - weekStart.getDay())
-  const groups = [
-    { id: 'week', label: 'השבוע', apps: applications.filter((app) => new Date(app.updatedAt) >= weekStart) },
-    { id: 'earlier', label: 'קודם', apps: applications.filter((app) => new Date(app.updatedAt) < weekStart) },
-  ]
-  return groups.filter((group) => group.apps.length > 0)
-}
-
 /* ---------- With applications ---------- */
 
 function Dashboard({ applications, query, setQuery, isDesktop }) {
@@ -151,8 +140,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
       const q = query.trim().toLowerCase()
       return !q || `${app.company} ${app.role}`.toLowerCase().includes(q)
     })
-    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
-  const groups = groupByWeek(visible, today)
+    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)) // newest update first
 
   // The line under the current filter slides to the new one
   useSlidingLine({
@@ -292,7 +280,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
         {filterOpen && filters}
 
-        {visible.length > 0 ? <ApplicationCards groups={groups} flipKey={visible.map((a) => a.id).join()} /> : noResults}
+        {visible.length > 0 ? <ApplicationCards apps={visible} flipKey={visible.map((a) => a.id).join()} /> : noResults}
       </section>
     </>
   )
@@ -398,39 +386,32 @@ function ApplicationsTable({ apps, flipKey }) {
   )
 }
 
-// Phone: the same groups as the table, as cards
-function ApplicationCards({ groups, flipKey }) {
+// Phone: the same list as the table, as cards, newest update first (the order of `apps`)
+function ApplicationCards({ apps, flipKey }) {
   const listRef = useRef(null)
   useFlip(listRef, flipKey)
 
   return (
     <div className="home-groups" ref={listRef} onClickCapture={rememberSharedSource}>
-      {groups.map((group) => (
-        <section key={group.id} className="home-group" aria-label={group.label}>
-          <h3 className="home-group-title" data-flip={`group-${group.id}`}>
-            {group.label}
-          </h3>
-          <ul className="home-cards">
-            {group.apps.map((app) => (
-              <li key={app.id} data-flip={app.id}>
-                <ApplicationCard
-                  company={app.company}
-                  role={app.role}
-                  stage={app.stage}
-                  meta={
-                    <>
-                      עודכן {timeAgo(app.updatedAt)}
-                      {needsFollowUp(app) && <CheckMark />}
-                    </>
-                  }
-                  to={`/applications/${app.id}`}
-                  sharedId={app.id}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ul className="home-cards">
+        {apps.map((app) => (
+          <li key={app.id} data-flip={app.id}>
+            <ApplicationCard
+              company={app.company}
+              role={app.role}
+              stage={app.stage}
+              meta={
+                <>
+                  עודכן {timeAgo(app.updatedAt)}
+                  {needsFollowUp(app) && <CheckMark />}
+                </>
+              }
+              to={`/applications/${app.id}`}
+              sharedId={app.id}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

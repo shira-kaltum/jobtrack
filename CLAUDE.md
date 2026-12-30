@@ -54,3 +54,4 @@ A small grey key (Kbd component) next to each in the sidebar shows them.
 ## Way of working
 - Build one component or one page at a time.
 - After each working step, make a git commit with a short message.
+- Submissions: before each submission, create a new annotated tag on the submitted commit (submission-2, submission-3, …) and push it. Never move, change or delete an existing tag (submission-1 = the version submitted for assignment 6, the same commit as the backup-main branch).
