@@ -147,42 +147,93 @@ function Sparkle({ x, y, size = 1 }) {
 
 // ---------- Register: the folder in her hands, and the pieces that go into it ----------
 
-// Each field of the form sends one piece into the folder: the name a crumpled yellow note, the
-// e-mail a light pink envelope, the password a WhatsApp bubble. Until then they float slowly around
-// her, waiting (x, y: where; r: tilt; tx, ty: the way to the folder's mouth).
+// Each field of the form sends one piece into the folder: the name a crumpled, torn yellow note,
+// the e-mail a pink envelope with a coffee ring and tape, the password a WhatsApp bubble taped over a
+// missed-call slip. They are used and dirty – stains, tape, pen scribbles, crossed-out words, pieces
+// over each other, at odd angles – the mess JobTrack tidies up. Until then they float slowly around
+// her, waiting. Three more scraps (a crossed-out paper, a torn calendar reminder, a missed-call slip)
+// lie over them and go in with the same field (x, y: where; s: size; r: tilt; field: which field
+// sends it in). They all fly to the folder's mouth (100, 150).
+const MOUTH = { x: 100, y: 150 }
 const PIECES = [
-  { id: 'note', x: 26, y: 72, r: -14, tx: 74, ty: 80 },
-  { id: 'mail', x: 172, y: 50, r: 10, tx: -72, ty: 100 },
-  { id: 'chat', x: 178, y: 118, r: -8, tx: -78, ty: 32 },
+  { id: 'scrap', field: 'note', x: 46, y: 30, s: 1.25, r: 14 },
+  { id: 'note', field: 'note', x: 24, y: 72, s: 1.5, r: -18 },
+  { id: 'cal', field: 'mail', x: 146, y: 14, s: 1.2, r: -10 },
+  { id: 'mail', field: 'mail', x: 174, y: 46, s: 1.5, r: 14 },
+  { id: 'call', field: 'chat', x: 16, y: 128, s: 1.25, r: 18 },
+  { id: 'chat', field: 'chat', x: 180, y: 108, s: 1.5, r: -12 },
 ]
+const FIELDS = ['note', 'mail', 'chat']
 
 function PieceShape({ id }) {
+  if (id === 'scrap') {
+    return (
+      <>
+        <path className="peep-ink" d="M-14 -10 L12 -12 L14 9 L-13 11 L-11 6 L-14 2 L-11 -3 Z" />
+        <path className="peep-detail" d="M-8 -5 C-5 -9 -2 -1 1 -5 C4 -9 7 -1 9 -5 M-8 3 H8 M-9 3.5 L9 2" />
+      </>
+    )
+  }
+  if (id === 'cal') {
+    return (
+      <>
+        <path className="peep-ink" d="M-14 -11 H14 V9 L10 7 L6 11 L2 8 L-2 11 L-6 8 L-10 11 L-14 8 Z" />
+        <path className="peep-ink is-lilac" d="M-14 -11 H14 V-5 H-14 Z" />
+        <path className="peep-detail" d="M-9 0 H9 M-9 4 H3" />
+        <circle className="peep-stain" cx="8" cy="3" r="4" />
+      </>
+    )
+  }
+  if (id === 'call') {
+    return (
+      <>
+        <path className="peep-ink is-pink" d="M-14 -9 L13 -10 L14 9 L-13 10 Z" />
+        <path className="peep-detail" d="M-9 -3 C-9 -6 -6 -6 -6 -3 L-4 0 L-7 2 C-6 4 -4 6 -2 7 L0 4 L3 6 C3 9 0 9 -2 8 M3 -3 H10 M3 1 H9" />
+        <rect className="peep-tape" x="6" y="-14" width="12" height="5" transform="rotate(24 12 -11)" />
+      </>
+    )
+  }
   if (id === 'mail') {
     return (
       <>
-        <rect className="peep-ink is-pink" x="-14" y="-10" width="28" height="20" rx="1.5" />
-        <path className="peep-detail" d="M-14 -10 L0 2 L14 -10" />
+        {/* a torn lilac scrap under it */}
+        <path className="peep-ink is-lilac" d="M-22 2 L-6 -2 L-4 14 L-8 12 L-12 16 L-16 13 L-21 15 Z" />
+        <rect className="peep-ink is-pink" x="-18" y="-12" width="36" height="24" rx="1.5" />
+        <path className="peep-detail" d="M-18 -12 L0 3 L18 -12" />
+        <circle className="peep-stain" cx="9" cy="5" r="6.5" />
+        <path className="peep-detail" d="M-15 8 C-15 3 -4 3 -4 8 C-4 12 -15 12 -14 7" />
+        <rect className="peep-tape" x="9" y="-17" width="15" height="6" transform="rotate(32 16 -14)" />
       </>
     )
   }
   if (id === 'chat') {
     return (
       <>
-        <path className="peep-ink is-green" d="M-14 -10 H14 V6 H-4 L-10 12 V6 H-14 Z" />
-        <path className="peep-detail" d="M-9 -4 H9 M-9 1 H4" />
+        {/* a missed-call slip under the bubble, its number circled */}
+        <path className="peep-ink" d="M-4 4 L22 1 L23 17 L-3 19 Z" />
+        <path className="peep-detail" d="M1 9 H18 M1 13 H12 M-1 12 C-1 6 15 5 15 11" />
+        <path className="peep-ink is-green" d="M-18 -13 H16 V7 H-4 L-11 14 V7 H-18 Z" />
+        <path className="peep-detail" d="M-12 -6 H10 M-12 0 H4 M-13 0.5 L6 -1.5" />
+        <rect className="peep-tape" x="-22" y="-17" width="14" height="6" transform="rotate(-28 -15 -14)" />
       </>
     )
   }
   return (
     <>
-      <path className="peep-ink is-yellow" d="M-12 -12 L11 -11 L12 12 L-11 11 Z" />
-      <path className="peep-detail" d="M-12 -3 L1 2 L12 -7 M1 2 L-3 11" />
+      {/* a crumpled note with a torn bottom edge, "!!", a crossed-out word and a coffee stain */}
+      <path
+        className="peep-ink is-yellow"
+        d="M-16 -15 L13 -16 L16 3 L12 7 L15 11 L9 14 L5 11 L0 16 L-5 12 L-10 16 L-15 12 Z"
+      />
+      <path className="peep-detail" d="M-16 -4 L-2 1 L16 -8 M-2 1 L-5 14 M4 -16 L1 -4" />
+      <path className="peep-detail" d="M-11 -10 H0 M-11 -6 H3 M-12 -5.5 L4 -7 M7 -11 V-5 M7 -2 V-1 M10 -11 V-5 M10 -2 V-1" />
+      <circle className="peep-stain" cx="-7" cy="6" r="5.5" />
     </>
   )
 }
 
 function Folder({ collect }) {
-  const inside = PIECES.filter((piece) => collect[piece.id]).length
+  const inside = FIELDS.filter((field) => collect[field]).length
   // The folder "swallows" each piece with a small squash: drawn anew for each one that goes in
   const gulp = inside > 0 ? ' is-gulping' : ''
   return (
@@ -191,10 +242,15 @@ function Folder({ collect }) {
         <path className="peep-ink is-yellow" d="M44 150 H82 L90 142 H156 V214 H44 Z" />
       </g>
       {PIECES.map((piece, i) => (
-        <g key={piece.id} transform={`translate(${piece.x} ${piece.y})`}>
+        <g key={piece.id} transform={`translate(${piece.x} ${piece.y}) scale(${piece.s})`}>
           <g
-            className={`peep-piece${collect[piece.id] ? ' is-in' : ''}`}
-            style={{ '--i': i, '--tx': `${piece.tx}px`, '--ty': `${piece.ty}px`, '--r': `${piece.r}deg` }}
+            className={`peep-piece${collect[piece.field] ? ' is-in' : ''}`}
+            style={{
+              '--i': i,
+              '--tx': `${(MOUTH.x - piece.x) / piece.s}px`,
+              '--ty': `${(MOUTH.y - piece.y) / piece.s}px`,
+              '--r': `${piece.r}deg`,
+            }}
           >
             <g className="peep-piece-float">
               <PieceShape id={piece.id} />
@@ -487,7 +543,7 @@ export default function Peep({
   className = '',
 }) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
-  const closed = pose === 'collect' && PIECES.every((piece) => collect[piece.id])
+  const closed = pose === 'collect' && FIELDS.every((field) => collect[field])
   const classes = [
     'peep',
     face && `face-${face}`,

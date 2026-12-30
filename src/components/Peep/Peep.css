@@ -49,6 +49,21 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* The dirt on the register pieces: a coffee ring and see-through tape */
+.peep .peep-stain {
+  fill: var(--mess-coffee-inside);
+  stroke: var(--mess-coffee);
+  stroke-width: var(--peep-line);
+  vector-effect: non-scaling-stroke;
+}
+
+.peep .peep-tape {
+  fill: var(--mess-tape);
+  stroke: var(--mess-tape-line);
+  stroke-width: var(--peep-line-thin);
+  vector-effect: non-scaling-stroke;
+}
+
 /* Details (fingers, strands of hair, the collar, creases) in a thinner line */
 .peep .peep-detail {
   stroke-width: var(--peep-line-thin);
