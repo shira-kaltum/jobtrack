@@ -20,7 +20,7 @@ const STEPS = [
     text: 'החברה, השלב והתאריך מסומנים בתוך ההודעה.',
     art: (
       <>
-        <MessPiece kind="whatsapp" parts={STEP_MESSAGE} />
+        <MessPiece kind="whatsapp" parts={STEP_MESSAGE} clean />
         <span className="landing-step-found">
           <span>חברה: Monday</span>
           <span>שלב: שיחה</span>
@@ -79,7 +79,7 @@ export default function LandingPage() {
           </div>
 
           <div className="landing-actions" data-reveal>
-            <Button to="/register" fullWidth>
+            <Button to="/register" className="landing-cta">
               לסדר את החיפוש שלי
             </Button>
             <p className="landing-login">
@@ -109,7 +109,9 @@ export default function LandingPage() {
 
         <section className="landing-end" data-reveal>
           <p className="landing-end-text">אין יותר מה לזכור בראש.</p>
-          <Button to="/register">לסדר את החיפוש שלי</Button>
+          <Button to="/register" className="landing-cta">
+            לסדר את החיפוש שלי
+          </Button>
         </section>
       </main>
     </div>

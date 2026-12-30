@@ -287,15 +287,18 @@
   --hover-lift: -1px;              /* buttons rise a little */
   --popup-shift: 4px;              /* pop-ups slide this far when they open and close */
 
-  /* Shared sizes for the landing demo (MessDemo uses --demo-width and --demo-check-size) */
+  /* Shared sizes for the landing demo (MessDemo uses --demo-check-size) */
   --demo-loop: 9s;                 /* one whole story: message, suggestion, approval, row, card, back to the start */
   --demo-width: 460px;             /* the preview is never wider than this */
   --demo-slide: 8px;               /* how far a part slides when it comes in or goes out */
   --demo-check-size: 24px;         /* the approval check mark */
   --shadow-layer: 0 1px 2px rgba(17, 17, 17, 0.04), 0 6px 16px rgba(17, 17, 17, 0.05); /* very soft, for depth */
 
-  /* The landing page's demo, from mess to order (MessDemo): pieces of the search scattered about,
-     then one tidy application card. The pieces are decoration, so their text may be 14px. */
+  /* The landing page's demo, from mess to order (MessDemo): a young woman at a desk with a laptop,
+     used and dirty pieces of the search all around her; they fly into the laptop's screen and
+     become one tidy application card. The pieces are decoration, so their text may be 14px.
+     The drawing: a thin black pen line, only small touches of color (mustard: the nerves; blue: the
+     coffee, the screen, the sparkle). */
   --mess-paper: #FFFFFF;           /* an email, a missed call, a calendar reminder */
   --mess-whatsapp: #DCF5D6;        /* a WhatsApp bubble: light green */
   --mess-whatsapp-text: #2B6B3F;   /* its label (5.6:1 on the green) */
@@ -303,24 +306,69 @@
   --mess-note-text: #6B5200;       /* its label (6.5:1 on the yellow) */
   --mess-mark: #D6E2F5;            /* what JobTrack found inside a message */
   --mess-card: #FFFFFF;            /* the tidy card */
+  --mess-ink: var(--color-ink);    /* the pen: the drawing and the scribbles */
+  --mess-ink-fill: var(--color-paper); /* inside the drawing's shapes: the page itself, no full colors */
+  --mess-nerves: var(--color-warm);    /* the nerve cloud and the tension marks: mustard */
+  --mess-calm: var(--color-accent);    /* the coffee cup and the sparkle: blue */
+  --mess-coffee: rgba(166, 110, 48, 0.38);      /* the coffee stain: light brown, see-through */
+  --mess-coffee-inside: rgba(166, 110, 48, 0.1);
+  --mess-crease: rgba(107, 82, 0, 0.28);        /* the fold lines of the crumpled note */
+  --mess-crumple-light: rgba(255, 255, 255, 0.5);
+  --mess-crumple-dark: rgba(107, 82, 0, 0.09);
+  --mess-tape: rgba(255, 255, 255, 0.62);       /* see-through tape */
+  --mess-tape-line: rgba(17, 17, 17, 0.08);
+  --mess-screen-off: #FFFFFF;      /* the laptop's screen, empty */
+  --mess-screen-on: #E3EDFC;       /* the screen lights up in light blue when the card is on it */
+  --mess-shine: rgba(47, 111, 228, 0.11);       /* a soft shine that passes over the card once */
+  /* Uneven shadows: each piece lies a little differently */
+  --mess-shadow-a: 2px 5px 10px -3px rgba(17, 17, 17, 0.16), 0 1px 1px rgba(17, 17, 17, 0.05);
+  --mess-shadow-b: -4px 7px 12px -5px rgba(17, 17, 17, 0.2), 1px 0 2px rgba(17, 17, 17, 0.04);
+  --mess-shadow-c: 5px 2px 8px -4px rgba(17, 17, 17, 0.14), 0 3px 4px -2px rgba(17, 17, 17, 0.08);
+  --mess-shadow-crumple: 6px 9px 10px -6px rgba(107, 82, 0, 0.3), -2px 3px 5px -3px rgba(17, 17, 17, 0.12);
   --mess-text: var(--text-14);     /* the text inside the pieces (decoration) */
+  --mess-pen-width: 1.6px;         /* the pen line of the drawing */
+  --mess-pen-scribble: 1.4px;      /* the scribbles on the pieces */
   --mess-calendar-line: 3px;
-  --mess-height: 420px;
-  --mess-height-sm: 320px;         /* phone */
-  --mess-piece-width: 200px;
-  --mess-piece-width-sm: 160px;
-  --mess-card-width: 300px;
+  --mess-width: 560px;             /* the whole scene is never wider than this */
+  --mess-height: 480px;
+  --mess-height-sm: 372px;         /* phone */
+  --mess-piece-width: 180px;
+  --mess-piece-width-sm: 150px;
+  --mess-card-width: 272px;
   --mess-card-width-sm: 264px;
-  --mess-gathered-scale: 0.5;      /* the pieces shrink to half as they disappear into the card */
+  --mess-screen-width: 304px;      /* the laptop's screen, where the card appears */
+  --mess-screen-height: 240px;
+  --mess-screen-width-sm: 288px;
+  --mess-screen-height-sm: 228px;
+  --mess-screen-x: -16;            /* the screen's middle, from the scene's middle (% of its width) … */
+  --mess-screen-y: 2;              /* … and of its height: the pieces fly there */
+  --mess-screen-x-sm: 0;
+  --mess-screen-y-sm: 15;
+  --mess-laptop-base: 14px;
+  --mess-person-width: 32cqw;      /* the woman: never bigger than the card */
+  --mess-person-width-sm: 104px;   /* phone: small, above the laptop */
+  --mess-tape-width: 64px;
+  --mess-tape-height: 18px;
+  --mess-tape-turn: -7deg;
+  --mess-torn-height: 8px;
+  --mess-stain-size: 56px;
+  --mess-gathered-scale: 0.35;     /* the pieces shrink as they fly into the screen */
   --mess-drift: 5px;               /* how far a piece floats out of place */
   --mess-drift-turn: 1.5deg;
+  --mess-shake-turn: 2deg;         /* her head trembles a little */
+  --mess-calm-lean: -3deg;         /* calm: she leans back */
   /* Times: soft and slow, with the site's one curve (--motion-ease) */
-  --mess-wait: 1500ms;             /* the mess, before it is put in order */
-  --mess-gather: 1100ms;           /* the pieces glide to one place */
-  --mess-piece-stagger: 80ms;      /* one piece after another */
+  --mess-wait: 1800ms;             /* the mess, before it is put in order */
+  --mess-gather: 1300ms;           /* the pieces fly into the screen */
+  --mess-clean: 700ms;             /* on the way, the creases, stains, tears and scribbles fade away */
+  --mess-piece-stagger: 90ms;      /* one piece after another */
   --mess-field-stagger: 140ms;     /* the card's fields, one after another */
-  --mess-hold: 3500ms;             /* the quiet pause with the tidy card */
+  --mess-hold: 4000ms;             /* the quiet pause with the tidy card */
   --mess-leave: 600ms;             /* the card fades back out; its fields come in */
+  --mess-pose: 800ms;              /* she changes from frustrated to calm (and back), softly */
+  --mess-shine-time: 1100ms;       /* the shine passes over the card once … */
+  --mess-shine-delay: 500ms;       /* … a moment after the card appears */
+  --mess-shake: 420ms;             /* one small tremble of her head */
   --mess-float: 5s;                /* one slow float of a piece */
 }
 

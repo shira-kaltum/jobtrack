@@ -1,6 +1,8 @@
 // Dummy content for the landing page's demo (MessDemo): in each round, scattered pieces of the
 // search – an email, a WhatsApp, a sticky note, a missed call, a calendar reminder – and the one
 // tidy application card they become. One company per round: Wix, Monday, אלביט.
+// Each piece is used and a little dirty (see MessPiece); parts with pen: a word crossed out ('strike')
+// or a number circled ('circle') by hand.
 
 // Where each kind of piece came from (the small label on it)
 export const PIECE_SOURCES = {
@@ -23,8 +25,11 @@ export const MESS_STORIES = [
     pieces: [
       { kind: 'mail', from: 'נועה מ-Wix', text: 'נשמח לזמן אותך לראיון ביום רביעי…' },
       { kind: 'whatsapp', text: 'היי, אפשר לדבר מחר ב-2?' },
-      { kind: 'note', text: 'להתקשר לאלביט!! שכחתי מה אמרו' },
-      { kind: 'missed', text: '03-7654321 · אתמול 16:12' },
+      {
+        kind: 'note',
+        parts: [{ text: 'להתקשר ' }, { text: 'לוויקס', pen: 'strike' }, { text: ' לאלביט!! שכחתי מה אמרו' }],
+      },
+      { kind: 'missed', parts: [{ text: '03-7654321', pen: 'circle' }, { text: ' · אתמול 16:12' }] },
       { kind: 'calendar', text: 'רביעי 10:00 · ראיון?' },
     ],
   },
@@ -39,8 +44,11 @@ export const MESS_STORIES = [
     pieces: [
       { kind: 'whatsapp', from: 'איתי מ-Monday', text: 'היי, אפשר לדבר מחר ב-2?' },
       { kind: 'mail', from: 'Monday', text: 'קורות החיים שלך התקבלו, תודה' },
-      { kind: 'note', text: 'לשאול אם המשרה היברידית' },
-      { kind: 'missed', text: '054-7654321 · היום 09:40' },
+      {
+        kind: 'note',
+        parts: [{ text: 'לשאול אם המשרה ' }, { text: 'מהבית', pen: 'strike' }, { text: ' היברידית' }],
+      },
+      { kind: 'missed', parts: [{ text: '054-7654321', pen: 'circle' }, { text: ' · היום 09:40' }] },
       { kind: 'calendar', text: 'מחר 14:00 · שיחה עם…?' },
     ],
   },
@@ -53,8 +61,11 @@ export const MESS_STORIES = [
     contact: 'יוסי בן דוד',
     updated: 'עודכן מהשיחה של היום',
     pieces: [
-      { kind: 'note', text: 'להתקשר לאלביט!! שכחתי מה אמרו' },
-      { kind: 'missed', text: 'יוסי מאלביט · 052-9998877' },
+      {
+        kind: 'note',
+        parts: [{ text: 'להתקשר ליוסי!! ' }, { text: 'יום ג׳', pen: 'strike' }, { text: ' עד חמישי' }],
+      },
+      { kind: 'missed', parts: [{ text: 'יוסי מאלביט · ' }, { text: '052-9998877', pen: 'circle' }] },
       { kind: 'mail', from: 'אלביט מערכות', text: 'ההצעה המלאה מצורפת למייל' },
       { kind: 'whatsapp', text: 'יש לך עוד שאלות על החוזה?' },
       { kind: 'calendar', text: 'חמישי · לענות לאלביט' },

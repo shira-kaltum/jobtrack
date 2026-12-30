@@ -4,40 +4,211 @@
 .mess {
   position: relative;
   width: 100%;
-  max-width: var(--demo-width);
+  max-width: var(--mess-width);
   height: var(--mess-height);
   margin-inline: auto;
-  container-type: size; /* the pieces' offsets are % of the demo (cqw, cqh) */
+  container-type: size; /* the pieces' offsets are % of the scene (cqw, cqh) */
 }
 
-.mess-pieces {
+.mess-scene {
   position: absolute;
   inset: 0;
+  /* Where the desk is: under the laptop's base. The laptop's screen is in the middle of the scene,
+     moved by --mess-screen-x / -y. */
+  --screen-x: calc(var(--mess-screen-x) * 1cqw);
+  --screen-y: calc(var(--mess-screen-y) * 1cqh);
+  --desk-y: calc(50cqh + var(--screen-y) + var(--mess-screen-height) / 2 + var(--mess-laptop-base));
+}
+
+/* ---------- The drawing: thin black pen, the page inside its shapes ---------- */
+
+.mess-desk,
+.mess-person,
+.mess-laptop-base {
+  overflow: visible;
+}
+
+.mess-desk path,
+.mess-person .mess-line,
+.mess-laptop-base path {
+  fill: none;
+  stroke: var(--mess-ink);
+  stroke-width: var(--mess-pen-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mess-laptop-base path {
+  fill: var(--mess-ink-fill);
+}
+
+.mess-person .mess-ink {
+  fill: var(--mess-ink-fill);
+  stroke: var(--mess-ink);
+  stroke-width: var(--mess-pen-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mess-desk {
+  position: absolute;
+  top: var(--desk-y);
+  left: 0;
+  width: 100%;
+  height: var(--space-1);
+  transform: translateY(-50%);
+}
+
+.mess-person {
+  position: absolute;
+  bottom: calc(100cqh - var(--desk-y));
+  right: 0;
+  width: var(--mess-person-width);
+  height: auto;
+}
+
+/* The desk is drawn across the whole scene on the desktop */
+.mess-person-desk {
+  display: none;
+}
+
+/* The two poses fade softly into each other */
+.mess-pose {
+  transform-box: view-box;
+  transform-origin: 100px 230px; /* around her waist, at the desk */
+  transition:
+    opacity var(--mess-pose) var(--motion-ease),
+    transform var(--mess-pose) var(--motion-ease);
+}
+
+.mess-pose.is-calm {
+  opacity: 0;
+}
+
+.mess:is(.is-order, .is-still) .mess-pose.is-upset {
+  opacity: 0;
+}
+
+.mess:is(.is-order, .is-still) .mess-pose.is-calm {
+  opacity: 1;
+  transform: rotate(var(--mess-calm-lean)); /* she leans back */
+}
+
+/* Frustrated: her head trembles a little */
+.mess-head-shake {
+  transform-box: view-box;
+  transform-origin: 100px 130px; /* her neck */
+  animation: mess-shake var(--mess-shake) var(--motion-ease) infinite alternate;
+}
+
+@keyframes mess-shake {
+  from {
+    transform: rotate(calc(var(--mess-shake-turn) * -1));
+  }
+
+  to {
+    transform: rotate(var(--mess-shake-turn));
+  }
+}
+
+.mess-nerves path {
+  fill: none;
+  stroke: var(--mess-nerves);
+  stroke-width: var(--mess-pen-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Calm: the coffee cup, its steam and a small sparkle, in blue */
+.mess-calm-touch path {
+  fill: none;
+  stroke: var(--mess-calm);
+  stroke-width: var(--mess-pen-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mess-calm-touch .mess-cup {
+  fill: var(--mess-ink-fill);
+}
+
+/* ---------- The laptop: the card appears on its screen ---------- */
+
+.mess-laptop {
+  position: absolute;
+  top: calc(50% + var(--screen-y));
+  left: calc(50% + var(--screen-x));
+  width: var(--mess-screen-width);
+  height: var(--mess-screen-height);
+  transform: translate(-50%, -50%);
+}
+
+.mess-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: var(--mess-pen-width) solid var(--mess-ink);
+  border-radius: var(--radius-button);
+  background: var(--mess-screen-off);
+}
+
+/* The screen lights up in light blue when the card is on it */
+.mess-screen-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--mess-screen-on);
+  opacity: 0;
+  transition: opacity var(--mess-pose) var(--motion-ease);
+}
+
+.mess:is(.is-order, .is-still) .mess-screen-glow {
+  opacity: 1;
+}
+
+.mess-laptop-base {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(100% + var(--space-4));
+  height: var(--mess-laptop-base);
+  transform: translateX(-50%);
 }
 
 /* ---------- The pieces of the mess ---------- */
 
-/* Each piece's place: in the middle and small when gathered (or about to come out) … */
+/* Each piece's place: in the laptop's screen, small and straight when gathered (or about to come
+   out); it fades only at the end of the flight, as it goes into the screen … */
 .mess-slot {
   position: absolute;
   top: 50%;
   left: 50%;
   width: var(--mess-piece-width);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(var(--mess-gathered-scale));
+  transform: translate(-50%, -50%) translate(var(--screen-x), var(--screen-y)) rotate(0deg)
+    scale(var(--mess-gathered-scale));
   transition:
-    transform var(--mess-gather) var(--motion-ease),
-    opacity var(--mess-gather) var(--motion-ease);
-  transition-delay: calc(var(--i) * var(--mess-piece-stagger));
+    transform var(--mess-gather) var(--motion-ease) calc(var(--i) * var(--mess-piece-stagger)),
+    opacity calc(var(--mess-gather) * 0.4) var(--motion-ease)
+      calc(var(--i) * var(--mess-piece-stagger) + var(--mess-gather) * 0.55);
 }
 
-/* … and scattered and tilted in the mess */
+/* … and scattered and tilted in the mess, around her and on the desk */
 .mess.is-mess .mess-slot {
   opacity: 1;
-  transform: translate(-50%, -50%) translate(calc(var(--dx) * 1cqw), calc(var(--dy) * 1cqh)) rotate(var(--r));
+  transform: translate(-50%, -50%) translate(calc(var(--dx) * 1cqw), calc(var(--dy) * 1cqh)) rotate(var(--r))
+    scale(1);
+  transition:
+    transform var(--mess-gather) var(--motion-ease) calc(var(--i) * var(--mess-piece-stagger)),
+    opacity var(--mess-clean) var(--motion-ease) calc(var(--i) * var(--mess-piece-stagger));
 }
 
 .mess-piece {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-half);
@@ -45,7 +216,7 @@
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-button);
   background: var(--mess-paper);
-  box-shadow: var(--shadow-layer);
+  box-shadow: var(--mess-shadow-a);
   font-size: var(--mess-text);
   line-height: var(--line-height-body);
   color: var(--color-text);
@@ -65,8 +236,13 @@
 }
 
 .mess-piece-source {
+  position: relative;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
+}
+
+.mess-piece-text {
+  position: relative;
 }
 
 /* A WhatsApp bubble: light green, one sharp corner */
@@ -74,17 +250,19 @@
   border-color: transparent;
   border-start-start-radius: 0;
   background: var(--mess-whatsapp);
+  box-shadow: var(--mess-shadow-b);
 }
 
 .mess-piece.is-whatsapp .mess-piece-source {
   color: var(--mess-whatsapp-text);
 }
 
-/* A sticky note: yellow, square */
+/* A sticky note: yellow, square, crumpled */
 .mess-piece.is-note {
   border-color: transparent;
   border-radius: 0;
   background: var(--mess-note);
+  box-shadow: var(--mess-shadow-crumple);
 }
 
 .mess-piece.is-note .mess-piece-source {
@@ -92,13 +270,142 @@
 }
 
 /* A missed call: its label in red */
+.mess-piece.is-missed {
+  box-shadow: var(--mess-shadow-c);
+}
+
 .mess-piece.is-missed .mess-piece-source {
   color: var(--color-error);
 }
 
-/* A calendar reminder: a blue line on top */
+/* A calendar reminder: a blue line on top, its bottom torn off a planner */
 .mess-piece.is-calendar {
   border-top: var(--mess-calendar-line) solid var(--color-accent);
+  border-bottom-color: transparent;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: var(--mess-shadow-b);
+}
+
+/* ---------- The dirt: it fades away while the pieces fly into the screen ---------- */
+
+.mess-dirt {
+  pointer-events: none;
+  transition: opacity var(--mess-clean) var(--motion-ease);
+}
+
+.mess:not(.is-mess) .mess-dirt {
+  opacity: 0;
+}
+
+/* A round coffee stain, light brown and see-through, half off the corner of the email */
+.mess-stain {
+  position: absolute;
+  bottom: calc(var(--space-1-5) * -1);
+  left: calc(var(--space-1) * -1);
+  width: var(--mess-stain-size);
+  height: var(--mess-stain-size);
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle,
+    var(--mess-coffee-inside) 0 58%,
+    var(--mess-coffee) 62% 68%,
+    var(--mess-coffee-inside) 72%,
+    transparent 74%
+  );
+}
+
+/* Tape that holds the WhatsApp piece */
+.mess-tape {
+  position: absolute;
+  top: calc(var(--mess-tape-height) / -2);
+  left: 50%;
+  width: var(--mess-tape-width);
+  height: var(--mess-tape-height);
+  border-inline: var(--border-width) dashed var(--mess-tape-line);
+  background: var(--mess-tape);
+  transform: translateX(-50%) rotate(var(--mess-tape-turn));
+}
+
+/* The note's creases: fold lines, light and dark patches */
+.mess-crumple {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, var(--mess-crumple-light), transparent 38%),
+    linear-gradient(200deg, transparent 52%, var(--mess-crumple-dark) 53%, transparent 80%),
+    linear-gradient(20deg, var(--mess-crumple-dark), transparent 30%);
+}
+
+.mess-crumple svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mess-crumple path {
+  fill: none;
+  stroke: var(--mess-crease);
+  stroke-width: var(--border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+/* "!!" in pen, in the note's corner */
+.mess-bang {
+  position: absolute;
+  top: calc(var(--space-1) * -1);
+  left: var(--space-1);
+  width: var(--space-3);
+  height: var(--space-4);
+}
+
+.mess-bang path {
+  fill: none;
+  stroke: var(--mess-ink);
+  stroke-width: var(--mess-pen-scribble);
+  stroke-linecap: round;
+}
+
+.mess-bang circle {
+  fill: var(--mess-ink);
+}
+
+/* The calendar piece's torn bottom: a jagged strip of the same paper */
+.mess-torn {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--border-width) * -1);
+  width: calc(100% + var(--border-width) * 2);
+  height: var(--mess-torn-height);
+  margin-top: calc(var(--border-width) * -1);
+}
+
+.mess-torn path {
+  fill: var(--mess-paper);
+  stroke: var(--color-line);
+  stroke-width: var(--border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+/* A word crossed out or a number circled by hand */
+.mess-pen-place {
+  position: relative;
+  white-space: nowrap;
+}
+
+.mess-pen {
+  position: absolute;
+  inset: calc(var(--space-half) * -1) calc(var(--space-1) * -1);
+  width: calc(100% + var(--space-1) * 2);
+  height: calc(100% + var(--space-half) * 2);
+  overflow: visible;
+}
+
+.mess-pen path {
+  fill: none;
+  stroke: var(--mess-ink);
+  stroke-width: var(--mess-pen-scribble);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 /* What JobTrack found in a message ("איך זה עובד", step 2) */
@@ -109,15 +416,13 @@
   color: inherit;
 }
 
-/* ---------- The tidy card ---------- */
+/* ---------- The tidy card, on the screen ---------- */
 
 .mess-card-place {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
   width: var(--mess-card-width);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(var(--popup-scale));
+  transform: scale(var(--popup-scale));
   transition:
     transform var(--mess-leave) var(--motion-ease),
     opacity var(--mess-leave) var(--motion-ease);
@@ -125,7 +430,34 @@
 
 .mess:is(.is-order, .is-still) .mess-card-place {
   opacity: 1;
-  transform: translate(-50%, -50%);
+  transform: none;
+}
+
+/* A soft shine passes over the card once, a moment after it appears */
+.mess-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  pointer-events: none;
+}
+
+.mess-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(105deg, transparent, var(--mess-shine), transparent);
+  transform: translateX(-110%);
+}
+
+.mess.is-order .mess-shine::before {
+  transform: translateX(210%);
+  transition: transform var(--mess-shine-time) var(--motion-ease) var(--mess-shine-delay);
+}
+
+.mess.is-still .mess-shine {
+  display: none;
 }
 
 .story-card {
@@ -226,12 +558,36 @@
   height: var(--icon-size-sm);
 }
 
-/* ---------- Phone: fewer pieces (3), smaller ---------- */
+/* Reduced motion: only the calm moment, nothing moves */
+.mess.is-still * {
+  animation: none;
+  transition: none;
+}
+
+/* ---------- Phone: three smaller pieces, the woman small above the laptop ---------- */
 @media (max-width: 1023px) {
   .mess {
     --mess-height: var(--mess-height-sm);
     --mess-piece-width: var(--mess-piece-width-sm);
     --mess-card-width: var(--mess-card-width-sm);
+    --mess-screen-width: var(--mess-screen-width-sm);
+    --mess-screen-height: var(--mess-screen-height-sm);
+    --mess-screen-x: var(--mess-screen-x-sm);
+    --mess-screen-y: var(--mess-screen-y-sm);
+  }
+
+  .mess-desk {
+    display: none;
+  }
+
+  .mess-person {
+    top: 0;
+    bottom: auto;
+    width: var(--mess-person-width-sm);
+  }
+
+  .mess-person-desk {
+    display: inline;
   }
 
   .mess-slot.is-extra {
@@ -239,7 +595,8 @@
   }
 
   .mess.is-mess .mess-slot {
-    transform: translate(-50%, -50%) translate(calc(var(--mdx) * 1cqw), calc(var(--mdy) * 1cqh)) rotate(var(--r));
+    transform: translate(-50%, -50%) translate(calc(var(--mdx) * 1cqw), calc(var(--mdy) * 1cqh)) rotate(var(--r))
+      scale(1);
   }
 
   .story-card {
