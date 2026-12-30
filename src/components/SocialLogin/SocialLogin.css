@@ -1,0 +1,71 @@
+/* Above the login and register forms: three buttons with the services' small logos, all the same
+   size, then a thin line with "או" in its middle */
+
+.social-login {
+  margin-top: var(--space-3);
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-logo {
+  flex-shrink: 0;
+  width: var(--social-logo-size);
+  height: var(--social-logo-size);
+}
+
+.social-logo .is-google-red {
+  fill: var(--brand-google-red);
+}
+
+.social-logo .is-google-blue {
+  fill: var(--brand-google-blue);
+}
+
+.social-logo .is-google-yellow {
+  fill: var(--brand-google-yellow);
+}
+
+.social-logo .is-google-green {
+  fill: var(--brand-google-green);
+}
+
+.social-logo .is-facebook {
+  fill: var(--brand-facebook);
+}
+
+.social-logo .is-linkedin {
+  fill: var(--brand-linkedin);
+}
+
+.social-logo .is-white {
+  fill: var(--color-paper);
+}
+
+/* The line with "או": two thin lines and the word between them */
+.social-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}
+
+.social-or::before,
+.social-or::after {
+  content: '';
+  flex: 1;
+  height: var(--border-width);
+  background: var(--color-border);
+}
+
+/* the form comes right after the line */
+.social-login + .auth-form {
+  margin-top: var(--space-2);
+}

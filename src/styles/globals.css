@@ -431,6 +431,14 @@
   --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
   --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
   --writing-rule: 28px;            /* ruled paper: the room of one line */
+  /* The login services' own colors – only in their small logos on "להמשיך עם …" */
+  --brand-google-blue: #4285F4;
+  --brand-google-red: #EA4335;
+  --brand-google-yellow: #FBBC05;
+  --brand-google-green: #34A853;
+  --brand-facebook: #1877F2;
+  --brand-linkedin: #0A66C2;
+  --social-logo-size: 20px;
   --field-border: var(--color-text-muted); /* the add application form: a clear line around each field */
   --field-border-width: 1px;
   --wizard-side-width: 300px;     /* her and "כבר במסלול שלך" next to the form (1024–1279px) */

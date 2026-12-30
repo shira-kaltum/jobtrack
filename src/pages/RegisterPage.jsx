@@ -4,6 +4,7 @@ import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import { emailCheck, required, useAuthForm } from '../hooks/useAuthForm.js'
 import { useLift } from '../hooks/useLift.js'
+import SocialLogin from '../components/SocialLogin/SocialLogin.jsx'
 
 const MIN_PASSWORD = 6
 
@@ -50,6 +51,8 @@ export default function RegisterPage() {
         </>
       }
     >
+      {/* DUMMY: a service acts like a login that worked – her moment of hope, then the home screen */}
+      <SocialLogin onPick={() => lift(() => navigate('/home'))} disabled={lifted} />
       <form className="auth-form" noValidate onSubmit={submit(() => lift(() => navigate('/home')))}>
         <FormField label="שם" autoComplete="name" {...field('name')} />
         <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />

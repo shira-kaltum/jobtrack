@@ -4,6 +4,7 @@ import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import { emailCheck, required, useAuthForm } from '../hooks/useAuthForm.js'
 import { useLift } from '../hooks/useLift.js'
+import SocialLogin from '../components/SocialLogin/SocialLogin.jsx'
 
 /** Login. DUMMY: after the checks it goes to /home (no real auth yet), after her small moment of hope. */
 export default function LoginPage() {
@@ -29,6 +30,8 @@ export default function LoginPage() {
         </>
       }
     >
+      {/* DUMMY: a service acts like a login that worked – her moment of hope, then the home screen */}
+      <SocialLogin onPick={() => lift(() => navigate('/home'))} disabled={lifted} />
       <form className="auth-form" noValidate onSubmit={submit(() => lift(() => navigate('/home')))}>
         <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />
         <FormField label="סיסמה" type="password" autoComplete="current-password" {...field('password')} />
