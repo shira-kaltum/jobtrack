@@ -4,11 +4,14 @@ import { dayLetter, shortDate } from '../../utils/dates.js'
 import { CHANNEL_OPTIONS } from '../../data/channels.js'
 import Button from '../Button/Button.jsx'
 import Icon from '../Icon.jsx'
+import Peep from '../Peep/Peep.jsx'
 import './UpdateSuggestion.css'
 
 
 /**
  * The body of the update window after detection. Goes inside UpdateSheet.
+ * Next to the heading: the woman, small. She read the message with the AI: she nods when a stage
+ *   was found, and is puzzled when not.
  * - Stage found: "מה ה-AI הבין" and a list, one row per thing found: application, stage (mini path
  *   from the current stage to the new one), date and time, place, channel. Rows with nothing found are hidden.
  * - Stage not found (result.toStage is null): a red "לא הצלחנו להבין מה השתנה" and a manual stage choice.
@@ -39,16 +42,19 @@ export default function UpdateSuggestion({ result, text, channel, onSave, onCanc
 
   return (
     <div className="suggestion">
-      {unclear ? (
-        <div className="suggestion-error" role="alert">
-          <Icon name="alert" strokeWidth={1.8} />
-          <p className="suggestion-error-title">לא הצלחנו להבין מה השתנה</p>
-        </div>
-      ) : (
-        <h3 className="suggestion-found" id="suggestion-found-title">
-          מה ה-AI הבין
-        </h3>
-      )}
+      <div className="suggestion-head">
+        <Peep className="suggestion-peep" pose="read" face={unclear ? null : 'warm'} nod={!unclear} puzzled={unclear} />
+        {unclear ? (
+          <div className="suggestion-error" role="alert">
+            <Icon name="alert" strokeWidth={1.8} />
+            <p className="suggestion-error-title">לא הצלחנו להבין מה השתנה</p>
+          </div>
+        ) : (
+          <h3 className="suggestion-found" id="suggestion-found-title">
+            מה ה-AI הבין
+          </h3>
+        )}
+      </div>
 
       <ul className="ai-list" aria-labelledby={unclear ? undefined : 'suggestion-found-title'}>
         <AiRow label="מועמדות">

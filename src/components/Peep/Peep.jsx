@@ -474,6 +474,26 @@ const POSES = {
       </>
     ),
   },
+  // The update page: sitting at the desk, one hand reaching to the laptop on her side (to the left),
+  // pasting the message she got
+  paste: {
+    face: 'soft',
+    head: 'translate(-2 2)',
+    breath: true,
+    arms: () => (
+      <>
+        <path
+          className="peep-ink is-shirt"
+          d="M148 138 C158 160 158 190 150 204 C140 214 122 214 108 212 L108 200 C120 202 134 200 138 194 C142 180 140 160 134 150 Z"
+        />
+        <Hand d="M112 198 C104 195 99 201 101 209 C103 214 111 214 113 210 Z" fingers="M110 202 H103 M110 206 H102" />
+        <path className="peep-ink is-shirt" d="M52 138 C40 158 26 180 12 194 L22 204 C38 192 56 174 64 150 Z" />
+        <g className="peep-pen-hand">
+          <Hand d="M2 196 C6 188 18 188 20 196 C20 204 12 208 6 204 Z" fingers="M7 197 L7 203 M12 196 L12 204" />
+        </g>
+      </>
+    ),
+  },
   // Saved: the notebook is closed, both forearms resting on it, a big smile
   done: {
     face: 'bright',

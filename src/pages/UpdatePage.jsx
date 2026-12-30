@@ -11,6 +11,7 @@ import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import { HOW_STEPS } from '../data/howItWorks.js'
 import Icon from '../components/Icon.jsx'
 import ReadingLine from '../components/ReadingLine/ReadingLine.jsx'
+import UpdateScene from '../components/UpdateScene/UpdateScene.jsx'
 import './UpdatePage.css'
 
 const TITLE = 'זיהוי ועדכון'
@@ -58,8 +59,12 @@ export default function UpdatePage() {
       <Navbar title={TITLE} />
 
       <header className="update-intro">
-        <h1 className="update-title">מה קיבלת?</h1>
-        <p className="update-subtitle">הדביקי את המייל או ההודעה, ונציע לאיזו מועמדות ולאיזה שלב זה שייך</p>
+        <div className="update-intro-words">
+          <h1 className="update-title">מה קיבלת?</h1>
+          <p className="update-subtitle">הדביקי את המייל או ההודעה, ונציע לאיזו מועמדות ולאיזה שלב זה שייך</p>
+        </div>
+        {/* She pastes the message into her laptop, then reads it with the AI */}
+        <UpdateScene channel={CHANNEL_OPTIONS[tabIndex]?.label} text={flow.text} loading={flow.loading} />
       </header>
 
       <div className="update-layout">

@@ -5,6 +5,24 @@
 }
 
 /* ---------- "מה ה-AI הבין" ---------- */
+/* The heading with her next to it, small: she nods (found) or is puzzled (not found) */
+.suggestion-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1-5);
+}
+
+.suggestion-head > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestion-peep {
+  flex-shrink: 0;
+  width: calc(var(--suggestion-peep-height) * 200 / 240);
+  height: var(--suggestion-peep-height);
+}
+
 .suggestion-found {
   display: flex;
   align-items: center;

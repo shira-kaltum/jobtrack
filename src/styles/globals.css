@@ -425,6 +425,10 @@
   --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
   --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
   --writing-rule: 28px;            /* ruled paper: the room of one line */
+  --update-peep-height: 170px;     /* the update page: she pastes the message and reads it (from 1024px) */
+  --update-peep-height-sm: 110px;  /* phone */
+  --update-laptop-width: 200px;
+  --suggestion-peep-height: 72px;   /* the suggestion window: she nods next to its heading */
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;

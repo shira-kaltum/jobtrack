@@ -1,0 +1,103 @@
+/* The update page: the woman at her desk and a yellow laptop next to her (to her left).
+   --update-scene-height: how tall she is (phone smaller). Lines black, flat fills, text black. */
+
+.update-scene {
+  --update-scene-height: var(--update-peep-height-sm);
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.update-scene-peep {
+  flex-shrink: 0;
+  width: calc(var(--update-scene-height) * 200 / 240);
+  height: var(--update-scene-height);
+}
+
+.update-scene-laptop {
+  flex-shrink: 1;
+  width: var(--update-laptop-width);
+  min-width: 0;
+  margin-inline-start: calc(var(--update-scene-height) * -0.06);
+  margin-bottom: calc(var(--update-scene-height) * 4 / 240); /* on the desk line */
+}
+
+.update-scene-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  min-height: calc(var(--update-scene-height) * 0.6);
+  padding: var(--space-1-5);
+  overflow: hidden;
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-tight);
+}
+
+.update-scene.is-reading .update-scene-screen {
+  background: var(--color-lilac);
+}
+
+.update-scene-title {
+  font-weight: var(--font-weight-bold);
+}
+
+/* The start of the message: at most three lines */
+.update-scene-text {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.update-scene-text.is-empty {
+  color: var(--color-text-muted);
+}
+
+/* While the AI reads: a line moves down the screen, again and again */
+.update-scene-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: var(--border-width-selected);
+  background: var(--color-ink);
+  animation: update-scene-scan var(--motion-loop) var(--motion-ease) infinite;
+}
+
+@keyframes update-scene-scan {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(var(--update-scene-height) * 0.6));
+  }
+}
+
+.update-scene-base {
+  display: block;
+  width: calc(100% + var(--space-2));
+  height: var(--space-1);
+  margin-inline-start: calc(var(--space-1) * -1);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--color-paper);
+}
+
+@media (min-width: 1024px) {
+  .update-scene {
+    --update-scene-height: var(--update-peep-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-scene-scan {
+    animation: none;
+    top: 50%;
+  }
+}
