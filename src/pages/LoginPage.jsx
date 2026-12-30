@@ -9,7 +9,7 @@ import { useLift } from '../hooks/useLift.js'
 export default function LoginPage() {
   const navigate = useNavigate()
   const [lifted, lift] = useLift()
-  const { field, submit } = useAuthForm({
+  const { field, submit, hasErrors } = useAuthForm({
     email: { validate: emailCheck },
     password: { validate: required('חסרה סיסמה') },
   })
@@ -21,6 +21,7 @@ export default function LoginPage() {
       sideText="כל המועמדויות שלך מחכות לך בדיוק איפה שהשארת אותן."
       pose="trust"
       lifted={lifted}
+      puzzled={hasErrors}
       footer={
         <>
           <span>אין לך חשבון?</span>

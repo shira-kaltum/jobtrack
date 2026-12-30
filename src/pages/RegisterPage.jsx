@@ -11,7 +11,7 @@ const MIN_PASSWORD = 6
 export default function RegisterPage() {
   const navigate = useNavigate()
   const [lifted, lift] = useLift()
-  const { field, submit } = useAuthForm({
+  const { field, submit, hasErrors } = useAuthForm({
     name: { validate: required('איך קוראים לך?') },
     email: { validate: emailCheck },
     password: {
@@ -30,6 +30,7 @@ export default function RegisterPage() {
       sideText="שתי דקות, ולא תצטרכי לזכור שום דבר בראש."
       pose="collect"
       lifted={lifted}
+      puzzled={hasErrors}
       footer={
         <>
           <span>כבר יש לך חשבון?</span>

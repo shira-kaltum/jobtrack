@@ -24,6 +24,27 @@
   animation: toast-in var(--motion-page) var(--motion-ease) both;
 }
 
+/* A moment of joy after an update: the woman stands next to the message, on its start side
+   (the message moves over to make room for her, so both fit on a phone) */
+.toast.has-peep {
+  position: relative;
+  max-width: calc(100vw - var(--toast-peep-width-sm) - var(--space-1) - var(--space-2) * 2);
+  margin-inline-start: calc(var(--toast-peep-width-sm) + var(--space-1));
+}
+
+.toast-peep {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: calc(100% + var(--space-1));
+  width: var(--toast-peep-width-sm);
+  height: auto;
+}
+
+.toast-note {
+  margin-inline-start: var(--space-1);
+  font-weight: var(--font-weight-regular);
+}
+
 /* Going: it slides back down and fades (the copy made by useExitAnimation) */
 .toast.is-leaving {
   position: absolute;
@@ -88,6 +109,14 @@
   .toast-region {
     bottom: var(--space-4);
     padding-inline-start: var(--sidebar-width);
+  }
+
+  .toast.has-peep {
+    margin-inline-start: calc(var(--toast-peep-width) + var(--space-1));
+  }
+
+  .toast-peep {
+    width: var(--toast-peep-width);
   }
 }
 

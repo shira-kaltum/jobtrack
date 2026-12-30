@@ -42,6 +42,28 @@
   gap: var(--space-2);
 }
 
+/* Under the heading: the woman, small (never bigger than the heading), and one warm sentence */
+.home-mood {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+}
+
+.home-mood-peep {
+  flex-shrink: 0;
+  width: var(--home-peep-width-sm);
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .home-mood-peep {
+    width: var(--home-peep-width);
+  }
+}
+
 
 .home .icon {
   width: var(--icon-size);

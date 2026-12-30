@@ -21,6 +21,8 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // A name that was never defined (also part of js.configs.recommended; written here so it stays on)
+      'no-undef': 'error',
     },
   },
 ])

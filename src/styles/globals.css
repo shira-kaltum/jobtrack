@@ -387,6 +387,18 @@
   --peep-collect: 6s;              /* one round of the notes flying into her folder */
   --peep-scratch-loop: 4s;         /* she scratches her head, then rests */
   --peep-lift: 900ms;              /* after a form is sent: her small moment of hope before the next page */
+  --peep-puzzle-shift: 3px;        /* a field is missing: she turns her head to the form … */
+  --peep-puzzle-turn: 8deg;        /* … and tilts it, confused */
+  --peep-hop-height: 8px;          /* joy after an update: how high she jumps */
+  --peep-hop: 1100ms;              /* one jump (she jumps twice) */
+  --peep-twinkle: 900ms;           /* a job offer: the sparkles twinkle */
+  --peep-tug: 2px;                 /* an interview today: she tugs her shirt straight … */
+  --peep-tug-loop: 4s;             /* … now and then */
+  /* Inside the app */
+  --home-peep-width: 56px;         /* home: next to the sentence under the heading, never bigger than the heading */
+  --home-peep-width-sm: 44px;
+  --toast-peep-width: 64px;        /* next to the "עודכן" message */
+  --toast-peep-width-sm: 52px;
   /* Next to the login / register / forgot-password forms */
   --auth-peep-width: 300px;       
   --auth-peep-width-sm: 88px;      /* phone: small, above the form */

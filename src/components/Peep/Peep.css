@@ -102,12 +102,91 @@
 }
 
 .peep-face.is-bright,
-.peep.is-lifted .peep-face:not(.is-bright) {
+.peep-face.is-puzzled,
+.peep.is-lifted .peep-face:not(.is-bright),
+.peep.is-puzzled .peep-face:not(.is-puzzled) {
   opacity: 0;
 }
 
-.peep.is-lifted .peep-face.is-bright {
+.peep.is-lifted .peep-face.is-bright,
+.peep.is-puzzled:not(.is-lifted) .peep-face.is-puzzled {
   opacity: 1;
+}
+
+/* A field is missing: confused, not angry – she turns her head to the form and tilts it a little,
+   and a small question mark appears. When the fields are fixed she turns back, softly. */
+.peep.is-puzzled:not(.is-lifted) .peep-head {
+  transform: translateX(var(--peep-puzzle-shift)) rotate(var(--peep-puzzle-turn));
+}
+
+.peep-question {
+  opacity: 0;
+  transition: opacity var(--peep-pose) var(--motion-ease);
+}
+
+.peep.is-puzzled:not(.is-lifted) .peep-question {
+  opacity: 1;
+}
+
+/* Joy after an update: she jumps twice */
+.peep-hopping {
+  animation: peep-hop var(--peep-hop) var(--motion-ease) 2;
+}
+
+@keyframes peep-hop {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+
+  22% {
+    transform: translateY(calc(var(--peep-hop-height) * -1));
+  }
+
+  70% {
+    transform: translateY(calc(var(--peep-hop-height) * -0.5));
+  }
+}
+
+/* A job offer: the mustard sparkles twinkle, one after another */
+.peep-twinkle path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: peep-twinkle var(--peep-twinkle) var(--motion-ease) infinite alternate;
+}
+
+.peep-twinkle path:nth-child(even) {
+  animation-delay: calc(var(--peep-twinkle) / -2);
+}
+
+@keyframes peep-twinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+/* An interview today: her hands tug her shirt straight now and then */
+.peep-tugging {
+  animation: peep-tug var(--peep-tug-loop) var(--motion-ease) infinite;
+}
+
+@keyframes peep-tug {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+
+  12%,
+  30% {
+    transform: translateY(var(--peep-tug));
+  }
+
+  21% {
+    transform: none;
+  }
 }
 
 /* Register: crumpled notes fly softly into the folder in her hands, straightening on the way */

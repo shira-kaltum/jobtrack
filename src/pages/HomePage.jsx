@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { applications as allApplications, needsFollowUp, STAGE_LABELS } from '../data/applications.js'
+import { applications as allApplications, demoDay, needsFollowUp, STAGE_LABELS } from '../data/applications.js'
 import {
   dayLetter,
   daysSince,
@@ -26,6 +26,7 @@ import CountUp from '../components/CountUp/CountUp.jsx'
 import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
+import Peep from '../components/Peep/Peep.jsx'
 import { getReminders } from '../utils/reminders.js'
 import './HomePage.css'
 
@@ -45,10 +46,12 @@ export default function HomePage() {
   const isDesktop = useIsDesktop()
   const [query, setQuery] = useState('')
 
-  // /home?empty=1 shows the empty state even when there is data
-  const applications = searchParams.get('empty') === '1' ? [] : allApplications
-  const isEmpty = applications.length === 0
+  // /home?empty=1 shows the empty state even when there is data;
+  // /home?day=waiting and /home?day=calm show the other kinds of day (see demoDay)
   const now = new Date()
+  const applications =
+    searchParams.get('empty') === '1' ? [] : demoDay(allApplications, searchParams.get('day'), now)
+  const isEmpty = applications.length === 0
   const headerRef = useRef(null)
 
   // Scrolling down, the heading shrinks a little and the date above it fades (--header-shrink)
@@ -67,6 +70,7 @@ export default function HomePage() {
           <h1 className="home-title">
             <PersonalTitle applications={applications} now={now} />
           </h1>
+          {!isEmpty && <DayMood applications={applications} now={now} />}
         </div>
         <div className="home-header-actions">
           {/* Desktop: the search sits in the header, next to the notifications button */}
@@ -102,6 +106,31 @@ function PersonalTitle({ applications, now }) {
   if (waiting.length === 1) return `${waiting[0].company} לא ענו כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`
   if (waiting.length > 1) return `${waiting.length} מועמדויות מחכות לתשובה`
   return 'המסלול שלי'
+}
+
+/**
+ * Under the heading: the woman (Peep, small, decoration) and one short, warm sentence that fits
+ * what happens today, in this order – an interview today, an application that waits long for an
+ * answer (as in "כדאי לבדוק"), or nothing urgent. The sentence is plain text for screen readers.
+ */
+function dayMood(applications, now) {
+  const interview = applications.some((app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now))
+  if (interview) return { pose: 'ready', text: 'היום זה היום. את מוכנה.' }
+  const waiting = applications
+    .filter((app) => needsFollowUp(app, now))
+    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+  if (waiting.length) return { pose: 'phone', text: `${waiting[0].company} עוד לא ענו. אולי שווה להזכיר להם?` }
+  return { pose: 'calm', text: 'הכל במקום. אפשר לנשום.' }
+}
+
+function DayMood({ applications, now }) {
+  const mood = dayMood(applications, now)
+  return (
+    <p className="home-mood">
+      <Peep className="home-mood-peep" pose={mood.pose} />
+      <span>{mood.text}</span>
+    </p>
+  )
 }
 
 /* ---------- With applications ---------- */

@@ -11,7 +11,7 @@ import { useLift } from '../hooks/useLift.js'
 export default function ForgotPasswordPage() {
   const [sentTo, setSentTo] = useState('')
   const [lifted, lift] = useLift()
-  const { field, submit } = useAuthForm({ email: { validate: emailCheck } })
+  const { field, submit, hasErrors } = useAuthForm({ email: { validate: emailCheck } })
 
   return (
     <AuthCard
@@ -21,6 +21,7 @@ export default function ForgotPasswordPage() {
       sideText="נשלח לך קישור, ותחזרי לעניינים תוך דקה."
       pose="scratch"
       lifted={lifted}
+      puzzled={hasErrors}
       footer={
         <>
           <Link to="/login">חזרה להתחברות</Link>

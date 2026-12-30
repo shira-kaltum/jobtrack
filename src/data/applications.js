@@ -191,6 +191,30 @@ export function needsFollowUp(app, now = new Date()) {
   return Boolean(app.followUpDays) && app.stage !== 'rejected' && daysSince(app.updatedAt, now) >= app.followUpDays
 }
 
+/**
+ * For the demo of the home screen (/home?day=…), shows the three kinds of day with the same data:
+ * waiting – no interview today (today's interview moves to tomorrow), so the applications that wait
+ *   for an answer lead; calm – also nothing waits for an answer (as if they had all just answered).
+ * Any other value: the data as it is (today there is an interview).
+ */
+export function demoDay(apps, day, now = new Date()) {
+  if (day !== 'waiting' && day !== 'calm') return apps
+  const tomorrow = (iso) => {
+    const d = new Date(iso)
+    d.setDate(d.getDate() + 1)
+    return d.toISOString()
+  }
+  return apps.map((app) => {
+    let next = app
+    if (app.nextEvent && new Date(app.nextEvent.at).toDateString() === now.toDateString()) {
+      const event = app.nextEvent
+      next = { ...next, nextEvent: { ...event, at: tomorrow(event.at), endAt: event.endAt && tomorrow(event.endAt) } }
+    }
+    if (day === 'calm' && needsFollowUp(app, now)) next = { ...next, updatedAt: now.toISOString() }
+    return next
+  })
+}
+
 // days: 3 | 7 | 14, or null to turn the reminder off – in memory only, like applyUpdate
 export function setFollowUp(id, days) {
   const app = getApplication(id)

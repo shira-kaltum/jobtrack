@@ -162,7 +162,7 @@ export default function ApplicationPage() {
         />
       )}
 
-      <Toast message={updated ? 'עודכן' : null} onDone={hideToast} />
+      <Toast message={updated ? 'עודכן' : null} onDone={hideToast} moment={updated ? joyMoment(app, fromStage) : null} />
     </div>
   )
 }
@@ -231,6 +231,23 @@ const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', 
 
 // fromStage: the stage before an update that was just saved. The line then fills from that station
 // to the new one, and the new station lights up when the line reaches it.
+/**
+ * A moment of joy after an update that moved the application to a new stage, shown next to "עודכן":
+ * invited to a call or an interview – she jumps; a job offer – great joy with mustard sparkles;
+ * rejected – not sad, a hand on her heart. Any other update: only "עודכן".
+ */
+const JOY_MOMENTS = {
+  screening: { pose: 'jump', text: 'יש! זומנת.' },
+  interview: { pose: 'jump', text: 'יש! זומנת.' },
+  offer: { pose: 'cheer', text: 'הגעת. מגיע לך.' },
+  rejected: { pose: 'heart', text: 'לא הפעם. יש עוד בדרך.' },
+}
+
+function joyMoment(app, fromStage) {
+  if (!fromStage || fromStage === app.stage) return null
+  return JOY_MOMENTS[app.stage] ?? null
+}
+
 function StagePath({ app, fromStage = null }) {
   const isRejected = app.stage === 'rejected'
   const lineRef = useRef(null)

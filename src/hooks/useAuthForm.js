@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
  * Simple form state with "required" checks, shared by the three pages.
  * fields: { name: { initial, validate(value) → error message or '' } }
  * submit(onValid): checks every field, focuses the first one with an error, else calls onValid(values).
+ * hasErrors: some field shows an error now (each error clears as soon as its field is changed).
  */
 export function useAuthForm(fields) {
   const [values, setValues] = useState(() =>
@@ -36,7 +37,9 @@ export function useAuthForm(fields) {
     else onValid(values)
   }
 
-  return { field, submit }
+  const hasErrors = Object.values(errors).some(Boolean)
+
+  return { field, submit, hasErrors }
 }
 
 // Common checks
