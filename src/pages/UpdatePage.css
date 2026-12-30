@@ -33,6 +33,36 @@
   color: var(--color-text-muted);
 }
 
+/* Coming from "לעדכן" on the home screen: which application this update is for */
+.update-preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-fill);
+  color: var(--color-text);
+}
+
+.update-preset-clear {
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.update-preset-clear:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
 .update-layout {
   display: flex;
   flex-direction: column;

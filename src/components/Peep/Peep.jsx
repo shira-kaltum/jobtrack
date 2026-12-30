@@ -599,6 +599,39 @@ const POSES = {
       </g>
     ),
   },
+  // Home, in the morning: sitting at her desk, one arm stretching up over her head, her coffee in
+  // the other hand, eyes closed for a moment
+  stretch: {
+    face: 'calm',
+    tilt: -6,
+    breath: true,
+    arms: () => (
+      <>
+        <path className="peep-ink is-shirt" d="M56 136 C46 118 42 94 46 70 C50 60 62 52 74 50 L76 62 C66 64 60 70 58 78 C58 96 62 114 68 128 Z" />
+        <Hand d="M72 46 C80 40 90 44 90 52 C90 60 82 64 76 62 Z" fingers="M78 46 L82 54 M84 45 L86 53" />
+        <path className="peep-ink is-shirt" d={ARM_HOLD_RIGHT} />
+        <Cup />
+        <HoldingHand />
+      </>
+    ),
+    around: () => <path className="peep-detail" d="M30 44 L22 40 M28 56 L19 56 M34 32 L28 25" />,
+  },
+  // Home, a task done: a high five – one arm up to the side with an open hand, a big smile
+  five: {
+    face: 'joy',
+    hop: true,
+    arms: () => (
+      <>
+        <ArmDownLeft />
+        <path className="peep-ink is-shirt" d="M148 138 C160 124 168 104 170 84 L158 82 C156 100 150 116 136 128 Z" />
+        <Hand
+          d="M154 84 C150 72 154 58 164 58 C174 58 178 72 174 84 Z"
+          fingers="M158 62 L158 72 M163 59 L163 71 M168 59 L168 71 M173 62 L172 72"
+        />
+      </>
+    ),
+    around: () => <path className="peep-detail" d="M182 54 L190 48 M184 68 L193 68 M180 40 L185 32" />,
+  },
   // Walking on the application's path, arms down, a small smile
   walk: {
     face: 'soft',

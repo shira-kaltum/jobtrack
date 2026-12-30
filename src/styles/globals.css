@@ -480,7 +480,15 @@
   --home-peep-height-md: 210px;    /* 1024–1279px */
   --home-peep-height-sm: 150px;    /* phone */
   --home-scene-min: 280px;
-  --home-bubble-max: 220px;        /* her speech bubble */
+  --home-bubble-max: 320px;        /* her speech bubble (the three answers fit in it) */
+  --home-mood-face: 24px;          /* the small face next to each answer */
+  --home-mood-wait: 9000ms;        /* no answer: after this she goes on to the day's sentence */
+  --home-moment: 4500ms;           /* her reaction (to an answer, to a done task) before the day's sentence */
+  --home-lamp-glow: 0.55;          /* evening: the lamp's light */
+  --home-confetti: 900ms;          /* a task done: the confetti flies out … */
+  --home-confetti-reach: 90px;     /* … this far */
+  --home-task-width: 260px;        /* today's task: the small note next to her */
+  --home-task-turn: -2deg;
   --home-prop-width: 176px;        /* the laptop / phone next to her */
   --home-prop-width-sm: 124px;
   --toast-peep-width: 64px;        /* next to the "עודכן" message */

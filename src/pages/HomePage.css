@@ -543,3 +543,131 @@
     flex: 1;
   }
 }
+
+/* ---------- Today's task: a small yellow note next to her ---------- */
+.home-top-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.home-task {
+  align-self: flex-start;
+  width: 100%;
+  max-width: var(--home-task-width);
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  transform: rotate(var(--home-task-turn));
+}
+
+.home-task-label {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  color: var(--color-ink);
+}
+
+.home-task-text {
+  margin: var(--space-half) 0 0;
+  font-size: var(--text-18);
+  line-height: var(--line-height-tight);
+}
+
+/* Done: the task is crossed out until the end of the day */
+.home-task.is-done .home-task-words {
+  text-decoration: line-through;
+  text-decoration-thickness: var(--border-width-selected);
+}
+
+.home-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.home-task-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.home-task-button {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.home-task-button:hover {
+  background: var(--color-fill);
+}
+
+.home-task-button:active {
+  transform: scale(var(--press-scale));
+}
+
+.home-task-button:focus-visible,
+.home-task-link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+.home-task-done {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Phone: the note right under her scene, compact – the task on one side, the actions on the other */
+@media (max-width: 1023px) {
+  .home-task {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label actions'
+      'text actions';
+    column-gap: var(--space-2);
+    max-width: none;
+    margin-top: var(--space-2);
+    padding-block: var(--space-1);
+  }
+
+  .home-task-label {
+    grid-area: label;
+  }
+
+  .home-task-text {
+    grid-area: text;
+  }
+
+  .home-task-actions {
+    grid-area: actions;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-task-button {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { getApplication } from '../data/applications.js'
 import { useUpdateFlow } from '../hooks/useUpdateFlow.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import Button from '../components/Button/Button.jsx'
@@ -36,7 +37,11 @@ const SAMPLES = [
  */
 export default function UpdatePage() {
   const navigate = useNavigate()
-  const flow = useUpdateFlow()
+  const location = useLocation()
+  // From the home screen ("איך היה הראיון ב-Wix?" → "לעדכן"): the application is already chosen
+  const [presetId, setPresetId] = useState(location.state?.appId ?? null)
+  const preset = presetId ? getApplication(presetId) : null
+  const flow = useUpdateFlow({ app: preset })
   const [mail, setMail] = useState({ from: '', subject: '' })
   const tabRefs = useRef([])
   const textRef = useRef(null)
@@ -76,6 +81,16 @@ export default function UpdatePage() {
               flow.detect(isMail ? `${mail.from}\n${mail.subject}` : '')
             }}
           >
+            {preset && (
+              <p className="update-preset">
+                <span>
+                  עדכון ל-<strong>{preset.company}</strong>
+                </span>
+                <button type="button" className="update-preset-clear" onClick={() => setPresetId(null)}>
+                  מועמדות אחרת
+                </button>
+              </p>
+            )}
             <div className="update-tabs" role="tablist" aria-label="מאיפה ההודעה">
               {CHANNEL_OPTIONS.map((c, i) => (
                 <button

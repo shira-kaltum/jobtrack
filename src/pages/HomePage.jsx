@@ -16,6 +16,8 @@ import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
 import HomeScene from '../components/HomeScene/HomeScene.jsx'
+import { dayScene } from '../components/HomeScene/dayScene.js'
+import { partOfDay, readToday, saveToday } from '../utils/today.js'
 import { getReminders } from '../utils/reminders.js'
 import './HomePage.css'
 
@@ -36,6 +38,9 @@ const FILTERS = [
  * under it the applications table – the most important part. She reacts to the page: a row under
  * the mouse or the keyboard – she looks at it and says a sentence about it; a stage filter – she
  * straightens up and smiles; a click on her – a short tip.
+ * She also does things with the user: once a day she asks "איך את מרגישה היום?" and reacts to the
+ * answer; next to her a small note holds today's one task, with "עשיתי" (a high five and confetti).
+ * Her pose follows the part of the day: /home?time=morning|noon|evening shows the others.
  * Desktop, the side column: the search and the bell, two small numbers and "דורש תשומת לב".
  */
 export default function HomePage() {
@@ -48,6 +53,7 @@ export default function HomePage() {
   const now = new Date()
   const applications =
     searchParams.get('empty') === '1' ? [] : demoDay(allApplications, searchParams.get('day'), now)
+  const part = partOfDay(now, searchParams.get('time'))
   const isEmpty = applications.length === 0
   const headerRef = useRef(null)
 
@@ -86,6 +92,7 @@ export default function HomePage() {
       <Dashboard
         applications={applications}
         now={now}
+        part={part}
         query={query}
         setQuery={setQuery}
         isDesktop={isDesktop}
@@ -142,11 +149,111 @@ function PersonalTitle({ applications, now }) {
 
 /* ---------- With applications ---------- */
 
-function Dashboard({ applications, now, query, setQuery, isDesktop, words, bell, headerRef }) {
+// Today's one task, chosen from the data: prepare for today's interview, else follow up on the
+// application that waited longest, else add a new application
+function todayTask(applications, now) {
+  const day = dayScene(applications, now)
+  if (day.kind === 'interview') {
+    return {
+      id: `prep-${day.app.id}`,
+      text: `להתכונן לראיון ${withPrefix('ב', day.app.company)}`,
+      to: `/applications/${day.app.id}#prep`,
+      link: 'לרשימת ההכנה',
+    }
+  }
+  if (day.kind === 'waiting') {
+    return {
+      id: `follow-${day.app.id}`,
+      text: `לשלוח הודעת מעקב ${withPrefix('ל', day.app.company)}`,
+      to: `/applications/${day.app.id}`,
+      link: 'לעמוד המועמדות',
+    }
+  }
+  return { id: 'add', text: 'להוסיף מועמדות חדשה', to: '/applications/new', link: 'להוספה' }
+}
+
+/* Today's task: a small yellow note next to her. "עשיתי" crosses it out until the end of the day;
+   after a tired answer it says "רק דבר אחד:". */
+function TodayTask({ task, done, tired, onDone }) {
+  return (
+    <section className={`home-task ${done ? 'is-done' : ''}`} aria-labelledby="home-task-title">
+      <h2 id="home-task-title" className="home-task-label">
+        המשימה של היום
+      </h2>
+      <p className="home-task-text">
+        {tired && <strong>רק דבר אחד: </strong>}
+        <span className="home-task-words">{task.text}</span>
+      </p>
+      <div className="home-task-actions">
+        <Link to={task.to} className="home-task-link">
+          {task.link}
+        </Link>
+        {done ? (
+          <span className="home-task-done">✓ נעשה היום</span>
+        ) : (
+          <button type="button" className="home-task-button" onClick={onDone}>
+            עשיתי
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function Dashboard({ applications, now, part, query, setQuery, isDesktop, words, bell, headerRef }) {
+  const navigate = useNavigate()
   const [filterOpen, setFilterOpen] = useState(false)
   const [stageFilter, setStageFilter] = useState('all')
-  const [focusApp, setFocusApp] = useState(null) // the row under the mouse or the keyboard
+  // The row under the mouse, or reached with the keyboard: only while it is there
+  const [focusApp, setFocusApp] = useState(null)
   const [tip, setTip] = useState(null) // the tip she shows after a click on her
+
+  // "איך את מרגישה היום?": the answer is kept until the end of the day ('skipped': no answer in
+  // time – she went on to the day's sentence). "לשנות" asks again.
+  const [mood, setMood] = useState(() => readToday('mood', now))
+  const [askAgain, setAskAgain] = useState(false)
+  const asking = mood === null || askAgain
+  useEffect(() => {
+    if (!asking) return undefined
+    const timer = setTimeout(() => {
+      setAskAgain(false)
+      setMood((m) => {
+        if (m !== null) return m
+        saveToday('mood', 'skipped')
+        return 'skipped'
+      })
+    }, cssTime('--home-mood-wait'))
+    return () => clearTimeout(timer)
+  }, [asking])
+
+  // Her short reaction (to an answer, to a done task), then back to the day's sentence
+  const [moment, setMoment] = useState(null)
+  const momentTimer = useRef(null)
+  useEffect(() => () => clearTimeout(momentTimer.current), [])
+  function showMoment(kind) {
+    setTip(null)
+    setMoment(kind)
+    clearTimeout(momentTimer.current)
+    momentTimer.current = setTimeout(() => setMoment(null), cssTime('--home-moment'))
+  }
+  function answerMood(id) {
+    setMood(id)
+    setAskAgain(false)
+    saveToday('mood', id)
+    showMoment(id)
+  }
+
+  // Today's task, crossed out until the end of the day once it is done
+  const task = todayTask(applications, now)
+  const [doneTask, setDoneTask] = useState(() => readToday('task', now))
+  function markDone() {
+    setDoneTask(task.id)
+    saveToday('task', task.id)
+    showMoment('done')
+  }
+  const taskNote = (
+    <TodayTask task={task} done={doneTask === task.id} tired={mood === 'tired'} onDone={markDone} />
+  )
   const filtersRef = useRef(null)
   const filterLineRef = useRef(null)
 
@@ -209,6 +316,13 @@ function Dashboard({ applications, now, query, setQuery, isDesktop, words, bell,
     <HomeScene
       applications={applications}
       now={now}
+      part={part}
+      mood={{ asking, answered: mood !== null }}
+      onMood={answerMood}
+      onAskAgain={() => setAskAgain(true)}
+      moment={moment}
+      waitingCount={applications.filter((app) => needsFollowUp(app, now)).length}
+      onInterviewUpdate={(app) => navigate('/update', { state: { appId: app.id } })}
       focus={focusApp}
       filter={stageFilter === 'all' ? null : { stage: stageFilter, count: visible.length }}
       tip={tip}
@@ -226,7 +340,10 @@ function Dashboard({ applications, now, query, setQuery, isDesktop, words, bell,
       <div className="home-columns">
         <div className="home-main">
           <header className="home-header home-top" ref={headerRef}>
-            {words}
+            <div className="home-top-side">
+              {words}
+              {taskNote}
+            </div>
             {scene}
           </header>
           <section className="home-list">
@@ -269,6 +386,7 @@ function Dashboard({ applications, now, query, setQuery, isDesktop, words, bell,
       </div>
 
       {scene}
+      {taskNote}
 
       <section className="home-list">
         <div className="home-list-head">
@@ -370,7 +488,8 @@ function ApplicationsTable({ apps, flipKey, onFocusApp }) {
                 data-shared="card"
                 style={{ '--row-order': order++ }}
                 onPointerEnter={() => onFocusApp(app)}
-                onFocus={() => onFocusApp(app)}
+                onPointerLeave={() => onFocusApp(null)}
+                onFocus={(e) => e.target.matches(':focus-visible') && onFocusApp(app)}
                 onClick={(e) => {
                   // A click on the company link already opens the page (one history entry, not two)
                   if (!e.target.closest('a')) navigate(`/applications/${app.id}`)
@@ -412,7 +531,8 @@ function ApplicationCards({ apps, flipKey, onFocusApp }) {
       ref={listRef}
       onClickCapture={rememberSharedSource}
       onFocus={(e) => {
-        const app = apps.find((a) => e.target.closest(`[data-flip="${a.id}"]`))
+        // Only the keyboard (a tap that opens the card must not leave her talking about it)
+        const app = e.target.matches(':focus-visible') && apps.find((a) => e.target.closest(`[data-flip="${a.id}"]`))
         if (app) onFocusApp(app)
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && onFocusApp(null)}

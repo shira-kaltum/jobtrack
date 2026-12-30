@@ -13,12 +13,21 @@
 }
 
 /* Her sentence: a small speech bubble drawn in a line, its tail pointing down to her head */
+/* The bubble, and "לשנות" next to it (ask again how she feels) */
+.home-bubble-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  margin: 0 0 var(--space-1-5); /* its own room: it never covers the laptop */
+  margin-inline-start: calc(var(--scene-height) * 0.5);
+}
+
 .home-bubble {
   position: relative;
   z-index: 1;
+  min-width: 0;
   max-width: var(--home-bubble-max);
-  margin: 0 0 var(--space-1-5); /* its own room: it never covers the laptop */
-  margin-inline-start: calc(var(--scene-height) * 0.5);
   padding: var(--space-1-5) var(--space-2);
   border: var(--border-width-selected) solid var(--color-ink);
   border-radius: var(--radius-card);
@@ -41,6 +50,184 @@
   transform: rotate(45deg);
 }
 
+.home-bubble-text {
+  margin: 0;
+}
+
+/* "איך את מרגישה היום?": three small answers, each with a face drawn in her line */
+.home-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.home-mood,
+.home-bubble-action,
+.home-mood-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1-5);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.home-mood:hover,
+.home-bubble-action:hover,
+.home-mood-change:hover {
+  background: var(--color-fill);
+}
+
+.home-mood:active,
+.home-bubble-action:active,
+.home-mood-change:active {
+  transform: scale(var(--press-scale));
+}
+
+.home-mood:focus-visible,
+.home-bubble-action:focus-visible,
+.home-mood-change:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+/* "לעדכן" (how was the interview?): blue, the one action in the bubble */
+.home-bubble-action {
+  margin-top: var(--space-1);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-paper);
+}
+
+.home-bubble-action:hover {
+  background: var(--color-primary-hover);
+}
+
+/* "לשנות": small and quiet, no frame */
+.home-mood-change {
+  flex-shrink: 0;
+  border-color: transparent;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.home-mood-face {
+  width: var(--home-mood-face);
+  height: var(--home-mood-face);
+  flex-shrink: 0;
+}
+
+.home-mood-head {
+  fill: var(--color-yellow);
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+}
+
+.home-mood-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Evening: a desk lamp next to her, its light on */
+.home-lamp {
+  flex-shrink: 0;
+  width: calc(var(--scene-height) * 0.3);
+  height: calc(var(--scene-height) * 0.47);
+  margin-inline-end: calc(var(--scene-height) * -0.06);
+  margin-bottom: calc(var(--scene-height) * 4 / 240);
+}
+
+.home-lamp-glow {
+  fill: var(--color-yellow);
+  opacity: var(--home-lamp-glow);
+}
+
+.home-lamp-ink,
+.home-lamp-shade {
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+  stroke-linejoin: round;
+}
+
+.home-lamp-ink {
+  fill: var(--color-paper);
+}
+
+.home-lamp-shade {
+  fill: var(--color-yellow);
+}
+
+.home-lamp-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+  stroke-linecap: round;
+}
+
+/* A task done: confetti in the palette's colors flies out around her and fades */
+.home-confetti {
+  position: absolute;
+  inset: 30% 20% auto;
+  height: 0;
+  pointer-events: none;
+}
+
+.home-confetti i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--space-1);
+  height: var(--space-1-5);
+  border-radius: var(--radius-logo);
+  background: var(--color-blue);
+  opacity: 0;
+  animation: home-confetti var(--home-confetti) var(--motion-ease) forwards;
+}
+
+.home-confetti i:nth-child(5n + 2) {
+  background: var(--color-coral);
+}
+
+.home-confetti i:nth-child(5n + 3) {
+  background: var(--color-yellow);
+  outline: var(--border-width) solid var(--color-ink);
+}
+
+.home-confetti i:nth-child(5n + 4) {
+  background: var(--color-lilac);
+}
+
+.home-confetti i:nth-child(5n + 5) {
+  background: var(--color-green);
+}
+
+@keyframes home-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--cx) * var(--home-confetti-reach)), calc(var(--cy) * var(--home-confetti-reach)))
+      rotate(var(--cr));
+  }
+}
+
 .home-scene-stage {
   display: flex;
   align-items: flex-end;
@@ -49,6 +236,7 @@
 
 /* She is a button: a click (or Enter) shows a short tip in her bubble */
 .home-scene-peep-button {
+  position: relative;
   flex-shrink: 0;
   display: block;
   padding: 0;
@@ -105,7 +293,7 @@
   background: var(--color-yellow);
 }
 
-.home-scene.is-ready .home-prop.is-laptop .home-prop-screen {
+.home-scene.is-day-interview .home-prop.is-laptop .home-prop-screen {
   background: var(--color-pink);
 }
 
@@ -119,13 +307,6 @@
   background: var(--color-paper);
 }
 
-/* An interview today: she stands, the laptop on a small high table next to her */
-.home-scene.is-ready .home-prop {
-  margin-bottom: 0;
-  padding-bottom: calc(var(--scene-height) * 0.3);
-  background: linear-gradient(var(--color-ink), var(--color-ink)) center bottom / var(--border-width-selected)
-    calc(var(--scene-height) * 0.3) no-repeat;
-}
 
 /* The phone: lilac, a message on its white screen */
 .home-prop.is-phone {
@@ -153,5 +334,18 @@
   .home-scene {
     --scene-height: var(--home-peep-height);
     --prop-width: var(--home-prop-width);
+  }
+}
+
+/* Reduced motion: no confetti, nothing jumps – only her pose and her sentence */
+@media (prefers-reduced-motion: reduce) {
+  .home-confetti {
+    display: none;
+  }
+
+  .home-mood,
+  .home-bubble-action,
+  .home-mood-change {
+    transition: none;
   }
 }
