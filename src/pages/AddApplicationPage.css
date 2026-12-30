@@ -244,6 +244,57 @@
   }
 }
 
+/* ---------- Heading ---------- */
+.wizard-intro {
+  margin-top: var(--space-1);
+}
+
+.wizard-heading {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.wizard-subline {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-subheading);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Fields: a clear line on a white field, black labels; on focus a thicker blue line ---------- */
+.wizard .form-field-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.wizard .form-field-control {
+  border: var(--field-border-width) solid var(--field-border);
+  background: var(--color-paper);
+}
+
+.wizard .form-field-control:hover:not(:disabled, :focus) {
+  border-color: var(--color-ink);
+}
+
+.wizard .form-field-control:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 var(--field-border-width) var(--color-blue);
+}
+
+.wizard .form-field.has-error .form-field-control {
+  border-color: var(--color-error);
+}
+
+.wizard .form-field.has-error .form-field-control:focus {
+  box-shadow: 0 0 0 var(--field-border-width) var(--color-error);
+}
+
+/* the frame is the focus sign here, so no underline as well */
+.wizard .form-field-box::after {
+  display: none;
+}
+
 /* ---------- Desktop (from 1024px): panel + live preview ---------- */
 @media (min-width: 1024px) {
   .wizard {
@@ -252,12 +303,25 @@
   }
 
 
+  /* The form on one side, her (with "כבר במסלול שלך" above her) on the other – the same height */
   .wizard-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    grid-template-columns: minmax(0, 1fr) var(--wizard-side-width);
     gap: var(--space-4);
-    align-items: start;
-    margin-top: var(--space-4);
+    align-items: stretch;
+    margin-top: var(--space-3);
+  }
+
+  .wizard-heading {
+    font-size: var(--font-size-display);
+  }
+
+  .wizard-main .step-path {
+    margin-top: 0;
+  }
+
+  .wizard-main .wizard-card {
+    flex: 1;
   }
 
   .wizard-card {
@@ -274,6 +338,17 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+  }
+
+  /* she sits at the bottom of the column, level with the bottom of the form */
+  .wizard-side-desk {
+    margin-top: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wizard-layout {
+    grid-template-columns: minmax(0, 1fr) var(--wizard-side-width-lg);
   }
 }
 

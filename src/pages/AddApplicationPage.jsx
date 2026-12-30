@@ -237,12 +237,18 @@ export default function AddApplicationPage() {
     <div className="wizard">
       <Navbar title="מועמדות חדשה" />
 
-      <StepPath current={step} />
+      <header className="wizard-intro">
+        <h1 className="wizard-heading">יש! עוד הזדמנות בדרך.</h1>
+        <p className="wizard-subline">כמה פרטים, וזה אצלך.</p>
+      </header>
+
+      {!isDesktop && <StepPath current={step} />}
 
       {!isDesktop && <WritingDesk className="wizard-writing" lines={notebookLines(values)} saved={saved} />}
 
       <div className="wizard-layout">
         <div className="wizard-main">
+          {isDesktop && <StepPath current={step} />}
           <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
             <div className="wizard-panels">
               {leaving && panel(leaving.index, false, `leave-${leaving.direction}`)}
@@ -272,8 +278,8 @@ export default function AddApplicationPage() {
 
         {isDesktop && (
           <div className="wizard-side">
-            <WritingDesk lines={notebookLines(values)} saved={saved} />
             <AlreadyTracked company={values.company} />
+            <WritingDesk className="wizard-side-desk" lines={notebookLines(values)} saved={saved} />
           </div>
         )}
       </div>
@@ -282,6 +288,9 @@ export default function AddApplicationPage() {
 }
 
 /* ---------- Progress path ---------- */
+
+// How many recent applications "כבר במסלול שלך" shows next to her, when nothing typed matches
+const TRACKED_SHOWN = 3
 
 function StepPath({ current }) {
   const progress = current / (STEPS.length - 1)
@@ -324,7 +333,7 @@ function AlreadyTracked({ company }) {
       : []
   const list = matches.length
     ? matches
-    : [...applications].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 5)
+    : [...applications].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, TRACKED_SHOWN)
 
   return (
     <section className="wizard-tracked glass" aria-labelledby="wizard-tracked-title">

@@ -431,6 +431,10 @@
   --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
   --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
   --writing-rule: 28px;            /* ruled paper: the room of one line */
+  --field-border: var(--color-text-muted); /* the add application form: a clear line around each field */
+  --field-border-width: 1px;
+  --wizard-side-width: 300px;     /* her and "כבר במסלול שלך" next to the form (1024–1279px) */
+  --wizard-side-width-lg: 400px;  /* from 1280px */
   --update-peep-height: 300px;     /* the update page: she stands big next to the message box (from 1024px) */
   --update-peep-height-sm: 120px;  /* phone */
   --update-side-width: 260px;      /* her column next to the box (1024–1279px) */
