@@ -1,0 +1,131 @@
+/* The woman of the story (Peep): a thin black pen line, her shapes filled with the page itself,
+   small touches of mustard and blue. All values are --peep-* variables in globals.css.
+   Only transform and opacity move, with the site's one curve. */
+
+.peep {
+  display: block;
+  overflow: visible;
+}
+
+.peep .peep-ink {
+  fill: var(--peep-fill);
+  stroke: var(--peep-ink);
+  stroke-width: var(--peep-line);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.peep .peep-line,
+.peep .peep-warm path,
+.peep .peep-blue path {
+  fill: none;
+  stroke: var(--peep-ink);
+  stroke-width: var(--peep-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.peep .peep-warm path {
+  stroke: var(--peep-warm);
+}
+
+.peep .peep-blue path {
+  stroke: var(--peep-blue);
+}
+
+/* The cup is a shape: filled with the page, like her */
+.peep .peep-blue .peep-cup {
+  fill: var(--peep-fill);
+}
+
+/* The poses fade softly into each other */
+.peep-pose {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 230px; /* around her waist, at the desk */
+  transition:
+    opacity var(--peep-pose) var(--motion-ease),
+    transform var(--peep-pose) var(--motion-ease);
+}
+
+.peep-pose.is-on {
+  opacity: 1;
+}
+
+/* Calm: she leans back */
+.peep-pose.is-calm.is-on {
+  transform: rotate(var(--peep-lean));
+}
+
+/* Frustrated: her head trembles a little */
+.peep-shake {
+  transform-box: view-box;
+  transform-origin: 100px 130px; /* her neck */
+  animation: peep-shake var(--peep-shake) var(--motion-ease) infinite alternate;
+}
+
+@keyframes peep-shake {
+  from {
+    transform: rotate(calc(var(--peep-shake-turn) * -1));
+  }
+
+  to {
+    transform: rotate(var(--peep-shake-turn));
+  }
+}
+
+/* Welcome back: she waves a few times, then rests (around her shoulder) */
+.peep-waving {
+  transform-box: view-box;
+  transform-origin: 132px 150px;
+  animation: peep-wave var(--peep-wave) var(--motion-ease) infinite;
+}
+
+@keyframes peep-wave {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+
+  10%,
+  30% {
+    transform: rotate(var(--peep-wave-turn));
+  }
+
+  20% {
+    transform: rotate(calc(var(--peep-wave-turn) * -0.5));
+  }
+}
+
+/* Oops: she scratches her head, then rests */
+.peep-scratching {
+  animation: peep-scratch var(--peep-scratch-loop) var(--motion-ease) infinite;
+}
+
+@keyframes peep-scratch {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+
+  6%,
+  18% {
+    transform: translate(var(--peep-scratch), calc(var(--peep-scratch) * -1));
+  }
+
+  12%,
+  24% {
+    transform: translate(calc(var(--peep-scratch) * -1), 0);
+  }
+}
+
+/* Less motion: she is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .peep * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

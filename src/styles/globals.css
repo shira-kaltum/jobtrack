@@ -307,9 +307,6 @@
   --mess-mark: #D6E2F5;            /* what JobTrack found inside a message */
   --mess-card: #FFFFFF;            /* the tidy card */
   --mess-ink: var(--color-ink);    /* the pen: the drawing and the scribbles */
-  --mess-ink-fill: var(--color-paper); /* inside the drawing's shapes: the page itself, no full colors */
-  --mess-nerves: var(--color-warm);    /* the nerve cloud and the tension marks: mustard */
-  --mess-calm: var(--color-accent);    /* the coffee cup and the sparkle: blue */
   --mess-coffee: rgba(166, 110, 48, 0.38);      /* the coffee stain: light brown, see-through */
   --mess-coffee-inside: rgba(166, 110, 48, 0.1);
   --mess-crease: rgba(107, 82, 0, 0.28);        /* the fold lines of the crumpled note */
@@ -355,8 +352,6 @@
   --mess-gathered-scale: 0.35;     /* the pieces shrink as they fly into the screen */
   --mess-drift: 5px;               /* how far a piece floats out of place */
   --mess-drift-turn: 1.5deg;
-  --mess-shake-turn: 2deg;         /* her head trembles a little */
-  --mess-calm-lean: -3deg;         /* calm: she leans back */
   /* Times: soft and slow, with the site's one curve (--motion-ease) */
   --mess-wait: 1800ms;             /* the mess, before it is put in order */
   --mess-gather: 1300ms;           /* the pieces fly into the screen */
@@ -368,8 +363,31 @@
   --mess-pose: 800ms;              /* she changes from frustrated to calm (and back), softly */
   --mess-shine-time: 1100ms;       /* the shine passes over the card once … */
   --mess-shine-delay: 500ms;       /* … a moment after the card appears */
-  --mess-shake: 420ms;             /* one small tremble of her head */
   --mess-float: 5s;                /* one slow float of a piece */
+
+  /* The woman of the story (Peep): the same woman on the landing page and the login pages.
+     A thin black pen line, her shapes filled with the page itself (no full colors, no black areas);
+     small touches of color only: mustard for her nerves, blue for coffee and sparkles. */
+  --peep-ink: var(--color-ink);
+  --peep-fill: var(--color-paper);
+  --peep-warm: var(--color-warm);
+  --peep-blue: var(--color-accent);
+  --peep-line: 1.6px;
+  --peep-lean: -3deg;              /* calm: she leans back */
+  --peep-shake-turn: 2deg;         /* frustrated: her head trembles a little */
+  --peep-wave-turn: 9deg;          /* welcome back: her hand waves */
+  --peep-scratch: 2px;             /* oops: her hand scratches her head */
+  --peep-pose: 800ms;              /* one pose fades softly into the next */
+  --peep-shake: 420ms;             /* one small tremble of her head */
+  --peep-wave: 4s;                 /* she waves a few times, then rests */
+  --peep-scratch-loop: 4s;         /* she scratches her head, then rests */
+  --peep-cheer: 900ms;             /* after a form is sent: her moment of joy before the next page */
+  /* Next to the login / register / forgot-password forms */
+  --auth-peep-width: 200px;
+  --auth-peep-width-sm: 88px;      /* phone: small, above the form */
+  --auth-collect-width: 150px;     /* register: the notes that fly into one folder */
+  --auth-collect-loop: 6s;         /* one round of the notes */
+  --auth-note-size: 26px;
 }
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------

@@ -20,16 +20,14 @@
   --desk-y: calc(50cqh + var(--screen-y) + var(--mess-screen-height) / 2 + var(--mess-laptop-base));
 }
 
-/* ---------- The drawing: thin black pen, the page inside its shapes ---------- */
+/* ---------- The desk and the woman (components/Peep) ---------- */
 
 .mess-desk,
-.mess-person,
 .mess-laptop-base {
   overflow: visible;
 }
 
 .mess-desk path,
-.mess-person .mess-line,
 .mess-laptop-base path {
   fill: none;
   stroke: var(--mess-ink);
@@ -40,15 +38,7 @@
 }
 
 .mess-laptop-base path {
-  fill: var(--mess-ink-fill);
-}
-
-.mess-person .mess-ink {
-  fill: var(--mess-ink-fill);
-  stroke: var(--mess-ink);
-  stroke-width: var(--mess-pen-width);
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  fill: var(--peep-fill);
 }
 
 .mess-desk {
@@ -69,70 +59,8 @@
 }
 
 /* The desk is drawn across the whole scene on the desktop */
-.mess-person-desk {
+.mess-person .peep-desk {
   display: none;
-}
-
-/* The two poses fade softly into each other */
-.mess-pose {
-  transform-box: view-box;
-  transform-origin: 100px 230px; /* around her waist, at the desk */
-  transition:
-    opacity var(--mess-pose) var(--motion-ease),
-    transform var(--mess-pose) var(--motion-ease);
-}
-
-.mess-pose.is-calm {
-  opacity: 0;
-}
-
-.mess:is(.is-order, .is-still) .mess-pose.is-upset {
-  opacity: 0;
-}
-
-.mess:is(.is-order, .is-still) .mess-pose.is-calm {
-  opacity: 1;
-  transform: rotate(var(--mess-calm-lean)); /* she leans back */
-}
-
-/* Frustrated: her head trembles a little */
-.mess-head-shake {
-  transform-box: view-box;
-  transform-origin: 100px 130px; /* her neck */
-  animation: mess-shake var(--mess-shake) var(--motion-ease) infinite alternate;
-}
-
-@keyframes mess-shake {
-  from {
-    transform: rotate(calc(var(--mess-shake-turn) * -1));
-  }
-
-  to {
-    transform: rotate(var(--mess-shake-turn));
-  }
-}
-
-.mess-nerves path {
-  fill: none;
-  stroke: var(--mess-nerves);
-  stroke-width: var(--mess-pen-width);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Calm: the coffee cup, its steam and a small sparkle, in blue */
-.mess-calm-touch path {
-  fill: none;
-  stroke: var(--mess-calm);
-  stroke-width: var(--mess-pen-width);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.mess-calm-touch .mess-cup {
-  fill: var(--mess-ink-fill);
 }
 
 /* ---------- The laptop: the card appears on its screen ---------- */
@@ -586,7 +514,7 @@
     width: var(--mess-person-width-sm);
   }
 
-  .mess-person-desk {
+  .mess-person .peep-desk {
     display: inline;
   }
 

@@ -115,22 +115,117 @@
   width: 100%;
 }
 
-/* The features panel is shown from 1024px only */
+/* ---------- The story next to the form: the same woman as on the landing page (Peep) ----------
+   Phone: small, above the form, next to the headline. */
 .auth-side {
-  display: none;
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--dialog-max-width);
+}
+
+.auth-side-art {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.auth-peep {
+  width: var(--auth-peep-width-sm);
+  height: auto;
 }
 
 .auth-side-title {
-  margin: 0 0 var(--space-4);
+  margin: 0;
   font-family: var(--font-family-display);
-  font-size: var(--font-size-display);
+  font-size: var(--font-size-heading);
   font-weight: var(--font-weight-display);
   letter-spacing: normal;
   line-height: var(--line-height-tight);
   color: var(--color-text);
 }
 
-/* Desktop: the card on one side, a peach panel with the features on the other */
+.auth-side-text {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Register: crumpled notes fly softly into one tidy folder (desktop only) */
+.auth-collect {
+  display: none;
+  width: var(--auth-collect-width);
+  height: auto;
+  overflow: visible;
+}
+
+.auth-collect-ink {
+  fill: var(--peep-fill);
+  stroke: var(--peep-ink);
+  stroke-width: var(--peep-line);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.auth-collect-line {
+  fill: none;
+  stroke: var(--peep-ink);
+  stroke-width: var(--peep-line);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.auth-note {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--r));
+}
+
+.auth-note rect {
+  fill: var(--mess-note);
+}
+
+.auth-note path {
+  fill: none;
+  stroke: var(--mess-crease);
+  stroke-width: var(--border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-note {
+    animation: auth-note-in var(--auth-collect-loop) var(--motion-ease) infinite backwards;
+    animation-delay: calc(var(--i) * var(--auth-collect-loop) / 3);
+  }
+}
+
+/* A note comes into view, flies to the folder's mouth straightening on the way, and goes inside */
+@keyframes auth-note-in {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--r));
+  }
+
+  12% {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
+  }
+}
+
+/* Desktop: the form on one side, she and the headline on the other */
 @media (min-width: 1024px) {
   .auth {
     display: grid;
@@ -147,12 +242,25 @@
   }
 
   .auth-side {
+    order: 0;
     align-self: stretch;
-    display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
+    gap: var(--space-4);
+    max-width: none;
     padding: var(--space-4);
-    border-radius: var(--radius-sheet);
-    background: var(--color-peach);
+  }
+
+  .auth-peep {
+    width: var(--auth-peep-width);
+  }
+
+  .auth-collect {
+    display: block;
+  }
+
+  .auth-side-title {
+    font-size: var(--font-size-display);
   }
 }
