@@ -5,11 +5,13 @@ import { fullDate } from '../utils/dates.js'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import Button from '../components/Button/Button.jsx'
+import Peep from '../components/Peep/Peep.jsx'
 import './ArchivePage.css'
 
 /**
  * ארכיון: applications that were rejected or closed, in a soft grey (never red).
  * Rejected applications from the main data open their page; the archive-only samples are plain cards.
+ * On top: a quiet sentence, and the woman asleep on a neat stack of closed folders (a little sad, calm).
  */
 export default function ArchivePage() {
   const rejected = applications
@@ -27,6 +29,11 @@ export default function ArchivePage() {
 
   return (
     <div className="archive">
+      <header className="archive-top">
+        <h1 className="archive-heading">לא כל ניסיון מגיע ליעד. גם זה חלק מהדרך.</h1>
+        <Peep className="archive-peep" pose="sleep" desk />
+      </header>
+
       {items.length === 0 ? (
         <div className="archive-empty">
           <p>עוד לא נסגרה אף מועמדות, כל התהליכים שלך עדיין פתוחים.</p>

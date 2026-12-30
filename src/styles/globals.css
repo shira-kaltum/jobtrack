@@ -416,6 +416,8 @@
   --peep-walk: 900ms;              /* she walks from one station of the path to the next */
   --peep-scribble: 350ms;          /* adding an application: one small loop of her pen */
   --peep-scribble-move: 1.5px;
+  --peep-zz: 4.5s;                 /* the archive: the small Z's float up while she sleeps */
+  --peep-zz-rise: 3px;
   --path-peep-height: 120px;       /* her height on the path */
   --path-peep-height-sm: 96px;
   --path-says-width: 200px;        /* her bubble on the path */
@@ -429,6 +431,9 @@
   --update-peep-height-sm: 110px;  /* phone */
   --update-laptop-width: 200px;
   --suggestion-peep-height: 72px;   /* the suggestion window: she nods next to its heading */
+  --archive-peep-height: 130px;    /* the archive: she sleeps on the folders (phone) */
+  --archive-peep-height-lg: 180px; /* from 1024px */
+  --archive-heading-width: 560px;
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;

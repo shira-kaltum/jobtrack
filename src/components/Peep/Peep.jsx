@@ -49,6 +49,8 @@ const FACES = {
   // reading with focus: brows a little lowered, eyes down on the screen, a small straight mouth
   focus:
     'M88 79 Q92 78 96 79.5 M104 79.5 Q108 78 112 79 M90.5 87 Q92.5 89.5 94.5 87 M105.5 87 Q107.5 89.5 109.5 87 M97 97 Q100 98 103 97',
+  // asleep, a little sad but calm: eyes closed, a small quiet mouth
+  sleep: 'M88 80 Q92 79 96 80.5 M104 80.5 Q108 79 112 80 M90.5 86.5 Q92.5 88.5 94.5 86.5 M105.5 86.5 Q107.5 88.5 109.5 86.5 M97 97.5 Q100 96.5 103 97.5',
   // joy: smiling eyes, an open smile
   joy: 'M88 76 Q92 73 96 75 M104 75 Q108 73 112 76 M90 87 Q92.5 83.5 95 87 M105 87 Q107.5 83.5 110 87 M93 94 Q100 105 107 94 Z',
 }
@@ -519,6 +521,43 @@ const POSES = {
       </g>
     ),
   },
+  // The archive: asleep, her head resting on a neat stack of closed folders on the desk, her arms
+  // around it, a small "Z" floating up. Her neck and collar are hidden (she leans forward).
+  sleep: {
+    face: 'sleep',
+    head: 'translate(-4 76)',
+    tilt: -30,
+    hunch: true,
+    view: '0 64 200 168', // only the lower part of the drawing (her head is down)
+    breath: true,
+    arms: () => (
+      <>
+        <g className="peep-stack">
+          <path className="peep-ink is-lilac" d="M58 210 H142 Q145 210 145 213 V225 Q145 228 142 228 H58 Q55 228 55 225 V213 Q55 210 58 210 Z" />
+          <path className="peep-ink is-yellow" d="M64 194 H140 Q143 194 143 197 V208 Q143 211 140 211 H64 Q61 211 61 208 V197 Q61 194 64 194 Z" />
+          <path className="peep-ink is-pink" d="M60 179 H136 Q139 179 139 182 V193 Q139 196 136 196 H60 Q57 196 57 193 V182 Q57 179 60 179 Z" />
+          <path className="peep-detail" d="M68 210 V206 H86 V210 M116 194 V190 H134 V194" />
+        </g>
+        <path
+          className="peep-ink is-shirt"
+          d="M52 138 C40 160 36 190 42 206 C50 216 66 216 78 214 L78 202 C68 204 58 200 56 194 C54 180 58 160 66 150 Z"
+        />
+        <path
+          className="peep-ink is-shirt"
+          d="M148 138 C160 160 164 190 158 206 C150 216 134 216 122 214 L122 202 C132 204 142 200 144 194 C146 180 142 160 134 150 Z"
+        />
+        <Hand d="M74 200 C82 197 87 203 85 211 C83 216 75 216 73 212 Z" fingers="M76 204 H83 M76 208 H84" />
+        <Hand d="M126 200 C118 197 113 203 115 211 C117 216 125 216 127 212 Z" fingers="M124 204 H117 M124 208 H116" />
+      </>
+    ),
+    around: () => (
+      <g className="peep-zz">
+        <path className="peep-line" d="M118 118 H125 L118 126 H125" />
+        <path className="peep-line" d="M134 96 H144 L134 107 H144" />
+        <path className="peep-line" d="M152 70 H165 L152 84 H165" />
+      </g>
+    ),
+  },
   // Walking on the application's path, arms down, a small smile
   walk: {
     face: 'soft',
@@ -612,8 +651,8 @@ function Pose({ name, on, collect, legs }) {
           <Head part="back" />
         </g>
         <path className="peep-ink is-shirt" d={SHIRT} />
-        <path className="peep-ink" d={NECK} />
-        <path className="peep-detail" d={COLLAR} />
+        {!p.hunch && <path className="peep-ink" d={NECK} />}
+        {!p.hunch && <path className="peep-detail" d={COLLAR} />}
         <g {...headProps}>
           <Head face={p.face} />
         </g>
@@ -637,6 +676,7 @@ function Pose({ name, on, collect, legs }) {
  * look: -1 … 1 – she turns her head and eyes a little to the left (-1) or the right (1); the CSS
  *   variable --look-y (0 … 1, in style) makes her look down.
  * nod: she nods twice (she agrees with what she sees). style: extra CSS variables.
+ * A pose may show only part of the drawing (view, e.g. asleep: her head is down) – size her by it.
  * legs: 'stand' | 'sit' – her whole body, with legs (the application's path), or seated on a bench;
  *   walking: her legs step.
  */
@@ -657,6 +697,7 @@ export default function Peep({
 }) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
   const closed = pose === 'collect' && FIELDS.every((field) => collect[field])
+  const view = legs ? '0 -8 200 322' : (POSES[pose]?.view ?? '0 -8 200 240')
   const classes = [
     'peep',
     face && `face-${face}`,
@@ -672,7 +713,7 @@ export default function Peep({
   return (
     <svg
       className={classes}
-      viewBox={legs ? '0 -8 200 322' : '0 -8 200 240'}
+      viewBox={view}
       aria-hidden="true"
       focusable="false"
       style={{ '--look': look, ...style }}

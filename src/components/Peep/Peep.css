@@ -397,6 +397,36 @@
 }
 
 /* Less motion: she is simply there, in the right pose at once */
+/* The archive, asleep: the small Z's float up and fade, slowly, again and again */
+.peep-zz > path {
+  animation: peep-zz var(--peep-zz) var(--motion-ease) infinite backwards;
+}
+
+.peep-zz > path:nth-child(2) {
+  animation-delay: calc(var(--peep-zz) / 3);
+}
+
+.peep-zz > path:nth-child(3) {
+  animation-delay: calc(var(--peep-zz) * 2 / 3);
+}
+
+@keyframes peep-zz {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--peep-zz-rise));
+  }
+
+  30%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--peep-zz-rise) * -1));
+  }
+}
+
 /* Adding an application: while a field is filled, the pen moves in small loops in her hand */
 .peep.is-scribbling .peep-pen-hand {
   animation: peep-scribble var(--peep-scribble) var(--motion-ease) infinite;
