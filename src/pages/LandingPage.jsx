@@ -11,7 +11,8 @@ import './LandingPage.css'
 /**
  * The landing page, around one idea: the search is scattered and tiring – emails, WhatsApps, calls
  * and notes everywhere – and JobTrack puts it all in one tidy place. From mess to order.
- * The demo (MessDemo), "איך זה עובד" (HowItWorks: choose a step and the window shows it), and one closing line.
+ * At the top, next to the title: "איך זה עובד" (HowItWorks: choose a step and the window shows it, or
+ * the steps change by themselves); under it the demo from mess to order (MessDemo); one closing line.
  */
 export default function LandingPage() {
   const pageRef = useRef(null)
@@ -45,10 +46,13 @@ export default function LandingPage() {
             מיילים, וואטסאפים, שיחות ופתקים. מדביקים, וג׳ובטרק מסדרת.
           </p>
 
-          {/* A wrapper: useReveal adds its class here, and the demo changes its own classes every phase */}
-          <div className="landing-hero" data-reveal>
-            <MessDemo />
-          </div>
+          {/* "איך זה עובד" right at the top: seen at once, without scrolling */}
+          <section className="landing-hero" aria-labelledby="landing-how-title" data-reveal>
+            <h2 id="landing-how-title" className="visually-hidden">
+              איך זה עובד
+            </h2>
+            <HowItWorks hero />
+          </section>
 
           <div className="landing-actions" data-reveal>
             <Button to="/register" className="landing-cta">
@@ -60,12 +64,14 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="landing-how" aria-labelledby="landing-how-title">
-          <h2 id="landing-how-title" className="landing-how-title" data-reveal>
-            איך זה עובד
+        {/* From mess to order, under the top */}
+        <section className="landing-how landing-mess" aria-labelledby="landing-mess-title">
+          <h2 id="landing-mess-title" className="landing-how-title" data-reveal>
+            ככה נראה חיפוש עבודה. ככה נראה ג׳ובטרק.
           </h2>
-          <div data-reveal>
-            <HowItWorks />
+          {/* A wrapper: useReveal adds its class here, and the demo changes its own classes every phase */}
+          <div className="landing-mess-demo" data-reveal>
+            <MessDemo />
           </div>
         </section>
 

@@ -508,6 +508,9 @@
   --how-stage-height-sm: 260px;
   --how-peep-width: 210px;
   --how-peep-width-sm: 100px;
+  --how-hero-stage-height: 240px;   /* at the top of the landing page: a low window, next to the title */
+  --how-hero-stage-height-sm: 230px;
+  --how-hero-peep-width: 150px;
   /* Inside the app */
   --home-peep-height: 260px;       /* home: the scene next to the heading, the table right under it */
   --home-peep-height-md: 210px;    /* 1024–1279px */

@@ -427,6 +427,109 @@
   }
 }
 
+/* ---------- At the top of the landing page (hero): tabs in a row, the sentence, a low window ---------- */
+.how.is-hero {
+  margin-top: 0;
+}
+
+.how-step-short {
+  display: none;
+}
+
+.how-hero-text {
+  margin: 0;
+  min-height: calc(var(--line-height-body) * 2em); /* two lines, so the window does not jump */
+  color: var(--color-text);
+}
+
+.how.is-hero .how-stage {
+  min-height: var(--how-hero-stage-height-sm);
+}
+
+@media (min-width: 1024px) {
+  .how.is-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .how.is-hero .how-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  /* each tab: "1. מדביקים", small */
+  .how.is-hero .how-step {
+    justify-content: center;
+    min-height: var(--touch-target);
+    padding: var(--space-1) var(--space-1-5);
+  }
+
+  .how.is-hero .how-step-number {
+    display: none;
+  }
+
+  .how.is-hero .how-step-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .how.is-hero .how-step-short {
+    display: inline;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+  }
+
+  .how.is-hero .how-step.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+  }
+
+  .how.is-hero .how-step.is-active::after {
+    background: var(--color-paper);
+  }
+
+  .how-hero-text {
+    min-height: 0;
+  }
+
+  /* not taller than the title, the sentence and the button together */
+  .how.is-hero .how-window {
+    position: static;
+    padding: var(--space-3);
+  }
+
+  .how.is-hero .how-stage {
+    grid-template-columns: minmax(0, 1fr) var(--how-hero-peep-width);
+    min-height: var(--how-hero-stage-height);
+    max-height: var(--how-hero-stage-height);
+  }
+
+  .how.is-hero .how-peep {
+    width: var(--how-hero-peep-width);
+    max-height: var(--how-hero-stage-height);
+  }
+
+  /* step 3 in the low window: the card without its "עודכן …" line, a little tighter */
+  .how.is-hero .how-card .story-card-field:has(.story-card-updated) {
+    display: none;
+  }
+
+  .how.is-hero .how-approve {
+    gap: var(--space-1);
+  }
+
+  /* room for the check at the card's top corner, so it never covers the company */
+  .how.is-hero .how-card {
+    padding-left: calc(var(--space-3) + var(--demo-check-size));
+  }
+}
+
 /* Less motion: each step is shown as it ends, still */
 @media (prefers-reduced-motion: reduce) {
   .how *,

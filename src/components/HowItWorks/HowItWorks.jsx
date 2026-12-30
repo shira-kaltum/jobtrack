@@ -105,8 +105,10 @@ const SCENES = [Typing, Scan, Approve]
  * choice, while the pointer or the focus is on it). The woman is in the window, doing the step:
  * pasting from her phone, reading with focus, jumping with joy. The window is decoration; the
  * step's sentence is plain text.
+ * hero: at the top of the landing page, next to the title – the three steps as small tabs in one
+ * row ("1. מדביקים"; on the phone 1, 2, 3), the step's sentence under them, and a low window.
  */
-export default function HowItWorks() {
+export default function HowItWorks({ hero = false }) {
   const [active, setActive] = useState(0)
   const [chosen, setChosen] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -139,7 +141,7 @@ export default function HowItWorks() {
 
   return (
     <div
-      className={`how${chosen ? ' is-chosen' : ''}`}
+      className={`how${hero ? ' is-hero' : ''}${chosen ? ' is-chosen' : ''}`}
       ref={rootRef}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
@@ -160,6 +162,11 @@ export default function HowItWorks() {
             onClick={() => choose(i)}
           >
             <span className="how-step-number">{i + 1}</span>
+            {hero && (
+              <span className="how-step-short" aria-hidden="true">
+                {i + 1}. {s.title}
+              </span>
+            )}
             <span className="how-step-words">
               <span className="how-step-title">{s.title}</span>
               <span className="how-step-text">{s.text}</span>
@@ -168,10 +175,18 @@ export default function HowItWorks() {
         ))}
       </div>
 
-      <div className="how-window" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`}>
-        <p className="how-window-text">
-          {active + 1}. {step.title}: {step.text}
+      {hero && (
+        <p className="how-hero-text" aria-live="polite">
+          {step.text}
         </p>
+      )}
+
+      <div className="how-window" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`}>
+        {!hero && (
+          <p className="how-window-text">
+            {active + 1}. {step.title}: {step.text}
+          </p>
+        )}
         <div key={active} className={`how-stage is-step-${active + 1}`} aria-hidden="true">
           <Scene />
           <Peep className="how-peep" pose={step.pose} desk={step.pose !== 'jump'} />
