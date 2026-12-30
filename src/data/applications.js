@@ -3,7 +3,16 @@ import { daysSince } from '../utils/dates.js'
 // Dummy data for the frontend (no backend yet).
 // Dates are relative to today, so the demo always has an event "today" and recent updates.
 
-export const currentUser = { name: 'שירה', fullName: 'שירה קלטום', email: 'shira@example.com' }
+// DUMMY: city, phone, desiredRole and linkedin are not in the Supabase profiles table yet (see TASKS.md)
+export const currentUser = {
+  name: 'שירה',
+  fullName: 'שירה קלטום',
+  email: 'shira@example.com',
+  city: 'תל אביב',
+  phone: '050-1234567',
+  desiredRole: 'מעצבת מוצר',
+  linkedin: 'https://www.linkedin.com/',
+}
 
 // Returns an ISO date-time `days` from today (negative = in the past) at hour:minute
 function at(days, hour = 9, minute = 0) {

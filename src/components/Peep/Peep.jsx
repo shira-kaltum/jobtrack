@@ -558,6 +558,26 @@ const POSES = {
       </g>
     ),
   },
+  // The profile: standing proudly next to her charts, one arm up pointing at them (to her right),
+  // a big smile
+  point: {
+    face: 'bright',
+    tilt: 4,
+    breath: true,
+    arms: () => (
+      <>
+        <ArmDownLeft />
+        <path className="peep-ink is-shirt" d="M148 138 C162 128 172 118 182 106 L192 116 C182 128 168 140 152 152 Z" />
+        <path className="peep-ink" d="M190 102 L196 93 Q199 90 201 93 L196 104 Z" />
+        <Hand d="M180 106 C184 98 194 99 196 106 C197 113 190 118 184 116 Z" fingers="M184 108 H192 M184 112 H191" />
+      </>
+    ),
+    around: () => (
+      <g className="peep-blue">
+        <Sparkle x={176} y={80} size={0.55} />
+      </g>
+    ),
+  },
   // Walking on the application's path, arms down, a small smile
   walk: {
     face: 'soft',

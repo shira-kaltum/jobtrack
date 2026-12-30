@@ -434,6 +434,15 @@
   --archive-peep-height: 130px;    /* the archive: she sleeps on the folders (phone) */
   --archive-peep-height-lg: 180px; /* from 1024px */
   --archive-heading-width: 560px;
+  --profile-peep-height: 170px;    /* the profile: she points at her charts (phone; with legs) */
+  --profile-peep-height-lg: 220px; /* from 1024px */
+  --donut-size: 140px;             /* the profile's charts: the reply donut … */
+  --donut-ring: 14px;              /* … its ring (in its 120 viewBox) */
+  --chart-height: 180px;           /* the bars' plot, labels included */
+  --chart-label: 32px;             /* the room for the labels under the bars */
+  --chart-axis: 24px;              /* the room for the numbers on the side */
+  --chart-bar-width: 40px;
+  --chart-bar-gap: 4px;
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;

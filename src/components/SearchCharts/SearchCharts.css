@@ -1,0 +1,295 @@
+/* The profile's charts: thin marks, black outlines and flat palette fills (like the drawings),
+   light lilac grid lines, all text in the text colors. --chart-height: the bars' plot. */
+
+.chart {
+  min-width: 0;
+  margin: 0;
+}
+
+.chart-title {
+  margin: 0 0 var(--space-1-5);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The exact number, a small black label (hover, focus or a tap) */
+.chart-tip {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: var(--space-half) var(--space-1);
+  border-radius: var(--radius-small);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: chart-tip-in var(--motion-hover) var(--motion-ease);
+}
+
+@keyframes chart-tip-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--tip-x, 0), var(--space-half));
+  }
+}
+
+/* ---------- Donut ---------- */
+.donut-box {
+  position: relative;
+  width: var(--donut-size);
+  height: var(--donut-size);
+}
+
+.donut {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* the answered part starts at the top */
+}
+
+.donut-part {
+  fill: none;
+  stroke-width: var(--donut-ring);
+  stroke-linecap: butt;
+  cursor: default;
+  transition: opacity var(--motion-hover) var(--motion-ease);
+}
+
+.donut-part.is-answered {
+  stroke: var(--color-blue);
+}
+
+.donut-part.is-waiting {
+  stroke: var(--color-lilac);
+}
+
+/* One part under the mouse: the other fades a little */
+.donut:has(.donut-part.is-on) .donut-part:not(.is-on) {
+  opacity: 0.4;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-display);
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+.donut-tip {
+  --tip-x: -50%;
+  top: calc(var(--space-1) * -1);
+  left: 50%; /* physical: centered over the mark in both directions */
+  transform: translateX(-50%);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-half) var(--space-2);
+  margin: var(--space-1-5) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chart-legend-item strong {
+  color: var(--color-text);
+}
+
+.chart-swatch {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: var(--radius-logo);
+}
+
+.chart-swatch.is-answered {
+  background: var(--color-blue);
+}
+
+.chart-swatch.is-waiting {
+  background: var(--color-lilac);
+}
+
+/* ---------- Bars ---------- */
+.bars-plot {
+  position: relative;
+  height: var(--chart-height);
+  padding-inline-start: var(--chart-axis);
+}
+
+/* A light line for each whole number, its number on the side */
+.bars-ticks {
+  position: absolute;
+  inset: 0 0 var(--chart-label) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars-tick {
+  position: absolute;
+  inset-inline: var(--chart-axis) 0; /* the line starts after the numbers */
+  bottom: calc(var(--tick) / var(--bars-max) * 100%);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.bars-tick:first-child {
+  border-top-color: var(--color-ink); /* the baseline */
+}
+
+.bars-tick span {
+  position: absolute;
+  inset-inline-start: calc(var(--chart-axis) * -1);
+  top: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--bars-count), minmax(0, 1fr));
+  gap: var(--chart-bar-gap);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The whole column is the hover and touch target, bigger than the bar */
+.bars-column {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: none;
+  cursor: default;
+}
+
+.bars-column:hover,
+.bars-column:focus-visible {
+  background: var(--color-line);
+}
+
+.bars-column:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+/* The bar: a black outline, a flat fill, rounded on top only; it grows from the baseline */
+.bars-bar {
+  width: min(100%, var(--chart-bar-width));
+  height: calc(var(--value) / var(--bars-max) * 100%);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-bottom: 0;
+  border-radius: var(--radius-logo) var(--radius-logo) 0 0;
+  background: var(--color-blue);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--motion-count) var(--motion-ease);
+}
+
+.bars-item:nth-child(2) .bars-bar {
+  transition-delay: var(--motion-stagger);
+}
+
+.bars-item:nth-child(3) .bars-bar {
+  transition-delay: calc(var(--motion-stagger) * 2);
+}
+
+.bars-item:nth-child(4) .bars-bar {
+  transition-delay: calc(var(--motion-stagger) * 3);
+}
+
+.bars-item:nth-child(n + 5) .bars-bar {
+  transition-delay: calc(var(--motion-stagger) * 4);
+}
+
+.chart-bars.is-grown .bars-bar {
+  transform: none;
+}
+
+.bars-bar.is-zero {
+  border: 0;
+}
+
+.bars-bar.is-applied {
+  background: var(--color-yellow);
+}
+
+.bars-bar.is-screening {
+  background: var(--color-lilac);
+}
+
+.bars-bar.is-interview {
+  background: var(--color-coral);
+}
+
+.bars-bar.is-offer {
+  background: var(--color-green);
+}
+
+.bars-bar.is-rejected {
+  background: var(--color-line);
+}
+
+.bars-tip {
+  --tip-x: -50%;
+  bottom: calc(var(--value) / var(--bars-max) * 100% + var(--space-1));
+  left: 50%; /* physical: centered over the mark in both directions */
+  transform: translateX(-50%);
+}
+
+.bars-label {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--chart-label);
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-tip {
+    animation: none;
+  }
+
+  .bars-bar,
+  .donut-part {
+    transition: none;
+  }
+
+  .bars-bar {
+    transform: none;
+  }
+}

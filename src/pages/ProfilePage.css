@@ -64,6 +64,40 @@
   overflow-wrap: anywhere;
 }
 
+/* City, phone, the role she is looking for and LinkedIn: a label and its value in each line */
+.profile-details {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0 0 var(--space-2);
+  text-align: start;
+}
+
+.profile-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  align-items: center;
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.profile-detail dt {
+  color: var(--color-text-muted);
+}
+
+.profile-detail dd {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-primary);
+}
+
 
 
 /* ---------- Numbers ---------- */
@@ -80,39 +114,54 @@
   color: var(--color-text);
 }
 
-.profile-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.profile-stat {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--touch-target);
-  padding-inline: var(--space-half) var(--space-2);
-}
-
-.profile-stat-count {
+/* The charts: the donut with her next to it, then the stages and the weeks (phone);
+   from 1024px the donut and the stages in a row, the weeks with her pointing at them */
+.profile-charts {
   display: grid;
-  place-items: center;
-  min-width: var(--progress-dot);
-  height: var(--progress-dot);
-  padding: 0 var(--space-half);
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'donut peep'
+    'stages stages'
+    'weeks weeks';
+  gap: var(--space-3) var(--space-2);
+  align-items: end;
 }
 
-/* Three figures under the stage tags: number on top (the display font), label under it */
+.profile-charts .chart-donut {
+  grid-area: donut;
+}
+
+.profile-chart-stages {
+  grid-area: stages;
+}
+
+.profile-chart-weeks {
+  grid-area: weeks;
+}
+
+.profile-peep {
+  grid-area: peep;
+  width: calc(var(--profile-peep-height) * 200 / 322);
+  height: var(--profile-peep-height);
+}
+
+@media (min-width: 1024px) {
+  .profile-charts {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'donut stages stages'
+      'weeks weeks peep';
+  }
+
+  .profile-peep {
+    --profile-peep-height: var(--profile-peep-height-lg);
+  }
+}
+
+/* Two figures under the charts: number on top (the display font), label under it */
 .profile-figures {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1);
   margin: var(--space-3) 0 0;
   padding-top: var(--space-2);
@@ -185,7 +234,8 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       'avatar name edit'
-      'avatar email edit';
+      'avatar email edit'
+      'details details details';
     column-gap: var(--space-3);
     align-items: center;
     text-align: start;
@@ -209,6 +259,28 @@
 
   .profile-me .button {
     grid-area: edit;
+  }
+
+  /* The details in one row of four under the name */
+  .profile-details {
+    grid-area: details;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+  }
+
+  .profile-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    border-bottom: 0;
+  }
+
+  .profile-detail dd {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target); /* the same height as the LinkedIn link */
   }
 
   .profile-column {
