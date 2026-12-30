@@ -46,6 +46,9 @@ const FACES = {
   oops: 'M88 79 Q92 77 96 79 M104 76 Q108 73 112 76 M90.5 86 Q92.5 84 94.5 86 M105.5 86 Q107.5 84 109.5 86 M95 97 Q101 100 106 95',
   // looking down at her phone, a small patient smile
   down: 'M88 79 Q92 77 96 78.5 M104 78.5 Q108 77 112 79 M90.5 88 Q92.5 90 94.5 88 M105.5 88 Q107.5 90 109.5 88 M96 97 Q100 99 104 97',
+  // reading with focus: brows a little lowered, eyes down on the screen, a small straight mouth
+  focus:
+    'M88 79 Q92 78 96 79.5 M104 79.5 Q108 78 112 79 M90.5 87 Q92.5 89.5 94.5 87 M105.5 87 Q107.5 89.5 109.5 87 M97 97 Q100 98 103 97',
   // joy: smiling eyes, an open smile
   joy: 'M88 76 Q92 73 96 75 M104 75 Q108 73 112 76 M90 87 Q92.5 83.5 95 87 M105 87 Q107.5 83.5 110 87 M93 94 Q100 105 107 94 Z',
 }
@@ -342,6 +345,27 @@ const POSES = {
       </Holding>
     ),
   },
+  // Reading with focus (the AI reads a message; the landing page's "ג׳ובטרק מזהה"): leaning forward,
+  // her forearms on the desk, her eyes on the screen
+  read: {
+    face: 'focus',
+    head: 'translate(0 5)',
+    breath: true,
+    arms: () => (
+      <>
+        <path
+          className="peep-ink is-shirt"
+          d="M52 138 C42 160 42 190 50 204 C60 214 78 214 92 212 L92 200 C80 202 66 200 62 194 C58 180 60 160 66 150 Z"
+        />
+        <path
+          className="peep-ink is-shirt"
+          d="M148 138 C158 160 158 190 150 204 C140 214 122 214 108 212 L108 200 C120 202 134 200 138 194 C142 180 140 160 134 150 Z"
+        />
+        <Hand d="M88 198 C96 195 101 201 99 209 C97 214 89 214 87 210 Z" fingers="M90 202 H97 M90 206 H98" />
+        <Hand d="M112 198 C104 195 99 201 101 209 C103 214 111 214 113 210 Z" fingers="M110 202 H103 M110 206 H102" />
+      </>
+    ),
+  },
   // Joy after an update to שיחה or ראיון: arms up, she jumps for a moment
   jump: {
     face: 'joy',
@@ -396,11 +420,14 @@ function Head({ part, face }) {
       <ellipse className="peep-ink" cx="100" cy="84" rx="19" ry="23" />
       <path className="peep-ink" d={HAIR_CAP} />
       <path className="peep-detail" d={STRANDS} />
-      <path className="peep-detail" d={NOSE} />
-      <path className="peep-line peep-face is-base" d={FACES[face]} />
-      <path className="peep-line peep-face is-warm" d={FACES.warm} opacity="0" />
-      <path className="peep-line peep-face is-bright" d={FACES.bright} opacity="0" />
-      <path className="peep-line peep-face is-puzzled" d={FACES.puzzled} opacity="0" />
+      {/* Her eyes, brows, nose and mouth move a little to where she looks (--look) */}
+      <g className="peep-features">
+        <path className="peep-detail" d={NOSE} />
+        <path className="peep-line peep-face is-base" d={FACES[face]} />
+        <path className="peep-line peep-face is-warm" d={FACES.warm} opacity="0" />
+        <path className="peep-line peep-face is-bright" d={FACES.bright} opacity="0" />
+        <path className="peep-line peep-face is-puzzled" d={FACES.puzzled} opacity="0" />
+      </g>
     </g>
   )
 }
@@ -409,8 +436,8 @@ function Pose({ name, on, collect }) {
   const p = POSES[name]
   const headProps = p.shake
     ? { className: 'peep-shake' }
-    : p.tilt
-      ? { transform: `rotate(${p.tilt} 100 108)` }
+    : p.tilt || p.head
+      ? { transform: [p.head, p.tilt && `rotate(${p.tilt} 100 108)`].filter(Boolean).join(' ') }
       : {}
   // Alive: a very slow breath, or a short jump of joy
   const life = [p.breath && 'peep-breathing', p.hop && 'peep-hopping'].filter(Boolean).join(' ')
@@ -443,6 +470,8 @@ function Pose({ name, on, collect }) {
  *   mark appears next to her (only while the form shows an error).
  * collect (register): { note, mail, chat } – which pieces are already in her folder; when all are,
  *   the folder closes and she breathes out in relief.
+ * look: -1 … 1 – she turns her head and eyes a little to the right (-1) or the left (1).
+ * nod: she nods twice (she agrees with what she sees). style: extra CSS variables.
  */
 export default function Peep({
   pose,
@@ -452,6 +481,9 @@ export default function Peep({
   lifted = false,
   puzzled = false,
   collect = {},
+  look = 0,
+  nod = false,
+  style,
   className = '',
 }) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
@@ -462,12 +494,19 @@ export default function Peep({
     lifted && 'is-lifted',
     puzzled && 'is-puzzled',
     closed && 'is-closed',
+    nod && 'is-nodding',
     className,
   ]
     .filter(Boolean)
     .join(' ')
   return (
-    <svg className={classes} viewBox="0 -8 200 240" aria-hidden="true" focusable="false">
+    <svg
+      className={classes}
+      viewBox="0 -8 200 240"
+      aria-hidden="true"
+      focusable="false"
+      style={{ '--look': look, ...style }}
+    >
       <defs>
         <filter id={pen} x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />

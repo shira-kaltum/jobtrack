@@ -404,6 +404,11 @@
   --peep-twinkle: 900ms;           /* a job offer: the sparkles twinkle */
   --peep-tug: 2px;                 /* an interview today: she tugs her shirt straight … */
   --peep-tug-loop: 4s;             /* … now and then */
+  --peep-look-turn: 6deg;          /* she looks to one side: her head turns … */
+  --peep-look-shift: 4px;          /* … and her eyes and mouth move that way */
+  --peep-look-time: 300ms;
+  --peep-nod: 450ms;               /* one small nod (she nods twice) */
+  --peep-nod-drop: 2px;
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;
@@ -412,6 +417,26 @@
   --peep-lid-drop: 6px;            /* everything is in: the folder closes … */
   --peep-relief: 1200ms;           /* … and she breathes out in relief */
   --peep-relief-rise: 3px;
+  /* The landing page's "איך זה עובד": three steps and a window that shows the chosen one */
+  --how-step: 4000ms;              /* without a choice, the next step comes after 4 seconds */
+  --how-type: 38ms;                /* step 1: one more letter of the message */
+  --how-blink: 900ms;              /* the typing caret blinks */
+  --how-scan: 1400ms;              /* step 2: the line scans the message once */
+  --how-scan-distance: 96px;
+  --how-mark-start: 500ms;         /* … the first word is marked, then the next ones */
+  --how-mark-gap: 450ms;
+  --how-pop: 8px;                  /* a tag jumps this far */
+  --how-join: 700ms;               /* step 3: the tags join the card … */
+  --how-press: 300ms;              /* … "כן, לעדכן" is pressed … */
+  --how-press-at: 1600ms;          /* … then the check */
+  --how-number-size: 32px;         /* the step's number in its circle (inside a 44px button) */
+  --how-step-height: 88px;
+  --how-scene-width: 380px;
+  --how-box-height: 80px;
+  --how-stage-height: 340px;
+  --how-stage-height-sm: 260px;
+  --how-peep-width: 210px;
+  --how-peep-width-sm: 100px;
   /* Inside the app */
   --home-peep-height: 300px;       /* home: the scene next to the heading */
   --home-peep-height-md: 220px;    /* 1024–1279px */

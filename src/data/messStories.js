@@ -73,17 +73,7 @@ export const MESS_STORIES = [
   },
 ]
 
-// The "איך זה עובד" steps tell one small story: a WhatsApp from Monday
-export const STEP_MESSAGE = [
-  { text: 'היי, כאן איתי מ-' },
-  { text: 'Monday', mark: 'company' },
-  { text: '. אפשר ' },
-  { text: 'לדבר', mark: 'stage' },
-  { text: ' ' },
-  { text: 'מחר ב-2', mark: 'date' },
-  { text: '?' },
-]
-
+// "איך זה עובד" (HowItWorks) tells one small story: a WhatsApp from Monday, and its tidy card
 export const STEP_CARD = {
   company: 'Monday',
   role: 'אנליסטית',

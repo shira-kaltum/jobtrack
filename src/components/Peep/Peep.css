@@ -117,6 +117,30 @@
   transition: transform var(--peep-pose) var(--motion-ease);
 }
 
+/* Where she looks: her head turns a little, her eyes and mouth move to that side (--look, -1 … 1) */
+.peep-head {
+  rotate: calc(var(--look, 0) * var(--peep-look-turn));
+  transition:
+    transform var(--peep-pose) var(--motion-ease),
+    rotate var(--peep-look-time) var(--motion-ease);
+}
+
+.peep-features {
+  translate: calc(var(--look, 0) * var(--peep-look-shift)) 0;
+  transition: translate var(--peep-look-time) var(--motion-ease);
+}
+
+/* She agrees: two small nods */
+.peep.is-nodding .peep-features {
+  animation: peep-nod var(--peep-nod) var(--motion-ease) 2;
+}
+
+@keyframes peep-nod {
+  50% {
+    transform: translateY(var(--peep-nod-drop));
+  }
+}
+
 .peep.is-lifted .peep-head {
   transform: translateY(calc(var(--peep-lift-rise) * -1)) rotate(var(--peep-lift-turn));
 }

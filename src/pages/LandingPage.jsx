@@ -1,45 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
-import MessDemo, { MessPiece, StoryCard } from '../components/MessDemo/MessDemo.jsx'
+import MessDemo from '../components/MessDemo/MessDemo.jsx'
+import HowItWorks from '../components/HowItWorks/HowItWorks.jsx'
 import Logo from '../components/Logo/Logo.jsx'
-import { STEP_CARD, STEP_MESSAGE } from '../data/messStories.js'
 import { useReveal } from '../hooks/useReveal.js'
 import { cssNumber, onScrollFrame, prefersReducedMotion } from '../utils/motion.js'
 import './LandingPage.css'
 
-// "איך זה עובד": one small story in three steps – the same WhatsApp from Monday
-const STEPS = [
-  {
-    title: 'מדביקים',
-    text: 'מעתיקים את ההודעה, מכל מקום שהיא הגיעה.',
-    art: <MessPiece kind="whatsapp" parts={STEP_MESSAGE.map(({ text }) => ({ text }))} />,
-  },
-  {
-    title: 'ג׳ובטרק מזהה',
-    text: 'החברה, השלב והתאריך מסומנים בתוך ההודעה.',
-    art: (
-      <>
-        <MessPiece kind="whatsapp" parts={STEP_MESSAGE} clean />
-        <span className="landing-step-found">
-          <span>חברה: Monday</span>
-          <span>שלב: שיחה</span>
-          <span>מחר 14:00</span>
-        </span>
-      </>
-    ),
-  },
-  {
-    title: 'את מאשרת',
-    text: 'בלחיצה אחת הכל נכנס לכרטיס של המועמדות.',
-    art: <StoryCard story={STEP_CARD} checked />,
-  },
-]
-
 /**
  * The landing page, around one idea: the search is scattered and tiring – emails, WhatsApps, calls
  * and notes everywhere – and JobTrack puts it all in one tidy place. From mess to order.
- * The demo (MessDemo), "איך זה עובד" in three steps (revealed while scrolling), and one closing line.
+ * The demo (MessDemo), "איך זה עובד" (HowItWorks: choose a step and the window shows it), and one closing line.
  */
 export default function LandingPage() {
   const pageRef = useRef(null)
@@ -92,19 +64,9 @@ export default function LandingPage() {
           <h2 id="landing-how-title" className="landing-how-title" data-reveal>
             איך זה עובד
           </h2>
-          <ol className="landing-steps">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="landing-step" data-reveal>
-                <div className="landing-step-art" aria-hidden="true">
-                  {step.art}
-                </div>
-                <h3 className="landing-step-title">
-                  <span className="landing-step-number">{i + 1}.</span> {step.title}
-                </h3>
-                <p className="landing-step-text">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div data-reveal>
+            <HowItWorks />
+          </div>
         </section>
 
         <section className="landing-end" data-reveal>
