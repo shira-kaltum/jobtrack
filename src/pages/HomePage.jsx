@@ -1,18 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { applications as allApplications, demoDay, needsFollowUp, STAGE_LABELS } from '../data/applications.js'
-import {
-  dayLetter,
-  daysSince,
-  daysText,
-  isSameDay,
-  longDate,
-  relativeDay,
-  startOfDay,
-  timeAgo,
-  timeRange,
-  workWeek,
-} from '../utils/dates.js'
+import { daysSince, daysText, isSameDay, relativeDay, startOfDay, timeAgo, timeOf, timeRange } from '../utils/dates.js'
 import { withPrefix } from '../utils/reminders.js'
 import { rememberSharedSource } from '../utils/pageMotion.js'
 import { cssNumber, cssTime, onScrollFrame, prefersReducedMotion } from '../utils/motion.js'
@@ -41,6 +30,14 @@ const FILTERS = [
   { id: 'rejected', label: 'נדחה' },
 ]
 
+/**
+ * Home. At the top, simple: one heading with today's sentence, and next to it the woman, big, in
+ * her scene (the interview's hour, place and who she meets are on her laptop's screen). Right
+ * under it the applications table – the most important part. She reacts to the page: a row under
+ * the mouse or the keyboard – she looks at it and says a sentence about it; a stage filter – she
+ * straightens up and smiles; a click on her – a short tip.
+ * Desktop, the side column: the search and the bell, two small numbers and "דורש תשומת לב".
+ */
 export default function HomePage() {
   const [searchParams] = useSearchParams()
   const isDesktop = useIsDesktop()
@@ -62,27 +59,40 @@ export default function HomePage() {
     return onScrollFrame((y) => header.style.setProperty('--shrink', Math.min(1, y / distance).toFixed(3)))
   }, [])
 
+  const words = (
+    <div className="home-top-words">
+      <p className="home-hello">{todayLine(now)}</p>
+      <h1 className="home-title">
+        <PersonalTitle applications={applications} now={now} />
+      </h1>
+    </div>
+  )
+  const bell = <Notifications reminders={isEmpty ? [] : getReminders(applications, now)} />
+
+  if (isEmpty) {
+    return (
+      <div className="home">
+        <header className="home-header" ref={headerRef}>
+          {words}
+          <div className="home-header-actions">{bell}</div>
+        </header>
+        <EmptyState />
+      </div>
+    )
+  }
+
   return (
     <div className="home">
-      <header className="home-header" ref={headerRef}>
-        <div>
-          <p className="home-hello">{todayLine(now)}</p>
-          <h1 className="home-title">
-            <PersonalTitle applications={applications} now={now} />
-          </h1>
-        </div>
-        <div className="home-header-actions">
-          {/* Desktop: the search sits in the header, next to the notifications button */}
-          {isDesktop && !isEmpty && <SearchField value={query} onChange={setQuery} />}
-          <Notifications reminders={isEmpty ? [] : getReminders(applications, now)} />
-        </div>
-      </header>
-
-      {isEmpty ? (
-        <EmptyState />
-      ) : (
-        <Dashboard applications={applications} query={query} setQuery={setQuery} isDesktop={isDesktop} />
-      )}
+      <Dashboard
+        applications={applications}
+        now={now}
+        query={query}
+        setQuery={setQuery}
+        isDesktop={isDesktop}
+        words={words}
+        bell={bell}
+        headerRef={headerRef}
+      />
     </div>
   )
 }
@@ -132,33 +142,13 @@ function PersonalTitle({ applications, now }) {
 
 /* ---------- With applications ---------- */
 
-function Dashboard({ applications, query, setQuery, isDesktop }) {
-  const today = new Date()
-  const [selectedDay, setSelectedDay] = useState(startOfDay(today))
+function Dashboard({ applications, now, query, setQuery, isDesktop, words, bell, headerRef }) {
   const [filterOpen, setFilterOpen] = useState(false)
   const [stageFilter, setStageFilter] = useState('all')
+  const [focusApp, setFocusApp] = useState(null) // the row under the mouse or the keyboard
+  const [tip, setTip] = useState(null) // the tip she shows after a click on her
   const filtersRef = useRef(null)
   const filterLineRef = useRef(null)
-
-  // All upcoming interviews and calls, earliest first
-  const events = useMemo(
-    () =>
-      applications
-        .filter((app) => app.nextEvent)
-        .map((app) => ({ ...app.nextEvent, app }))
-        .sort((a, b) => new Date(a.at) - new Date(b.at)),
-    [applications],
-  )
-
-  // The first event on or after the selected day (on desktop: from today)
-  const fromDay = isDesktop ? startOfDay(today) : selectedDay
-  const nextEvent = events.find((event) => new Date(event.at) >= fromDay)
-
-  // Applications with a follow-up reminder whose time has passed, the longest wait first
-  const toCheck = applications
-    .filter((app) => needsFollowUp(app))
-    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
-  const checkCard = toCheck.length > 0 && <CheckCard applications={toCheck} />
 
   const visible = applications
     .filter((app) => stageFilter === 'all' || app.stage === stageFilter)
@@ -177,9 +167,14 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
     key: `${stageFilter}-${filterOpen}-${isDesktop}`,
   })
 
+  function chooseFilter(id) {
+    setStageFilter(id)
+    setTip(null)
+  }
+
   function clearAll() {
     setQuery('')
-    setStageFilter('all')
+    chooseFilter('all')
   }
 
   const filters = (
@@ -190,7 +185,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
           type="button"
           className={`home-filter ${stageFilter === filter.id ? 'is-active' : ''}`}
           aria-pressed={stageFilter === filter.id}
-          onClick={() => setStageFilter(filter.id)}
+          onClick={() => chooseFilter(filter.id)}
         >
           <span className="home-filter-text">{filter.label}</span>
         </button>
@@ -210,57 +205,62 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
     <NoResults query={query.trim()} stage={stageFilter === 'all' ? null : STAGE_LABELS[stageFilter]} onClear={clearAll} />
   )
 
-  const open = applications.filter((app) => app.stage !== 'rejected')
-  const inInterview = open.filter((app) => app.stage === 'interview').length
-  const withOffer = open.filter((app) => app.stage === 'offer').length
+  const scene = (
+    <HomeScene
+      applications={applications}
+      now={now}
+      focus={focusApp}
+      filter={stageFilter === 'all' ? null : { stage: stageFilter, count: visible.length }}
+      tip={tip}
+      onTip={() => setTip((i) => (i === null ? 0 : i + 1))}
+    />
+  )
+  const flipKey = visible.map((a) => a.id).join()
 
-  /* Desktop: the upcoming interview leads, large; the two numbers small next to it.
-     Under them: the table on the wide side, "כדאי לבדוק" and "השבוע" on the narrow side. */
+  /* Desktop: the heading and her scene, the table right under them; the side column with the
+     search, two small numbers and "דורש תשומת לב" */
   if (isDesktop) {
+    const open = applications.filter((app) => app.stage !== 'rejected')
+    const waiting = applications.filter((app) => needsFollowUp(app, now))
     return (
-      <>
-        <div className="home-lead">
-          {nextEvent && <EventCard event={nextEvent} lead />}
-          {/* The story of today: the woman, big, next to the upcoming interview */}
-          <HomeScene applications={applications} now={today} />
+      <div className="home-columns">
+        <div className="home-main">
+          <header className="home-header home-top" ref={headerRef}>
+            {words}
+            {scene}
+          </header>
+          <section className="home-list">
+            {listTitle}
+            {filters}
+            {visible.length > 0 ? <ApplicationsTable apps={visible} flipKey={flipKey} onFocusApp={setFocusApp} /> : noResults}
+          </section>
+          {/* Under the table: what happened lately */}
+          <RecentUpdates limit={4} id="home-recent-title" />
+        </div>
+
+        <aside className="home-aside">
+          <div className="home-aside-actions">
+            <SearchField value={query} onChange={setQuery} />
+            {bell}
+          </div>
           <div className="home-stats">
-            <StatCard
-              value={open.length}
-              label="מועמדויות פתוחות"
-              note={`${inInterview} בשלב ראיון, ${withOffer} עם הצעה`}
-            />
-            <StatCard
-              value={toCheck.length}
-              label="מחכות לתשובה"
-              note={toCheck.length ? `${toCheck.map((app) => app.company).join(' ו')} לא ענו` : 'כולם ענו לך'}
-              tone="warm"
-            />
+            <StatCard value={open.length} label="פתוחות" />
+            <StatCard value={waiting.length} label="מחכות לתשובה" />
           </div>
-        </div>
-
-        <div className="home-columns">
-          <div className="home-main">
-            <section className="home-list">
-              {listTitle}
-              {filters}
-              {visible.length > 0 ? <ApplicationsTable apps={visible} flipKey={visible.map((a) => a.id).join()} /> : noResults}
-            </section>
-            {/* Under the table: what happened lately */}
-            <RecentUpdates limit={4} id="home-recent-title" />
-          </div>
-
-          <aside className="home-aside">
-            {checkCard}
-            <WeekCard events={events} />
-          </aside>
-        </div>
-      </>
+          <AttentionCard applications={applications} now={now} />
+        </aside>
+      </div>
     )
   }
 
-  /* Mobile */
+  /* Phone: the heading, the search, her scene (smaller), the list, "דורש תשומת לב" */
   return (
     <>
+      <header className="home-header" ref={headerRef}>
+        {words}
+        <div className="home-header-actions">{bell}</div>
+      </header>
+
       <div className="home-search-row">
         <SearchField value={query} onChange={setQuery} />
         <Link to="/applications/new" className="home-add" aria-label="הוספת מועמדות">
@@ -268,32 +268,7 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
         </Link>
       </div>
 
-      <div className="home-days" aria-label="ימים בשבוע">
-        {workWeek(today).map((day) => {
-          const selected = isSameDay(day, selectedDay)
-          const hasEvent = events.some((event) => isSameDay(event.at, day))
-          return (
-            <button
-              key={day.toISOString()}
-              type="button"
-              className={`home-day glass ${selected ? 'is-selected' : ''}`}
-              aria-pressed={selected}
-              aria-label={`יום ${dayLetter(day)}' ${day.getDate()}${hasEvent ? ', יש אירוע' : ''}`}
-              onClick={() => setSelectedDay(day)}
-            >
-              <span className="home-day-letter">{dayLetter(day)}</span>
-              <span className="home-day-number">{day.getDate()}</span>
-              <span className={`home-day-dot ${hasEvent ? 'is-visible' : ''}`} />
-            </button>
-          )
-        })}
-      </div>
-
-      {nextEvent && <EventCard event={nextEvent} />}
-
-      {checkCard}
-
-      <HomeScene applications={applications} now={today} />
+      {scene}
 
       <section className="home-list">
         <div className="home-list-head">
@@ -310,8 +285,10 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
 
         {filterOpen && filters}
 
-        {visible.length > 0 ? <ApplicationCards apps={visible} flipKey={visible.map((a) => a.id).join()} /> : noResults}
+        {visible.length > 0 ? <ApplicationCards apps={visible} flipKey={flipKey} onFocusApp={setFocusApp} /> : noResults}
       </section>
+
+      <AttentionCard applications={applications} now={now} />
     </>
   )
 }
@@ -348,7 +325,7 @@ function NoResults({ query, stage, onClear }) {
 }
 
 // One list, newest update first (the order of `apps`)
-function ApplicationsTable({ apps, flipKey }) {
+function ApplicationsTable({ apps, flipKey, onFocusApp }) {
   const navigate = useNavigate()
   const tableRef = useRef(null)
   useFlip(tableRef, flipKey)
@@ -366,7 +343,13 @@ function ApplicationsTable({ apps, flipKey }) {
   let order = 0
 
   return (
-    <div className="home-table-card glass" ref={tableRef} onClickCapture={rememberSharedSource}>
+    <div
+      className="home-table-card glass"
+      ref={tableRef}
+      onClickCapture={rememberSharedSource}
+      onPointerLeave={() => onFocusApp(null)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && onFocusApp(null)}
+    >
       <table className={`home-table ${entering ? 'is-entering' : ''}`}>
         <thead>
           <tr>
@@ -386,6 +369,8 @@ function ApplicationsTable({ apps, flipKey }) {
                 data-shared-id={app.id}
                 data-shared="card"
                 style={{ '--row-order': order++ }}
+                onPointerEnter={() => onFocusApp(app)}
+                onFocus={() => onFocusApp(app)}
                 onClick={(e) => {
                   // A click on the company link already opens the page (one history entry, not two)
                   if (!e.target.closest('a')) navigate(`/applications/${app.id}`)
@@ -417,12 +402,21 @@ function ApplicationsTable({ apps, flipKey }) {
 }
 
 // Phone: the same list as the table, as cards, newest update first (the order of `apps`)
-function ApplicationCards({ apps, flipKey }) {
+function ApplicationCards({ apps, flipKey, onFocusApp }) {
   const listRef = useRef(null)
   useFlip(listRef, flipKey)
 
   return (
-    <div className="home-groups" ref={listRef} onClickCapture={rememberSharedSource}>
+    <div
+      className="home-groups"
+      ref={listRef}
+      onClickCapture={rememberSharedSource}
+      onFocus={(e) => {
+        const app = apps.find((a) => e.target.closest(`[data-flip="${a.id}"]`))
+        if (app) onFocusApp(app)
+      }}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && onFocusApp(null)}
+    >
       <ul className="home-cards">
         {apps.map((app) => (
           <li key={app.id} data-flip={app.id}>
@@ -446,15 +440,14 @@ function ApplicationCards({ apps, flipKey }) {
   )
 }
 
-// A big number, its label and a short line with the details; the number counts up when the page opens
-function StatCard({ value, label, note, tone }) {
+// A small number and its label; the number counts up when the page opens
+function StatCard({ value, label }) {
   return (
-    <p className={`stat-card glass${tone ? ` is-${tone}` : ''}`}>
+    <p className="stat-card glass">
       <span className="stat-card-value">
         <CountUp value={value} />
       </span>
       <span className="stat-card-label">{label}</span>
-      <span className="stat-card-note">{note}</span>
     </p>
   )
 }
@@ -469,122 +462,53 @@ function CheckMark() {
   )
 }
 
-// "כדאי לבדוק": applications with no answer since the reminder time the user chose.
-// The sentence names the one that waits longest.
-function CheckCard({ applications }) {
-  const [first] = applications
+const ATTENTION_MAX = 3
+
+/**
+ * "דורש תשומת לב": one short list, at most 3 rows – the interviews and calls of the coming week
+ * (the nearest first), then the applications that wait longest for an answer.
+ */
+function AttentionCard({ applications, now }) {
+  const weekEnd = startOfDay(now)
+  weekEnd.setDate(weekEnd.getDate() + 7)
+  const events = applications
+    .filter((app) => app.nextEvent && new Date(app.nextEvent.at) >= startOfDay(now) && new Date(app.nextEvent.at) < weekEnd)
+    .sort((a, b) => new Date(a.nextEvent.at) - new Date(b.nextEvent.at))
+    .map((app) => {
+      const event = app.nextEvent
+      const day = isSameDay(event.at, now) ? 'היום' : relativeDay(event.at)
+      return { app, meta: `${EVENT_LABELS[event.type]} ${day} ${timeOf(event.at)}, ${event.location}` }
+    })
+  const waiting = applications
+    .filter((app) => needsFollowUp(app, now))
+    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+    .map((app) => ({ app, meta: `בלי תשובה ${daysText(daysSince(app.updatedAt, now))}` }))
+  const seen = new Set()
+  const rows = [...events, ...waiting]
+    .filter(({ app }) => !seen.has(app.id) && seen.add(app.id))
+    .slice(0, ATTENTION_MAX)
+
   return (
-    <section className="check-card glass" aria-labelledby="check-card-title">
-      <h2 id="check-card-title" className="check-card-title">
-        כדאי לבדוק
+    <section className="check-card glass" aria-labelledby="attention-title">
+      <h2 id="attention-title" className="check-card-title">
+        דורש תשומת לב
       </h2>
-      <p className="check-card-text">
-        {first.company} לא ענו כבר {daysText(daysSince(first.updatedAt))}. אולי שווה לשלוח להם הודעה קצרה?
-      </p>
-      <ul className="check-card-list">
-        {applications.map((app) => (
-          <li key={app.id}>
-            <Link to={`/applications/${app.id}`} className="check-item">
-              <CompanyLogo company={app.company} />
-              <span className="check-item-text">
-                <span className="check-item-title">
-                  {app.company}
-                  <span className="role-line">{app.role}</span>
-                </span>
-                <span className="check-item-meta">בלי תשובה {daysText(daysSince(app.updatedAt))}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-// The upcoming interview or call. On desktop it leads the page (`lead`): the date is the largest text.
-// Small grey labels and short values, like a newspaper.
-function EventCard({ event, lead = false }) {
-  const { app } = event
-
-  return (
-    // The title link covers the whole card; "איך להתכונן" sits above it and opens the tips
-    <article className={`event-card glass${lead ? ' is-lead' : ''}`}>
-      <div className="event-card-when">
-        <StageTag stage={event.type} className="event-card-tag">
-          {EVENT_LABELS[event.type]} {relativeDay(event.at)}
-        </StageTag>
-        <p className="event-card-date">{longDate(event.at)}</p>
-        <p className="event-card-time">{timeRange(event.at, event.endAt)}</p>
-      </div>
-
-      <div className="event-card-body">
-        <h2 className="event-card-title">
-          <Link to={`/applications/${app.id}`} className="event-card-link">
-            {app.company}
-            <span className="role-line">{app.role}</span>
-          </Link>
-        </h2>
-        <dl className="event-card-facts">
-          {event.with && (
-            <div>
-              <dt>עם</dt>
-              <dd>
-                {event.with.name}, {event.with.role}
-              </dd>
-            </div>
-          )}
-          <div>
-            <dt>איפה</dt>
-            <dd>{event.address || event.location}</dd>
-          </div>
-          <div>
-            <dt>הגשת</dt>
-            <dd>לפני {daysText(daysSince(app.appliedAt))}</dd>
-          </div>
-        </dl>
-        <Link to={`/applications/${app.id}#prep`} className="event-card-prep">
-          איך להתכונן
-        </Link>
-      </div>
-    </article>
-  )
-}
-
-// Interviews and calls from today until the end of this week (Saturday)
-function WeekCard({ events }) {
-  const today = startOfDay(new Date())
-  const weekEnd = workWeek(today)[5]
-  weekEnd.setDate(weekEnd.getDate() + 2) // up to the start of Sunday
-
-  const thisWeek = events.filter((event) => {
-    const at = new Date(event.at)
-    return at >= today && at < weekEnd
-  })
-
-  return (
-    <section className="week-card glass">
-      <h2 className="week-card-title">השבוע</h2>
-      {thisWeek.length === 0 ? (
-        <div className="week-card-empty">
-          <p>עד שבת אין לך ראיונות או שיחות.</p>
+      {rows.length === 0 ? (
+        <div className="attention-empty">
+          <p>השבוע הכל רגוע: אין ראיונות, ואף אחד לא מחכה לך.</p>
           <Button variant="secondary" to="/update">
-            הדבקת זימון
+            הדבקת הודעה
           </Button>
         </div>
       ) : (
-        <ul className="week-card-list">
-          {thisWeek.map((event) => (
-            <li key={event.app.id}>
-              <Link to={`/applications/${event.app.id}`} className="week-item">
-                <span className="week-item-date">
-                  <span className="week-item-letter">{dayLetter(event.at)}</span>
-                  <span className="week-item-number">{new Date(event.at).getDate()}</span>
-                </span>
-                <span className="week-item-text">
-                  <span className="week-item-title">{event.app.company}</span>
-                  <span className="week-item-meta">
-                    {EVENT_LABELS[event.type]} {timeRange(event.at, event.endAt)}, {event.location}
-                  </span>
+        <ul className="check-card-list">
+          {rows.map(({ app, meta }) => (
+            <li key={app.id}>
+              <Link to={`/applications/${app.id}`} className="check-item">
+                <CompanyLogo company={app.company} />
+                <span className="check-item-text">
+                  <span className="check-item-title">{app.company}</span>
+                  <span className="check-item-meta">{meta}</span>
                 </span>
               </Link>
             </li>

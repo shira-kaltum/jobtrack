@@ -140,6 +140,7 @@
   --calendar-day-size: 32px;       /* sidebar month calendar: one day cell (tap area) */
   --calendar-dot-size: 5px;        /* dot under a day with an interview or call */
   --calendar-popover-width: 260px; /* the day window next to the sidebar */
+  --sidebar-cal-width: 300px;      /* the "יומן" window with the month calendar */
   --desktop-max-width: 1200px;
   --desktop-aside-width: 360px;
   --empty-art-max-width: 420px;
@@ -406,6 +407,7 @@
   --peep-tug-loop: 4s;             /* … now and then */
   --peep-look-turn: 6deg;          /* she looks to one side: her head turns … */
   --peep-look-shift: 4px;          /* … and her eyes and mouth move that way */
+  --peep-look-drop: 3px;           /* she looks down (at the table under her) */
   --peep-look-time: 300ms;
   --peep-nod: 450ms;               /* one small nod (she nods twice) */
   --peep-nod-drop: 2px;
@@ -438,12 +440,12 @@
   --how-peep-width: 210px;
   --how-peep-width-sm: 100px;
   /* Inside the app */
-  --home-peep-height: 300px;       /* home: the scene next to the heading */
-  --home-peep-height-md: 220px;    /* 1024–1279px */
-  --home-peep-height-sm: 180px;    /* phone: above the table */
+  --home-peep-height: 260px;       /* home: the scene next to the heading, the table right under it */
+  --home-peep-height-md: 210px;    /* 1024–1279px */
+  --home-peep-height-sm: 150px;    /* phone */
   --home-scene-min: 280px;
   --home-bubble-max: 220px;        /* her speech bubble */
-  --home-prop-width: 152px;        /* the laptop / phone next to her */
+  --home-prop-width: 176px;        /* the laptop / phone next to her */
   --home-prop-width-sm: 124px;
   --toast-peep-width: 64px;        /* next to the "עודכן" message */
   --toast-peep-width-sm: 52px;

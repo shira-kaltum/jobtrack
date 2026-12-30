@@ -526,7 +526,8 @@ function Pose({ name, on, collect }) {
  *   mark appears next to her (only while the form shows an error).
  * collect (register): { note, mail, chat } – which pieces are already in her folder; when all are,
  *   the folder closes and she breathes out in relief.
- * look: -1 … 1 – she turns her head and eyes a little to the right (-1) or the left (1).
+ * look: -1 … 1 – she turns her head and eyes a little to the left (-1) or the right (1); the CSS
+ *   variable --look-y (0 … 1, in style) makes her look down.
  * nod: she nods twice (she agrees with what she sees). style: extra CSS variables.
  */
 export default function Peep({

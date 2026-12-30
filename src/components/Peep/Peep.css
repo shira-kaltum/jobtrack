@@ -132,7 +132,8 @@
   transition: transform var(--peep-pose) var(--motion-ease);
 }
 
-/* Where she looks: her head turns a little, her eyes and mouth move to that side (--look, -1 … 1) */
+/* Where she looks: her head turns a little, her eyes and mouth move to that side (--look: -1 left …
+   1 right), and down (--look-y: 0 … 1) */
 .peep-head {
   rotate: calc(var(--look, 0) * var(--peep-look-turn));
   transition:
@@ -141,7 +142,7 @@
 }
 
 .peep-features {
-  translate: calc(var(--look, 0) * var(--peep-look-shift)) 0;
+  translate: calc(var(--look, 0) * var(--peep-look-shift)) calc(var(--look-y, 0) * var(--peep-look-drop));
   transition: translate var(--peep-look-time) var(--motion-ease);
 }
 

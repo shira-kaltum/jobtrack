@@ -129,3 +129,84 @@
 .sidebar-profile {
   margin-top: auto;
 }
+
+/* ---------- "יומן": the calendar in a small window next to the sidebar ---------- */
+.sidebar-cal-button {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebar-cal-button .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.sidebar-cal-button.is-open {
+  color: var(--color-text);
+}
+
+.sidebar-cal-window {
+  position: fixed;
+  inset-inline-start: calc(var(--sidebar-width) + var(--space-1));
+  z-index: var(--z-overlay);
+  width: var(--sidebar-cal-width);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  animation: sidebar-cal-in var(--motion-popup) var(--motion-ease) both;
+}
+
+.sidebar-cal-window.is-leaving {
+  animation: sidebar-cal-in var(--motion-popup) var(--motion-ease) reverse both;
+}
+
+@keyframes sidebar-cal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sidebar-cal-close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.sidebar-cal-close:hover {
+  background: var(--color-fill);
+  color: var(--color-text);
+}
+
+.sidebar-cal-close .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* Inside the window the calendar needs no line above it */
+.sidebar-cal-window .mini-cal {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* A day's own window opens next to this one */
+.sidebar-cal-window .mini-cal-popover {
+  inset-inline-start: calc(var(--sidebar-width) + var(--sidebar-cal-width) + var(--space-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-cal-window {
+    animation: none;
+  }
+}

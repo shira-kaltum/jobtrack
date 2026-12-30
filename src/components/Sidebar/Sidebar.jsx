@@ -1,8 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { applications } from '../../data/applications.js'
 import { useSlidingLine } from '../../hooks/useSlidingLine.js'
 import Button from '../Button/Button.jsx'
+import Icon from '../Icon.jsx'
+import useExitAnimation from '../../hooks/useExitAnimation.js'
 import Logo from '../Logo/Logo.jsx'
 import MiniCalendar from '../MiniCalendar/MiniCalendar.jsx'
 import './Sidebar.css'
@@ -11,7 +13,8 @@ import './Sidebar.css'
  * Desktop side navigation (from 1024px): a plain panel, 260px wide and the full height of the screen,
  * fixed on the right – the same on every app page. Hidden on mobile, where the Footer is used.
  * Logo, "זיהוי ועדכון", text links (המסלול שלי with a small counter, הוספת מועמדות; the keys U and N
- * still work, without labels), a small month calendar, and פרופיל at the bottom. The current page's link is blue,
+ * still work, without labels), a small calendar button that opens the month in a small window, and
+ * פרופיל at the bottom. The current page's link is blue,
  * with a blue line under it that slides to the new page when the page changes.
  */
 export default function Sidebar() {
@@ -73,7 +76,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <MiniCalendar />
+      <CalendarButton />
 
       <Link
         to="/profile"
@@ -91,5 +94,66 @@ export default function Sidebar() {
       {/* The line under the current page (placed by useSlidingLine) */}
       <span ref={lineRef} className="sidebar-line" aria-hidden="true" />
     </aside>
+  )
+}
+
+/**
+ * "יומן": a small calendar icon next to the links. A click opens the month calendar (MiniCalendar)
+ * in a small window next to the sidebar, level with the button; it closes with X, Escape, a click
+ * outside it or a second click on the button, and the focus goes back to the button.
+ */
+function CalendarButton() {
+  const [top, setTop] = useState(null) // where the window opens; null: closed
+  const buttonRef = useRef(null)
+  const windowRef = useRef(null)
+  const open = top !== null
+  useExitAnimation(windowRef, open)
+
+  function close({ restoreFocus = true } = {}) {
+    setTop(null)
+    if (restoreFocus) buttonRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (!open) return undefined
+    windowRef.current?.querySelector('.sidebar-cal-close')?.focus()
+    const onPointer = (e) => {
+      if (windowRef.current?.contains(e.target) || buttonRef.current?.contains(e.target)) return
+      close({ restoreFocus: false })
+    }
+    const onKey = (e) => {
+      // A day's own window inside the calendar closes first
+      if (e.key === 'Escape' && !windowRef.current?.querySelector('.mini-cal-popover')) close()
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`sidebar-link sidebar-cal-button${open ? ' is-open' : ''}`}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => (open ? close() : setTop(buttonRef.current.getBoundingClientRect().top))}
+      >
+        <Icon name="calendar" strokeWidth={1.8} />
+        <span className="sidebar-link-text">יומן</span>
+      </button>
+      {open && (
+        <div ref={windowRef} className="sidebar-cal-window" role="dialog" aria-label="יומן" style={{ top }}>
+          <button type="button" className="sidebar-cal-close" onClick={() => close()} aria-label="סגירת היומן">
+            <Icon name="close" strokeWidth={2} />
+          </button>
+          <MiniCalendar />
+        </div>
+      )}
+    </>
   )
 }

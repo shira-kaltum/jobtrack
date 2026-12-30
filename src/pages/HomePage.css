@@ -45,8 +45,6 @@
   gap: var(--space-2);
 }
 
-
-
 .home .icon {
   width: var(--icon-size);
   height: var(--icon-size);
@@ -109,181 +107,14 @@
 }
 
 /* ---------- Day strip ---------- */
-.home-days {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--space-1);
-}
-
-.home-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--day-min-height);
-  padding: var(--space-1) 0;
-  border-radius: var(--radius-input);
-  font-family: var(--font-family);
-  cursor: pointer;
-}
-
-.home-day:hover {
-  background: var(--glass-bg-hover);
-}
-
-.home-day.is-selected {
-  border: var(--border-width-selected) solid var(--color-ink);
-}
-
-.home-day-letter {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-tight);
-  color: var(--color-text-muted);
-}
-
-.home-day-number {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
-  color: var(--color-text);
-}
-
-.home-day.is-selected .home-day-number {
-  font-weight: var(--font-weight-bold);
-}
-
-.home-day-dot {
-  width: var(--dot-size);
-  height: var(--dot-size);
-  border-radius: var(--radius-pill);
-  background: transparent;
-}
-
-.home-day-dot.is-visible {
-  background: var(--color-ink);
-}
-
-.home-day.is-selected .home-day-dot.is-visible {
-  background: var(--color-primary);
-}
 
 /* ---------- Upcoming event card ---------- */
-.event-card {
-  position: relative;
-  display: block;
-  padding: var(--space-1);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
-}
 
 /* The title link covers the whole card (one tab stop, the whole card is clickable) */
-.event-card-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.event-card-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.event-card-link:focus-visible {
-  outline: none;
-}
-
-.event-card:has(.event-card-link:focus-visible) {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
 
 /* "איך להתכונן": a small link above the covering link */
-.event-card-prep {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-half);
-  min-height: var(--touch-target);
-  margin-top: var(--space-half);
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-pill);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-.event-card-prep:hover {
-  background: var(--color-blush);
-}
-
-.event-card-prep .icon {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-}
-
-.event-card-when {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-half);
-}
-
-.event-card-date,
-.event-card-time {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-display);
-  line-height: var(--line-height-tight);
-  color: var(--color-text);
-}
-
-.event-card-date {
-  font-size: var(--font-size-big-number);
-}
-
-.event-card-time {
-  font-size: var(--font-size-heading);
-  font-variant-numeric: tabular-nums;
-}
-.event-card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-half);
-  padding-top: var(--space-2);
-}
-
-.event-card-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  letter-spacing: normal;
-}
 
 /* The facts: a small grey label and a short value on each line ("עם", "איפה", "הגשת") */
-.event-card-facts {
-  align-self: stretch;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-half) var(--space-2);
-  margin: var(--space-1) 0 0;
-}
-
-.event-card-facts > div {
-  display: contents;
-}
-
-.event-card-facts dt {
-  color: var(--color-text-muted);
-}
-
-.event-card-facts dd {
-  margin: 0;
-  color: var(--color-text);
-}
 /* ---------- Application list ---------- */
 .home-list {
   display: flex;
@@ -473,7 +304,6 @@
   white-space: nowrap;
 }
 
-
 /* "לפתיחה ←": appears at the end of the row (the left side) under the mouse or keyboard focus.
    The last cell keeps room for it, so it never covers the date. */
 .home-table :is(th, td):last-child {
@@ -581,7 +411,7 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Desktop: two small cards with a big number ---------- */
+/* ---------- Desktop: two small numbers, side by side ---------- */
 .home-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -593,13 +423,13 @@
   flex-direction: column;
   gap: var(--space-half);
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1-5) var(--space-2);
   border-radius: var(--radius-card);
 }
 
 .stat-card-value {
   font-family: var(--font-family-display);
-  font-size: var(--font-size-big-number);
+  font-size: var(--font-size-heading);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -608,10 +438,6 @@
 .stat-card-label {
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
-}
-
-.stat-card-note {
-  color: var(--color-text-muted);
 }
 
 /* Small bell next to an application in the table / list */
@@ -632,94 +458,6 @@
   height: calc(var(--icon-size-sm) * 0.7);
 }
 
-/* ---------- Desktop: "this week" card ---------- */
-.week-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-card);
-}
-
-.week-card-title {
-  margin: 0;
-  font-family: var(--font-family);
-  font-size: var(--font-size-subheading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: normal;
-  color: var(--color-text);
-}
-
-.week-card-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  color: var(--color-text-muted);
-}
-
-.week-card-empty p {
-  margin: 0;
-}
-
-.week-card-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.week-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1);
-  border-radius: var(--radius-input);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.week-item:hover {
-  background: var(--glass-bg-hover);
-}
-
-.week-item-date {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: var(--button-height);
-  height: var(--button-height);
-  border-radius: var(--radius-input);
-  background: var(--color-blush);
-  line-height: var(--line-height-tight);
-}
-
-.week-item-letter {
-  color: var(--color-text-muted);
-}
-
-.week-item-number {
-  font-weight: var(--font-weight-bold);
-}
-
-.week-item-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.week-item-title {
-  font-weight: var(--font-weight-medium);
-}
-
-.week-item-meta {
-  color: var(--color-text-muted);
-}
-
 /* ---------- Desktop layout (from 1024px) ----------
    Not every part is the same size: the upcoming interview leads the page, wide and large
    (its date is the largest text on the page); the two numbers are small next to it.
@@ -728,50 +466,6 @@
   .home {
     padding-top: var(--space-3);
     gap: var(--space-4);
-  }
-
-  .home-header .home-search {
-    width: calc(var(--desktop-aside-width) - var(--touch-target) - var(--space-2));
-    flex: none;
-  }
-
-  /* The interview, the woman's scene next to it, the numbers */
-  .home-lead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto var(--desktop-aside-width);
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  /* The lead: the date block on one side, the company and the facts on the other */
-  .event-card.is-lead {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  .event-card.is-lead .event-card-date {
-    font-size: var(--font-size-lead);
-  }
-
-  .event-card.is-lead .event-card-body {
-    padding-top: var(--space-4);
-  }
-
-  /* With the woman's scene next to it, the interview stands upright: the date above its facts */
-  .home-lead .event-card.is-lead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-
-  .home-lead .event-card.is-lead .event-card-body {
-    padding-top: 0;
-  }
-
-  /* The numbers: small, one under the other */
-  .home-lead .home-stats {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-columns {
@@ -795,27 +489,57 @@
   }
 }
 
-/* Narrow desktop (1024–1279px): the table takes the full width; "כדאי לבדוק" and "השבוע"
-   sit side by side above it */
+/* Narrow desktop (1024–1279px): one column. The search and the bell above, then the heading, her
+   scene and the table (seen without scrolling); the numbers and "דורש תשומת לב" under them */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  /* The interview keeps the full width (its date and facts side by side); the two numbers sit side by side under it */
-  .home-lead {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .home-lead .home-stats {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .home-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .home-aside {
+    display: contents;
+  }
+
+  .home-aside-actions {
     order: -1;
+  }
+
+  .home-aside .home-stats,
+  .home-aside .check-card {
+    order: 1;
+  }
+}
+
+/* "דורש תשומת לב" with nothing in it: one sentence and one button */
+.attention-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.attention-empty p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- The top: the heading and her scene ----------
+   Desktop: the heading on one side, she (big) on the other, the table right under them */
+@media (min-width: 1024px) {
+  .home-top {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .home-aside-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .home-aside-actions .home-search {
+    flex: 1;
   }
 }

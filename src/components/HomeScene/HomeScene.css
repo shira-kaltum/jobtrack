@@ -1,5 +1,6 @@
 /* Home: the woman, big, with what she is busy with today and her sentence in a speech bubble.
-   --scene-height: how tall she is (phone 180px, 1024–1279px 220px, from 1280px 300px).
+   She is a button (a click shows a tip). --scene-height: how tall she is (phone 150px,
+   1024–1279px 210px, from 1280px 260px).
    Her width follows her drawing (200 × 240). Lines black, flat light fills, all text black. */
 
 .home-scene {
@@ -16,7 +17,7 @@
   position: relative;
   z-index: 1;
   max-width: var(--home-bubble-max);
-  margin: 0 0 calc(var(--scene-height) * -0.1);
+  margin: 0 0 var(--space-1-5); /* its own room: it never covers the laptop */
   margin-inline-start: calc(var(--scene-height) * 0.5);
   padding: var(--space-1-5) var(--space-2);
   border: var(--border-width-selected) solid var(--color-ink);
@@ -46,8 +47,23 @@
   max-width: 100%;
 }
 
-.home-scene-peep {
+/* She is a button: a click (or Enter) shows a short tip in her bubble */
+.home-scene-peep-button {
   flex-shrink: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+  cursor: pointer;
+}
+
+.home-scene-peep-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+.home-scene-peep {
   width: calc(var(--scene-height) * 5 / 6);
   height: var(--scene-height);
 }
@@ -78,9 +94,13 @@
   font-weight: var(--font-weight-bold);
 }
 
+.home-prop-line {
+  overflow-wrap: anywhere;
+}
+
 /* The laptop: a screen in a light color, and its base */
 .home-prop.is-laptop .home-prop-screen {
-  aspect-ratio: 4 / 3;
+  min-height: calc(var(--prop-width) * 0.75);
   border-radius: var(--radius-small) var(--radius-small) 0 0;
   background: var(--color-yellow);
 }
