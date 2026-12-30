@@ -492,8 +492,9 @@
   transition: none;
 }
 
-/* ---------- Phone: three smaller pieces, the woman small above the laptop ---------- */
-@media (max-width: 1023px) {
+/* ---------- Phone, and the narrow desktop up to 1279px (where it shares the row with two more
+   parts): three smaller pieces, the woman small above the laptop ---------- */
+@media (max-width: 1279px) {
   .mess {
     --mess-height: var(--mess-height-sm);
     --mess-piece-width: var(--mess-piece-width-sm);

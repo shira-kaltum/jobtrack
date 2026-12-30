@@ -1,46 +1,43 @@
-/* "איך זה עובד", interactive: the steps and a window that shows the chosen one.
-   Only transform and opacity move, with the site's one curve. All values are --how-* in globals.css. */
+/* "איך זה עובד", small, at the top of the landing page: three steps, each with its own small
+   picture. Lines black, flat palette fills, text black. All values are variables in globals.css. */
 
-.how {
+.how-title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.how-steps {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-
-/* ---------- The steps. Phone: three buttons in a row (1, 2, 3) ---------- */
-.how-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .how-step {
-  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding: var(--space-1);
-  overflow: hidden;
-  border: var(--border-width) solid var(--color-line);
-  border-radius: var(--radius-button);
-  background: var(--color-paper);
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.how-step + .how-step {
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.how-step-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
   color: var(--color-text);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: background-color var(--motion-hover) var(--motion-ease);
-}
-
-.how-step:hover {
-  background: var(--color-fill);
-}
-
-.how-step:focus-visible {
-  outline: var(--focus-ring-width, 2px) solid var(--color-accent);
-  outline-offset: var(--space-half);
 }
 
 .how-step-number {
@@ -49,500 +46,79 @@
   place-items: center;
   width: var(--how-number-size);
   height: var(--how-number-size);
-  border: var(--border-width-selected) solid var(--color-ink);
   border-radius: var(--radius-pill);
-  font-weight: var(--font-weight-bold);
-}
-
-/* The chosen step: a blue number with white text, a lilac line around, the title bold */
-.how-step.is-active {
-  border-color: var(--color-lilac);
-  background: var(--color-fill);
-}
-
-.how-step.is-active .how-step-number {
-  border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-text-inverse);
+  font-size: var(--font-size-body);
 }
 
-/* While the steps change by themselves, a thin line fills under the chosen one */
-.how-step.is-active::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: var(--border-width-selected);
-  background: var(--color-accent);
-  transform-origin: right;
-  animation: how-progress var(--how-step) linear both;
+.how-step-title > span:last-child {
+  padding-top: var(--how-title-nudge);
 }
 
-.how.is-chosen .how-step.is-active::after {
-  animation: none;
+/* ---------- The small pictures ---------- */
+.how-picture {
+  padding-inline-start: calc(var(--how-number-size) + var(--space-1));
 }
 
-@keyframes how-progress {
-  from {
-    transform: scaleX(0);
-  }
+/* Steps 1 and 2: the WhatsApp bubble */
+.how-bubble {
+  max-width: var(--how-bubble-width);
+  margin: 0;
+  padding: var(--space-1) var(--space-1-5);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  border-start-start-radius: var(--space-half);
+  background: var(--mess-whatsapp);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
 }
 
-/* Phone: only the number shows; the title stays for screen readers */
-.how-step-words {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.how-step-title {
-  font-size: var(--font-size-subheading);
+.how-mark {
+  padding: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-yellow);
+  color: var(--color-text);
   font-weight: var(--font-weight-bold);
 }
 
-.how-step-text {
-  color: var(--color-text-muted);
-}
-
-/* ---------- The window ---------- */
-.how-window {
+/* Step 3: the tidy card with a blue check */
+.how-card {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-2);
-  border: var(--border-width) solid var(--color-line);
+  align-items: center;
+  gap: var(--space-1-5);
+  max-width: var(--how-bubble-width);
+  padding: var(--space-1) var(--space-1-5);
+  border: var(--border-width-selected) solid var(--color-ink);
   border-radius: var(--radius-card);
   background: var(--color-paper);
 }
 
-.how-window-text {
-  margin: 0;
-  font-weight: var(--font-weight-medium);
-}
-
-.how-stage {
-  position: relative;
+.how-card-text {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  min-height: var(--how-stage-height-sm);
-  padding-bottom: var(--how-peep-width-sm);
-  animation: how-in var(--motion-page) var(--motion-ease) both;
+  line-height: var(--line-height-tight);
 }
 
-@keyframes how-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--demo-slide));
-  }
-}
-
-.how-peep {
-  position: absolute;
-  inset-inline-end: 0;
-  bottom: 0;
-  width: var(--how-peep-width-sm);
-  height: auto;
-}
-
-/* Step 1: the message is typed into a box */
-.how-paste {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  max-width: var(--how-scene-width);
-}
-
-.how-paste-label {
+.how-card-when {
   color: var(--color-text-muted);
 }
 
-.how-paste-box {
-  min-height: var(--how-box-height);
-  margin: 0;
-  padding: var(--space-1-5) var(--space-2);
-  border: var(--border-width-strong) solid var(--color-field-line);
-  border-radius: var(--radius-button);
-  line-height: var(--line-height-body);
-}
-
-.how-caret {
-  display: inline-block;
-  width: var(--border-width-selected);
-  height: 1.1em;
-  margin-inline-start: var(--space-half);
-  vertical-align: text-bottom;
-  background: var(--color-accent);
-  animation: how-blink var(--how-blink) steps(1) infinite;
-}
-
-@keyframes how-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Step 2: a line scans the message, the words are marked one after another and jump into tags */
-.how-scan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  max-width: var(--how-scene-width);
-}
-
-.how-bubble {
-  position: relative;
-  margin: 0;
-  padding: var(--space-1-5) var(--space-2);
-  overflow: hidden;
-  border-radius: var(--radius-input);
-  background: var(--mess-whatsapp);
-  line-height: var(--line-height-body);
-}
-
-.how-scan-line {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: var(--border-width-selected);
-  background: var(--color-accent);
-  opacity: 0;
-  animation: how-scan var(--how-scan) var(--motion-ease) both;
-}
-
-@keyframes how-scan {
-  10%,
-  90% {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(var(--how-scan-distance));
-  }
-}
-
-.how-mark {
-  position: relative;
-  z-index: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-}
-
-.how-mark::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(var(--space-half) * -1);
-  border-radius: var(--radius-small);
-  background: var(--color-yellow);
-  transform: scaleX(0);
-  transform-origin: right;
-  animation: how-mark var(--motion-popup) var(--motion-ease) both;
-  animation-delay: calc(var(--how-mark-start) + var(--n) * var(--how-mark-gap));
-}
-
-@keyframes how-mark {
-  to {
-    transform: none;
-  }
-}
-
-.how-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.how-tag {
-  padding: var(--space-half) var(--space-1-5);
-  border-radius: var(--radius-pill);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  animation: how-pop var(--motion-popup) var(--motion-ease) both;
-  animation-delay: calc(var(--how-mark-start) + var(--motion-popup) + var(--n) * var(--how-mark-gap));
-}
-
-@keyframes how-pop {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--how-pop) * -1)) scale(0.8);
-  }
-}
-
-/* Step 3: the tags join the card, "כן, לעדכן" is pressed, a check appears */
-.how-approve {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1-5);
-  max-width: var(--how-scene-width);
-}
-
-.how-tags.is-joining {
-  position: absolute;
-  z-index: 1;
-  top: var(--space-2);
-  inset-inline-start: var(--space-2);
-}
-
-.how-tags.is-joining .how-tag {
-  animation: how-join var(--how-join) var(--motion-ease) both;
-  animation-delay: calc(var(--n) * var(--motion-stagger));
-}
-
-@keyframes how-join {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(var(--how-pop)) scale(0.8);
-  }
-}
-
-.how-card-wrap {
-  position: relative;
-  width: 100%;
-}
-
-.how-card {
-  width: 100%;
-}
-
-.how-card .story-card-field {
-  animation: how-pop var(--motion-popup) var(--motion-ease) both;
-  animation-delay: calc(var(--how-join) * 0.6 + var(--i) * var(--motion-stagger));
-}
-
-.how-yes {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-button);
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
-  font-weight: var(--font-weight-medium);
-  animation: how-press var(--how-press) var(--motion-ease) both;
-  animation-delay: var(--how-press-at);
-}
-
-@keyframes how-press {
-  50% {
-    transform: scale(0.94);
-  }
-}
-
 .how-check {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: var(--demo-check-size);
   height: var(--demo-check-size);
   border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-text-inverse);
-  animation: how-pop var(--motion-popup) var(--motion-ease) both;
-  animation-delay: calc(var(--how-press-at) + var(--how-press));
 }
 
 .how-check .icon {
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
-}
-
-/* ---------- Desktop: the steps in a list on one side, the window on the other ---------- */
-@media (min-width: 1024px) {
-  .how {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  .how-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1-5);
-  }
-
-  .how-step {
-    justify-content: flex-start;
-    min-height: var(--how-step-height);
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .how-step-words {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-half);
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-
-  /* The window stays in place while scrolling */
-  .how-window {
-    position: sticky;
-    top: var(--space-3);
-    padding: var(--space-4);
-  }
-
-  /* The step's sentence is already in the list: only screen readers hear it here */
-  .how-window-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* The step on one side, the woman doing it on the other, big */
-  .how-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--how-peep-width);
-    gap: var(--space-3);
-    align-items: center;
-    min-height: var(--how-stage-height);
-    padding-bottom: 0;
-  }
-
-  .how-peep {
-    position: static;
-    align-self: end;
-    width: var(--how-peep-width);
-  }
-}
-
-/* ---------- At the top of the landing page (hero): tabs in a row, the sentence, a low window ---------- */
-.how.is-hero {
-  margin-top: 0;
-}
-
-.how-step-short {
-  display: none;
-}
-
-.how-hero-text {
-  margin: 0;
-  min-height: calc(var(--line-height-body) * 2em); /* two lines, so the window does not jump */
-  color: var(--color-text);
-}
-
-.how.is-hero .how-stage {
-  min-height: var(--how-hero-stage-height-sm);
-}
-
-@media (min-width: 1024px) {
-  .how.is-hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .how.is-hero .how-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-1);
-  }
-
-  /* each tab: "1. מדביקים", small */
-  .how.is-hero .how-step {
-    justify-content: center;
-    min-height: var(--touch-target);
-    padding: var(--space-1) var(--space-1-5);
-  }
-
-  .how.is-hero .how-step-number {
-    display: none;
-  }
-
-  .how.is-hero .how-step-words {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .how.is-hero .how-step-short {
-    display: inline;
-    font-weight: var(--font-weight-bold);
-    white-space: nowrap;
-  }
-
-  .how.is-hero .how-step.is-active {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
-  }
-
-  .how.is-hero .how-step.is-active::after {
-    background: var(--color-paper);
-  }
-
-  .how-hero-text {
-    min-height: 0;
-  }
-
-  /* not taller than the title, the sentence and the button together */
-  .how.is-hero .how-window {
-    position: static;
-    padding: var(--space-3);
-  }
-
-  .how.is-hero .how-stage {
-    grid-template-columns: minmax(0, 1fr) var(--how-hero-peep-width);
-    min-height: var(--how-hero-stage-height);
-    max-height: var(--how-hero-stage-height);
-  }
-
-  .how.is-hero .how-peep {
-    width: var(--how-hero-peep-width);
-    max-height: var(--how-hero-stage-height);
-  }
-
-  /* step 3 in the low window: the card without its "עודכן …" line, a little tighter */
-  .how.is-hero .how-card .story-card-field:has(.story-card-updated) {
-    display: none;
-  }
-
-  .how.is-hero .how-approve {
-    gap: var(--space-1);
-  }
-
-  /* room for the check at the card's top corner, so it never covers the company */
-  .how.is-hero .how-card {
-    padding-left: calc(var(--space-3) + var(--demo-check-size));
-  }
-}
-
-/* Less motion: each step is shown as it ends, still */
-@media (prefers-reduced-motion: reduce) {
-  .how *,
-  .how-stage {
-    animation: none !important;
-  }
-
-  .how-tags.is-joining,
-  .how-scan-line {
-    display: none;
-  }
-
-  .how-mark::before {
-    transform: none;
-  }
 }

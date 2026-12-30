@@ -47,17 +47,11 @@
   color: var(--color-text-muted);
 }
 
-/* "איך זה עובד": on the phone under the title, the sentence and the button */
+/* The demo: on the phone under the title, the sentence and the button */
 .landing-hero {
   order: 1;
   width: 100%;
   margin-top: var(--space-4);
-  text-align: start;
-}
-
-/* The demo from mess to order, under the top */
-.landing-mess-demo {
-  margin-top: var(--space-3);
 }
 
 .landing-actions {
@@ -95,20 +89,14 @@
   text-decoration: underline;
 }
 
-/* ---------- Under the top: "ככה נראה חיפוש עבודה. ככה נראה ג׳ובטרק." and the mess demo ---------- */
+/* "איך זה עובד": on the phone under the demo, the steps one under the other */
 .landing-how {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
+  order: 2;
+  width: 100%;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: var(--border-width) solid var(--color-line);
-}
-
-.landing-how-title {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-display);
-  font-size: var(--font-size-heading);
-  line-height: var(--line-height-tight);
-  color: var(--color-text);
+  text-align: start;
 }
 
 /* ---------- The closing line and the bottom button ---------- */
@@ -132,8 +120,8 @@
   color: var(--color-text);
 }
 
-/* ---------- Desktop (from 1024px): "איך זה עובד" fills one side, text and actions on the other ----------
-   The whole top fits in one screen; the start of the mess demo shows at the bottom. */
+/* ---------- Desktop (from 1024px): three parts in one row, all in one screen ----------
+   Right: the demo; middle: the title, the sentence and the button; left: "איך זה עובד". */
 @media (min-width: 1024px) {
   .landing {
     max-width: var(--desktop-max-width);
@@ -150,31 +138,41 @@
 
   .landing-top {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, var(--landing-mess-col)) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: 1fr repeat(3, auto) 1fr;
     column-gap: var(--space-4);
     align-items: start;
     justify-items: start;
-    padding-block: var(--space-3) var(--space-2);
+    padding-block: var(--space-2);
     text-align: start;
   }
 
-  .landing-top > :not(.landing-hero) {
+  .landing-title,
+  .landing-text,
+  .landing-actions {
     grid-column: 2;
-    padding-inline: var(--space-3);
   }
 
   .landing-hero {
     grid-column: 1;
     grid-row: 1 / -1;
     align-self: center;
-    width: 100%;
     margin: 0;
+  }
+
+  .landing-how {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+    padding: 0 var(--space-3) 0 0;
+    border-top: 0;
+    border-right: var(--border-width) solid var(--color-line);
   }
 
   .landing-title {
     grid-row: 2;
-    font-size: var(--font-size-big-number);
+    font-size: var(--font-size-display);
   }
 
   .landing-text {
@@ -184,10 +182,15 @@
   .landing-actions {
     grid-row: 4;
     align-items: flex-start;
-    max-width: var(--dialog-max-width);
+  }
+}
+
+@media (min-width: 1280px) {
+  .landing-top {
+    grid-template-columns: minmax(0, var(--landing-mess-col-lg)) minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .landing-how {
-    margin-top: var(--space-4);
+  .landing-title {
+    font-size: var(--font-size-big-number);
   }
 }
