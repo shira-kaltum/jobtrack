@@ -5,26 +5,27 @@
   min-height: 100dvh;
   max-width: var(--content-max-width);
   margin: 0 auto;
+  overflow-x: clip; /* the floating pieces never make the page wider */
 }
 
-/* ---------- The live preview of the app (LandingDemo): under the title on the phone ---------- */
-.landing-hero {
-  width: 100%;
-  margin-top: var(--space-3);
-}
 /* ---------- The logo, at the top on the start side ---------- */
 .landing-header {
   display: flex;
   padding: var(--space-2) var(--space-3) 0;
 }
 
-/* ---------- Text and actions ---------- */
 .landing-body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  padding: var(--space-2) var(--space-3) var(--space-6);
+}
+
+/* ---------- The top: title, sentence, the demo (MessDemo) and the actions ---------- */
+.landing-top {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: var(--space-2) var(--space-3) var(--space-3);
   text-align: center;
 }
 
@@ -46,9 +47,14 @@
   color: var(--color-text-muted);
 }
 
+/* Under the title on the phone */
+.landing-hero {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
 .landing-actions {
   width: 100%;
-  margin-top: auto;
   padding-top: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -77,12 +83,114 @@
   text-decoration: underline;
 }
 
-/* The features list is shown from 1024px only */
-.landing-features {
-  display: none;
+/* ---------- "איך זה עובד": three steps of one small story ---------- */
+.landing-how {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line);
 }
 
-/* ---------- Desktop (from 1024px): the preview fills one side, text and actions on the other ---------- */
+.landing-how-title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.landing-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The step's picture: a piece of the mess, the same piece with what was found, the tidy card */
+.landing-step-art {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  max-width: var(--mess-card-width);
+  margin-bottom: var(--space-1);
+}
+
+.landing-step-art > .mess-piece {
+  max-width: var(--mess-piece-width);
+}
+
+.landing-step-art > .story-card {
+  width: 100%;
+}
+
+/* What was found in the message: small grey labels under the bubble (decoration, 14px) */
+.landing-step-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-half) var(--space-1);
+  font-size: var(--mess-text);
+  color: var(--color-text-muted);
+}
+
+.landing-step-found > span {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-small);
+  background: var(--mess-mark);
+  color: var(--color-text);
+}
+
+.landing-step-title {
+  margin: 0;
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.landing-step-number {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.landing-step-text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- The closing line and the bottom button ---------- */
+.landing-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--border-width) solid var(--color-line);
+  text-align: center;
+}
+
+.landing-end-text {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.landing-end .button {
+  width: 100%;
+  max-width: var(--dialog-max-width);
+}
+
+/* ---------- Desktop (from 1024px): the demo fills one side, text and actions on the other ---------- */
 @media (min-width: 1024px) {
   .landing {
     max-width: var(--desktop-max-width);
@@ -94,18 +202,21 @@
   }
 
   .landing-body {
+    padding: 0 0 var(--space-6);
+  }
+
+  .landing-top {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    grid-template-rows: 1fr repeat(3, auto) 1fr;
     column-gap: var(--space-4);
     align-items: start;
     justify-items: start;
     min-height: calc(100dvh - var(--space-3) * 2 - var(--touch-target));
-    padding: 0;
     text-align: start;
   }
 
-  .landing-body > :not(.landing-hero) {
+  .landing-top > :not(.landing-hero) {
     grid-column: 2;
     padding-inline: var(--space-3);
   }
@@ -115,7 +226,6 @@
     grid-row: 1 / -1;
     align-self: center;
     margin: 0;
-    padding: var(--space-4);
   }
 
   .landing-title {
@@ -127,16 +237,18 @@
     grid-row: 3;
   }
 
-  .landing-features {
+  .landing-actions {
     grid-row: 4;
-    display: flex;
+    align-items: flex-start;
+    max-width: var(--dialog-max-width);
+  }
+
+  .landing-how {
     margin-top: var(--space-4);
   }
 
-  .landing-actions {
-    grid-row: 5;
-    align-items: flex-start;
-    max-width: var(--dialog-max-width);
-    margin-top: 0;
+  .landing-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 }

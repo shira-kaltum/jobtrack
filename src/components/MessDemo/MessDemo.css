@@ -1,0 +1,248 @@
+/* The landing page's demo: from mess to order. All colors, sizes and times are variables in
+   globals.css (--mess-*). Only transform and opacity move, with the site's one curve. */
+
+.mess {
+  position: relative;
+  width: 100%;
+  max-width: var(--demo-width);
+  height: var(--mess-height);
+  margin-inline: auto;
+  container-type: size; /* the pieces' offsets are % of the demo (cqw, cqh) */
+}
+
+.mess-pieces {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- The pieces of the mess ---------- */
+
+/* Each piece's place: in the middle and small when gathered (or about to come out) … */
+.mess-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--mess-piece-width);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(var(--mess-gathered-scale));
+  transition:
+    transform var(--mess-gather) var(--motion-ease),
+    opacity var(--mess-gather) var(--motion-ease);
+  transition-delay: calc(var(--i) * var(--mess-piece-stagger));
+}
+
+/* … and scattered and tilted in the mess */
+.mess.is-mess .mess-slot {
+  opacity: 1;
+  transform: translate(-50%, -50%) translate(calc(var(--dx) * 1cqw), calc(var(--dy) * 1cqh)) rotate(var(--r));
+}
+
+.mess-piece {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  padding: var(--space-1) var(--space-1-5);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--mess-paper);
+  box-shadow: var(--shadow-layer);
+  font-size: var(--mess-text);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  text-align: start;
+}
+
+/* In the mess the pieces float a little out of place, each at its own time */
+.mess-slot .mess-piece {
+  animation: mess-drift var(--mess-float) var(--motion-ease) infinite alternate;
+  animation-delay: calc(var(--i) * var(--mess-float) / -3);
+}
+
+@keyframes mess-drift {
+  to {
+    transform: translate(var(--mess-drift), calc(var(--mess-drift) * -0.6)) rotate(var(--mess-drift-turn));
+  }
+}
+
+.mess-piece-source {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+/* A WhatsApp bubble: light green, one sharp corner */
+.mess-piece.is-whatsapp {
+  border-color: transparent;
+  border-start-start-radius: 0;
+  background: var(--mess-whatsapp);
+}
+
+.mess-piece.is-whatsapp .mess-piece-source {
+  color: var(--mess-whatsapp-text);
+}
+
+/* A sticky note: yellow, square */
+.mess-piece.is-note {
+  border-color: transparent;
+  border-radius: 0;
+  background: var(--mess-note);
+}
+
+.mess-piece.is-note .mess-piece-source {
+  color: var(--mess-note-text);
+}
+
+/* A missed call: its label in red */
+.mess-piece.is-missed .mess-piece-source {
+  color: var(--color-error);
+}
+
+/* A calendar reminder: a blue line on top */
+.mess-piece.is-calendar {
+  border-top: var(--mess-calendar-line) solid var(--color-accent);
+}
+
+/* What JobTrack found in a message ("איך זה עובד", step 2) */
+.mess-mark {
+  padding: 0 var(--space-half);
+  border-radius: var(--radius-small);
+  background: var(--mess-mark);
+  color: inherit;
+}
+
+/* ---------- The tidy card ---------- */
+
+.mess-card-place {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--mess-card-width);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(var(--popup-scale));
+  transition:
+    transform var(--mess-leave) var(--motion-ease),
+    opacity var(--mess-leave) var(--motion-ease);
+}
+
+.mess:is(.is-order, .is-still) .mess-card-place {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.story-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-surface-line);
+  border-radius: var(--radius-button);
+  background: var(--mess-card);
+  box-shadow: var(--shadow-layer);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  text-align: start;
+}
+
+/* The fields appear one after another when the card is put together */
+.story-card-field {
+  display: block;
+  opacity: 0;
+  transform: translateY(var(--enter-distance));
+  transition:
+    opacity var(--mess-leave) var(--motion-ease),
+    transform var(--mess-leave) var(--motion-ease);
+}
+
+.mess.is-order .story-card-field {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * var(--mess-field-stagger));
+}
+
+.story-card.is-still .story-card-field,
+.story-card:not(.mess-card) .story-card-field {
+  opacity: 1;
+  transform: none;
+}
+
+.story-card-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-bottom: var(--space-half);
+}
+
+.story-card-company {
+  font-weight: var(--font-weight-bold);
+}
+
+/* The stage: a small dot in the stage's color next to its name */
+.story-card-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.story-card-stage::before {
+  content: '';
+  width: var(--stage-dot-size);
+  height: var(--stage-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--stage-dot);
+}
+
+.story-card-stage.is-interview {
+  --stage-dot: var(--stage-interview-dot);
+}
+
+.story-card-stage.is-screening {
+  --stage-dot: var(--stage-call-dot);
+}
+
+.story-card-stage.is-offer {
+  --stage-dot: var(--stage-offer-dot);
+}
+
+.story-card-updated {
+  color: var(--color-text-muted);
+}
+
+/* Approved: a blue circle with a white check, in the card's corner */
+.story-card-check {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: var(--demo-check-size);
+  height: var(--demo-check-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.story-card-check .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* ---------- Phone: fewer pieces (3), smaller ---------- */
+@media (max-width: 1023px) {
+  .mess {
+    --mess-height: var(--mess-height-sm);
+    --mess-piece-width: var(--mess-piece-width-sm);
+    --mess-card-width: var(--mess-card-width-sm);
+  }
+
+  .mess-slot.is-extra {
+    display: none;
+  }
+
+  .mess.is-mess .mess-slot {
+    transform: translate(-50%, -50%) translate(calc(var(--mdx) * 1cqw), calc(var(--mdy) * 1cqh)) rotate(var(--r));
+  }
+
+  .story-card {
+    padding: var(--space-2);
+  }
+}
