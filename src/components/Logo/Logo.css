@@ -1,12 +1,15 @@
-/* The logo: the word ג'ובטרק in Rubik (the site's one font), heaviest weight, black; the geresh coral and a blue dot.
-   On a narrow phone it gets a little smaller (never cut): the size is the smaller of --logo-word-size
-   and a share of the screen width (--logo-word-fluid). */
+/* The logo: the word ג׳ובטרק in Rubik (the site's one font), heaviest weight, black, and under it a
+   coral line with round ends, as wide as the word: an uneven scribble on the right that straightens
+   and ends fully straight on the left. On a narrow phone the word gets a little smaller (never cut):
+   the size is the smaller of --logo-word-size and a share of the screen width (--logo-word-fluid). */
 .logo {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   width: fit-content;
   max-width: 100%;
   min-height: var(--touch-target);
+  justify-content: center;
   font-family: var(--font-family-display);
   font-size: min(var(--logo-word-size), var(--logo-word-fluid));
   font-weight: var(--font-weight-logo);
@@ -17,10 +20,63 @@
   text-decoration: none;
 }
 
-.logo-geresh {
-  color: var(--color-warm);
+.logo-line {
+  display: block;
+  width: 0; /* as wide as the word: the line itself never widens the logo */
+  min-width: 100%;
+  height: var(--logo-line-height);
+  margin-top: var(--logo-line-gap);
+  overflow: visible;
 }
 
-.logo-dot {
-  color: var(--color-accent);
+.logo-line path {
+  fill: none;
+  stroke: var(--color-warm);
+  stroke-width: var(--logo-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.logo-line-small {
+  display: none;
+}
+
+/* The landing page: the line is drawn from right to left (the path starts on the right) */
+.logo.is-animated .logo-line path {
+  stroke-dasharray: 1;
+  animation: logo-draw var(--logo-draw) var(--motion-ease) both;
+}
+
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Small sizes (a narrow phone): a thinner line with fewer waves, so it stays clean */
+@media (max-width: 359px) {
+  .logo-line path {
+    stroke-width: var(--logo-line-width-sm);
+  }
+
+  .logo-line-full {
+    display: none;
+  }
+
+  .logo-line-small {
+    display: inline;
+  }
+}
+
+/* Reduced motion: the line is already drawn */
+@media (prefers-reduced-motion: reduce) {
+  .logo.is-animated .logo-line path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

@@ -224,10 +224,15 @@
   --logo-yellow: #FFF98F;
   --logo-letter-dark: #111111;     /* the black letter on coral, lilac, pink and yellow */
 
-  /* The ג'ובטרק logo: the word only (Rubik 900, black, coral geresh, blue dot), big and bold */
+  /* The ג׳ובטרק logo: the word (Rubik 900, black) and a coral line under it, from a scribble to straight */
   --logo-word-size: var(--text-36);
   --logo-word-fluid: 10vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
   --font-weight-logo: 900;
+  --logo-line-height: 0.4em;       /* the line under the word: its height (the waves) … */
+  --logo-line-gap: -0.08em;        /* … close under the letters */
+  --logo-line-width: 3px;
+  --logo-line-width-sm: 2px;       /* a narrow phone: thinner, fewer waves */
+  --logo-draw: 1200ms;             /* the landing page: the line is drawn from right to left */
 
   /* Buttons: small rounded corners on every button; "זיהוי ועדכון" is a little lower (its click area stays 44px) */
   --radius-button: 6px;

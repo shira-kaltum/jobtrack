@@ -30,7 +30,7 @@ export default function LandingPage() {
   return (
     <div className="landing" ref={pageRef}>
       <header className="landing-header">
-        <Logo to="/" />
+        <Logo to="/" animated />
       </header>
 
       <main className="landing-body">
