@@ -58,22 +58,50 @@ function searchFigures() {
 }
 
 // What she says while a chart is under the mouse (or in focus, or tapped) – with the real numbers
-function chartWords(chart) {
-  const total = applications.length
+// One sentence for each stage, with its real number (and one for when it is 0)
+const STAGE_WORDS = {
+  applied: (n) =>
+    n === 0
+      ? 'אין כרגע מועמדויות שמחכות לתשובה.'
+      : `${n} ${n === 1 ? 'מחכה' : 'מחכות'} לתשובה. לפעמים זה לוקח זמן, וזה בסדר.`,
+  screening: (n) => (n === 0 ? 'עוד אין שיחות. הן יגיעו.' : `${n} בשלב שיחה. יש מי שרוצה להכיר אותך.`),
+  interview: (n) => (n === 0 ? 'עוד אין ראיון. השיחות כבר בדרך לשם.' : `${n} בשלב ראיון. את ממש קרובה.`),
+  offer: (n) =>
+    n === 0
+      ? 'עוד לא, אבל זה בדרך.'
+      : `${n} ${n === 1 ? 'הצעת עבודה' : 'הצעות עבודה'}! זה ההישג הכי גדול.`,
+  rejected: (n) =>
+    n === 0 ? 'אף אחת לא דחתה אותך. תמשיכי ככה.' : `${n} דחו אותך. זה לא אומר עלייך כלום. תמשיכי ככה.`,
+}
+
+// One sentence for each week: this week, the busiest one, a week with or without applications
+function weekWords(key) {
+  const weeks = weeklyCounts()
+  const i = weeks.findIndex((w) => w.key === key)
+  if (i < 0) return null
+  const week = weeks[i]
+  if (i === weeks.length - 1) return 'השבוע עוד לא נגמר. יש זמן לשלוח עוד אחת.'
+  const past = weeks.slice(0, -1)
+  const best = past.reduce((top, w) => (w.value >= top.value ? w : top), past[0]) // the latest if equal
+  if (!week.value) return `בשבוע של ${week.label} לא נשלחו מועמדויות. גם מנוחה היא חלק מהדרך.`
+  if (week === best) return `בשבוע של ${week.label} שלחת הכי הרבה. היית חרוצה במיוחד.`
+  const what = week.value === 1 ? 'מועמדות אחת' : `${week.value} מועמדויות`
+  return `בשבוע של ${week.label} שלחת ${what}. כל צעד נחשב.`
+}
+
+// What she says while a chart (or one of its bars) is under the mouse, in focus or tapped – with
+// the real numbers. Between the bars: her usual sentence.
+function chartWords({ chart, item }) {
   if (chart === 'reply') {
+    const total = applications.length
     const percent = total ? Math.round((answeredApps().length / total) * 100) : 0
     return percent >= 50 ? `${percent}% ענו לך. זה המון.` : `${percent}% ענו לך. כל תשובה מקרבת.`
   }
-  if (chart === 'stages') {
-    const n = applications.filter((app) => app.stage === 'interview').length
-    return n ? `${n} בשלב ראיון. את בדרך.` : 'עוד אין ראיון. השיחות כבר בדרך לשם.'
+  if (chart === 'stages' && STAGE_WORDS[item]) {
+    return STAGE_WORDS[item](applications.filter((app) => app.stage === item).length)
   }
-  // The busiest week (the latest one if two are equal): this week, or the week it was
-  const weeks = weeklyCounts()
-  const best = weeks.reduce((top, w) => (w.value >= top.value ? w : top), weeks[0])
-  if (!best.value) return 'שבוע חדש, הזדמנות חדשה.'
-  const when = best === weeks[weeks.length - 1] ? 'השבוע' : `בשבוע של ${best.label}`
-  return `${when} היית חרוצה במיוחד: ${sent(best.value)}.`
+  if (chart === 'weeks' && item) return weekWords(item)
+  return null
 }
 
 /**
@@ -91,7 +119,12 @@ export default function ProfilePage() {
   const figures = searchFigures()
 
   // One listener on the charts: which one is the pointer on, or which holds the focus
-  const chartOf = (e) => e.target.closest?.('[data-chart]')?.dataset.chart ?? null
+  // which chart, and which bar in it
+  const chartOf = (e) => {
+    const chart = e.target.closest?.('[data-chart]')?.dataset.chart
+    if (!chart) return null
+    return { chart, item: e.target.closest('[data-item]')?.dataset.item ?? null }
+  }
   const chartEvents = {
     onPointerOver: (e) => setChart(chartOf(e)),
     onPointerLeave: () => setChart(null),
@@ -100,7 +133,8 @@ export default function ProfilePage() {
       if (!e.currentTarget.contains(e.relatedTarget)) setChart(null)
     },
   }
-  const says = chart ? chartWords(chart) : `${count(applications.length)} ששלחת. תראי כמה עשית.`
+  const words = chart && chartWords(chart)
+  const says = words || `${count(applications.length)} ששלחת. תראי כמה עשית.`
 
   return (
     <div className="profile">
@@ -156,10 +190,10 @@ export default function ProfilePage() {
           <Peep
             className="profile-peep"
             pose="calm"
-            face={chart ? 'bright' : 'warm'}
+            face={words ? 'bright' : 'warm'}
             legs="armchair"
-            look={chart ? 1 : 0}
-            nod={Boolean(chart)}
+            look={words ? 1 : 0}
+            nod={Boolean(words)}
           />
         </div>
 

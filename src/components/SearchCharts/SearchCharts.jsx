@@ -111,6 +111,7 @@ export function BarChart({ title, items, unit, className = '' }) {
               <button
                 type="button"
                 className="bars-column"
+                data-item={item.key}
                 style={{ '--value': item.value }}
                 aria-label={`${item.fullLabel ?? item.label}: ${unit(item.value)}`}
                 onPointerEnter={() => setTip(item.key)}
