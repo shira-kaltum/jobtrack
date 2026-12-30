@@ -5,12 +5,12 @@ import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import { emailCheck, useAuthForm } from '../hooks/useAuthForm.js'
-import { useCheer } from '../hooks/useCheer.js'
+import { useLift } from '../hooks/useLift.js'
 
-/** Forgot password. DUMMY: shows a "sent" message, nothing is sent yet; she is happy from then on. */
+/** Forgot password. DUMMY: shows a "sent" message, nothing is sent yet; then she lifts her head and smiles. */
 export default function ForgotPasswordPage() {
   const [sentTo, setSentTo] = useState('')
-  const [cheering, cheer] = useCheer()
+  const [lifted, lift] = useLift()
   const { field, submit } = useAuthForm({ email: { validate: emailCheck } })
 
   return (
@@ -19,8 +19,8 @@ export default function ForgotPasswordPage() {
       subtitle="נשלח למייל שלך קישור לבחירת סיסמה חדשה"
       sideTitle="קורה לכולן."
       sideText="נשלח לך קישור, ותחזרי לעניינים תוך דקה."
-      poses={['scratch', 'joy']}
-      pose={cheering ? 'joy' : 'scratch'}
+      pose="scratch"
+      lifted={lifted}
       footer={
         <>
           <Link to="/login">חזרה להתחברות</Link>
@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
       ) : (
         <form className="auth-form" noValidate onSubmit={submit((values) => {
             setSentTo(values.email.trim())
-            cheer()
+            lift()
           })}>
           <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />
           <Button type="submit" fullWidth>

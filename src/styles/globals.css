@@ -375,19 +375,24 @@
   --peep-line: 1.6px;
   --peep-lean: -3deg;              /* calm: she leans back */
   --peep-shake-turn: 2deg;         /* frustrated: her head trembles a little */
-  --peep-wave-turn: 9deg;          /* welcome back: her hand waves */
+  --peep-breath-rise: 1.5px;       /* hope: she breathes slowly, rising a little */
+  --peep-lift-rise: 4px;           /* after a form was sent: she lifts her head … */
+  --peep-lift-turn: -4deg;         /* … turned a little up */
+  --peep-note: var(--mess-note);   /* register: the crumpled notes that fly into her folder */
+  --peep-crease: var(--mess-crease);
   --peep-scratch: 2px;             /* oops: her hand scratches her head */
   --peep-pose: 800ms;              /* one pose fades softly into the next */
   --peep-shake: 420ms;             /* one small tremble of her head */
-  --peep-wave: 4s;                 /* she waves a few times, then rests */
+  --peep-breath: 3500ms;           /* one slow breath */
+  --peep-collect: 6s;              /* one round of the notes flying into her folder */
   --peep-scratch-loop: 4s;         /* she scratches her head, then rests */
-  --peep-cheer: 900ms;             /* after a form is sent: her moment of joy before the next page */
+  --peep-lift: 900ms;              /* after a form is sent: her small moment of hope before the next page */
   /* Next to the login / register / forgot-password forms */
-  --auth-peep-width: 200px;
+  --auth-peep-width: 300px;       
   --auth-peep-width-sm: 88px;      /* phone: small, above the form */
-  --auth-collect-width: 150px;     /* register: the notes that fly into one folder */
-  --auth-collect-loop: 6s;         /* one round of the notes */
-  --auth-note-size: 26px;
+  --auth-side-title-size: var(--text-36);    /* the headline next to her: the sentence's font, bigger and bold */
+  --auth-side-title-size-sm: var(--text-24);
+  --auth-side-text-size: var(--text-20);     /* desktop: the sentence under it */
 }
 
 /* ---------- Inside the app (everything wrapped in AppLayout, including its windows) ----------

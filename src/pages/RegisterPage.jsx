@@ -3,14 +3,14 @@ import AuthCard from '../components/AuthCard/AuthCard.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import { emailCheck, required, useAuthForm } from '../hooks/useAuthForm.js'
-import { useCheer } from '../hooks/useCheer.js'
+import { useLift } from '../hooks/useLift.js'
 
 const MIN_PASSWORD = 6
 
-/** Register. DUMMY: after the checks it goes to /home (no real auth yet), after her moment of joy. */
+/** Register. DUMMY: after the checks it goes to /home (no real auth yet), after her small moment of hope. */
 export default function RegisterPage() {
   const navigate = useNavigate()
-  const [cheering, cheer] = useCheer()
+  const [lifted, lift] = useLift()
   const { field, submit } = useAuthForm({
     name: { validate: required('איך קוראים לך?') },
     email: { validate: emailCheck },
@@ -28,9 +28,8 @@ export default function RegisterPage() {
       subtitle="שתי דקות, ואפשר להוסיף את המועמדות הראשונה"
       sideTitle="מעכשיו, הכל במקום אחד."
       sideText="שתי דקות, ולא תצטרכי לזכור שום דבר בראש."
-      poses={['hope', 'joy']}
-      pose={cheering ? 'joy' : 'hope'}
-      scene="collect"
+      pose="collect"
+      lifted={lifted}
       footer={
         <>
           <span>כבר יש לך חשבון?</span>
@@ -38,7 +37,7 @@ export default function RegisterPage() {
         </>
       }
     >
-      <form className="auth-form" noValidate onSubmit={submit(() => cheer(() => navigate('/home')))}>
+      <form className="auth-form" noValidate onSubmit={submit(() => lift(() => navigate('/home')))}>
         <FormField label="שם" autoComplete="name" {...field('name')} />
         <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />
         <FormField label="סיסמה" type="password" autoComplete="new-password" {...field('password')} />

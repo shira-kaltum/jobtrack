@@ -75,27 +75,81 @@
   }
 }
 
-/* Welcome back: she waves a few times, then rests (around her shoulder) */
-.peep-waving {
-  transform-box: view-box;
-  transform-origin: 132px 150px;
-  animation: peep-wave var(--peep-wave) var(--motion-ease) infinite;
+/* Hope: she breathes slowly, rising a little */
+.peep-breathing {
+  animation: peep-breathe var(--peep-breath) var(--motion-ease) infinite alternate;
 }
 
-@keyframes peep-wave {
-  0%,
-  40%,
+@keyframes peep-breathe {
+  to {
+    transform: translateY(calc(var(--peep-breath-rise) * -1));
+  }
+}
+
+/* After a form was sent: she lifts her head a little and her face brightens */
+.peep-head {
+  transform-box: view-box;
+  transform-origin: 100px 130px; /* her neck */
+  transition: transform var(--peep-pose) var(--motion-ease);
+}
+
+.peep.is-lifted .peep-head {
+  transform: translateY(calc(var(--peep-lift-rise) * -1)) rotate(var(--peep-lift-turn));
+}
+
+.peep-face {
+  transition: opacity var(--peep-pose) var(--motion-ease);
+}
+
+.peep-face.is-bright,
+.peep.is-lifted .peep-face:not(.is-bright) {
+  opacity: 0;
+}
+
+.peep.is-lifted .peep-face.is-bright {
+  opacity: 1;
+}
+
+/* Register: crumpled notes fly softly into the folder in her hands, straightening on the way */
+.peep-note {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--r));
+  animation: peep-note-in var(--peep-collect) var(--motion-ease) infinite backwards;
+  animation-delay: calc(var(--i) * var(--peep-collect) / 3);
+}
+
+.peep .peep-note rect {
+  fill: var(--peep-note);
+}
+
+.peep .peep-note path {
+  fill: none;
+  stroke: var(--peep-crease);
+  stroke-width: var(--border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes peep-note-in {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--r));
+  }
+
+  12% {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
+  }
+
+  70%,
   100% {
-    transform: none;
-  }
-
-  10%,
-  30% {
-    transform: rotate(var(--peep-wave-turn));
-  }
-
-  20% {
-    transform: rotate(calc(var(--peep-wave-turn) * -0.5));
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
   }
 }
 

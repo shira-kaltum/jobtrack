@@ -129,8 +129,6 @@
 .auth-side-art {
   flex-shrink: 0;
   display: flex;
-  align-items: flex-end;
-  gap: var(--space-2);
 }
 
 .auth-peep {
@@ -138,11 +136,12 @@
   height: auto;
 }
 
+/* The headline in the same font as the sentence under it, only bigger and bolder: one part */
 .auth-side-title {
   margin: 0;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-display);
+  font-family: var(--font-family);
+  font-size: var(--auth-side-title-size-sm);
+  font-weight: var(--font-weight-bold);
   letter-spacing: normal;
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -151,78 +150,6 @@
 .auth-side-text {
   margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
-}
-
-/* Register: crumpled notes fly softly into one tidy folder (desktop only) */
-.auth-collect {
-  display: none;
-  width: var(--auth-collect-width);
-  height: auto;
-  overflow: visible;
-}
-
-.auth-collect-ink {
-  fill: var(--peep-fill);
-  stroke: var(--peep-ink);
-  stroke-width: var(--peep-line);
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.auth-collect-line {
-  fill: none;
-  stroke: var(--peep-ink);
-  stroke-width: var(--peep-line);
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.auth-note {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(var(--r));
-}
-
-.auth-note rect {
-  fill: var(--mess-note);
-}
-
-.auth-note path {
-  fill: none;
-  stroke: var(--mess-crease);
-  stroke-width: var(--border-width);
-  vector-effect: non-scaling-stroke;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .auth-note {
-    animation: auth-note-in var(--auth-collect-loop) var(--motion-ease) infinite backwards;
-    animation-delay: calc(var(--i) * var(--auth-collect-loop) / 3);
-  }
-}
-
-/* A note comes into view, flies to the folder's mouth straightening on the way, and goes inside */
-@keyframes auth-note-in {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--r));
-  }
-
-  12% {
-    opacity: 1;
-    transform: rotate(var(--r));
-  }
-
-  55% {
-    opacity: 1;
-    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
-  }
-
-  70%,
-  100% {
-    opacity: 0;
-    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
-  }
 }
 
 /* Desktop: the form on one side, she and the headline on the other */
@@ -256,11 +183,11 @@
     width: var(--auth-peep-width);
   }
 
-  .auth-collect {
-    display: block;
+  .auth-side-title {
+    font-size: var(--auth-side-title-size);
   }
 
-  .auth-side-title {
-    font-size: var(--font-size-display);
+  .auth-side-text {
+    font-size: var(--auth-side-text-size);
   }
 }

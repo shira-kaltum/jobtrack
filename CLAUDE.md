@@ -25,7 +25,7 @@ A small grey key (Kbd component) next to each in the sidebar shows them.
 ## Folder structure
 - src/styles/globals.css – CSS variables and base styles
 - src/styles/new-style.css – the look of every page (paper, thin lines, no boxes, quiet motion): inside AppLayout and on the landing and login pages
-- src/hooks/ – shared React hooks (useExitAnimation, useShortcuts, useViewTransitionLocation, useSlidingLine, useFlip, useCountUp, useReveal)
+- src/hooks/ – shared React hooks (useExitAnimation, useShortcuts, useViewTransitionLocation, useSlidingLine, useFlip, useCountUp, useReveal, useLift)
 - src/components/<ComponentName>/ – one folder per component (ComponentName.jsx + ComponentName.css)
 - src/pages/ – one file per page (HomePage.jsx, ApplicationPage.jsx, …)
 - src/data/ – dummy data (applications.js)

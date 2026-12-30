@@ -3,12 +3,12 @@ import AuthCard from '../components/AuthCard/AuthCard.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
 import { emailCheck, required, useAuthForm } from '../hooks/useAuthForm.js'
-import { useCheer } from '../hooks/useCheer.js'
+import { useLift } from '../hooks/useLift.js'
 
-/** Login. DUMMY: after the checks it goes to /home (no real auth yet), after her moment of joy. */
+/** Login. DUMMY: after the checks it goes to /home (no real auth yet), after her small moment of hope. */
 export default function LoginPage() {
   const navigate = useNavigate()
-  const [cheering, cheer] = useCheer()
+  const [lifted, lift] = useLift()
   const { field, submit } = useAuthForm({
     email: { validate: emailCheck },
     password: { validate: required('חסרה סיסמה') },
@@ -19,8 +19,8 @@ export default function LoginPage() {
       title="התחברות"
       sideTitle="טוב לראות אותך שוב."
       sideText="כל המועמדויות שלך מחכות לך בדיוק איפה שהשארת אותן."
-      poses={['wave', 'joy']}
-      pose={cheering ? 'joy' : 'wave'}
+      pose="trust"
+      lifted={lifted}
       footer={
         <>
           <span>אין לך חשבון?</span>
@@ -28,7 +28,7 @@ export default function LoginPage() {
         </>
       }
     >
-      <form className="auth-form" noValidate onSubmit={submit(() => cheer(() => navigate('/home')))}>
+      <form className="auth-form" noValidate onSubmit={submit(() => lift(() => navigate('/home')))}>
         <FormField label="מייל" type="email" autoComplete="email" dir="ltr" {...field('email')} />
         <FormField label="סיסמה" type="password" autoComplete="current-password" {...field('password')} />
         <Link to="/forgot-password" className="auth-inline-link">
