@@ -1,0 +1,138 @@
+/* "להקליט": a big round microphone button; while recording – a timer and moving sound waves */
+
+.recorder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border: var(--border-width-selected) dashed var(--color-text-muted);
+  border-radius: var(--radius-input);
+  background: var(--color-fill);
+  text-align: center;
+}
+
+.recorder-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: var(--recorder-size);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.recorder-mic {
+  width: var(--recorder-size);
+  height: var(--recorder-size);
+  padding: var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-blue);
+  fill: none;
+  stroke: var(--color-paper);
+  stroke-width: var(--border-width-selected);
+  stroke-linecap: round;
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.recorder-mic rect {
+  fill: var(--color-paper);
+  stroke: none;
+}
+
+/* Recording: the button turns coral */
+.recorder.is-recording .recorder-mic {
+  background: var(--color-coral);
+  stroke: var(--color-ink);
+}
+
+.recorder.is-recording .recorder-mic rect {
+  fill: var(--color-ink);
+}
+
+.recorder-button:active:not(:disabled) .recorder-mic {
+  transform: scale(var(--press-scale));
+}
+
+.recorder-button:focus-visible {
+  outline: var(--focus-ring);
+}
+
+.recorder-button:disabled {
+  cursor: default;
+  opacity: var(--disabled-opacity);
+}
+
+.recorder-live {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.recorder-time {
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.recorder-waves {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  height: var(--recorder-wave-height);
+}
+
+.recorder-waves i {
+  width: var(--space-half);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  transform: scaleY(0.3);
+  animation: recorder-wave var(--update-wave) var(--motion-ease) infinite alternate;
+}
+
+.recorder-waves i:nth-child(2n) {
+  animation-delay: calc(var(--update-wave) / -2);
+}
+
+.recorder-waves i:nth-child(3n) {
+  animation-delay: calc(var(--update-wave) / -3);
+}
+
+@keyframes recorder-wave {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.recorder-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.recorder-error {
+  margin: 0;
+  color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recorder-waves i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+
+  .recorder-mic {
+    transition: none;
+  }
+}

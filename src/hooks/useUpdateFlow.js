@@ -24,9 +24,10 @@ export function useUpdateFlow({ app = null } = {}) {
 
   // DUMMY "AI": a short wait, then simple text rules (utils/detectUpdate.js).
   // An empty or too-short text is also "detected": it ends in the manual choice, not in a made-up stage.
-  // header: extra lines checked with the text, e.g. the email's "מאת" and "נושא"
-  function detect(header = '') {
-    const message = [header.trim(), text.trim()].filter(Boolean).join('\n')
+  // header: extra lines checked with the text, e.g. the email's "מאת" and "נושא".
+  // body: another text instead of the text box (what a file "says", in the demo)
+  function detect(header = '', body = null) {
+    const message = [header.trim(), (body ?? text).trim()].filter(Boolean).join('\n')
     setSent(message)
     setStep('loading')
     timer.current = setTimeout(() => {

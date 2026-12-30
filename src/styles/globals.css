@@ -431,8 +431,23 @@
   --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
   --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
   --writing-rule: 28px;            /* ruled paper: the room of one line */
-  --update-peep-height: 170px;     /* the update page: she pastes the message and reads it (from 1024px) */
-  --update-peep-height-sm: 110px;  /* phone */
+  --update-peep-height: 300px;     /* the update page: she stands big next to the message box (from 1024px) */
+  --update-peep-height-sm: 120px;  /* phone */
+  --update-side-width: 260px;      /* her column next to the box (1024–1279px) */
+  --update-side-width-lg: 340px;   /* from 1280px */
+  --update-box-height: 420px;      /* the message box: most of the screen */
+  --update-box-height-sm: 260px;
+  --update-text-height: 360px;     /* the text box inside it */
+  --update-text-height-sm: 200px;
+  --update-guide-step: 5000ms;     /* her explanation: the next step comes by itself */
+  --update-guide-ring: 3px;        /* the blue ring around the part she explains */
+  --update-guide-from: 0.98;
+  --update-wave: 420ms;            /* recording: one move of a sound wave */
+  --file-drop-grow: 1.01;          /* a file dragged over the area */
+  --file-drop-hint-width: 360px;
+  --file-icon-width: 32px;
+  --recorder-size: 72px;           /* the big microphone button */
+  --recorder-wave-height: 28px;
   --update-laptop-width: 200px;
   --suggestion-peep-height: 72px;   /* the suggestion window: she nods next to its heading */
   --archive-peep-height: 130px;    /* the archive: she sleeps on the folders (phone) */

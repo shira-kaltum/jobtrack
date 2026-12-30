@@ -632,6 +632,32 @@ const POSES = {
     ),
     around: () => <path className="peep-detail" d="M182 54 L190 48 M184 68 L193 68 M180 40 L185 32" />,
   },
+  // The update page, a file: holding a page at her chest and reading it
+  sheet: {
+    face: 'focus',
+    head: 'translate(0 4)',
+    breath: true,
+    arms: () => (
+      <Holding>
+        <path className="peep-ink" d="M98 146 L134 142 L138 190 L102 194 Z" />
+        <path className="peep-detail" d="M106 156 L128 153 M107 164 L130 161 M108 172 L126 170 M109 180 L131 177" />
+      </Holding>
+    ),
+  },
+  // The update page, recording: one hand cupped by her ear, listening, a soft smile
+  listen: {
+    face: 'soft',
+    tilt: 6,
+    breath: true,
+    arms: () => (
+      <>
+        <ArmDownLeft />
+        <path className="peep-ink is-shirt" d="M148 138 C160 124 158 104 144 92 L134 100 C142 108 144 120 136 128 Z" />
+        <Hand d="M126 74 C132 68 142 72 142 82 C142 92 134 96 128 92 Z" fingers="M130 78 L138 77 M130 83 L139 83" />
+      </>
+    ),
+    around: () => <path className="peep-detail" d="M150 62 C156 66 156 74 150 78 M158 56 C167 63 167 77 158 84" />,
+  },
   // Walking on the application's path, arms down, a small smile
   walk: {
     face: 'soft',

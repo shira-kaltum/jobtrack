@@ -1,11 +1,80 @@
-/* The update page: the woman at her desk and a yellow laptop next to her (to her left).
-   --update-scene-height: how tall she is (phone smaller). Lines black, flat fills, text black. */
+/* The update page: the woman, big, next to the message box – her speech bubble above her, and
+   what she works with: a yellow laptop (pasting), a page in her hands (a file), small sound
+   waves (recording). --update-scene-height: how tall she is (phone smaller). */
 
 .update-scene {
   --update-scene-height: var(--update-peep-height-sm);
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Her bubble: a 2px black line, its tail pointing down to her */
+.update-scene-bubble {
+  position: relative;
+  align-self: stretch;
+  margin-bottom: var(--space-2);
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+}
+
+.update-scene-bubble::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--update-scene-height) * 0.3);
+  bottom: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-right: var(--border-width-selected) solid var(--color-ink);
+  border-bottom: var(--border-width-selected) solid var(--color-ink);
+  background: var(--color-paper);
+  transform: rotate(45deg);
+}
+
+.update-scene-stage {
+  display: flex;
   align-items: flex-end;
   min-width: 0;
+  max-width: 100%;
+}
+
+/* Recording: small sound waves next to her ear, moving while she listens */
+.update-scene-waves {
+  order: -1; /* by her ear (RTL: to her right) */
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  height: calc(var(--update-scene-height) * 0.2);
+  margin-bottom: calc(var(--update-scene-height) * 0.6);
+}
+
+.update-scene-waves i {
+  width: var(--space-half);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-blue);
+  transform: scaleY(0.3);
+}
+
+.update-scene-waves.is-on i {
+  animation: update-wave var(--update-wave) var(--motion-ease) infinite alternate;
+}
+
+.update-scene-waves.is-on i:nth-child(2n) {
+  animation-delay: calc(var(--update-wave) / -2);
+}
+
+.update-scene-waves.is-on i:nth-child(3n) {
+  animation-delay: calc(var(--update-wave) / -3);
+}
+
+@keyframes update-wave {
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .update-scene-peep {
@@ -89,6 +158,39 @@
   background: var(--color-paper);
 }
 
+/* Phone: she stands small next to her bubble, so the box stays close to the top */
+@media (max-width: 1023px) {
+  .update-scene {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--space-1);
+  }
+
+  .update-scene-stage {
+    order: -1;
+    flex-shrink: 0;
+  }
+
+  .update-scene-bubble {
+    flex: 1;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  /* the tail points to her, at the start side */
+  .update-scene-bubble::after {
+    inset-inline-start: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(135deg);
+  }
+
+  .update-scene-laptop,
+  .update-scene-waves {
+    display: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .update-scene {
     --update-scene-height: var(--update-peep-height);
@@ -96,6 +198,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .update-scene-waves.is-on i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+
   .update-scene-scan {
     animation: none;
     top: 50%;

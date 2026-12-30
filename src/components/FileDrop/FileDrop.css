@@ -1,0 +1,174 @@
+/* "להעלות קובץ": a big dashed area to drop a file on, and the chosen file with its icon and an X */
+
+.file-drop {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  min-height: var(--update-text-height-sm);
+  padding: var(--space-3) var(--space-2);
+  border: var(--border-width-selected) dashed var(--color-text-muted);
+  border-radius: var(--radius-input);
+  background: var(--color-fill);
+  text-align: center;
+  transition: transform var(--motion-hover) var(--motion-ease);
+}
+
+/* A file dragged over it: the line turns blue and the area grows a little */
+.file-drop.is-over {
+  border-color: var(--color-blue);
+  transform: scale(var(--file-drop-grow));
+}
+
+.file-drop-title {
+  margin: 0;
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.file-drop-button {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.file-drop-button:hover {
+  background: var(--color-yellow);
+}
+
+.file-drop-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+.file-drop-hint {
+  max-width: var(--file-drop-hint-width);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.file-drop-error {
+  margin: 0;
+  color: var(--color-error);
+}
+
+/* The chosen file: its icon, name and kind, and an X to take it away */
+.file-chosen {
+  position: relative; /* holds the scan line while the AI reads */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  overflow: hidden;
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+}
+
+.file-icon {
+  flex-shrink: 0;
+  width: var(--file-icon-width);
+  height: calc(var(--file-icon-width) * 1.25);
+}
+
+.file-icon-page {
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+  stroke-linejoin: round;
+  fill: var(--color-pink);
+}
+
+.file-icon.is-pdf .file-icon-page {
+  fill: var(--color-coral);
+}
+
+.file-icon.is-image .file-icon-page {
+  fill: var(--color-lilac);
+}
+
+.file-icon.is-word .file-icon-page {
+  fill: var(--color-yellow);
+}
+
+.file-icon-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: var(--border-width-selected);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.file-chosen-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-chosen-name {
+  overflow: hidden;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-chosen-meta {
+  color: var(--color-text-muted);
+}
+
+.file-chosen-clear {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.file-chosen-clear svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--border-width-selected);
+  stroke-linecap: round;
+}
+
+.file-chosen-clear:hover:not(:disabled) {
+  background: var(--color-fill);
+}
+
+.file-chosen-clear:focus-visible {
+  outline: var(--focus-ring);
+}
+
+@media (min-width: 1024px) {
+  .file-drop {
+    min-height: var(--update-text-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file-drop {
+    transition: none;
+  }
+
+  .file-drop.is-over {
+    transform: none;
+  }
+}

@@ -3,19 +3,7 @@
 /* ---------- Title ---------- */
 /* The heading, and her at the desk with the laptop: under it on the phone, next to it from 1024px */
 .update-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
   margin-top: var(--space-1);
-}
-
-@media (min-width: 1024px) {
-  .update-intro {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
 }
 
 .update-title {
@@ -63,6 +51,8 @@
   outline-offset: var(--space-half);
 }
 
+/* Phone: her (with the bubble) above the box, the samples under it. From 1024px: the box takes most
+   of the screen, she and the samples stand in the side column next to it. */
 .update-layout {
   display: flex;
   flex-direction: column;
@@ -71,13 +61,175 @@
   padding-bottom: var(--space-3);
 }
 
+.update-side {
+  display: contents;
+}
+
+.update-side .update-scene {
+  order: -1;
+}
+
+.update-side .update-samples {
+  order: 1;
+}
+
 /* ---------- Main card ---------- */
 .update-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
   padding: 0 var(--space-2) var(--space-2);
   border-radius: var(--radius-card);
+}
+
+/* The three ways in: להדביק, להעלות קובץ, להקליט – the chosen one blue */
+.update-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-half);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+
+.update-method {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.update-method:hover:not(:disabled, .is-active) {
+  background: var(--color-fill);
+}
+
+.update-method.is-active {
+  background: var(--color-blue);
+  color: var(--color-paper);
+}
+
+.update-method:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.update-method:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+.update-method:disabled {
+  cursor: default;
+}
+
+/* The box: big, most of the screen */
+.update-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: var(--update-box-height-sm);
+}
+
+/* A chosen file needs no tall area */
+.update-box:has(.file-chosen) {
+  min-height: 0;
+}
+
+.update-box .update-compose:not(.is-phone),
+.update-box > .update-compose {
+  flex: 1;
+}
+
+/* Her explanation marks one part of the page at a time: a blue ring around it. It covers nothing
+   and never blocks a click. */
+.update-guide-ring {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--space-1) * -1);
+  border: var(--update-guide-ring) solid var(--color-blue);
+  border-radius: var(--radius-input);
+  pointer-events: none;
+  animation: update-guide-in var(--motion-popup) var(--motion-ease);
+}
+
+@keyframes update-guide-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--update-guide-from));
+  }
+}
+
+.update-submit-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 auto;
+}
+
+.update-submit-wrap .update-submit {
+  width: 100%;
+}
+
+/* Her sentence in the bubble, "הבא" while she explains, and "?" to explain again */
+.update-says {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.update-says-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.update-says-button,
+.update-says-help {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.update-says-help {
+  padding: 0;
+}
+
+.update-says-button:hover,
+.update-says-help:hover {
+  background: var(--color-fill);
+}
+
+.update-says-button:active,
+.update-says-help:active {
+  transform: scale(var(--press-scale));
+}
+
+.update-says-button:focus-visible,
+.update-says-help:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-half);
+}
+
+/* להקליט: the microphone, then the "transcript" under it */
+.update-record {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 /* Tabs: the chosen one has a blue line under it */
@@ -160,7 +312,8 @@
 .update-text:focus {
   display: block;
   width: 100%;
-  min-height: var(--textarea-tall-height);
+  height: 100%;
+  min-height: var(--update-text-height-sm);
   margin: 0;
   padding: var(--space-2);
   border: none;
@@ -240,7 +393,7 @@
 
 .update-compose.is-whatsapp .update-text {
   width: 88%;
-  min-height: calc(var(--textarea-tall-height) - var(--space-4));
+  min-height: calc(var(--update-text-height-sm) - var(--space-4));
   border-radius: var(--radius-input);
   border-start-start-radius: var(--space-half);
   background: var(--color-bg);
@@ -277,22 +430,12 @@
 }
 
 .update-privacy {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-1);
   margin: 0;
   color: var(--color-text-muted);
-}
-
-.update-submit {
-  flex: 1 0 auto;
-}
-
-/* ---------- Side column ---------- */
-.update-aside {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
 }
 
 .update-aside-title {
@@ -304,14 +447,7 @@
   color: var(--color-text);
 }
 
-/* ---------- Sample messages (under the card) ---------- */
-.update-main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
+/* ---------- Sample messages (next to the box) ---------- */
 .update-samples {
   padding: var(--space-2);
   border-radius: var(--radius-card);
@@ -384,86 +520,67 @@
   overflow: hidden;
 }
 
-/* Peach "how it works" card */
-.update-how {
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-card);
-  background: var(--color-peach);
-}
-
-.update-how-steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.update-how-step {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-text);
-}
-
-.update-how-number {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
-}
-
-/* ---------- Desktop (from 1024px): card + side column ---------- */
+/* ---------- Desktop (from 1024px): the big box + the side column with her and the samples ---------- */
 @media (min-width: 1024px) {
   .update {
     max-width: var(--desktop-max-width);
     margin: 0 auto;
   }
 
-  /* 1024–1279: the side column goes under the card, its two cards side by side */
-  .update-aside {
+  .update-layout {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) var(--update-side-width);
     align-items: start;
+    gap: var(--space-4);
+  }
+
+  .update-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .update-card {
     padding: 0 var(--space-3) var(--space-3);
   }
 
-  .update-submit {
+  .update-box {
+    min-height: var(--update-box-height);
+  }
+
+  .update-text,
+  .update-text:focus {
+    min-height: var(--update-text-height);
+  }
+
+  .update-compose.is-whatsapp .update-text {
+    min-height: calc(var(--update-text-height) - var(--space-4));
+  }
+
+  .update-submit-wrap {
     flex: 0 0 auto;
   }
 
-  .update-how,
   .update-samples {
     padding: var(--space-3);
   }
 }
 
-/* From 1280px: card + side column */
 @media (min-width: 1280px) {
   .update-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
-    align-items: start;
-    gap: var(--space-4);
-  }
-
-  .update-aside {
-    display: flex;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) var(--update-side-width-lg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .update-tab::after {
+  .update-tab::after,
+  .update-method,
+  .update-says-button,
+  .update-says-help {
     transition: none;
+  }
+
+  .update-guide-ring {
+    animation: none;
   }
 }
