@@ -136,6 +136,11 @@
   height: auto;
 }
 
+/* Register: her folder and the pieces flying into it, a little bigger */
+.auth-side.is-collecting .auth-peep {
+  width: var(--auth-peep-width-sm-lg);
+}
+
 /* The headline in the same font as the sentence under it, only bigger and bolder: one part */
 .auth-side-title {
   margin: 0;
@@ -181,6 +186,11 @@
 
   .auth-peep {
     width: var(--auth-peep-width);
+  }
+
+  /* Register: she and her folder fill most of their side */
+  .auth-side.is-collecting .auth-peep {
+    width: min(100%, var(--auth-peep-width-lg));
   }
 
   .auth-side-title {

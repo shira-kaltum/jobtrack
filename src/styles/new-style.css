@@ -1,15 +1,16 @@
-/* JobTrack – the look of every page: a very light blue background, black text, blue only for
-   what matters, mustard for reminders, thin light-blue lines, no boxes, quiet motion, a Hebrew serif
-   for the big headings.
+/* JobTrack – the look of every page: a white background, black text, blue for what matters,
+   coral for energy, light happy colors (yellow, light pink, lilac) with black text, thin lilac lines,
+   quiet motion, a Hebrew serif for the big headings.
    Content and layout come from the components; this file changes colors, shapes and motion.
    All values are variables in globals.css.
 
    ---------- Colors ----------
    The component styles keep using their usual variables; here those variables point to the
-   new palette. Blue (--color-accent) is used only for: the logo, "זיהוי ועדכון", the main buttons,
-   the links, the current page in the sidebar, today and the event days in the calendar, and the
-   ראיון stage. Mustard (--color-warm) only for reminders and "מחכות לבירור". Set on body (every page)
-   and again on .app-layout, so it also wins over the compact desktop values that globals.css sets there. */
+   palette. Blue (--color-accent) is used for: the logo's dot, "זיהוי ועדכון", the main buttons,
+   the links, the current page in the sidebar, today and the event days in the calendar.
+   Coral (--color-warm) for energy: the ראיון stage, the logo's geresh, reminders and important moments.
+   Set on body (every page) and again on .app-layout, so it also wins over the compact desktop values
+   that globals.css sets there. */
 body,
 .app-layout {
   /* Every other place that used the main color becomes the black text color */
@@ -27,15 +28,7 @@ body,
   --color-success: var(--color-text-muted);
   --color-success-bg: var(--color-fill);
 
-  /* Stage colors that are still used as backgrounds (ראיון keeps its blue) */
-  --stage-submitted-bg: var(--color-fill);
-  --stage-submitted-text: var(--color-text);
-  --stage-call-bg: var(--color-fill);
-  --stage-call-text: var(--color-text);
-  --stage-offer-bg: var(--color-fill);
-  --stage-offer-text: var(--color-text);
-  --stage-rejected-bg: var(--color-fill);
-  --stage-rejected-text: var(--color-text-muted);
+  /* The stage tags keep their happy colors from globals.css (--stage-*-bg, black text) */
 
   /* No glass, no blur, no shadows, no gradients */
   --glass-bg: var(--color-surface);
@@ -303,7 +296,7 @@ html[data-page-motion='back']::view-transition-new(root) {
   display: none;
 }
 
-/* ---------- Blue only for what matters, mustard for reminders ---------- */
+/* ---------- Blue for what matters, coral for reminders ---------- */
 
 /* "זיהוי ועדכון" (sidebar, update page, update window, the round button in the phone's Footer) */
 .app-layout :is(.button-accent, .footer-fab) {
@@ -325,13 +318,27 @@ html[data-page-motion='back']::view-transition-new(root) {
   background: var(--color-accent);
 }
 
-/* "מחכות לבירור": the number in dark mustard (the bright mustard is too light for text) */
-.app-layout .stat-card.is-warm .stat-card-value {
-  color: var(--color-warm-text);
+/* The stat cards on the home screen: each in another happy color, black text on all of them */
+.app-layout .home-stats .stat-card {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-button);
+  background: var(--color-yellow);
 }
 
-/* Reminders: the number next to the bell in dark mustard; the reminder icons and the small bells
-   next to applications on a mustard circle with black drawing (8.4:1) */
+.app-layout .home-stats .stat-card:nth-child(2) {
+  background: var(--color-pink);
+}
+
+.app-layout .home-stats .stat-card:nth-child(3) {
+  background: var(--color-lilac);
+}
+
+.app-layout .home-stats .stat-card :is(.stat-card-value, .stat-card-label, .stat-card-note) {
+  color: var(--color-ink);
+}
+
+/* Reminders: the number next to the bell in dark coral (5.6:1); the reminder icons and the small bells
+   next to applications on a coral circle with black drawing (7.1:1) */
 .app-layout .notifications-badge {
   color: var(--color-warm-text);
 }
@@ -341,51 +348,7 @@ html[data-page-motion='back']::view-transition-new(root) {
   color: var(--color-ink);
 }
 
-/* ---------- Stage tags: a small dot next to the stage name ---------- */
-
-.app-layout .stage-tag {
-  gap: var(--space-1);
-  min-height: 0;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--color-text);
-}
-
-.app-layout .stage-tag::before {
-  content: '';
-  flex-shrink: 0;
-  width: var(--stage-dot-size);
-  height: var(--stage-dot-size);
-  border-radius: var(--radius-pill);
-  background: var(--stage-dot);
-}
-
-.app-layout .stage-tag-applied {
-  --stage-dot: var(--stage-submitted-dot);
-}
-
-.app-layout .stage-tag-screening {
-  --stage-dot: var(--stage-call-dot);
-}
-
-.app-layout .stage-tag-interview {
-  --stage-dot: var(--stage-interview-dot);
-}
-
-.app-layout .stage-tag-offer {
-  --stage-dot: var(--stage-offer-dot);
-}
-
-/* נדחה: an empty grey ring and secondary-color text */
-.app-layout .stage-tag-rejected {
-  color: var(--color-text-muted);
-}
-
-.app-layout .stage-tag-rejected::before {
-  border: var(--border-width-strong) solid var(--stage-rejected-dot);
-  background: none;
-}
+/* ---------- Stage tags: small pills in the stage's happy color (StageTag.css), black text ---------- */
 
 /* "את כאן" sits on a picture: a flat backing keeps it easy to read */
 .app-layout .home-empty-here {
@@ -592,10 +555,15 @@ html[data-page-motion='back']::view-transition-new(root) {
 /* ---------- The landing page and the login / register / forgot-password pages ---------- */
 
 /* Blue only for the main button and the links */
-:is(.landing, .auth) .button-primary {
+/* The main buttons, on every page: blue with white text (5.3:1) */
+body .button-primary {
   --button-hover-layer: transparent;
   --button-hover-halo: 0 0 0 var(--button-halo) var(--color-button-halo);
   background: var(--color-accent);
+}
+
+body .button-primary[aria-busy='true'] {
+  --button-busy-bg: var(--color-accent);
 }
 
 :is(.landing-login-link, .auth-inline-link, .auth-footer a) {

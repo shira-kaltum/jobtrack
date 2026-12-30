@@ -9,7 +9,7 @@ import './AppLayout.css'
  * Frame for every app screen (all pages except the landing page).
  * Mobile: Navbar on top, content, Footer at the bottom.
  * Desktop (from 1024px): Sidebar on the right instead of the Footer, content up to 1200px wide.
- * Background: one very light blue.
+ * Background: white.
  * The content is keyed by the page address, so every new page fades in.
  * Keyboard shortcuts work on every app page: N – הוספת מועמדות, U – זיהוי ועדכון (useShortcuts).
  *

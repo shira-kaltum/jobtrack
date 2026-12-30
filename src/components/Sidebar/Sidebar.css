@@ -100,7 +100,7 @@
   }
 }
 
-/* The current page: light blue background */
+/* The current page: a light fill behind it */
 .sidebar-link.is-active {
   background: var(--color-blush);
   color: var(--color-text);

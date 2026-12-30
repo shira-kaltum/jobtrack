@@ -15,7 +15,7 @@
   background: var(--color-disabled-bg);
 }
 
-/* The completed part: light blue → blue, grows from the right (RTL start) */
+/* The completed part: lilac → blue, grows from the right (RTL start) */
 .step-path-fill {
   position: absolute;
   inset: 0;
@@ -71,7 +71,7 @@
   color: var(--color-primary);
 }
 
-/* Current: full blue, white icon, light blue halo */
+/* Current: full blue, white icon, a very light lilac halo */
 .step-path-station.is-current .step-path-dot {
   border-color: var(--color-primary);
   background: var(--color-primary);

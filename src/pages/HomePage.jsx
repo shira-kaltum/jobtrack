@@ -26,7 +26,7 @@ import CountUp from '../components/CountUp/CountUp.jsx'
 import Icon from '../components/Icon.jsx'
 import Notifications from '../components/Notifications/Notifications.jsx'
 import RecentUpdates from '../components/RecentUpdates/RecentUpdates.jsx'
-import Peep from '../components/Peep/Peep.jsx'
+import HomeScene from '../components/HomeScene/HomeScene.jsx'
 import { getReminders } from '../utils/reminders.js'
 import './HomePage.css'
 
@@ -70,7 +70,6 @@ export default function HomePage() {
           <h1 className="home-title">
             <PersonalTitle applications={applications} now={now} />
           </h1>
-          {!isEmpty && <DayMood applications={applications} now={now} />}
         </div>
         <div className="home-header-actions">
           {/* Desktop: the search sits in the header, next to the notifications button */}
@@ -100,37 +99,35 @@ function PersonalTitle({ applications, now }) {
   const today = applications.find(
     (app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now),
   )
-  if (today) return `היום ב-${timeRange(today.nextEvent.at)} יש לך ראיון ${withPrefix('ב', today.company)}`
+  // One word is marked in yellow: the company, or how many applications wait
+  const mark = (text) => <mark className="home-title-mark">{text}</mark>
+  if (today) {
+    // "ב-Wix" before Latin letters, "באלביט" before Hebrew (as withPrefix does)
+    const prefix = withPrefix('ב', today.company).slice(0, -today.company.length)
+    return (
+      <>
+        היום ב-{timeRange(today.nextEvent.at)} יש לך ראיון {prefix}
+        {mark(today.company)}
+      </>
+    )
+  }
 
   const waiting = applications.filter((app) => needsFollowUp(app, now))
-  if (waiting.length === 1) return `${waiting[0].company} לא ענו כבר ${daysText(daysSince(waiting[0].updatedAt, now))}`
-  if (waiting.length > 1) return `${waiting.length} מועמדויות מחכות לתשובה`
+  if (waiting.length === 1) {
+    return (
+      <>
+        {mark(waiting[0].company)} לא ענו כבר {daysText(daysSince(waiting[0].updatedAt, now))}
+      </>
+    )
+  }
+  if (waiting.length > 1) {
+    return (
+      <>
+        {mark(waiting.length)} מועמדויות מחכות לתשובה
+      </>
+    )
+  }
   return 'המסלול שלי'
-}
-
-/**
- * Under the heading: the woman (Peep, small, decoration) and one short, warm sentence that fits
- * what happens today, in this order – an interview today, an application that waits long for an
- * answer (as in "כדאי לבדוק"), or nothing urgent. The sentence is plain text for screen readers.
- */
-function dayMood(applications, now) {
-  const interview = applications.some((app) => app.nextEvent?.type === 'interview' && isSameDay(app.nextEvent.at, now))
-  if (interview) return { pose: 'ready', text: 'היום זה היום. את מוכנה.' }
-  const waiting = applications
-    .filter((app) => needsFollowUp(app, now))
-    .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
-  if (waiting.length) return { pose: 'phone', text: `${waiting[0].company} עוד לא ענו. אולי שווה להזכיר להם?` }
-  return { pose: 'calm', text: 'הכל במקום. אפשר לנשום.' }
-}
-
-function DayMood({ applications, now }) {
-  const mood = dayMood(applications, now)
-  return (
-    <p className="home-mood">
-      <Peep className="home-mood-peep" pose={mood.pose} />
-      <span>{mood.text}</span>
-    </p>
-  )
 }
 
 /* ---------- With applications ---------- */
@@ -224,6 +221,8 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
       <>
         <div className="home-lead">
           {nextEvent && <EventCard event={nextEvent} lead />}
+          {/* The story of today: the woman, big, next to the upcoming interview */}
+          <HomeScene applications={applications} now={today} />
           <div className="home-stats">
             <StatCard
               value={open.length}
@@ -293,6 +292,8 @@ function Dashboard({ applications, query, setQuery, isDesktop }) {
       {nextEvent && <EventCard event={nextEvent} />}
 
       {checkCard}
+
+      <HomeScene applications={applications} now={today} />
 
       <section className="home-list">
         <div className="home-list-head">

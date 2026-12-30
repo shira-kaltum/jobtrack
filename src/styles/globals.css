@@ -5,32 +5,42 @@
 
 :root {
   /* Colors */
-  /* The light-blue palette. Contrast (WCAG): text 17.6:1 on the background and 16.1:1 on the
-     surfaces; secondary text 4.95 / 4.55; white on the blue 4.65 */
-  --color-primary: #2F6FE4;        /* blue: the main color (buttons, the logo dot, today, ראיון) */
-  --color-primary-hover: #2560CF;  /* darker blue: hover, and blue text (4.9:1 on the surfaces, 5.4:1 on the background) */
-  --color-primary-light: #8DB4F2;  /* light blue: the שיחה dot */
-  --color-warm: #E0A21B;           /* mustard: reminders and "מחכות לבירור" (marks and backgrounds, with black drawing 8.4:1) */
-  --color-warm-text: #8A6400;      /* dark mustard for text (5:1 on the background) – #E0A21B itself is only 2:1 */
-  --color-green: #2E9E6B;          /* the הצעה dot */
-  --color-ink: #111111;            /* black: the main text (17.6:1 on the background, 16.1:1 on the surfaces) */
+  /* The lively palette (white, black, blue, coral and light happy colors). Contrast (WCAG): text
+     18.9:1 on white; secondary text 6.2:1 on white, 5.3:1 on #EEEAF5; white on the blue 5.3:1 */
+  --color-primary: #485CE6;          /* blue, the main color: "זיהוי ועדכון", main buttons, links, the current page, today (white text on it 5.3:1; as text on white 5.3:1) */
+  --color-primary-hover: #3A4BC9;    /* darker blue: hover (6.9:1 on white) */
+  --color-primary-light: #A1A5FF;    /* lilac */
+  --color-warm: #FF615C;             /* coral: energy – the ראיון stage, the logo's geresh, important moments, reminders (black on it 6.4:1; never as text) */
+  --color-warm-text: #C2312C;        /* dark coral for text (5.6:1 on white) – #FF615C itself is only 2.95:1 */
+  --color-green: #5FD39B;            /* lively green: הצעה (black on it 10.1:1) */
+  --color-ink: #111111;            /* black: the main text (18.9:1 on white) */
   --color-ink-hover: #000000;
-  --color-peach: #E5EEFB;          /* the old pastels, now light blue */
-  --color-butter: #E5EEFB;
-  --color-blush: #E5EEFB;
+  --color-peach: #F6F4FA;
+  --color-butter: #F6F4FA;
+  --color-blush: #F6F4FA;
   --color-bg: #FFFFFF;
-  --color-bg-soft: #E5EEFB;
+  --color-bg-soft: #F6F4FA;
   --color-text: #111111;
-  --color-text-muted: #5A6C8A;
+  --color-text-muted: #5B5F7A;       /* dark grey-blue: secondary text (6.2:1 on white, 5.3:1 on #EEEAF5) */
   --color-text-inverse: #FFFFFF;
-  --color-border: #D6E2F5;
-  --color-error: #A4231B;          /* errors stay red (6.3:1 on the surfaces), on a light-blue background */
-  --color-error-bg: #E5EEFB;
+  --color-border: #EEEAF5;
+  --color-error: #A4231B;          /* errors stay red (7.4:1 on white) */
+  --color-error-bg: #FFF1F0;
   --color-success: #1D6B47;
-  --color-success-bg: #E5EEFB;
-  --color-disabled-bg: #D6E2F5;
-  --color-disabled-text: #74859F;
-  --color-lavender: #E5EEFB;
+  --color-success-bg: #F6F4FA;
+  --color-disabled-bg: #EEEAF5;
+  --color-disabled-text: #7A7E96;
+  --color-lavender: #F6F4FA;
+
+  /* The palette: lively and happy. White background, black text, blue for what matters now,
+     coral for energy, and light happy colors (always with black text on them) for the stat cards,
+     the stage tags, a marked word in a heading, notes and the drawings. */
+  --color-blue: #485CE6;           /* = --color-primary */
+  --color-coral: #FF615C;          /* = --color-warm */
+  --color-yellow: #FFF98F;         /* black on it 17.3:1 */
+  --color-pink: #F9D2DD;           /* light pink, black on it 13.8:1 */
+  --color-lilac: #A1A5FF;          /* black on it 8.4:1 */
+  --stage-dot-ring: rgba(17, 17, 17, 0.35); /* a thin ring around the light stage dots, so they show on white */
 
   /* Glass surfaces (cards, tables, sidebar, Footer) */
   --glass-bg: rgba(255, 255, 255, 0.6);
@@ -42,16 +52,16 @@
   --overlay-bg: rgba(17, 17, 17, 0.45);
 
   /* Stage colors (StageTag) */
-  --stage-submitted-bg: #E5EEFB;   /* הוגש */
+  --stage-submitted-bg: #FFF98F;     /* הוגש: yellow, black text (17.3:1) */
   --stage-submitted-text: #111111;
-  --stage-call-bg: #E5EEFB;        /* שיחה */
+  --stage-call-bg: #A1A5FF;          /* שיחה: lilac, black text (8.4:1) */
   --stage-call-text: #111111;
-  --stage-interview-bg: #2F6FE4;   /* ראיון */
-  --stage-interview-text: #FFFFFF;
-  --stage-offer-bg: #E5EEFB;       /* הצעה */
-  --stage-offer-text: #1D6B47;
-  --stage-rejected-bg: #E5EEFB;    /* נדחה */
-  --stage-rejected-text: #5A6C8A;
+  --stage-interview-bg: #FF615C;     /* ראיון: coral, black text (6.4:1) */
+  --stage-interview-text: #111111;
+  --stage-offer-bg: #5FD39B;         /* הצעה: lively green, black text (10.1:1) */
+  --stage-offer-text: #111111;
+  --stage-rejected-bg: #EEEAF5;      /* נדחה: light grey-lilac, secondary text (5.3:1) */
+  --stage-rejected-text: #5B5F7A;
 
   /* Typography */
   --font-family: 'Rubik', system-ui, sans-serif;
@@ -162,9 +172,9 @@
   --wizard-max-width: 960px;
 
   /* Update page: the text box looks like the chosen channel */
-  --chat-bg: #E5EEFB;            /* WhatsApp chat background */
+  --chat-bg: #F6F4FA;                /* WhatsApp chat background */
   --chat-dot: rgba(17, 17, 17, 0.05);
-  --notepad-line: #D6E2F5;       /* lines on the call-notes paper */
+  --notepad-line: #EEEAF5;           /* lines on the call-notes paper */
   --tab-line: 3px;
 
   /* Application page path */
@@ -184,37 +194,36 @@
   --switch-knob: 24px;
 
   /* Shadows */
-  --shadow-fab: 0 6px 16px rgba(47, 111, 228, 0.3);
+  --shadow-fab: 0 6px 16px rgba(72, 92, 230, 0.3);
   --shadow-note: 0 4px 12px rgba(17, 17, 17, 0.08);
 
-  /* New style (src/styles/new-style.css): a very light blue background, black text,
-     blue only for what matters, thin light-blue lines, no boxes, quiet motion */
-  --color-paper: #F3F7FD;          /* the background of every page: very light blue */
-  --color-surface: #E5EEFB;        /* a little darker: the table, the sidebar, windows, pop-ups, the login form */
-  --color-surface-line: #CCDCF5;   /* the thin line around the surfaces */
-  --color-line: #D6E2F5;           /* thin lines between parts */
-  --color-fill: #EBF1FC;           /* small shapes and rows under the mouse: between the background and the surfaces,
-                                      so it shows on both, and secondary text stays readable on it (4.7:1) */
-  --color-grey-light: #9AA9C2;     /* grey-blue marks: the הוגש dot, the נדחה ring */
+  /* New style (src/styles/new-style.css): a white background, black text,
+     blue for what matters, thin lilac lines, light happy colors, quiet motion */
+  --color-paper: #FFFFFF;            /* the background of every page: white */
+  --color-surface: #FFFFFF;          /* surfaces, the sidebar, windows, pop-ups, the login form: white too, split by thin lilac lines */
+  --color-surface-line: #EEEAF5;     /* the thin line around the surfaces: very light lilac */
+  --color-line: #EEEAF5;             /* thin lines between parts: very light lilac */
+  --color-fill: #F6F4FA;           /* small shapes and rows under the mouse: a very light lilac on white,
+                                      secondary text stays readable on it (5.7:1), blue text 4.9:1 */
+  --color-grey-light: #B9BBD0;       /* grey-lilac marks */
   --color-accent: var(--color-primary);          /* blue, for: the logo, "זיהוי ועדכון", main buttons, links, the current page, today, event days, ראיון */
-  --color-accent-text: var(--color-primary-hover); /* blue text (links, the current page): 4.9:1 on the surfaces */
+  --color-accent-text: var(--color-primary-hover); /* blue text (links, the current page): 6.9:1 on white */
   --underline-width: 2px;          /* current filter and current sidebar link */
   --underline-offset: 6px;
 
-  /* Company logos: small squares in six fixed colors. The letter is bold 20px (large text, 3:1 needed):
-     white on blue 4.65, green 3.38, dark blue 15.7, indigo 3.72; black on orange 8.48 and mustard 8.41 */
+  /* Company logos: small squares that take turns between five colors. The letter is bold 20px:
+     white on blue 5.3:1; black on coral 6.4, lilac 8.4, light pink 13.8 and yellow 17.3 */
   --logo-size: 36px;
   --radius-logo: 3px;
   --font-size-logo-letter: var(--text-20);
-  --logo-blue: #2F6FE4;
-  --logo-orange: #F2994A;
-  --logo-green: #2E9E6B;
-  --logo-navy: #14233D;
-  --logo-indigo: #6B7FD7;
-  --logo-mustard: #E0A21B;
-  --logo-letter-dark: #111111;     /* the black letter on orange (8.5:1) and mustard (8.4:1) */
+  --logo-blue: #485CE6;
+  --logo-coral: #FF615C;
+  --logo-lilac: #A1A5FF;
+  --logo-pink: #F9D2DD;
+  --logo-yellow: #FFF98F;
+  --logo-letter-dark: #111111;     /* the black letter on coral, lilac, pink and yellow */
 
-  /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, mustard geresh, blue dot) */
+  /* The ג'ובטרק logo: the word only (Frank Ruhl Libre 900, black, coral geresh, blue dot) */
   --logo-word-size: var(--text-28);
   --logo-word-fluid: 8vw;          /* on a narrow phone the word gets a little smaller instead of being cut */
   --font-weight-logo: 900;
@@ -224,7 +233,7 @@
   --button-height-accent: 40px;
 
   /* Form fields on the login pages: a thin frame dark enough to see (3:1 on the surface) */
-  --color-field-line: #74859F;     /* 3.2:1 on the surfaces */
+  --color-field-line: #8A8DA6;       /* the frame of form fields: 3.3:1 on white */
 
   /* Type */
   --font-size-title: var(--text-36);         /* the home heading on desktop: large, black, no decoration */
@@ -232,11 +241,11 @@
 
   /* Stage dots (StageTag) */
   --stage-dot-size: 8px;
-  --stage-submitted-dot: var(--color-grey-light);   /* הוגש – grey-blue */
-  --stage-call-dot: var(--color-primary-light);     /* שיחה – light blue */
-  --stage-interview-dot: var(--color-primary);      /* ראיון – blue */
-  --stage-offer-dot: var(--color-green);            /* הצעה – green */
-  --stage-rejected-dot: var(--color-grey-light);    /* נדחה – an empty grey ring */
+  --stage-submitted-dot: var(--color-yellow); /* הוגש */
+  --stage-call-dot: var(--color-lilac); /* שיחה */
+  --stage-interview-dot: var(--color-coral); /* ראיון */
+  --stage-offer-dot: var(--color-green); /* הצעה */
+  --stage-rejected-dot: #EEEAF5;     /* נדחה */
 
   /* Motion: the same curve (--motion-ease) everywhere. Small changes 150–250ms, big changes between
      screens 300–450ms. Only transform and opacity move. All off under prefers-reduced-motion. */
@@ -260,15 +269,15 @@
   --check-draw: 250ms;             /* a check mark is drawn */
   --press-scale: 0.97;             /* a pressed button (or small control) sinks in to 97% */
   --color-button-lighten: rgba(255, 255, 255, 0.14); /* hover: a light layer over the black buttons */
-  --color-button-halo: rgba(47, 111, 228, 0.22);     /* hover on the blue buttons: a soft blue halo around them */
+  --color-button-halo: rgba(72, 92, 230, 0.22); /* hover on the blue buttons: a soft blue halo around them */
   --button-halo: 4px;
   --arrow-shift: 6px;              /* the small arrows slide in from this far */
   --shake-distance: 4px;
   --disabled-opacity: 0.5;        /* small controls that can't be used right now */           /* a field with an error shakes this far, left and right */
 
   /* Loading: the reading line over a message, and the grey skeleton before the app has loaded */
-  --color-reading-trail: rgba(47, 111, 228, 0.12); /* the soft blue trail above the reading line */
-  --color-skeleton: #E5EEFB;       /* skeleton shapes on the background (on the sidebar: --color-line) */
+  --color-reading-trail: rgba(72, 92, 230, 0.12); /* the soft blue trail above the reading line */
+  --color-skeleton: #F3F1F8;         /* skeleton shapes */
   --color-skeleton-shine: rgba(255, 255, 255, 0.7);
   --skeleton-block-height: 160px;  /* the big shape (the upcoming interview) */
   --popup-scale: 0.96;             /* pop-ups open from 96% of their size */
@@ -297,14 +306,13 @@
   /* The landing page's demo, from mess to order (MessDemo): a young woman at a desk with a laptop,
      used and dirty pieces of the search all around her; they fly into the laptop's screen and
      become one tidy application card. The pieces are decoration, so their text may be 14px.
-     The drawing: a thin black pen line, only small touches of color (mustard: the nerves; blue: the
-     coffee, the screen, the sparkle). */
+     The drawing: the same woman as everywhere (Peep: a black pen line with flat palette fills). */
   --mess-paper: #FFFFFF;           /* an email, a missed call, a calendar reminder */
   --mess-whatsapp: #DCF5D6;        /* a WhatsApp bubble: light green */
   --mess-whatsapp-text: #2B6B3F;   /* its label (5.6:1 on the green) */
-  --mess-note: #FFF0A8;            /* a sticky note: yellow */
+  --mess-note: #FFF98F;              /* a sticky note: yellow */
   --mess-note-text: #6B5200;       /* its label (6.5:1 on the yellow) */
-  --mess-mark: #D6E2F5;            /* what JobTrack found inside a message */
+  --mess-mark: #FFF98F;              /* what JobTrack found inside a message: a yellow mark */
   --mess-card: #FFFFFF;            /* the tidy card */
   --mess-ink: var(--color-ink);    /* the pen: the drawing and the scribbles */
   --mess-coffee: rgba(166, 110, 48, 0.38);      /* the coffee stain: light brown, see-through */
@@ -315,8 +323,8 @@
   --mess-tape: rgba(255, 255, 255, 0.62);       /* see-through tape */
   --mess-tape-line: rgba(17, 17, 17, 0.08);
   --mess-screen-off: #FFFFFF;      /* the laptop's screen, empty */
-  --mess-screen-on: #E3EDFC;       /* the screen lights up in light blue when the card is on it */
-  --mess-shine: rgba(47, 111, 228, 0.11);       /* a soft shine that passes over the card once */
+  --mess-screen-on: #ECEEFD;         /* the screen lights up in a very light blue-lilac when the card is on it */
+  --mess-shine: rgba(72, 92, 230, 0.11); /* a soft shine that passes over the card once */
   /* Uneven shadows: each piece lies a little differently */
   --mess-shadow-a: 2px 5px 10px -3px rgba(17, 17, 17, 0.16), 0 1px 1px rgba(17, 17, 17, 0.05);
   --mess-shadow-b: -4px 7px 12px -5px rgba(17, 17, 17, 0.2), 1px 0 2px rgba(17, 17, 17, 0.04);
@@ -365,43 +373,62 @@
   --mess-shine-delay: 500ms;       /* … a moment after the card appears */
   --mess-float: 5s;                /* one slow float of a piece */
 
-  /* The woman of the story (Peep): the same woman on the landing page and the login pages.
-     A thin black pen line, her shapes filled with the page itself (no full colors, no black areas);
-     small touches of color only: mustard for her nerves, blue for coffee and sparkles. */
+  /* The woman of the story (Peep): the same young woman on the landing page, the login pages and
+     inside the app. A black pen line (thicker outlines, thinner details) with flat fills from the
+     palette: a coral shirt, a yellow folder, notes in yellow, pink and lilac; coral nerves, blue
+     sparkles and coffee steam. */
   --peep-ink: var(--color-ink);
   --peep-fill: var(--color-paper);
-  --peep-warm: var(--color-warm);
-  --peep-blue: var(--color-accent);
-  --peep-line: 1.6px;
+  --peep-warm: var(--color-coral);
+  --peep-blue: var(--color-blue);
+  --peep-shirt: var(--color-coral);
+  --peep-yellow: var(--color-yellow);
+  --peep-pink: var(--color-pink);
+  --peep-lilac: var(--color-lilac);
+  --peep-green: var(--color-green);
+  --peep-line: 2px;                /* outlines */
+  --peep-line-thin: 1.2px;         /* details: fingers, strands of hair, the collar */
   --peep-lean: -3deg;              /* calm: she leans back */
   --peep-shake-turn: 2deg;         /* frustrated: her head trembles a little */
   --peep-breath-rise: 1.5px;       /* hope: she breathes slowly, rising a little */
   --peep-lift-rise: 4px;           /* after a form was sent: she lifts her head … */
   --peep-lift-turn: -4deg;         /* … turned a little up */
-  --peep-note: var(--mess-note);   /* register: the crumpled notes that fly into her folder */
-  --peep-crease: var(--mess-crease);
   --peep-scratch: 2px;             /* oops: her hand scratches her head */
   --peep-pose: 800ms;              /* one pose fades softly into the next */
   --peep-shake: 420ms;             /* one small tremble of her head */
   --peep-breath: 3500ms;           /* one slow breath */
-  --peep-collect: 6s;              /* one round of the notes flying into her folder */
   --peep-scratch-loop: 4s;         /* she scratches her head, then rests */
   --peep-lift: 900ms;              /* after a form is sent: her small moment of hope before the next page */
-  --peep-puzzle-shift: 3px;        /* a field is missing: she turns her head to the form … */
+  --peep-puzzle-shift: 3px;        /* a field shows an error: she turns her head to the form … */
   --peep-puzzle-turn: 8deg;        /* … and tilts it, confused */
   --peep-hop-height: 8px;          /* joy after an update: how high she jumps */
   --peep-hop: 1100ms;              /* one jump (she jumps twice) */
   --peep-twinkle: 900ms;           /* a job offer: the sparkles twinkle */
   --peep-tug: 2px;                 /* an interview today: she tugs her shirt straight … */
   --peep-tug-loop: 4s;             /* … now and then */
+  /* Register: a piece for each field floats around her, then flies into her folder */
+  --peep-float: 3s;                /* one slow float of a waiting piece */
+  --peep-float-rise: 3px;
+  --peep-piece-in: 450ms;          /* a piece flies into the folder */
+  --peep-gulp: 250ms;              /* the folder swallows it */
+  --peep-lid-drop: 6px;            /* everything is in: the folder closes … */
+  --peep-relief: 1200ms;           /* … and she breathes out in relief */
+  --peep-relief-rise: 3px;
   /* Inside the app */
-  --home-peep-width: 56px;         /* home: next to the sentence under the heading, never bigger than the heading */
-  --home-peep-width-sm: 44px;
+  --home-peep-height: 300px;       /* home: the scene next to the heading */
+  --home-peep-height-md: 220px;    /* 1024–1279px */
+  --home-peep-height-sm: 180px;    /* phone: above the table */
+  --home-scene-min: 280px;
+  --home-bubble-max: 220px;        /* her speech bubble */
+  --home-prop-width: 152px;        /* the laptop / phone next to her */
+  --home-prop-width-sm: 124px;
   --toast-peep-width: 64px;        /* next to the "עודכן" message */
   --toast-peep-width-sm: 52px;
   /* Next to the login / register / forgot-password forms */
-  --auth-peep-width: 300px;       
+  --auth-peep-width: 300px;
+  --auth-peep-width-lg: 400px;     /* register: her folder fills most of the side */
   --auth-peep-width-sm: 88px;      /* phone: small, above the form */
+  --auth-peep-width-sm-lg: 120px;
   --auth-side-title-size: var(--text-36);    /* the headline next to her: the sentence's font, bigger and bold */
   --auth-side-title-size-sm: var(--text-24);
   --auth-side-text-size: var(--text-20);     /* desktop: the sentence under it */
@@ -451,7 +478,7 @@
     --progress-dot-ring: 2px;
     --glass-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
     --shadow-note: 0 1px 4px rgba(17, 17, 17, 0.06);
-    --shadow-fab: 0 2px 8px rgba(47, 111, 228, 0.2);
+    --shadow-fab: 0 2px 8px rgba(72, 92, 230, 0.2);
   }
 }
 /* Base styles */

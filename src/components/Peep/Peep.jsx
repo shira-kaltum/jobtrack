@@ -2,62 +2,134 @@ import { useId } from 'react'
 import './Peep.css'
 
 /*
- * The woman of JobTrack's story, drawn in a thin black pen line, a little imperfect (an SVG filter
- * moves the line a little). The same woman on the landing page and the login pages.
- * Her shapes are filled with the page itself (no full colors, no black areas); every line has
- * fill="none". Small touches of color only: mustard for her nerves, blue for coffee and sparkles.
- * Long hair behind her shoulders, a side-swept fringe. She sits at a desk (desk: the line under her).
+ * The woman of JobTrack's story, drawn in a black pen line, a little imperfect (an SVG filter moves
+ * the line a little): thicker outlines, thinner details. The same young woman everywhere on the site:
+ * the landing page, the login pages and inside the app.
+ * Flat fills from the palette, on purpose: her shirt in coral, the folder in yellow, the notes in
+ * yellow, light pink and lilac; her face is white, drawn with lines. Every line has fill="none".
+ * Decoration only: always aria-hidden.
+ * Her hair is pulled back into a ponytail, with a few loose strands. She sits at a desk (desk: the
+ * line under her) or stands (ready).
  */
 
-const HAIR_BACK =
-  'M72 96 C70 70 84 58 102 58 C122 58 134 72 132 98 C134 120 140 144 146 166 C134 172 124 168 120 160 L80 160 C76 168 64 172 54 166 C60 144 68 120 72 96 Z'
-const TORSO =
-  'M60 230 C58 196 58 172 70 158 C80 150 90 146 100 146 C110 146 120 150 130 158 C142 172 142 196 140 230 Z'
-const NECK = 'M93 128 V147 M107 128 V147 M88 148 Q100 160 112 148'
-const HAIR_FRONT =
-  'M74 100 C72 76 86 62 104 62 C120 62 132 74 128 94 C122 82 108 76 96 82 C88 86 80 94 74 100 Z'
+// ---------- Her body, the same in every pose ----------
+
+const PONYTAIL = 'M116 64 C127 60 135 68 134 82 C133 96 129 108 125 118 C122 106 122 94 118 82 Z'
+const SHIRT =
+  'M44 232 C42 196 42 160 52 140 C60 126 78 119 93 117 L100 128 L107 117 C122 119 140 126 148 140 C158 160 158 196 156 232 Z'
+const NECK = 'M93 102 V119 L100 128 L107 119 V102 Z'
+const COLLAR = 'M93 117 L88 126 L99 130 M107 117 L112 126 L101 130'
+// The hair over her head, with a side part and a fringe swept to one side (not a closed cap)
+const HAIR_CAP = 'M80 90 C76 66 87 56 101 56 C116 56 125 66 121 88 C119 79 116 73 110 68 C103 74 92 76 85 75 C82 80 81 85 80 90 Z'
+const STRANDS =
+  'M108 58 C104 64 98 70 90 74 M112 60 C110 64 108 66 106 69 M81 88 C79 94 80 99 82 103 M121 86 C123 92 122 98 120 102 M126 72 C131 84 131 98 128 110'
+const NOSE = 'M100 88 Q98.5 92 101 93'
+
+// ---------- Her faces: brows, eyes and mouth that show what she feels ----------
 
 const FACES = {
-  // brows pulled together, eyes squeezed shut, a crooked mouth
-  upset:
-    'M83 89 L96 94 M117 89 L104 94 M100 87 V91 M86 98 L93 101 L86 104 M114 98 L107 101 L114 104 M90 118 Q93 115 96 118 Q99 121 102 118 Q105 115 110 119',
-  // soft brows, eyes closed and content, a smile
-  calm: 'M84 90 Q90 86 96 89 M104 89 Q110 86 116 90 M86 101 Q90 104 94 101 M106 101 Q110 104 114 101 M90 114 Q100 123 110 114',
-  // open eyes looking forward, a small smile: hope
-  soft: 'M84 89 Q90 86 96 88 M104 88 Q110 86 116 89 M88 100 Q90 98 92 100 M108 100 Q110 98 112 100 M93 115 Q100 119 107 115',
-  // her head lifted: brows up, smiling eyes, a bigger smile (after a form was sent)
-  bright:
-    'M84 86 Q90 82 96 85 M104 85 Q110 82 116 86 M86 100 Q90 96 94 100 M106 100 Q110 96 114 100 M90 113 Q100 123 110 113',
-  // one brow up, a small sideways smile: "oops"
-  oops: 'M84 89 Q90 86 96 89 M104 84 Q110 80 116 84 M88 100 Q90 97 92 100 M108 100 Q110 97 112 100 M92 116 Q101 120 109 112',
-  // looking down at her phone, a small patient smile
-  down: 'M84 90 Q90 87 96 89 M104 89 Q110 87 116 90 M87 103 Q90 105 93 103 M107 103 Q110 105 113 103 M94 116 Q100 119 106 116',
-  // confused, not angry: one brow up, eyes open, a small unsure mouth (a form field is missing)
+  // hope: brows a little raised, gentle eyes, a soft smile
+  soft: 'M88 78 Q92 75.5 96 77 M104 77 Q108 75.5 112 78 M90.5 86 Q92.5 84 94.5 86 M105.5 86 Q107.5 84 109.5 86 M95 96 Q100 100 105 96',
+  // a little happier (register: a piece went into her folder)
+  warm: 'M88 77 Q92 74.5 96 76 M104 76 Q108 74.5 112 77 M90.5 86.5 Q92.5 84 94.5 86.5 M105.5 86.5 Q107.5 84 109.5 86.5 M94 95.5 Q100 101 106 95.5',
+  // brows up, smiling eyes, a bigger smile (after a form was sent; register: everything is in)
+  bright: 'M88 76 Q92 73 96 75 M104 75 Q108 73 112 76 M90 87 Q92.5 83.5 95 87 M105 87 Q107.5 83.5 110 87 M93 95 Q100 103 107 95',
+  // confused, not angry: one brow up, a slightly crooked mouth
   puzzled:
-    'M84 90 Q90 87 96 90 M104 84 Q110 80 116 84 M88 100 Q90 97 92 100 M108 100 Q110 97 112 100 M94 117 Q98 115 101 117 Q104 119 107 116',
-  // eyes closed with joy, an open smile
-  joy: 'M84 87 Q90 83 96 86 M104 86 Q110 83 116 87 M86 101 Q90 97 94 101 M106 101 Q110 97 114 101 M89 112 Q100 128 111 112 Z',
+    'M88 80 Q92 79 96 80 M104 76 Q108 72.5 112 75.5 M90.5 86 Q92.5 84 94.5 86 M105.5 86 Q107.5 84 109.5 86 M95 98 Q98 96 101 97.5 Q104 99 106 96',
+  // frustrated: brows pulled together, eyes squeezed shut, a wavy mouth
+  upset:
+    'M88 78 L96 82 M112 78 L104 82 M100 77 V80 M90 84.5 L95 86.5 L90 88.5 M110 84.5 L105 86.5 L110 88.5 M94 98 Q96 96 98 98 Q100 100 102 98 Q104 96 106 99',
+  // calm: eyes closed and content, a smile
+  calm: 'M88 79 Q92 76.5 96 78 M104 78 Q108 76.5 112 79 M90.5 86 Q92.5 88 94.5 86 M105.5 86 Q107.5 88 109.5 86 M94 95 Q100 101 106 95',
+  // "oops": one brow up, a small sideways smile
+  oops: 'M88 79 Q92 77 96 79 M104 76 Q108 73 112 76 M90.5 86 Q92.5 84 94.5 86 M105.5 86 Q107.5 84 109.5 86 M95 97 Q101 100 106 95',
+  // looking down at her phone, a small patient smile
+  down: 'M88 79 Q92 77 96 78.5 M104 78.5 Q108 77 112 79 M90.5 88 Q92.5 90 94.5 88 M105.5 88 Q107.5 90 109.5 88 M96 97 Q100 99 104 97',
+  // joy: smiling eyes, an open smile
+  joy: 'M88 76 Q92 73 96 75 M104 75 Q108 73 112 76 M90 87 Q92.5 83.5 95 87 M105 87 Q107.5 83.5 110 87 M93 94 Q100 105 107 94 Z',
 }
 
-// Her arms (shapes) and hands
-const ARM_DOWN = 'M70 158 C60 176 58 200 62 228 L74 228 C72 204 72 184 78 168 Z'
-const ARM_CUP_RIGHT =
-  'M130 156 C146 166 154 188 148 202 C142 210 128 200 118 188 L124 180 C132 190 140 194 142 190 C146 180 140 168 128 164 Z'
+// ---------- Arms (long coral sleeves) and hands with simple fingers ----------
 
-// Register: the crumpled notes start around her (x, y, tilt r) and fly into the folder in her hands
-// (tx, ty: to the folder's mouth)
-const NOTES = [
-  { x: 34, y: 40, r: -14, tx: 62, ty: 132 },
-  { x: 170, y: 30, r: 12, tx: -64, ty: 142 },
-  { x: 182, y: 120, r: -8, tx: -76, ty: 52 },
-]
+function Hand({ d, fingers }) {
+  return (
+    <>
+      <path className="peep-ink" d={d} />
+      <path className="peep-detail" d={fingers} />
+    </>
+  )
+}
+
+function ArmDownLeft() {
+  return (
+    <>
+      <path className="peep-ink is-shirt" d="M52 138 C42 162 40 194 46 222 L60 222 C58 196 60 170 66 150 Z" />
+      <Hand
+        d="M44 220 C44 214 52 212 60 214 C66 216 68 222 64 226 C58 230 48 230 44 226 Z"
+        fingers="M50 222 L50 228 M55 221 L55 228 M60 221 L59 227"
+      />
+    </>
+  )
+}
+
+function ArmDownRight() {
+  return (
+    <>
+      <path className="peep-ink is-shirt" d="M148 138 C158 162 160 194 154 222 L140 222 C142 196 140 170 134 150 Z" />
+      <Hand
+        d="M156 220 C156 214 148 212 140 214 C134 216 132 222 136 226 C142 230 152 230 156 226 Z"
+        fingers="M150 222 L150 228 M145 221 L145 228 M140 221 L141 227"
+      />
+    </>
+  )
+}
+
+// The right arm bent up; its hand holds something at her chest from the side
+const ARM_HOLD_RIGHT =
+  'M148 138 C162 156 168 182 162 196 C156 208 140 196 130 182 L136 172 C144 182 150 188 152 184 C156 174 150 158 138 148 Z'
+
+function HoldingHand() {
+  return (
+    <Hand
+      d="M124 164 C132 160 140 166 138 176 C136 184 128 186 124 184 Z"
+      fingers="M126 168 H134 M126 173 H135 M126 178 H134"
+    />
+  )
+}
+
+// One hand down, the other holding something at her chest (a cup, a phone)
+function Holding({ children }) {
+  return (
+    <>
+      <ArmDownLeft />
+      <path className="peep-ink is-shirt" d={ARM_HOLD_RIGHT} />
+      {children}
+      <HoldingHand />
+    </>
+  )
+}
 
 function Cup() {
   return (
-    <g className="peep-blue">
-      <path className="peep-cup" d="M104 172 H124 L122 192 H106 Z M123 176 C130 176 130 186 122 186" />
-      <path d="M110 166 C107 162 113 160 110 156 M117 166 C114 162 120 160 117 156" />
-    </g>
+    <>
+      <path className="peep-ink is-pink" d="M106 156 H128 L126 184 H108 Z" />
+      <path className="peep-detail" d="M112 150 C109 146 115 144 112 140 M120 150 C117 146 123 144 120 140" />
+    </>
+  )
+}
+
+function ArmsUp() {
+  return (
+    <>
+      <path className="peep-ink is-shirt" d="M56 136 C46 118 40 94 40 70 L52 68 C54 92 60 112 68 128 Z" />
+      <path className="peep-ink is-shirt" d="M144 136 C154 118 160 94 160 70 L148 68 C146 92 140 112 132 128 Z" />
+      <Hand d="M38 70 C36 58 40 50 46 50 C52 50 56 58 54 70 Z" fingers="M42 52 L42 60 M46 50 L46 59 M50 52 L50 60" />
+      <Hand
+        d="M162 70 C164 58 160 50 154 50 C148 50 144 58 146 70 Z"
+        fingers="M158 52 L158 60 M154 50 L154 59 M150 52 L150 60"
+      />
+    </>
   )
 }
 
@@ -70,25 +142,105 @@ function Sparkle({ x, y, size = 1 }) {
   )
 }
 
-/** Everything that differs from pose to pose: the face, the arms, small touches around her. */
+// ---------- Register: the folder in her hands, and the pieces that go into it ----------
+
+// Each field of the form sends one piece into the folder: the name a crumpled yellow note, the
+// e-mail a light pink envelope, the password a WhatsApp bubble. Until then they float slowly around
+// her, waiting (x, y: where; r: tilt; tx, ty: the way to the folder's mouth).
+const PIECES = [
+  { id: 'note', x: 26, y: 72, r: -14, tx: 74, ty: 80 },
+  { id: 'mail', x: 172, y: 50, r: 10, tx: -72, ty: 100 },
+  { id: 'chat', x: 178, y: 118, r: -8, tx: -78, ty: 32 },
+]
+
+function PieceShape({ id }) {
+  if (id === 'mail') {
+    return (
+      <>
+        <rect className="peep-ink is-pink" x="-14" y="-10" width="28" height="20" rx="1.5" />
+        <path className="peep-detail" d="M-14 -10 L0 2 L14 -10" />
+      </>
+    )
+  }
+  if (id === 'chat') {
+    return (
+      <>
+        <path className="peep-ink is-green" d="M-14 -10 H14 V6 H-4 L-10 12 V6 H-14 Z" />
+        <path className="peep-detail" d="M-9 -4 H9 M-9 1 H4" />
+      </>
+    )
+  }
+  return (
+    <>
+      <path className="peep-ink is-yellow" d="M-12 -12 L11 -11 L12 12 L-11 11 Z" />
+      <path className="peep-detail" d="M-12 -3 L1 2 L12 -7 M1 2 L-3 11" />
+    </>
+  )
+}
+
+function Folder({ collect }) {
+  const inside = PIECES.filter((piece) => collect[piece.id]).length
+  // The folder "swallows" each piece with a small squash: drawn anew for each one that goes in
+  const gulp = inside > 0 ? ' is-gulping' : ''
+  return (
+    <>
+      <g key={`back-${inside}`} className={`peep-folder${gulp}`}>
+        <path className="peep-ink is-yellow" d="M44 150 H82 L90 142 H156 V214 H44 Z" />
+      </g>
+      {PIECES.map((piece, i) => (
+        <g key={piece.id} transform={`translate(${piece.x} ${piece.y})`}>
+          <g
+            className={`peep-piece${collect[piece.id] ? ' is-in' : ''}`}
+            style={{ '--i': i, '--tx': `${piece.tx}px`, '--ty': `${piece.ty}px`, '--r': `${piece.r}deg` }}
+          >
+            <g className="peep-piece-float">
+              <PieceShape id={piece.id} />
+            </g>
+          </g>
+        </g>
+      ))}
+      <g key={`front-${inside}`} className={`peep-folder${gulp}`}>
+        <path className="peep-ink is-yellow" d="M38 164 H162 L156 222 H44 Z" />
+        <path className="peep-detail" d="M86 194 H114" />
+      </g>
+      {/* Everything is in: the folder closes neatly, a small blue check on it */}
+      <g className="peep-folder-lid" opacity="0">
+        <path className="peep-ink is-yellow" d="M42 146 H158 L162 166 H38 Z" />
+        <path className="peep-mark" d="M93 184 L98 189 L108 178" />
+      </g>
+    </>
+  )
+}
+
+// ---------- The poses: the face, the arms and small touches around her ----------
+
 const POSES = {
-  // Frustrated: both hands holding her head (it trembles), a nerve cloud above her
+  // Landing, the mess: both hands holding her head (it trembles), a nerve cloud above her (coral)
   upset: {
     face: 'upset',
     shake: true,
-    arms: (
+    arms: () => (
       <>
-        <path className="peep-ink" d="M66 152 C50 146 40 128 44 110 C47 96 58 86 68 80 L76 88 C66 96 58 104 56 114 C55 126 62 138 74 146 Z" />
-        <path className="peep-ink" d="M134 152 C150 146 160 128 156 110 C153 96 142 86 132 80 L124 88 C134 96 142 104 144 114 C145 126 138 138 126 146 Z" />
-        <ellipse className="peep-ink" cx="72" cy="80" rx="8" ry="11" transform="rotate(-20 72 80)" />
-        <ellipse className="peep-ink" cx="128" cy="80" rx="8" ry="11" transform="rotate(20 128 80)" />
+        <path
+          className="peep-ink is-shirt"
+          d="M54 140 C38 132 30 112 36 96 C40 86 50 78 60 74 L66 82 C58 86 52 92 50 100 C48 112 54 124 64 132 Z"
+        />
+        <path
+          className="peep-ink is-shirt"
+          d="M146 140 C162 132 170 112 164 96 C160 86 150 78 140 74 L134 82 C142 86 148 92 150 100 C152 112 146 124 136 132 Z"
+        />
+        <Hand d="M62 72 C66 64 78 64 82 70 C84 78 80 86 72 86 C66 86 62 80 62 72 Z" fingers="M68 68 L72 76 M74 66 L77 74" />
+        <Hand
+          d="M138 72 C134 64 122 64 118 70 C116 78 120 86 128 86 C134 86 138 80 138 72 Z"
+          fingers="M132 68 L128 76 M126 66 L123 74"
+        />
       </>
     ),
-    around: (
+    around: () => (
       <g className="peep-warm">
-        <path d="M66 32 A10 10 0 0 1 74 16 A12 12 0 0 1 96 10 A12 12 0 0 1 118 14 A10 10 0 0 1 124 32 A8 8 0 0 1 114 40 H74 A8 8 0 0 1 66 32 Z" />
-        <path d="M80 28 L85 21 L90 28 L95 21 L100 28 L105 21 L110 28 L115 21" />
-        <path d="M42 74 L33 69 M40 86 L30 86 M158 74 L167 69 M160 86 L170 86" />
+        <path d="M66 30 A10 10 0 0 1 74 14 A12 12 0 0 1 96 8 A12 12 0 0 1 118 12 A10 10 0 0 1 124 30 A8 8 0 0 1 114 38 H74 A8 8 0 0 1 66 30 Z" />
+        <path d="M80 26 L85 19 L90 26 L95 19 L100 26 L105 19 L110 26 L115 19" />
+        <path d="M34 66 L25 61 M32 78 L22 78 M166 66 L175 61 M168 78 L178 78" />
       </g>
     ),
   },
@@ -97,147 +249,116 @@ const POSES = {
     face: 'calm',
     tilt: -5,
     breath: true,
-    arms: (
-      <>
-        <path className="peep-ink" d={ARM_DOWN} />
-        <path className="peep-ink" d={ARM_CUP_RIGHT} />
-      </>
-    ),
-    around: (
-      <>
+    arms: () => (
+      <Holding>
         <Cup />
-        <g className="peep-blue">
-          <Sparkle x={164} y={70} />
-          <Sparkle x={184} y={46} size={0.45} />
-        </g>
-      </>
+      </Holding>
+    ),
+    around: () => (
+      <g className="peep-blue">
+        <Sparkle x={166} y={62} />
+        <Sparkle x={186} y={38} size={0.45} />
+      </g>
     ),
   },
-  // Register, a new start: looking forward with a small smile, breathing slowly in relief, holding the
-  // folder that the crumpled notes fly into – at last she collects everything
+  // Register, a new start: looking forward with a small smile, breathing slowly, holding the folder
+  // that the pieces of her search go into (one for each field of the form)
   collect: {
     face: 'soft',
     breath: true,
-    arms: (
+    arms: ({ collect }) => (
       <>
-        <path className="peep-ink" d="M70 158 C58 170 52 184 52 196 L62 198 C62 186 68 174 78 166 Z" />
-        <path className="peep-ink" d="M130 158 C142 170 148 184 148 196 L138 198 C138 186 132 174 122 166 Z" />
-      </>
-    ),
-    around: (
-      <>
-        <path className="peep-ink" d="M58 170 H88 L94 164 H142 V214 H58 Z" />
-        {NOTES.map((note, i) => (
-          <g key={i} transform={`translate(${note.x} ${note.y})`}>
-            <g
-              className="peep-note"
-              style={{ '--i': i, '--tx': `${note.tx}px`, '--ty': `${note.ty}px`, '--r': `${note.r}deg` }}
-            >
-              <rect x="-11" y="-11" width="22" height="22" />
-              <path d="M-11 -3 L2 2 L11 -7 M2 2 L-3 11" />
-            </g>
-          </g>
-        ))}
-        <path className="peep-ink" d="M52 180 H148 L142 224 H58 Z" />
-        <path className="peep-line" d="M86 200 H114" />
-        <ellipse className="peep-ink" cx="55" cy="196" rx="7" ry="9" />
-        <ellipse className="peep-ink" cx="145" cy="196" rx="7" ry="9" />
+        <path className="peep-ink is-shirt" d="M52 138 C42 156 38 176 40 192 L52 194 C52 178 56 162 64 150 Z" />
+        <path className="peep-ink is-shirt" d="M148 138 C158 156 162 176 160 192 L148 194 C148 178 144 162 136 150 Z" />
+        <Folder collect={collect} />
+        <Hand
+          d="M36 186 C34 196 38 206 46 206 L50 204 L50 188 C46 184 40 184 36 186 Z"
+          fingers="M40 192 H48 M40 198 H48"
+        />
+        <Hand
+          d="M164 186 C166 196 162 206 154 206 L150 204 L150 188 C154 184 160 184 164 186 Z"
+          fingers="M160 192 H152 M160 198 H152"
+        />
       </>
     ),
   },
-  // Welcome back, "I'm in good hands": calm, a small smile, a cup of coffee
+  // Login, "I'm in good hands": calm, a small smile, a cup of coffee
   trust: {
     face: 'soft',
     tilt: -3,
     breath: true,
-    arms: (
-      <>
-        <path className="peep-ink" d={ARM_DOWN} />
-        <path className="peep-ink" d={ARM_CUP_RIGHT} />
-      </>
+    arms: () => (
+      <Holding>
+        <Cup />
+      </Holding>
     ),
-    around: <Cup />,
   },
   // Forgot the password: scratching her head with a small smile
   scratch: {
     face: 'oops',
     tilt: 4,
-    arms: (
+    arms: () => (
       <>
-        <path className="peep-ink" d={ARM_DOWN} />
-        <path className="peep-ink" d="M132 154 C152 150 166 130 162 112 C158 98 146 84 132 72 L126 80 C138 92 148 102 150 112 C152 126 142 140 126 146 Z" />
+        <ArmDownLeft />
+        <path
+          className="peep-ink is-shirt"
+          d="M146 140 C162 130 168 110 160 94 C154 82 142 72 130 66 L124 74 C136 80 146 90 150 100 C154 114 148 126 136 132 Z"
+        />
         <g className="peep-scratching">
-          <ellipse className="peep-ink" cx="128" cy="72" rx="8" ry="10" transform="rotate(30 128 72)" />
-          <path className="peep-line" d="M142 58 L147 52 M135 54 L137 46 M148 66 L155 62" />
+          <Hand d="M112 64 C112 54 124 50 130 56 C134 62 130 70 122 70 Z" fingers="M117 56 L120 64 M123 54 L125 62" />
+          <path className="peep-detail" d="M134 44 L138 38 M128 40 L129 33 M140 50 L146 46" />
         </g>
       </>
     ),
   },
-  // Home, an interview today: standing in front of the laptop, both hands tugging her shirt
-  // straight – excited, getting ready
+  // Home, an interview today: standing, both hands tugging her shirt straight – excited, ready
   ready: {
     face: 'bright',
     breath: true,
-    arms: (
+    arms: () => (
       <>
-        <path className="peep-ink" d="M70 158 C60 172 58 190 64 206 L75 203 C70 189 72 175 78 166 Z" />
-        <path className="peep-ink" d="M130 158 C140 172 142 190 136 206 L125 203 C130 189 128 175 122 166 Z" />
-        <path className="peep-line" d="M66 206 Q100 214 134 206" />
+        <path className="peep-ink is-shirt" d="M52 138 C44 160 46 184 56 200 L68 194 C60 180 60 162 64 148 Z" />
+        <path className="peep-ink is-shirt" d="M148 138 C156 160 154 184 144 200 L132 194 C140 180 140 162 136 148 Z" />
         <g className="peep-tugging">
-          <ellipse className="peep-ink" cx="70" cy="207" rx="7" ry="6" />
-          <ellipse className="peep-ink" cx="130" cy="207" rx="7" ry="6" />
+          <Hand d="M52 198 C56 190 68 192 70 198 C70 206 62 210 56 206 Z" fingers="M58 199 L58 206 M63 198 L63 207" />
+          <Hand
+            d="M148 198 C144 190 132 192 130 198 C130 206 138 210 144 206 Z"
+            fingers="M142 199 L142 206 M137 198 L137 207"
+          />
         </g>
       </>
     ),
-    around: (
-      <>
-        {/* the laptop on a small table next to her, its screen lit in blue */}
-        <g className="peep-blue">
-          <path className="peep-cup" d="M150 178 L190 172 L192 206 L152 210 Z" />
-        </g>
-        <path className="peep-line" d="M144 212 H198 M171 212 V230" />
-        {/* a little excitement */}
-        <path className="peep-line" d="M58 70 L50 64 M56 82 L47 82 M142 70 L150 64" />
-      </>
-    ),
+    around: () => <path className="peep-detail" d="M66 60 L58 54 M64 72 L55 72 M134 60 L142 54" />,
   },
-  // Home, an application waits for an answer: sitting, looking at her phone patiently, a small smile
+  // Home, an application waits for an answer: sitting, looking at her phone patiently
   phone: {
     face: 'down',
     tilt: 4,
     breath: true,
-    arms: (
-      <>
-        <path className="peep-ink" d={ARM_DOWN} />
-        <path className="peep-ink" d={ARM_CUP_RIGHT} />
-      </>
-    ),
-    around: (
-      <>
-        <rect className="peep-ink" x="105" y="164" width="18" height="30" rx="3" />
-        <g className="peep-blue">
-          <path d="M110 172 H118 M110 177 H116" />
-        </g>
-      </>
+    arms: () => (
+      <Holding>
+        <rect className="peep-ink is-lilac" x="106" y="146" width="22" height="36" rx="3" />
+        <rect className="peep-ink" x="109" y="150" width="16" height="25" rx="1.5" />
+      </Holding>
     ),
   },
   // Joy after an update to שיחה or ראיון: arms up, she jumps for a moment
   jump: {
     face: 'joy',
     hop: true,
-    arms: <ArmsUp />,
+    arms: () => <ArmsUp />,
   },
-  // A job offer: arms up with great joy, small mustard sparkles twinkling around her
+  // A job offer: arms up with great joy, small sparkles twinkling around her
   cheer: {
     face: 'joy',
-    arms: <ArmsUp />,
-    around: (
+    arms: () => <ArmsUp />,
+    around: () => (
       <g className="peep-warm peep-twinkle">
-        <Sparkle x={24} y={60} size={0.8} />
-        <Sparkle x={178} y={52} />
+        <Sparkle x={22} y={40} size={0.8} />
+        <Sparkle x={180} y={34} />
         <Sparkle x={100} y={22} size={0.5} />
-        <Sparkle x={170} y={128} size={0.45} />
-        <Sparkle x={30} y={130} size={0.4} />
+        <Sparkle x={176} y={110} size={0.45} />
+        <Sparkle x={24} y={112} size={0.4} />
       </g>
     ),
   },
@@ -246,55 +367,50 @@ const POSES = {
     face: 'calm',
     tilt: -4,
     breath: true,
-    arms: (
+    arms: () => (
       <>
-        <path className="peep-ink" d="M130 158 C140 176 142 200 138 228 L126 228 C128 204 128 184 122 168 Z" />
-        <path className="peep-ink" d="M70 158 C60 172 62 188 74 192 C86 196 104 186 116 176 L110 168 C100 176 88 182 80 180 C74 178 74 170 78 164 Z" />
-        <ellipse className="peep-ink" cx="116" cy="172" rx="9" ry="7" transform="rotate(-20 116 172)" />
+        <ArmDownRight />
+        <path
+          className="peep-ink is-shirt"
+          d="M52 138 C42 156 46 176 60 180 C74 184 96 172 112 160 L106 150 C92 160 76 168 68 166 C62 164 62 154 66 146 Z"
+        />
+        <Hand d="M104 148 C112 142 122 146 122 154 C122 162 114 166 106 164 Z" fingers="M110 150 L116 152 M108 155 L116 157" />
       </>
     ),
   },
 }
 
-// Both arms up (joy)
-function ArmsUp() {
-  return (
-    <>
-      <path className="peep-ink" d="M66 152 C54 140 46 118 44 96 L54 94 C56 114 62 132 74 146 Z" />
-      <path className="peep-ink" d="M134 152 C146 140 154 118 156 96 L146 94 C144 114 138 132 126 146 Z" />
-      <ellipse className="peep-ink" cx="49" cy="88" rx="8" ry="10" />
-      <ellipse className="peep-ink" cx="151" cy="88" rx="8" ry="10" />
-    </>
-  )
-}
-// Her head; .peep-head lifts a little after a form was sent and her face brightens (.peep-face),
-// or turns to the form and tilts, confused, when a field is missing
+// Her head. .peep-head lifts a little after a form was sent, or turns to the form and tilts when a
+// field shows an error. .peep-face: her face for the pose, and the faces it can change to – hidden
+// by the opacity attribute too, so she never looks puzzled by mistake while the styles load.
 function Head({ part, face }) {
   if (part === 'back') {
     return (
       <g className="peep-head">
-        <path className="peep-ink" d={HAIR_BACK} />
+        <path className="peep-ink" d={PONYTAIL} />
       </g>
     )
   }
   return (
     <g className="peep-head">
-      <ellipse className="peep-ink" cx="100" cy="102" rx="25" ry="29" />
-      <path className="peep-ink" d={HAIR_FRONT} />
-      <path className="peep-line" d="M104 64 C100 70 94 76 86 84" />
-      <path className="peep-line peep-face" d={FACES[face]} />
-      <path className="peep-line peep-face is-bright" d={FACES.bright} />
-      <path className="peep-line peep-face is-puzzled" d={FACES.puzzled} />
+      <ellipse className="peep-ink" cx="100" cy="84" rx="19" ry="23" />
+      <path className="peep-ink" d={HAIR_CAP} />
+      <path className="peep-detail" d={STRANDS} />
+      <path className="peep-detail" d={NOSE} />
+      <path className="peep-line peep-face is-base" d={FACES[face]} />
+      <path className="peep-line peep-face is-warm" d={FACES.warm} opacity="0" />
+      <path className="peep-line peep-face is-bright" d={FACES.bright} opacity="0" />
+      <path className="peep-line peep-face is-puzzled" d={FACES.puzzled} opacity="0" />
     </g>
   )
 }
 
-function Pose({ name, on }) {
+function Pose({ name, on, collect }) {
   const p = POSES[name]
   const headProps = p.shake
     ? { className: 'peep-shake' }
     : p.tilt
-      ? { transform: `rotate(${p.tilt} 100 130)` }
+      ? { transform: `rotate(${p.tilt} 100 108)` }
       : {}
   // Alive: a very slow breath, or a short jump of joy
   const life = [p.breath && 'peep-breathing', p.hop && 'peep-hopping'].filter(Boolean).join(' ')
@@ -304,13 +420,14 @@ function Pose({ name, on }) {
         <g {...headProps}>
           <Head part="back" />
         </g>
-        <path className="peep-ink" d={TORSO} />
-        <path className="peep-line" d={NECK} />
+        <path className="peep-ink is-shirt" d={SHIRT} />
+        <path className="peep-ink" d={NECK} />
+        <path className="peep-detail" d={COLLAR} />
         <g {...headProps}>
           <Head face={p.face} />
         </g>
-        {p.arms}
-        {p.around}
+        {p.arms({ collect })}
+        {p.around?.()}
       </g>
     </g>
   )
@@ -319,32 +436,54 @@ function Pose({ name, on }) {
 /**
  * The woman, decoration only (aria-hidden).
  * pose: the pose shown now. poses: all the poses she may take here – they fade softly into each
- * other (opacity), e.g. ['upset', 'calm'] on the landing page. desk: the desk line under her.
+ *   other (opacity), e.g. ['upset', 'calm'] on the landing page. desk: the desk line under her.
+ * face: 'warm' | 'bright' – a happier face for the same pose.
  * lifted: a small motion of hope – she lifts her head and smiles (after a form was sent).
  * puzzled: confused, not angry – she turns her head to the form, tilts it, and a small question
- * mark appears next to her (a field of the form is missing or wrong).
+ *   mark appears next to her (only while the form shows an error).
+ * collect (register): { note, mail, chat } – which pieces are already in her folder; when all are,
+ *   the folder closes and she breathes out in relief.
  */
-export default function Peep({ pose, poses = [pose], desk = false, lifted = false, puzzled = false, className = '' }) {
+export default function Peep({
+  pose,
+  poses = [pose],
+  desk = false,
+  face = null,
+  lifted = false,
+  puzzled = false,
+  collect = {},
+  className = '',
+}) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
+  const closed = pose === 'collect' && PIECES.every((piece) => collect[piece.id])
+  const classes = [
+    'peep',
+    face && `face-${face}`,
+    lifted && 'is-lifted',
+    puzzled && 'is-puzzled',
+    closed && 'is-closed',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
   return (
-    <svg
-      className={`peep${lifted ? ' is-lifted' : ''}${puzzled ? ' is-puzzled' : ''} ${className}`}
-      viewBox="0 -8 200 240"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className={classes} viewBox="0 -8 200 240" aria-hidden="true" focusable="false">
       <defs>
         <filter id={pen} x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
-          <feDisplacementMap in="SourceGraphic" scale="1.8" />
+          <feDisplacementMap in="SourceGraphic" scale="1.6" />
         </filter>
       </defs>
       <g filter={`url(#${pen})`}>
         {poses.map((name) => (
-          <Pose key={name} name={name} on={name === pose} />
+          <Pose key={name} name={name} on={name === pose} collect={collect} />
         ))}
-        {/* a small question mark in pen, on the form's side */}
-        <path className="peep-line peep-question" d="M158 36 C158 26 174 26 174 36 C174 42 166 44 166 51 M166 58 V59" />
+        {/* a small question mark in pen, on the form's side (hidden unless she is puzzled) */}
+        <path
+          className="peep-line peep-question"
+          d="M150 34 C150 24 166 24 166 34 C166 40 158 42 158 49 M158 56 V57"
+          opacity="0"
+        />
         {desk && <path className="peep-line peep-desk" d="M0 230 C40 229 120 231 200 229" />}
       </g>
     </svg>

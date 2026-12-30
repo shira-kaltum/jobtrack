@@ -10,10 +10,23 @@ import './AuthCard.css'
  * headline on the other. Phone: she is small above the form, next to the headline.
  *
  * Props: title, subtitle, footer (links under the card), children,
- * sideTitle, sideText (the headline next to her), pose, lifted and puzzled (components/Peep):
- * puzzled – a field of the form is missing or wrong, she looks confused (the error stays by the field).
+ * sideTitle, sideText (the headline next to her), pose, face, lifted, puzzled and collect
+ * (components/Peep): puzzled – only while a red error is shown by a field, she looks confused;
+ * collect (register) – which pieces are already in her folder, the drawing is bigger there.
  */
-export default function AuthCard({ title, subtitle, footer, children, sideTitle, sideText, pose, lifted, puzzled }) {
+export default function AuthCard({
+  title,
+  subtitle,
+  footer,
+  children,
+  sideTitle,
+  sideText,
+  pose,
+  face,
+  lifted,
+  puzzled,
+  collect,
+}) {
   return (
     <main className="auth">
       <div className="auth-column">
@@ -27,9 +40,17 @@ export default function AuthCard({ title, subtitle, footer, children, sideTitle,
         {footer && <div className="auth-footer">{footer}</div>}
       </div>
 
-      <aside className="auth-side" aria-labelledby="auth-side-title">
+      <aside className={`auth-side${collect ? ' is-collecting' : ''}`} aria-labelledby="auth-side-title">
         <div className="auth-side-art">
-          <Peep className="auth-peep" pose={pose} lifted={lifted} puzzled={puzzled} desk />
+          <Peep
+            className="auth-peep"
+            pose={pose}
+            face={face}
+            lifted={lifted}
+            puzzled={puzzled}
+            collect={collect}
+            desk
+          />
         </div>
         <div className="auth-side-words">
           <h2 id="auth-side-title" className="auth-side-title">

@@ -84,7 +84,7 @@
   background: var(--mess-screen-off);
 }
 
-/* The screen lights up in light blue when the card is on it */
+/* The screen lights up in a very light blue-lilac when the card is on it */
 .mess-screen-glow {
   position: absolute;
   inset: 0;

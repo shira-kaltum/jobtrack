@@ -11,7 +11,7 @@ const MIN_PASSWORD = 6
 export default function RegisterPage() {
   const navigate = useNavigate()
   const [lifted, lift] = useLift()
-  const { field, submit, hasErrors } = useAuthForm({
+  const { field, submit, hasErrors, values } = useAuthForm({
     name: { validate: required('איך קוראים לך?') },
     email: { validate: emailCheck },
     password: {
@@ -22,6 +22,16 @@ export default function RegisterPage() {
     },
   })
 
+  // Each filled field sends a piece into her folder: the name a note, the e-mail an envelope, the
+  // password a WhatsApp bubble; with each one she smiles a little more
+  const collect = {
+    note: values.name.trim() !== '',
+    mail: emailCheck(values.email.trim()) === '',
+    chat: values.password.trim().length >= MIN_PASSWORD,
+  }
+  const inside = Object.values(collect).filter(Boolean).length
+  const face = inside === 3 ? 'bright' : inside > 0 ? 'warm' : null
+
   return (
     <AuthCard
       title="הרשמה"
@@ -29,6 +39,8 @@ export default function RegisterPage() {
       sideTitle="מעכשיו, הכל במקום אחד."
       sideText="שתי דקות, ולא תצטרכי לזכור שום דבר בראש."
       pose="collect"
+      face={face}
+      collect={collect}
       lifted={lifted}
       puzzled={hasErrors}
       footer={

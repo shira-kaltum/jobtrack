@@ -1,0 +1,137 @@
+/* Home: the woman, big, with what she is busy with today and her sentence in a speech bubble.
+   --scene-height: how tall she is (phone 180px, 1024–1279px 220px, from 1280px 300px).
+   Her width follows her drawing (200 × 240). Lines black, flat light fills, all text black. */
+
+.home-scene {
+  --scene-height: var(--home-peep-height-sm);
+  --prop-width: var(--home-prop-width-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Her sentence: a small speech bubble drawn in a line, its tail pointing down to her head */
+.home-bubble {
+  position: relative;
+  z-index: 1;
+  max-width: var(--home-bubble-max);
+  margin: 0 0 calc(var(--scene-height) * -0.1);
+  margin-inline-start: calc(var(--scene-height) * 0.5);
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.home-bubble::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  bottom: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-right: var(--border-width-selected) solid var(--color-ink);
+  border-bottom: var(--border-width-selected) solid var(--color-ink);
+  background: var(--color-paper);
+  transform: rotate(45deg);
+}
+
+.home-scene-stage {
+  display: flex;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+.home-scene-peep {
+  flex-shrink: 0;
+  width: calc(var(--scene-height) * 5 / 6);
+  height: var(--scene-height);
+}
+
+/* The laptop or the phone next to her, a little in front of her */
+.home-prop {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--prop-width);
+  margin-inline-start: calc(var(--scene-height) * -0.12);
+  margin-bottom: calc(var(--scene-height) * 0.04); /* on the desk line */
+}
+
+.home-prop-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-half);
+  padding: var(--space-1-5);
+  border: var(--border-width-selected) solid var(--color-ink);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-tight);
+}
+
+.home-prop-title {
+  font-size: var(--text-18);
+  font-weight: var(--font-weight-bold);
+}
+
+/* The laptop: a screen in a light color, and its base */
+.home-prop.is-laptop .home-prop-screen {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: var(--color-yellow);
+}
+
+.home-scene.is-ready .home-prop.is-laptop .home-prop-screen {
+  background: var(--color-pink);
+}
+
+.home-prop-base {
+  display: block;
+  width: calc(100% + var(--space-2));
+  height: var(--space-1);
+  margin-inline-start: calc(var(--space-1) * -1);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--color-paper);
+}
+
+/* An interview today: she stands, the laptop on a small high table next to her */
+.home-scene.is-ready .home-prop {
+  margin-bottom: 0;
+  padding-bottom: calc(var(--scene-height) * 0.3);
+  background: linear-gradient(var(--color-ink), var(--color-ink)) center bottom / var(--border-width-selected)
+    calc(var(--scene-height) * 0.3) no-repeat;
+}
+
+/* The phone: lilac, a message on its white screen */
+.home-prop.is-phone {
+  width: calc(var(--prop-width) * 0.8);
+  padding: var(--space-1) var(--space-1) var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-input);
+  background: var(--color-lilac);
+}
+
+.home-prop.is-phone .home-prop-screen {
+  min-height: calc(var(--scene-height) * 0.4);
+  justify-content: flex-start;
+  border-radius: var(--radius-small);
+  background: var(--color-paper);
+}
+
+@media (min-width: 1024px) {
+  .home-scene {
+    --scene-height: var(--home-peep-height-md);
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-scene {
+    --scene-height: var(--home-peep-height);
+    --prop-width: var(--home-prop-width);
+  }
+}

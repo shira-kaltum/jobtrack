@@ -29,11 +29,14 @@
   color: var(--color-text);
 }
 
-/* "ראיון היום": a light blue highlight behind the words */
-/* "ראיון היום" is part of the plain heading: no highlight behind it */
+/* One word of the heading marked in yellow (the company, or how many) */
 .home-title-mark {
-  background: none;
-  color: inherit;
+  padding: 0 var(--space-half);
+  border-radius: var(--radius-small);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .home-header-actions {
@@ -42,27 +45,6 @@
   gap: var(--space-2);
 }
 
-/* Under the heading: the woman, small (never bigger than the heading), and one warm sentence */
-.home-mood {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  margin: var(--space-1) 0 0;
-  font-size: var(--font-size-body);
-  color: var(--color-text-muted);
-}
-
-.home-mood-peep {
-  flex-shrink: 0;
-  width: var(--home-peep-width-sm);
-  height: auto;
-}
-
-@media (min-width: 1024px) {
-  .home-mood-peep {
-    width: var(--home-peep-width);
-  }
-}
 
 
 .home .icon {
@@ -753,9 +735,10 @@
     flex: none;
   }
 
+  /* The interview, the woman's scene next to it, the numbers */
   .home-lead {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--desktop-aside-width);
+    grid-template-columns: minmax(0, 1fr) auto var(--desktop-aside-width);
     gap: var(--space-4);
     align-items: start;
   }
@@ -774,6 +757,16 @@
 
   .event-card.is-lead .event-card-body {
     padding-top: var(--space-4);
+  }
+
+  /* With the woman's scene next to it, the interview stands upright: the date above its facts */
+  .home-lead .event-card.is-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .home-lead .event-card.is-lead .event-card-body {
+    padding-top: 0;
   }
 
   /* The numbers: small, one under the other */
@@ -807,10 +800,11 @@
 @media (min-width: 1024px) and (max-width: 1279px) {
   /* The interview keeps the full width (its date and facts side by side); the two numbers sit side by side under it */
   .home-lead {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .home-lead .home-stats {
+    grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

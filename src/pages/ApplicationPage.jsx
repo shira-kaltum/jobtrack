@@ -233,7 +233,7 @@ const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', 
 // to the new one, and the new station lights up when the line reaches it.
 /**
  * A moment of joy after an update that moved the application to a new stage, shown next to "עודכן":
- * invited to a call or an interview – she jumps; a job offer – great joy with mustard sparkles;
+ * invited to a call or an interview – she jumps; a job offer – great joy with coral sparkles;
  * rejected – not sad, a hand on her heart. Any other update: only "עודכן".
  */
 const JOY_MOMENTS = {

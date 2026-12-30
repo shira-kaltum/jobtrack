@@ -1,6 +1,6 @@
-/* The woman of the story (Peep): a thin black pen line, her shapes filled with the page itself,
-   small touches of mustard and blue. All values are --peep-* variables in globals.css.
-   Only transform and opacity move, with the site's one curve. */
+/* The woman of the story (Peep): a black pen line – thicker outlines, thinner details – with flat
+   fills from the palette (coral shirt, yellow folder, notes in yellow, pink and lilac). All values
+   are --peep-* variables in globals.css. Only transform and opacity move, with the site's one curve. */
 
 .peep {
   display: block;
@@ -15,7 +15,30 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* The intentional flat fills */
+.peep .peep-ink.is-shirt {
+  fill: var(--peep-shirt);
+}
+
+.peep .peep-ink.is-yellow {
+  fill: var(--peep-yellow);
+}
+
+.peep .peep-ink.is-pink {
+  fill: var(--peep-pink);
+}
+
+.peep .peep-ink.is-lilac {
+  fill: var(--peep-lilac);
+}
+
+.peep .peep-ink.is-green {
+  fill: var(--peep-green);
+}
+
 .peep .peep-line,
+.peep .peep-detail,
+.peep .peep-mark,
 .peep .peep-warm path,
 .peep .peep-blue path {
   fill: none;
@@ -26,17 +49,18 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* Details (fingers, strands of hair, the collar, creases) in a thinner line */
+.peep .peep-detail {
+  stroke-width: var(--peep-line-thin);
+}
+
 .peep .peep-warm path {
   stroke: var(--peep-warm);
 }
 
-.peep .peep-blue path {
+.peep .peep-blue path,
+.peep .peep-mark {
   stroke: var(--peep-blue);
-}
-
-/* The cup is a shape: filled with the page, like her */
-.peep .peep-blue .peep-cup {
-  fill: var(--peep-fill);
 }
 
 /* The poses fade softly into each other */
@@ -61,7 +85,7 @@
 /* Frustrated: her head trembles a little */
 .peep-shake {
   transform-box: view-box;
-  transform-origin: 100px 130px; /* her neck */
+  transform-origin: 100px 108px; /* her neck */
   animation: peep-shake var(--peep-shake) var(--motion-ease) infinite alternate;
 }
 
@@ -89,7 +113,7 @@
 /* After a form was sent: she lifts her head a little and her face brightens */
 .peep-head {
   transform-box: view-box;
-  transform-origin: 100px 130px; /* her neck */
+  transform-origin: 100px 108px; /* her neck */
   transition: transform var(--peep-pose) var(--motion-ease);
 }
 
@@ -97,24 +121,29 @@
   transform: translateY(calc(var(--peep-lift-rise) * -1)) rotate(var(--peep-lift-turn));
 }
 
+/* Her faces. Only one shows at a time: lifted (bright) before puzzled, puzzled before a happier
+   face for the pose (face-warm, face-bright), and that before the pose's own face. */
 .peep-face {
   transition: opacity var(--peep-pose) var(--motion-ease);
 }
 
-.peep-face.is-bright,
-.peep-face.is-puzzled,
-.peep.is-lifted .peep-face:not(.is-bright),
-.peep.is-puzzled .peep-face:not(.is-puzzled) {
+.peep-face:not(.is-base),
+.peep.face-warm .peep-face.is-base,
+.peep.face-bright .peep-face.is-base,
+.peep.is-lifted .peep-face.is-base,
+.peep.is-puzzled .peep-face.is-base {
   opacity: 0;
 }
 
+.peep.face-warm:not(.is-lifted, .is-puzzled) .peep-face.is-warm,
+.peep.face-bright:not(.is-lifted, .is-puzzled) .peep-face.is-bright,
 .peep.is-lifted .peep-face.is-bright,
 .peep.is-puzzled:not(.is-lifted) .peep-face.is-puzzled {
   opacity: 1;
 }
 
-/* A field is missing: confused, not angry – she turns her head to the form and tilts it a little,
-   and a small question mark appears. When the fields are fixed she turns back, softly. */
+/* A field shows an error: confused, not angry – she turns her head to the form and tilts it a
+   little, and a small question mark appears. When the last error is fixed she turns back, softly. */
 .peep.is-puzzled:not(.is-lifted) .peep-head {
   transform: translateX(var(--peep-puzzle-shift)) rotate(var(--peep-puzzle-turn));
 }
@@ -149,7 +178,7 @@
   }
 }
 
-/* A job offer: the mustard sparkles twinkle, one after another */
+/* A job offer: the coral sparkles twinkle, one after another */
 .peep-twinkle path {
   transform-box: fill-box;
   transform-origin: center;
@@ -189,46 +218,87 @@
   }
 }
 
-/* Register: crumpled notes fly softly into the folder in her hands, straightening on the way */
-.peep-note {
+/* Register: the pieces float slowly around her, waiting … */
+.peep-piece {
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(var(--r));
-  animation: peep-note-in var(--peep-collect) var(--motion-ease) infinite backwards;
-  animation-delay: calc(var(--i) * var(--peep-collect) / 3);
+  transition:
+    transform var(--peep-piece-in) var(--motion-ease),
+    opacity var(--peep-piece-in) var(--motion-ease);
 }
 
-.peep .peep-note rect {
-  fill: var(--peep-note);
+.peep-piece-float {
+  animation: peep-float var(--peep-float) var(--motion-ease) infinite alternate;
+  animation-delay: calc(var(--i) * var(--peep-float) / -3);
 }
 
-.peep .peep-note path {
-  fill: none;
-  stroke: var(--peep-crease);
-  stroke-width: var(--border-width);
-  vector-effect: non-scaling-stroke;
+@keyframes peep-float {
+  to {
+    transform: translateY(calc(var(--peep-float-rise) * -1));
+  }
 }
 
-@keyframes peep-note-in {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--r));
-  }
+/* … and when its field is filled, the piece flies into the folder's mouth, straightening on the way */
+.peep-piece.is-in {
+  opacity: 0;
+  transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.6);
+}
 
-  12% {
-    opacity: 1;
-    transform: rotate(var(--r));
-  }
+/* The folder swallows each piece with a small squash, as the piece reaches it */
+.peep-folder {
+  transform-box: view-box;
+  transform-origin: 100px 222px;
+}
 
-  55% {
-    opacity: 1;
-    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
-  }
+.peep-folder.is-gulping {
+  animation: peep-gulp var(--peep-gulp) var(--motion-ease) both;
+  animation-delay: calc(var(--peep-piece-in) * 0.6);
+}
 
-  70%,
+@keyframes peep-gulp {
+  0%,
   100% {
-    opacity: 0;
-    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.7);
+    transform: none;
+  }
+
+  40% {
+    transform: scale(1.04, 0.95);
+  }
+
+  70% {
+    transform: scale(0.98, 1.02);
+  }
+}
+
+/* Everything is in: the folder closes neatly, and she breathes out in relief */
+.peep-folder-lid {
+  transform-box: view-box;
+  transform-origin: 100px 166px;
+  transform: translateY(calc(var(--peep-lid-drop) * -1));
+  transition:
+    opacity var(--peep-piece-in) var(--motion-ease),
+    transform var(--peep-piece-in) var(--motion-ease);
+}
+
+.peep.is-closed .peep-folder-lid {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--peep-piece-in);
+}
+
+.peep.is-closed .peep-pose.is-collect.is-on {
+  animation: peep-relief var(--peep-relief) var(--motion-ease) var(--peep-piece-in) both;
+}
+
+@keyframes peep-relief {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  45% {
+    transform: translateY(calc(var(--peep-relief-rise) * -1)) scale(1.01);
   }
 }
 
@@ -255,7 +325,7 @@
   }
 }
 
-/* Less motion: she is simply there */
+/* Less motion: she is simply there, in the right pose at once */
 @media (prefers-reduced-motion: reduce) {
   .peep * {
     animation: none !important;
