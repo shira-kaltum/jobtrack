@@ -414,9 +414,17 @@
   --peep-step: 260ms;              /* one step while she walks on the application's path */
   --peep-step-turn: 9deg;
   --peep-walk: 900ms;              /* she walks from one station of the path to the next */
+  --peep-scribble: 350ms;          /* adding an application: one small loop of her pen */
+  --peep-scribble-move: 1.5px;
   --path-peep-height: 120px;       /* her height on the path */
   --path-peep-height-sm: 96px;
   --path-says-width: 200px;        /* her bubble on the path */
+  --writing-peep-height: 200px;    /* adding an application: she writes in her notebook (from 1024px) */
+  --writing-peep-height-sm: 120px; /* phone */
+  --writing-notebook-width: 220px;
+  --writing-notebook-turn: -2deg;  /* the notebook lies a little turned on the desk */
+  --writing-line-turn: -0.6deg;    /* handwriting: each line a little crooked */
+  --writing-rule: 28px;            /* ruled paper: the room of one line */
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;

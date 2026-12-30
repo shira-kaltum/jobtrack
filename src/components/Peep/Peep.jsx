@@ -452,6 +452,53 @@ const POSES = {
       </>
     ),
   },
+  // Adding an application: sitting at the desk, writing in her notebook (on her side, to the left):
+  // one forearm on the desk, the other hand moves the pen (.peep-pen-hand) while a field is filled
+  write: {
+    face: 'focus',
+    head: 'translate(-2 5)',
+    tilt: -5,
+    breath: true,
+    arms: () => (
+      <>
+        <path
+          className="peep-ink is-shirt"
+          d="M148 138 C158 160 158 190 150 204 C140 214 122 214 108 212 L108 200 C120 202 134 200 138 194 C142 180 140 160 134 150 Z"
+        />
+        <Hand d="M112 198 C104 195 99 201 101 209 C103 214 111 214 113 210 Z" fingers="M110 202 H103 M110 206 H102" />
+        <path className="peep-ink is-shirt" d="M52 138 C40 160 30 186 18 204 L30 212 C42 196 56 176 64 150 Z" />
+        <g className="peep-pen-hand">
+          <path className="peep-ink is-lilac" d="M20 186 L25 189 L9 219 L5 217 Z" />
+          <Hand d="M12 206 C16 198 28 198 30 206 C30 214 22 218 16 214 Z" fingers="M17 207 L17 213 M22 206 L22 214" />
+        </g>
+      </>
+    ),
+  },
+  // Saved: the notebook is closed, both forearms resting on it, a big smile
+  done: {
+    face: 'bright',
+    breath: true,
+    arms: () => (
+      <>
+        <path
+          className="peep-ink is-shirt"
+          d="M52 138 C42 160 42 190 50 204 C60 214 78 214 92 212 L92 200 C80 202 66 200 62 194 C58 180 60 160 66 150 Z"
+        />
+        <path
+          className="peep-ink is-shirt"
+          d="M148 138 C158 160 158 190 150 204 C140 214 122 214 108 212 L108 200 C120 202 134 200 138 194 C142 180 140 160 134 150 Z"
+        />
+        <Hand d="M88 198 C96 195 101 201 99 209 C97 214 89 214 87 210 Z" fingers="M90 202 H97 M90 206 H98" />
+        <Hand d="M112 198 C104 195 99 201 101 209 C103 214 111 214 113 210 Z" fingers="M110 202 H103 M110 206 H102" />
+      </>
+    ),
+    around: () => (
+      <g className="peep-blue">
+        <Sparkle x={40} y={44} size={0.5} />
+        <Sparkle x={164} y={50} size={0.7} />
+      </g>
+    ),
+  },
   // Walking on the application's path, arms down, a small smile
   walk: {
     face: 'soft',

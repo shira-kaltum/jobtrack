@@ -397,6 +397,30 @@
 }
 
 /* Less motion: she is simply there, in the right pose at once */
+/* Adding an application: while a field is filled, the pen moves in small loops in her hand */
+.peep.is-scribbling .peep-pen-hand {
+  animation: peep-scribble var(--peep-scribble) var(--motion-ease) infinite;
+}
+
+@keyframes peep-scribble {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25% {
+    transform: translate(calc(var(--peep-scribble-move) * -1), var(--peep-scribble-move));
+  }
+
+  50% {
+    transform: translate(calc(var(--peep-scribble-move) * -2), 0);
+  }
+
+  75% {
+    transform: translate(calc(var(--peep-scribble-move) * -1), calc(var(--peep-scribble-move) * -1));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .peep * {
     animation: none !important;

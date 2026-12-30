@@ -6,15 +6,18 @@ import { useIsDesktop, useMediaQuery } from '../hooks/useMediaQuery.js'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import Button from '../components/Button/Button.jsx'
-import ApplicationCard, { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
+import { CompanyLogo } from '../components/ApplicationCard/ApplicationCard.jsx'
 import StageTag from '../components/StageTag/StageTag.jsx'
 import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import { contactErrors } from '../utils/contact.js'
 import Icon from '../components/Icon.jsx'
+import WritingDesk from '../components/WritingDesk/WritingDesk.jsx'
 import './AddApplicationPage.css'
 
 // Same as --motion-duration in globals.css
 const MOTION_MS = 300
+// After saving: her moment (the notebook closes, "נשמר. עוד צעד בדרך.") before the home screen
+const SAVED_MS = 1800
 
 const STEPS = [
   {
@@ -72,6 +75,8 @@ export default function AddApplicationPage() {
   const [direction, setDirection] = useState(null) // 'next' | 'prev' – null before the first move
   const [leaving, setLeaving] = useState(null) // the panel sliding out: { index, direction }
   const leaveTimer = useRef(null)
+  const [saved, setSaved] = useState(false)
+  const savedTimer = useRef(null)
 
   // The first field of each step, focused when the step opens
   const firstField = useRef(null)
@@ -83,7 +88,13 @@ export default function AddApplicationPage() {
     email: useRef(null),
   }
 
-  useEffect(() => () => clearTimeout(leaveTimer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(leaveTimer.current)
+      clearTimeout(savedTimer.current)
+    },
+    [],
+  )
 
   // After moving to another step: focus its first field (not on the first render)
   useEffect(() => {
@@ -122,6 +133,7 @@ export default function AddApplicationPage() {
 
   function handleSubmit(e) {
     e.preventDefault()
+    if (saved) return
     const required = STEPS[step].required
     const found = {}
     for (const [name, message] of Object.entries(required)) {
@@ -137,8 +149,11 @@ export default function AddApplicationPage() {
       return
     }
 
-    if (isLast) navigate('/home')
-    else goTo(step + 1)
+    if (isLast) {
+      // DUMMY: nothing is saved. She closes her notebook and smiles, then the home screen opens.
+      setSaved(true)
+      savedTimer.current = setTimeout(() => navigate('/home'), SAVED_MS)
+    } else goTo(step + 1)
   }
 
   // The questions of one step. `active` is false for the panel that is sliding out.
@@ -224,6 +239,8 @@ export default function AddApplicationPage() {
 
       <StepPath current={step} />
 
+      {!isDesktop && <WritingDesk className="wizard-writing" lines={notebookLines(values)} saved={saved} />}
+
       <div className="wizard-layout">
         <div className="wizard-main">
           <form className="wizard-card glass" onSubmit={handleSubmit} noValidate>
@@ -238,7 +255,9 @@ export default function AddApplicationPage() {
                   חזרה
                 </Button>
               )}
-              <Button type="submit">{isLast ? 'שמירת מועמדות' : 'הבא'}</Button>
+              <Button type="submit" disabled={saved}>
+                {isLast ? 'שמירת מועמדות' : 'הבא'}
+              </Button>
             </div>
           </form>
 
@@ -253,7 +272,7 @@ export default function AddApplicationPage() {
 
         {isDesktop && (
           <div className="wizard-side">
-            <Preview values={values} />
+            <WritingDesk lines={notebookLines(values)} saved={saved} />
             <AlreadyTracked company={values.company} />
           </div>
         )}
@@ -336,35 +355,18 @@ function AlreadyTracked({ company }) {
   )
 }
 
-/* ---------- Desktop: live preview ---------- */
+/* ---------- Her notebook ---------- */
 
-function Preview({ values }) {
-  const details = [
-    { label: 'מקור', value: values.source },
-    { label: 'תאריך הגשה', value: values.appliedDate ? fullDate(values.appliedDate) : '' },
-    {
-      label: 'איש קשר',
-      value: [values.contact.name, values.contact.phone, values.contact.email].map((s) => s.trim()).filter(Boolean).join(' · '),
-    },
+// What she writes in her notebook: one short line for each filled field
+function notebookLines(values) {
+  const c = values.contact
+  const lines = [
+    { key: 'company', text: values.company.trim() },
+    { key: 'role', text: values.role.trim() },
+    { key: 'source', text: values.source.trim() && `דרך ${values.source.trim()}` },
+    { key: 'date', text: values.company.trim() && values.appliedDate && `נשלח ${fullDate(values.appliedDate)}` },
+    { key: 'stage', text: values.company.trim() && `שלב: ${STAGE_LABELS[values.stage]}` },
+    { key: 'contact', text: [c.name, c.phone, c.email].map((s) => s.trim()).filter(Boolean).join(', ') },
   ]
-
-  return (
-    <aside className="wizard-preview glass" aria-label="תצוגה מקדימה">
-      <h2 className="wizard-preview-title">תצוגה מקדימה</h2>
-      <ApplicationCard
-        company={values.company.trim() || 'שם החברה'}
-        role={values.role.trim() || 'תפקיד'}
-        stage={values.stage}
-        meta="עודכן היום"
-      />
-      <dl className="wizard-preview-details">
-        {details.map((d) => (
-          <div key={d.label} className="wizard-preview-row">
-            <dt>{d.label}</dt>
-            <dd className={d.value ? '' : 'is-empty'}>{d.value || '—'}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
-  )
+  return lines.filter((l) => l.text)
 }

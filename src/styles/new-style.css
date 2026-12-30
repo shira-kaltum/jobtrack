@@ -70,7 +70,6 @@ body,
     .update-sample,
     .wizard-card,
     .wizard-tracked,
-    .wizard-preview,
     .wizard-tip,
     .not-found-place,
     .archive-item
@@ -621,7 +620,7 @@ body .button-primary[aria-busy='true'] {
       .wizard-card,
       .wizard-tip,
       .wizard-tracked,
-      .wizard-preview,
+      .writing-desk,
       .not-found-place,
       .archive-intro,
       .archive-list > li

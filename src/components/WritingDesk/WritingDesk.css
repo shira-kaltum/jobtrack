@@ -1,0 +1,198 @@
+/* Adding an application: the woman at her desk, writing in a notebook next to her.
+   --writing-height: how tall she is (phone smaller). The notebook stands on the same desk line,
+   ruled paper, the words in blue pen. Saved: a yellow cover closes over the page from its top. */
+
+.writing-desk {
+  --writing-height: var(--writing-peep-height-sm);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Her sentence after saving. Phone: it floats over the closed notebook's top; from 1024px an empty
+   status line keeps its room above her, so nothing jumps. */
+.writing-says {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline-end: 0;
+  align-self: flex-start;
+  min-height: calc(var(--font-size-body) * var(--line-height-body) + var(--space-1-5) * 2);
+  margin: 0 0 var(--space-1-5);
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width-selected) solid transparent;
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  opacity: 0;
+}
+
+.writing-desk.is-saved .writing-says {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+  opacity: 1;
+  animation: writing-says-in var(--motion-duration) var(--motion-ease);
+}
+
+.writing-says::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  bottom: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-right: var(--border-width-selected) solid var(--color-ink);
+  border-bottom: var(--border-width-selected) solid var(--color-ink);
+  background: var(--color-paper);
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+.writing-desk.is-saved .writing-says::after {
+  opacity: 1;
+}
+
+@keyframes writing-says-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+}
+
+.writing-stage {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.writing-peep {
+  flex-shrink: 0;
+  width: calc(var(--writing-height) * 200 / 240);
+  height: var(--writing-height);
+}
+
+/* The notebook on the desk, a little turned, to her left */
+.writing-notebook {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: var(--writing-notebook-width);
+  margin-inline-start: calc(var(--space-1) * -1);
+  margin-bottom: calc(var(--writing-height) * 4 / 240);
+  transform: rotate(var(--writing-notebook-turn));
+  transform-origin: bottom center;
+}
+
+.writing-page {
+  min-height: calc(var(--writing-height) * 0.62);
+  margin: 0;
+  padding: var(--space-2) var(--space-2) var(--space-1-5);
+  padding-inline-start: var(--space-3);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small);
+  background-color: var(--color-paper);
+  /* ruled paper: a thin lilac line under each line of writing */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--writing-rule) - var(--border-width)),
+    var(--color-line) calc(var(--writing-rule) - var(--border-width)),
+    var(--color-line) var(--writing-rule)
+  );
+  background-origin: content-box;
+  background-clip: padding-box;
+  list-style: none;
+}
+
+/* Each filled field: a short line in blue pen, a little crooked, written in (fades in from the side) */
+.writing-line {
+  min-height: var(--writing-rule);
+  overflow-wrap: anywhere;
+  color: var(--color-blue);
+  font-size: var(--font-size-body);
+  line-height: var(--writing-rule);
+  transform: rotate(var(--writing-line-turn));
+  transform-origin: right center;
+  animation: writing-line-in var(--motion-duration) var(--motion-ease);
+}
+
+.writing-line:nth-child(even) {
+  transform: rotate(calc(var(--writing-line-turn) * -1));
+}
+
+@keyframes writing-line-in {
+  from {
+    opacity: 0;
+    translate: var(--space-1) 0;
+  }
+}
+
+/* Phone: only her last three lines, the newest writing (the form stays close) */
+.writing-line:nth-last-child(n + 4) {
+  display: none;
+}
+
+/* Saved: the cover closes over the page from the binding at the top */
+.writing-cover {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small);
+  display: flex;
+  align-items: flex-end; /* the label low on the cover: her bubble (phone) floats over its top */
+  justify-content: center;
+  padding: var(--space-2);
+  background: var(--color-yellow);
+  transform: scaleY(0);
+  transform-origin: top center;
+  opacity: 0;
+  transition:
+    transform var(--motion-page) var(--motion-ease),
+    opacity var(--motion-press) var(--motion-ease);
+}
+
+.writing-desk.is-saved .writing-cover {
+  transform: none;
+  opacity: 1;
+}
+
+/* The cover's label: a white sticker with the company, in pen */
+.writing-label {
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  overflow: hidden;
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-small);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: rotate(var(--writing-line-turn));
+}
+
+@media (min-width: 1024px) {
+  .writing-desk {
+    --writing-height: var(--writing-peep-height);
+  }
+
+  .writing-says {
+    position: relative;
+    inset: auto;
+  }
+
+  .writing-line:nth-last-child(n + 4) {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-desk *,
+  .writing-desk *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
