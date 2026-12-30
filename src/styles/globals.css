@@ -457,8 +457,14 @@
   --archive-peep-height: 130px;    /* the archive: she sleeps on the folders (phone) */
   --archive-peep-height-lg: 180px; /* from 1024px */
   --archive-heading-width: 560px;
-  --profile-peep-height: 170px;    /* the profile: she points at her charts (phone; with legs) */
-  --profile-peep-height-lg: 220px; /* from 1024px */
+  --profile-peep-height: 150px;    /* the profile: she sits in her armchair with coffee (phone) */
+  --profile-peep-height-lg: 300px; /* from 1024px, big, above the details card */
+  --profile-side-width: 280px;     /* her column next to the numbers (1024–1279px) */
+  --profile-side-width-lg: 340px;  /* from 1280px */
+  --profile-chart-height: 220px;   /* the numbers, bigger: the bars' plot … */
+  --profile-chart-height-lg: 260px;
+  --profile-donut-size: 170px;     /* … and the donut */
+  --profile-donut-size-lg: 200px;
   --donut-size: 140px;             /* the profile's charts: the reply donut … */
   --donut-ring: 14px;              /* … its ring (in its 120 viewBox) */
   --chart-height: 180px;           /* the bars' plot, labels included */

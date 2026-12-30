@@ -5,10 +5,55 @@
   padding-bottom: var(--space-3);
 }
 
-.profile-column {
+/* Phone: her (with the bubble) first, then the numbers, the details, the updates, the settings */
+.profile-side {
+  display: contents;
+}
+
+.profile-scene {
+  order: -1;
+}
+
+.profile-me,
+.profile-recent {
+  order: 1;
+}
+
+.profile-settings-card,
+.profile-logout {
+  order: 2;
+}
+
+/* ---------- Her, in the armchair, and her bubble ---------- */
+.profile-scene {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.profile-bubble {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* the tail points to her (she sits at the end side) */
+.profile-bubble::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+  top: 50%;
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-top: var(--border-width-selected) solid var(--color-ink);
+  border-left: var(--border-width-selected) solid var(--color-ink);
+  background: var(--color-paper);
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 .profile-card {
@@ -110,24 +155,29 @@
   font-family: var(--font-family-display);
   font-weight: var(--font-weight-display);
   letter-spacing: normal;
-  font-size: var(--font-size-heading);
+  font-size: var(--font-size-big-number);
   color: var(--color-text);
 }
 
-/* The charts: the donut with her next to it, then the stages and the weeks (phone);
-   from 1024px the donut and the stages in a row, the weeks with her pointing at them */
+/* The charts, bigger: the donut, then the stages and the weeks (phone);
+   from 1024px the donut and the stages in a row, the weeks under them full width */
+.profile-stats {
+  --chart-height: var(--profile-chart-height);
+  --donut-size: var(--profile-donut-size);
+}
+
 .profile-charts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'donut peep'
-    'stages stages'
-    'weeks weeks';
-  gap: var(--space-3) var(--space-2);
+    'donut'
+    'stages'
+    'weeks';
+  gap: var(--space-4) var(--space-3);
   align-items: end;
 }
 
-.profile-charts .chart-donut {
+.profile-chart-reply {
   grid-area: donut;
 }
 
@@ -140,17 +190,15 @@
 }
 
 .profile-peep {
-  grid-area: peep;
-  width: calc(var(--profile-peep-height) * 200 / 322);
+  flex-shrink: 0;
+  width: calc(var(--profile-peep-height) * 200 / 300);
   height: var(--profile-peep-height);
 }
 
 @media (min-width: 1024px) {
-  .profile-charts {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'donut stages stages'
-      'weeks weeks peep';
+  .profile-stats {
+    --chart-height: var(--profile-chart-height-lg);
+    --donut-size: var(--profile-donut-size-lg);
   }
 
   .profile-peep {
@@ -158,7 +206,6 @@
   }
 }
 
-/* Two figures under the charts: number on top (the display font), label under it */
 .profile-figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -210,101 +257,74 @@
    A full-width row with the user's details, then two columns:
    numbers and settings on one side, the latest updates and "התנתקות" on the other */
 @media (min-width: 1024px) {
+  /* The numbers big in the wide column, then the settings; next to them a narrow column:
+     she in her armchair by the details card, the last updates and "התנתקות" */
   .profile {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--profile-side-width);
     grid-template-areas:
-      'me me'
-      'main recent'
-      'main logout';
+      'stats side'
+      'settings side'
+      '. side';
     grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-4);
     align-items: start;
     max-width: var(--desktop-max-width);
     margin: 0 auto;
+  }
+
+  .profile-stats {
+    grid-area: stats;
+  }
+
+  .profile-settings-card {
+    grid-area: settings;
+  }
+
+  .profile-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .profile-card {
     padding: var(--space-3);
   }
 
-  /* Avatar, name and email in a row, "עריכת פרטים" at the end */
-  .profile-me {
-    grid-area: me;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'avatar name edit'
-      'avatar email edit'
-      'details details details';
-    column-gap: var(--space-3);
-    align-items: center;
-    text-align: start;
-  }
-
-  .profile-avatar {
-    grid-area: avatar;
-  }
-
-  .profile-name {
-    grid-area: name;
-    align-self: end;
-    margin: 0;
-  }
-
-  .profile-email {
-    grid-area: email;
-    align-self: start;
-    margin: var(--space-half) 0 0;
-  }
-
-  .profile-me .button {
-    grid-area: edit;
-  }
-
-  /* The details in one row of four under the name */
-  .profile-details {
-    grid-area: details;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-3);
-    margin: var(--space-3) 0 0;
-  }
-
-  .profile-detail {
+  /* she sits big above the details card, her bubble above her */
+  .profile-scene {
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0;
-    border-bottom: 0;
+    align-items: stretch;
   }
 
-  .profile-detail dd {
-    display: flex;
-    align-items: center;
-    min-height: var(--touch-target); /* the same height as the LinkedIn link */
+  .profile-scene .profile-peep {
+    align-self: center;
   }
 
-  .profile-column {
-    grid-area: main;
-  }
-
-  .profile-recent {
-    grid-area: recent;
+  .profile-bubble::after {
+    inset-inline-end: auto;
+    inset-inline-start: 50%;
+    top: auto;
+    bottom: calc(var(--space-1-5) / -2 - var(--border-width-selected));
+    transform: translateX(50%) rotate(225deg);
   }
 
   .profile-logout {
-    grid-area: logout;
+    order: 3;
   }
 }
 
-/* 1024–1279px: too narrow for two columns of cards, so everything is full width */
-@media (min-width: 1024px) and (max-width: 1279px) {
+/* From 1280px: the donut and the stages in a row, the weeks under them */
+@media (min-width: 1280px) {
   .profile {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--profile-side-width-lg);
+  }
+
+  .profile-charts {
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
-      'me'
-      'main'
-      'recent'
-      'logout';
-    grid-template-rows: auto;
+      'donut stages'
+      'weeks weeks';
   }
 }

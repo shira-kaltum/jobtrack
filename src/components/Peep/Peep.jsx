@@ -297,6 +297,23 @@ function Folder({ collect }) {
 // ---------- Her legs (when she stands or walks on the application's path, or sits on a bench) ----------
 
 function Legs({ kind }) {
+  if (kind === 'armchair') {
+    return (
+      <>
+        {/* a soft pink armchair: its high back behind her, the arms at her sides, the seat under her */}
+        <path className="peep-ink is-pink" d="M26 124 C26 98 46 92 100 92 C154 92 174 98 174 124 V236 H26 Z" />
+        <path className="peep-ink is-pink" d="M8 180 C8 166 32 166 32 180 V262 H8 Z" />
+        <path className="peep-ink is-pink" d="M168 180 C168 166 192 166 192 180 V262 H168 Z" />
+        <path className="peep-ink is-pink" d="M30 228 H170 V262 H30 Z" />
+        <path className="peep-line" d="M18 262 V280 M182 262 V280" />
+        {/* her legs, seated: the knees forward, the feet on the floor */}
+        <path className="peep-ink is-lilac" d="M64 232 H98 L96 264 H68 Z" />
+        <path className="peep-ink is-lilac" d="M102 232 H136 L132 264 H104 Z" />
+        <path className="peep-ink" d="M66 262 H96 C98 270 92 274 84 274 H62 C58 274 58 266 66 262 Z" />
+        <path className="peep-ink" d="M104 262 H134 C142 266 142 274 138 274 H116 C108 274 102 270 104 262 Z" />
+      </>
+    )
+  }
   if (kind === 'sit') {
     return (
       <>
@@ -803,7 +820,8 @@ function Pose({ name, on, collect, legs }) {
  *   variable --look-y (0 … 1, in style) makes her look down.
  * nod: she nods twice (she agrees with what she sees). style: extra CSS variables.
  * A pose may show only part of the drawing (view, e.g. asleep: her head is down) – size her by it.
- * legs: 'stand' | 'sit' – her whole body, with legs (the application's path), or seated on a bench;
+ * legs: 'stand' | 'sit' | 'armchair' – her whole body, with legs (the application's path), seated on a
+ *   bench, or seated in a soft armchair (the profile);
  *   walking: her legs step.
  */
 export default function Peep({
@@ -823,7 +841,7 @@ export default function Peep({
 }) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
   const closed = pose === 'collect' && FIELDS.every((field) => collect[field])
-  const view = legs ? '0 -8 200 322' : (POSES[pose]?.view ?? '0 -8 200 240')
+  const view = legs === 'armchair' ? '0 -8 200 292' : legs ? '0 -8 200 322' : (POSES[pose]?.view ?? '0 -8 200 240')
   const classes = [
     'peep',
     face && `face-${face}`,

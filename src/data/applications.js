@@ -11,7 +11,7 @@ export const currentUser = {
   city: 'תל אביב',
   phone: '050-1234567',
   desiredRole: 'מעצבת מוצר',
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/example',
 }
 
 // Returns an ISO date-time `days` from today (negative = in the past) at hour:minute
