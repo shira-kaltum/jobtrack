@@ -1,7 +1,7 @@
 /* The suggestion and the windows come from UpdateSheet and UpdateSuggestion. */
 
 /* ---------- Title ---------- */
-/* The heading, and her at the desk with the laptop: under it on the phone, next to it from 1024px */
+/* The heading "מה קיבלת?" and its line */
 .update-intro {
   margin-top: var(--space-1);
 }
