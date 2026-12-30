@@ -3,13 +3,13 @@
 ```mermaid
 erDiagram
     "auth.users" ||--|| profiles : "same id"
-    profiles ||--o{ applications : owns
+    "auth.users" ||--o{ applications : owns
+    "auth.users" ||--o{ updates : owns
+    "auth.users" ||--o{ contacts : owns
+    "auth.users" ||--o{ events : owns
     applications ||--o{ updates : has
     applications ||--o{ contacts : has
     applications ||--o{ events : has
-    profiles ||--o{ updates : owns
-    profiles ||--o{ contacts : owns
-    profiles ||--o{ events : owns
 
     "auth.users" {
         uuid id PK "managed by Supabase"
@@ -24,7 +24,7 @@ erDiagram
     }
     applications {
         uuid id PK
-        uuid user_id FK
+        uuid user_id FK "auth.users"
         text company "Wix"
         text role
         text stage "applied, screening, interview, offer, rejected, closed"
@@ -39,7 +39,7 @@ erDiagram
     updates {
         uuid id PK
         uuid application_id FK
-        uuid user_id FK
+        uuid user_id FK "auth.users"
         text channel "email, whatsapp, phone, note"
         text content
         text new_stage "empty if the stage did not change"
@@ -50,7 +50,7 @@ erDiagram
     contacts {
         uuid id PK
         uuid application_id FK
-        uuid user_id FK
+        uuid user_id FK "auth.users"
         text name
         text role
         text phone
@@ -60,10 +60,12 @@ erDiagram
     events {
         uuid id PK
         uuid application_id FK
-        uuid user_id FK
+        uuid user_id FK "auth.users"
         text type "interview or screening"
         timestamptz starts_at
-        text location
+        timestamptz ends_at "optional"
+        text location "place or address"
+        text interviewer "optional"
         timestamptz created_at
     }
 ```

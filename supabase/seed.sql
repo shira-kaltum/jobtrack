@@ -109,22 +109,25 @@ values
 
 
 -- ---------------------------------------------------------------------
--- האירועים – ראיון או שיחה, בשעון ישראל (כמו באפליקציה)
+-- האירועים – ראיון או שיחה, עם שעת התחלה וסיום ומי מראיין/ת, בשעון ישראל (כמו באפליקציה)
 -- ---------------------------------------------------------------------
 insert into public.events
-  (application_id, user_id, type, starts_at, location)
+  (application_id, user_id, type, starts_at, ends_at, location, interviewer)
 values
-  -- Wix: ראיון היום ב-10:00
+  -- Wix: ראיון היום 10:00–10:45 עם נועה לוי
   ('a1000000-0000-4000-8000-000000000001', 'd462eb72-2c49-46fc-b290-a07f48b9d299', 'interview',
    (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '10 hours') at time zone 'Asia/Jerusalem',
-   'אבא אבן 10, הרצליה'),
-  -- Monday: שיחת טלפון בעוד יומיים ב-14:00
+   (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '10 hours 45 minutes') at time zone 'Asia/Jerusalem',
+   'אבא אבן 10, הרצליה', 'נועה לוי'),
+  -- Monday: שיחת טלפון בעוד יומיים 14:00–14:20 עם איתי כהן
   ('a1000000-0000-4000-8000-000000000002', 'd462eb72-2c49-46fc-b290-a07f48b9d299', 'screening',
    (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '2 days 14 hours') at time zone 'Asia/Jerusalem',
-   'שיחת טלפון'),
-  -- אלביט מערכות: שיחה בזום בעוד 8 ימים ב-11:00
+   (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '2 days 14 hours 20 minutes') at time zone 'Asia/Jerusalem',
+   'שיחת טלפון', 'איתי כהן'),
+  -- אלביט מערכות: שיחה בזום בעוד 8 ימים 11:00–11:30 עם יוסי בן דוד
   ('a1000000-0000-4000-8000-000000000004', 'd462eb72-2c49-46fc-b290-a07f48b9d299', 'screening',
    (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '8 days 11 hours') at time zone 'Asia/Jerusalem',
-   'זום');
+   (date_trunc('day', now() at time zone 'Asia/Jerusalem') + interval '8 days 11 hours 30 minutes') at time zone 'Asia/Jerusalem',
+   'זום', 'יוסי בן דוד');
 
 commit;

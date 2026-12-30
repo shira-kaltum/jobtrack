@@ -7,6 +7,7 @@
 --   לכל טבלה: מפתחות, קשרים, ערכי ברירת מחדל וערכים מותרים (check),
 --   ו-RLS: כל משתמשת רואה ומשנה רק את השורות שלה.
 --   את הטבלה auth.users הקובץ לא יוצר: Supabase כבר מנהל אותה.
+--   החברה מזוהה לפי השם הרגיל שלה בלבד (company); שמות נוספים לא נשמרים.
 --
 -- איך מריצים:
 --   1. קודם את הקובץ הזה (schema.sql) ב-SQL Editor של Supabase.
@@ -88,7 +89,9 @@ create table public.events (
   user_id        uuid not null default auth.uid() references auth.users (id) on delete cascade,
   type           text check (type in ('interview', 'screening')),
   starts_at      timestamptz,
-  location       text,
+  ends_at        timestamptz,  -- שעת הסיום (לא חובה)
+  location       text,         -- המקום או הכתובת, למשל "אבא אבן 10, הרצליה" או "זום"
+  interviewer    text,         -- מי מראיין/ת (לא חובה)
   created_at     timestamptz not null default now()
 );
 
