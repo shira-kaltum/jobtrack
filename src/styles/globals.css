@@ -411,6 +411,12 @@
   --peep-look-time: 300ms;
   --peep-nod: 450ms;               /* one small nod (she nods twice) */
   --peep-nod-drop: 2px;
+  --peep-step: 260ms;              /* one step while she walks on the application's path */
+  --peep-step-turn: 9deg;
+  --peep-walk: 900ms;              /* she walks from one station of the path to the next */
+  --path-peep-height: 120px;       /* her height on the path */
+  --path-peep-height-sm: 96px;
+  --path-says-width: 200px;        /* her bubble on the path */
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;

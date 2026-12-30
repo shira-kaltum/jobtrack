@@ -365,6 +365,37 @@
   }
 }
 
+/* Walking on the path: her legs step, one after the other */
+.peep-leg {
+  transform-box: view-box;
+}
+
+.peep-leg.is-left {
+  transform-origin: 80px 228px;
+}
+
+.peep-leg.is-right {
+  transform-origin: 120px 228px;
+}
+
+.peep.is-walking .peep-leg {
+  animation: peep-step var(--peep-step) var(--motion-ease) infinite alternate;
+}
+
+.peep.is-walking .peep-leg.is-right {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes peep-step {
+  from {
+    transform: rotate(calc(var(--peep-step-turn) * -1));
+  }
+
+  to {
+    transform: rotate(var(--peep-step-turn));
+  }
+}
+
 /* Less motion: she is simply there, in the right pose at once */
 @media (prefers-reduced-motion: reduce) {
   .peep * {

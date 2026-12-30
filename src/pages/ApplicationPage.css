@@ -155,44 +155,93 @@
   stroke: none;
 }
 
-/* After an update: when the filling line reaches the new station, the station lights up – it grows
-   a little and a soft ring spreads from it and fades (only transform and opacity) */
-@media (prefers-reduced-motion: no-preference) {
-  /* (.app-layout … .is-current: stronger than the "no pulse" rule in new-style.css) */
-  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot {
-    animation: station-light var(--motion-page) var(--motion-ease)
-      calc(var(--motion-page) + var(--path-draw-duration)) backwards;
-  }
+/* The line fills with her walk (JavaScript), not by itself */
+.stage-path-line.is-walked {
+  animation: none;
+}
 
-  .app-layout .stage-path-station.is-current.is-arriving .stage-path-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: var(--border-width-selected) solid var(--color-accent);
-    border-radius: inherit;
+/* A station she has not reached yet on her walk waits grey and small; when she reaches it, it
+   lights up in its color – it grows back and fades in (scale, not transform: the circle is already
+   centered with transform) */
+.stage-path-station .stage-path-dot,
+.stage-path-station .stage-path-label {
+  transition:
+    opacity var(--motion-page) var(--motion-ease),
+    scale var(--motion-page) var(--motion-ease);
+}
+
+.stage-path-station.is-ahead .stage-path-dot {
+  opacity: 0.35;
+  scale: 0.75;
+}
+
+.stage-path-station.is-ahead .stage-path-label {
+  opacity: 0;
+}
+
+/* ---------- The woman on the path ----------
+   Her feet at the station's level, next to its circle (--side), or on the point of the path she has
+   reached while walking (--px, --py, in the SVG's units: 100cqw is the path's width = 390 units) */
+.stage-path {
+  container-type: inline-size;
+}
+
+.path-walker {
+  --walker-width: calc(var(--path-peep-height-sm) * 200 / 330);
+  --walker-gap: calc(var(--touch-target) / 2 + var(--walker-width) / 2 + var(--space-half));
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--walker-width);
+  pointer-events: none;
+  transform: translate(
+    calc(var(--px, var(--x)) * 100cqw / 390 - 50% + var(--side, var(--station-side)) * var(--walker-gap)),
+    calc(var(--py, var(--y)) * 100cqw / 390 - 100% + var(--touch-target) / 2)
+  );
+}
+
+.path-walker-peep {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* What she says at her station: a small bubble above her head */
+.path-walker-says {
+  position: absolute;
+  bottom: calc(100% + var(--space-1));
+  width: max-content;
+  max-width: var(--path-says-width);
+  margin: 0;
+  padding: var(--space-1) var(--space-1-5);
+  border: var(--border-width-selected) solid var(--color-ink);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-tight);
+  animation: path-says-in var(--motion-popup) var(--motion-ease) both;
+}
+
+.path-walker.is-left .path-walker-says {
+  left: 0;
+}
+
+.path-walker.is-right .path-walker-says {
+  right: 0;
+}
+
+@keyframes path-says-in {
+  from {
     opacity: 0;
-    pointer-events: none;
-    animation: station-ring var(--motion-page) var(--motion-ease)
-      calc(var(--motion-page) + var(--path-draw-duration)) both;
+    transform: translateY(var(--space-1));
   }
 }
 
-/* scale, not transform: the circle is already centered with transform */
-@keyframes station-light {
-  from {
-    opacity: 0.4;
-    scale: 0.7;
-  }
-}
-
-@keyframes station-ring {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.8);
+@media (min-width: 1024px) {
+  .path-walker {
+    --walker-width: calc(var(--path-peep-height) * 200 / 330);
   }
 }
 
@@ -313,6 +362,13 @@
   .stage-path-line {
     animation: none;
     stroke-dashoffset: 0;
+  }
+
+  .path-walker-says,
+  .stage-path-station .stage-path-dot,
+  .stage-path-station .stage-path-label {
+    animation: none;
+    transition: none;
   }
 
   .stage-path-station.is-current .stage-path-dot {

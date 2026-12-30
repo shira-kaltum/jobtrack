@@ -271,6 +271,36 @@ function Folder({ collect }) {
   )
 }
 
+// ---------- Her legs (when she stands or walks on the application's path, or sits on a bench) ----------
+
+function Legs({ kind }) {
+  if (kind === 'sit') {
+    return (
+      <>
+        {/* a park bench behind her legs */}
+        <path className="peep-ink is-yellow" d="M6 224 H194 V238 H6 Z" />
+        <path className="peep-line" d="M20 238 V302 M180 238 V302 M10 214 H190" />
+        <path className="peep-ink is-lilac" d="M64 228 H98 L96 292 H70 Z" />
+        <path className="peep-ink is-lilac" d="M102 228 H136 L130 292 H104 Z" />
+        <path className="peep-ink" d="M68 290 H96 C98 298 92 302 84 302 H64 C60 302 60 294 68 290 Z" />
+        <path className="peep-ink" d="M104 290 H132 C140 294 140 302 136 302 H116 C108 302 102 298 104 290 Z" />
+      </>
+    )
+  }
+  return (
+    <>
+      <g className="peep-leg is-left">
+        <path className="peep-ink is-lilac" d="M62 226 H98 L96 300 H72 Z" />
+        <path className="peep-ink" d="M70 298 H96 C98 306 92 310 84 310 H62 C58 310 58 302 70 298 Z" />
+      </g>
+      <g className="peep-leg is-right">
+        <path className="peep-ink is-lilac" d="M102 226 H138 L128 300 H104 Z" />
+        <path className="peep-ink" d="M104 298 H130 C142 302 142 310 138 310 H116 C108 310 102 306 104 298 Z" />
+      </g>
+    </>
+  )
+}
+
 // ---------- The poses: the face, the arms and small touches around her ----------
 
 const POSES = {
@@ -422,6 +452,16 @@ const POSES = {
       </>
     ),
   },
+  // Walking on the application's path, arms down, a small smile
+  walk: {
+    face: 'soft',
+    arms: () => (
+      <>
+        <ArmDownLeft />
+        <ArmDownRight />
+      </>
+    ),
+  },
   // Joy after an update to שיחה or ראיון: arms up, she jumps for a moment
   jump: {
     face: 'joy',
@@ -488,7 +528,7 @@ function Head({ part, face }) {
   )
 }
 
-function Pose({ name, on, collect }) {
+function Pose({ name, on, collect, legs }) {
   const p = POSES[name]
   const headProps = p.shake
     ? { className: 'peep-shake' }
@@ -500,6 +540,7 @@ function Pose({ name, on, collect }) {
   return (
     <g className={`peep-pose is-${name}${on ? ' is-on' : ''}`}>
       <g className={life || undefined}>
+        {legs && <Legs kind={legs} />}
         <g {...headProps}>
           <Head part="back" />
         </g>
@@ -529,6 +570,8 @@ function Pose({ name, on, collect }) {
  * look: -1 … 1 – she turns her head and eyes a little to the left (-1) or the right (1); the CSS
  *   variable --look-y (0 … 1, in style) makes her look down.
  * nod: she nods twice (she agrees with what she sees). style: extra CSS variables.
+ * legs: 'stand' | 'sit' – her whole body, with legs (the application's path), or seated on a bench;
+ *   walking: her legs step.
  */
 export default function Peep({
   pose,
@@ -540,6 +583,8 @@ export default function Peep({
   collect = {},
   look = 0,
   nod = false,
+  legs = null,
+  walking = false,
   style,
   className = '',
 }) {
@@ -552,6 +597,7 @@ export default function Peep({
     puzzled && 'is-puzzled',
     closed && 'is-closed',
     nod && 'is-nodding',
+    walking && 'is-walking',
     className,
   ]
     .filter(Boolean)
@@ -559,7 +605,7 @@ export default function Peep({
   return (
     <svg
       className={classes}
-      viewBox="0 -8 200 240"
+      viewBox={legs ? '0 -8 200 322' : '0 -8 200 240'}
       aria-hidden="true"
       focusable="false"
       style={{ '--look': look, ...style }}
@@ -572,7 +618,7 @@ export default function Peep({
       </defs>
       <g filter={`url(#${pen})`}>
         {poses.map((name) => (
-          <Pose key={name} name={name} on={name === pose} collect={collect} />
+          <Pose key={name} name={name} on={name === pose} collect={collect} legs={legs} />
         ))}
         {/* a small question mark in pen, on the form's side (hidden unless she is puzzled) */}
         <path

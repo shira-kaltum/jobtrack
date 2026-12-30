@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { cssEase, cssTime, prefersReducedMotion } from '../utils/motion.js'
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { cssTime, prefersReducedMotion } from '../utils/motion.js'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   CHANNELS,
@@ -25,6 +25,7 @@ import ContactFields from '../components/ContactFields/ContactFields.jsx'
 import Toast from '../components/Toast/Toast.jsx'
 import PrepCard from '../components/PrepCard/PrepCard.jsx'
 import CountUp from '../components/CountUp/CountUp.jsx'
+import Peep from '../components/Peep/Peep.jsx'
 import { cleanContact, contactErrors, mailHref, telHref } from '../utils/contact.js'
 import './ApplicationPage.css'
 
@@ -36,8 +37,15 @@ export default function ApplicationPage() {
   const location = useLocation()
   // After "כן, לעדכן" (here or on the update page) the page opens with state.updated → a small "עודכן"
   const updated = Boolean(location.state?.updated)
-  // The stage before that update: the path's line fills from there to the new stage
-  const fromStage = location.state?.fromStage ?? null
+  // The last update on this page: the stage before it (she walks from there to the new stage on the
+  // path and reacts). Kept after "עודכן" goes away, so her moment stays; a new update starts a new walk.
+  const [lastUpdate, setLastUpdate] = useState(() =>
+    updated ? { key: location.key, id, fromStage: location.state?.fromStage ?? null } : null,
+  )
+  if (updated && lastUpdate?.key !== location.key) {
+    setLastUpdate({ key: location.key, id, fromStage: location.state?.fromStage ?? null })
+  }
+  const fromStage = lastUpdate?.id === id ? lastUpdate.fromStage : null
   const hideToast = () => navigate(location.pathname, { replace: true, state: null })
 
   // "איך להתכונן" on the home screen links to /applications/:id#prep
@@ -84,7 +92,8 @@ export default function ApplicationPage() {
         <div className="app-page-side">
           {/* Glass card with soft color blobs and the winding path */}
           <section className="app-page-hero glass" aria-label="המסלול של המועמדות">
-            <StagePath app={app} fromStage={fromStage} />
+            {/* key: each update (or another application) starts her walk again */}
+            <StagePath key={lastUpdate?.id === id ? lastUpdate.key : id} app={app} fromStage={fromStage} />
           </section>
           <PrepCard key={app.stage} stage={app.stage} id="prep" />
         </div>
@@ -162,7 +171,8 @@ export default function ApplicationPage() {
         />
       )}
 
-      <Toast message={updated ? 'עודכן' : null} onDone={hideToast} moment={updated ? joyMoment(app, fromStage) : null} />
+      {/* "עודכן"; her moment of joy is on the path, where she walks to the new station */}
+      <Toast message={updated ? 'עודכן' : null} onDone={hideToast} />
     </div>
   )
 }
@@ -217,12 +227,13 @@ function FollowUp({ app, onChange }) {
 /* ---------- The winding path ---------- */
 
 // Station positions inside the SVG (viewBox 0 0 390 400).
-// shift: how far the label moves sideways (% of its width), so labels near the edges stay on screen
+// shift: how far the label moves sideways (% of its width), so labels near the edges stay on screen;
+// side: where the woman stands next to the station (1: to its right, -1: to its left)
 const STATIONS = [
-  { x: 60, y: 60, shift: -20 },
-  { x: 326, y: 95, shift: -65 },
-  { x: 250, y: 250, shift: -75 },
-  { x: 70, y: 320, shift: -30 },
+  { x: 60, y: 60, shift: -20, side: 1 },
+  { x: 326, y: 95, shift: -65, side: -1 },
+  { x: 250, y: 250, shift: -75, side: 1 },
+  { x: 70, y: 320, shift: -30, side: 1 },
 ]
 // The path is drawn from one station to the next, so the line can stop at the current station
 const START = 'M60 60'
@@ -232,9 +243,10 @@ const STAGE_ICONS = { applied: 'mail', screening: 'phone', interview: 'people', 
 // fromStage: the stage before an update that was just saved. The line then fills from that station
 // to the new one, and the new station lights up when the line reaches it.
 /**
- * A moment of joy after an update that moved the application to a new stage, shown next to "עודכן":
- * invited to a call or an interview – she jumps; a job offer – great joy with coral sparkles;
- * rejected – not sad, a hand on her heart. Any other update: only "עודכן".
+ * A moment of joy after an update that moved the application to a new stage, on the path when she
+ * reaches the new station: invited to a call or an interview – she jumps; a job offer – arms up
+ * with coral sparkles; rejected – she sits on a bench, a hand on her heart. Any other update: only
+ * "עודכן".
  */
 const JOY_MOMENTS = {
   screening: { pose: 'jump', text: 'יש! זומנת.' },
@@ -248,10 +260,23 @@ function joyMoment(app, fromStage) {
   return JOY_MOMENTS[app.stage] ?? null
 }
 
+// Smooth start and end of her walk
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
+
+/**
+ * The path of the application, and the woman walking on it. When the page opens she starts at
+ * "הוגש" and walks along the line to the current station (the line fills with her, each station she
+ * passes lights up); after an update she walks from the old station to the new one and reacts
+ * (joyMoment). She stands next to the current station, by its "את כאן" label, facing the way she
+ * walks; rejected – she sits on a bench with a hand on her heart. Reduced motion: she is at the
+ * station at once. She is decoration (aria-hidden); what she says is plain text.
+ */
 function StagePath({ app, fromStage = null }) {
   const isRejected = app.stage === 'rejected'
   const lineRef = useRef(null)
-  const fromRef = useRef(null)
+  const roadRef = useRef(null)
+  const measureRefs = useRef([])
+  const walkerRef = useRef(null)
 
   // When a stage was reached. A skipped stage (e.g. שיחה → הצעה) counts as reached
   // on the date of the jump, so every completed station has a date.
@@ -285,24 +310,72 @@ function StagePath({ app, fromStage = null }) {
   })
 
   const fullPath = [START, ...SEGMENTS].join(' ')
-  const donePath = [START, ...SEGMENTS.slice(0, currentIndex)].join(' ')
-  // The update moved the application forward on the path: from this station
+  const pathTo = (i) => [START, ...SEGMENTS.slice(0, i)].join(' ')
+  const donePath = pathTo(currentIndex)
+  // The update moved the application forward on the path: she walks from this station
   const fromIndex = TRACK.indexOf(fromStage)
   const moved = !isRejected && fromIndex !== -1 && fromIndex < currentIndex
-  const fromPath = [START, ...SEGMENTS.slice(0, Math.max(fromIndex, 0))].join(' ')
+  const startIndex = moved ? fromIndex : 0
+  const joy = joyMoment(app, fromStage)
+
+  // How far she has come: the stations up to here are lit. Her walk is drawn frame by frame.
+  const [reached, setReached] = useState(() => (prefersReducedMotion() ? currentIndex : startIndex))
+  const walks = !prefersReducedMotion() && currentIndex > startIndex
+  const [walking, setWalking] = useState(walks)
 
   useLayoutEffect(() => {
+    const walker = walkerRef.current
+    const road = roadRef.current
     const line = lineRef.current
-    if (!moved || !line || prefersReducedMotion()) return
-    // How much of the line was already there before the update (0–1 of the line to the new station)
-    const before = fromIndex > 0 ? fromRef.current.getTotalLength() / line.getTotalLength() : 0
-    line.animate([{ strokeDashoffset: 1 - before }, { strokeDashoffset: 0 }], {
-      duration: cssTime('--path-draw-duration'),
-      delay: cssTime('--motion-page'),
-      easing: cssEase(),
-      fill: 'both',
-    })
-  }, [moved, fromIndex, currentIndex])
+    if (!walker || !road || prefersReducedMotion() || currentIndex <= startIndex) return undefined
+    const lengthTo = (i) => (i === 0 ? 0 : measureRefs.current[i].getTotalLength())
+    const from = lengthTo(startIndex)
+    const to = lengthTo(currentIndex)
+    const stops = TRACK.map((_, i) => lengthTo(i))
+    const duration = cssTime('--peep-walk') * (currentIndex - startIndex)
+    const delay = moved ? cssTime('--motion-page') : cssTime('--motion-duration')
+    const sideFrom = STATIONS[startIndex].side
+    const sideTo = STATIONS[currentIndex].side
+    const peep = walker.querySelector('.peep')
+    let lit = startIndex
+    let first = null
+    let frame = 0
+
+    const place = (t) => {
+      const e = easeInOut(t)
+      const length = from + (to - from) * e
+      const point = road.getPointAtLength(length)
+      const ahead = road.getPointAtLength(Math.min(length + 2, road.getTotalLength()))
+      walker.style.setProperty('--px', point.x)
+      walker.style.setProperty('--py', point.y)
+      walker.style.setProperty('--side', sideFrom + (sideTo - sideFrom) * e)
+      // She faces the way she walks
+      peep?.style.setProperty('--look', Math.sign(ahead.x - point.x) || 0)
+      if (line) line.style.strokeDashoffset = String(1 - length / to)
+      while (lit < currentIndex && length >= stops[lit + 1] - 0.5) {
+        lit += 1
+        setReached(lit)
+      }
+    }
+
+    place(0)
+    const step = (now) => {
+      if (first === null) first = now
+      const t = Math.min(1, Math.max(0, (now - first - delay) / duration))
+      place(t)
+      if (t < 1) frame = requestAnimationFrame(step)
+      else {
+        // At the station: the position comes back to the plain styles, so it follows the screen size
+        walker.style.removeProperty('--px')
+        walker.style.removeProperty('--py')
+        walker.style.removeProperty('--side')
+        peep?.style.setProperty('--look', 0)
+        setWalking(false)
+      }
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [moved, startIndex, currentIndex])
 
   return (
     <div className="stage-path">
@@ -313,13 +386,18 @@ function StagePath({ app, fromStage = null }) {
             <stop offset="1" className="stage-path-stop-end" />
           </linearGradient>
         </defs>
-        <path className="stage-path-road" d={fullPath} />
-        {/* Not drawn: only measured, to know where the line was before the update */}
-        {moved && fromIndex > 0 && <path ref={fromRef} className="stage-path-measure" d={fromPath} />}
+        <path ref={roadRef} className="stage-path-road" d={fullPath} />
+        {/* Not drawn: only measured – how far each station is along the way */}
+        {TRACK.map((stage, i) =>
+          i === 0 ? null : (
+            <path key={stage} ref={(el) => (measureRefs.current[i] = el)} className="stage-path-measure" d={pathTo(i)} />
+          ),
+        )}
         {currentIndex > 0 && (
           <path
             ref={lineRef}
-            className="stage-path-line"
+            // is-walked: the line fills with her walk (not by itself)
+            className={`stage-path-line${walks ? ' is-walked' : ''}`}
             d={donePath}
             pathLength="1"
             stroke="url(#stage-path-gradient)"
@@ -328,10 +406,11 @@ function StagePath({ app, fromStage = null }) {
       </svg>
 
       <ol className="stage-path-stations">
-        {stations.map((s) => (
+        {stations.map((s, i) => (
           <li
             key={s.stage}
-            className={`stage-path-station is-${s.state}${moved && s.state === 'current' ? ' is-arriving' : ''}`}
+            // is-ahead: she has not reached it yet on her walk (it lights up when she does)
+            className={`stage-path-station is-${s.state}${i > reached ? ' is-ahead' : ''}`}
             // The station's center, in % of the SVG box (physical left, the SVG is not mirrored)
             style={{ left: `${(s.x / 390) * 100}%`, top: `${(s.y / 400) * 100}%` }}
             aria-current={s.state === 'current' ? 'step' : undefined}
@@ -346,9 +425,38 @@ function StagePath({ app, fromStage = null }) {
           </li>
         ))}
       </ol>
+
+      <PathWalker
+        ref={walkerRef}
+        station={STATIONS[currentIndex]}
+        walking={walking}
+        sitting={isRejected && !walking}
+        joy={walking ? null : joy ?? (isRejected ? JOY_MOMENTS.rejected : null)}
+      />
     </div>
   )
 }
+
+/**
+ * The woman on the path (about 120px tall), next to her station. Walking: her legs step. Then her
+ * moment (joy): jumps, arms up, or seated on a bench with a hand on her heart; its sentence in a
+ * small bubble above her (plain text). Her place: --px, --py (the point on the path, in the SVG's
+ * units) and --side, set while she walks; otherwise the station's.
+ */
+const PathWalker = forwardRef(function PathWalker({ station, walking, sitting, joy }, ref) {
+  const pose = walking ? 'walk' : (joy?.pose ?? 'walk')
+  return (
+    <div
+      ref={ref}
+      className={`path-walker${station.x < 195 ? ' is-left' : ' is-right'}`}
+      style={{ '--x': station.x, '--y': station.y, '--station-side': station.side }}
+    >
+      {joy && <p className="path-walker-says">{joy.text}</p>}
+      {/* key: a new moment starts its motion again (the jump) */}
+      <Peep key={pose + sitting} className="path-walker-peep" pose={pose} legs={sitting ? 'sit' : 'stand'} walking={walking} />
+    </div>
+  )
+})
 
 /* ---------- Contacts: call, email, edit, add ---------- */
 
