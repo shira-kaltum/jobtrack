@@ -490,7 +490,14 @@
   /* Register: a piece for each field floats around her, then flies into her folder */
   --peep-float: 3s;                /* one slow float of a waiting piece */
   --peep-float-rise: 3px;
-  --peep-piece-in: 450ms;          /* a piece flies into the folder */
+  --peep-piece-in: 700ms;          /* a piece flies into the folder (in sight until the mouth) */
+  --peep-piece-stagger: 250ms;     /* … all fields filled: the scraps left go in one after another */
+  --peep-piece-mouth: 0.7;         /* … its size at the folder's mouth */
+  --peep-piece-end: 0.4;           /* … and once swallowed */
+  --peep-wander: 1800ms;           /* without the form: a loose scrap drifts slowly into the folder */
+  --peep-piece-come: 600ms;        /* … and a new dirty one comes in from its side */
+  --peep-come-from: 40px;
+  --peep-close-after: calc(var(--peep-piece-in) + 3 * var(--peep-piece-stagger)); /* the folder closes after the last one */
   --peep-gulp: 250ms;              /* the folder swallows it */
   --peep-lid-drop: 6px;            /* everything is in: the folder closes … */
   --peep-relief: 1200ms;           /* … and she breathes out in relief */

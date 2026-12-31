@@ -1,4 +1,5 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 import './Peep.css'
 
 /*
@@ -168,22 +169,27 @@ function Sparkle({ x, y, size = 1 }) {
 // ---------- Register: the folder in her hands, and the pieces that go into it ----------
 
 // Each field of the form sends one piece into the folder: the name a crumpled, torn yellow note,
-// the e-mail a pink envelope with a coffee ring and tape, the password a WhatsApp bubble taped over a
-// missed-call slip. They are used and dirty – stains, tape, pen scribbles, crossed-out words, pieces
-// over each other, at odd angles – the mess JobTrack tidies up. Until then they float slowly around
-// her, waiting. Three more scraps (a crossed-out paper, a torn calendar reminder, a missed-call slip)
-// lie over them and go in with the same field (x, y: where; s: size; r: tilt; field: which field
-// sends it in). They all fly to the folder's mouth (100, 150).
+// the e-mail a pink envelope with a coffee ring, the password a WhatsApp bubble over a missed-call
+// slip. They are used and dirty – stains, pen scribbles, crossed-out words, pieces over each other,
+// at odd angles – the mess JobTrack tidies up. Until then they float slowly around her, waiting.
+// Three loose scraps (a crossed-out paper, a torn calendar reminder, a missed-call slip) keep the
+// story going without the form: every few seconds one drifts slowly into the folder, which swallows
+// it, and a second later a new dirty scrap comes in from the side. When all the fields are filled,
+// the scraps still out fly in one after another and the folder closes. (x, y: where; s: size;
+// r: tilt; field: which field sends it in.) They all fly to the folder's mouth (100, 150).
 const MOUTH = { x: 100, y: 150 }
 const PIECES = [
-  { id: 'scrap', field: 'note', x: 46, y: 30, s: 1.25, r: 14 },
+  { id: 'scrap', x: 46, y: 30, s: 1.25, r: 14 },
   { id: 'note', field: 'note', x: 24, y: 72, s: 1.5, r: -18 },
-  { id: 'cal', field: 'mail', x: 146, y: 14, s: 1.2, r: -10 },
+  { id: 'cal', x: 146, y: 14, s: 1.2, r: -10 },
   { id: 'mail', field: 'mail', x: 174, y: 46, s: 1.5, r: 14 },
-  { id: 'call', field: 'chat', x: 16, y: 128, s: 1.25, r: 18 },
+  { id: 'call', x: 16, y: 128, s: 1.25, r: 18 },
   { id: 'chat', field: 'chat', x: 180, y: 108, s: 1.5, r: -12 },
 ]
 const FIELDS = ['note', 'mail', 'chat']
+const SCRAPS = ['scrap', 'cal', 'call']
+const WANDER_EVERY = 3500 // ms between two scraps going in (the drift itself: --peep-wander)
+const RESPAWN_AFTER = 1000 // ms until a new scrap comes
 
 function PieceShape({ id }) {
   if (id === 'scrap') {
@@ -209,7 +215,6 @@ function PieceShape({ id }) {
       <>
         <path className="peep-ink is-pink" d="M-14 -9 L13 -10 L14 9 L-13 10 Z" />
         <path className="peep-detail" d="M-9 -3 C-9 -6 -6 -6 -6 -3 L-4 0 L-7 2 C-6 4 -4 6 -2 7 L0 4 L3 6 C3 9 0 9 -2 8 M3 -3 H10 M3 1 H9" />
-        <rect className="peep-tape" x="6" y="-14" width="12" height="5" transform="rotate(24 12 -11)" />
       </>
     )
   }
@@ -222,7 +227,6 @@ function PieceShape({ id }) {
         <path className="peep-detail" d="M-18 -12 L0 3 L18 -12" />
         <circle className="peep-stain" cx="9" cy="5" r="6.5" />
         <path className="peep-detail" d="M-15 8 C-15 3 -4 3 -4 8 C-4 12 -15 12 -14 7" />
-        <rect className="peep-tape" x="9" y="-17" width="15" height="6" transform="rotate(32 16 -14)" />
       </>
     )
   }
@@ -234,7 +238,6 @@ function PieceShape({ id }) {
         <path className="peep-detail" d="M1 9 H18 M1 13 H12 M-1 12 C-1 6 15 5 15 11" />
         <path className="peep-ink is-green" d="M-18 -13 H16 V7 H-4 L-11 14 V7 H-18 Z" />
         <path className="peep-detail" d="M-12 -6 H10 M-12 0 H4 M-13 0.5 L6 -1.5" />
-        <rect className="peep-tape" x="-22" y="-17" width="14" height="6" transform="rotate(-28 -15 -14)" />
       </>
     )
   }
@@ -253,44 +256,124 @@ function PieceShape({ id }) {
 }
 
 function Folder({ collect }) {
+  const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   const inside = FIELDS.filter((field) => collect[field]).length
-  // The folder "swallows" each piece with a small squash: drawn anew for each one that goes in
-  const gulp = inside > 0 ? ' is-gulping' : ''
+  const all = still || inside === FIELDS.length
+  // The loose scraps: floating, going in slowly, gone (inside), or a new one coming from the side
+  const [scraps, setScraps] = useState(() =>
+    Object.fromEntries(SCRAPS.map((id) => [id, { phase: 'float', gen: 0 }])),
+  )
+  const [gulps, setGulps] = useState(0)
+  const nextScrap = useRef(0)
+  const timers = useRef([])
+  const allRef = useRef(all)
+
+  useEffect(() => {
+    allRef.current = all
+  }, [all])
+
+  // Every few seconds one floating scrap starts its slow way into the folder (one at a time)
+  useEffect(() => {
+    if (all) return undefined
+    const loop = setInterval(() => {
+      setScraps((s) => {
+        if (SCRAPS.some((id) => s[id].phase !== 'float')) return s
+        const id = SCRAPS[nextScrap.current % SCRAPS.length]
+        nextScrap.current += 1
+        return { ...s, [id]: { ...s[id], phase: 'going' } }
+      })
+    }, WANDER_EVERY)
+    return () => clearInterval(loop)
+  }, [all])
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  const onAnimationEnd = (e) => {
+    const id = e.target.dataset?.scrap
+    if (!id) return
+    if (e.animationName === 'peep-piece-in' && scraps[id].phase === 'going') {
+      // in: the folder swallows it, and a moment later a new dirty scrap comes from the side
+      setScraps((s) => ({ ...s, [id]: { ...s[id], phase: 'gone' } }))
+      setGulps((g) => g + 1)
+      timers.current.push(
+        setTimeout(() => {
+          if (allRef.current) return
+          setScraps((s) => (s[id].phase === 'gone' ? { ...s, [id]: { phase: 'coming', gen: s[id].gen + 1 } } : s))
+        }, RESPAWN_AFTER),
+      )
+    } else if (e.animationName === 'peep-piece-come') {
+      setScraps((s) => ({ ...s, [id]: { ...s[id], phase: 'float' } }))
+    }
+  }
+
+  // When all the fields are filled, the scraps still out fly in one after another
+  let k = 0
+  const pieceClass = (piece) => {
+    if (piece.field) return collect[piece.field] || still ? ' is-in' : ''
+    const { phase } = scraps[piece.id]
+    if (phase === 'gone') return ' is-gone'
+    if (all) return ' is-in is-last'
+    return phase === 'float' ? '' : ` is-${phase}`
+  }
+
   return (
-    <>
-      <g key={`back-${inside}`} className={`peep-folder${gulp}`}>
+    <g onAnimationEnd={onAnimationEnd}>
+      <FolderPart inside={inside} gulps={gulps}>
         <path className="peep-ink is-yellow" d="M44 150 H82 L90 142 H156 V214 H44 Z" />
-      </g>
+      </FolderPart>
       {/* The pieces keep their own shape: this group undoes her narrow body (--peep-body-scale) */}
       <g className="peep-unnarrow">
-      {PIECES.map((piece, i) => (
-        <g key={piece.id} transform={`translate(${piece.x} ${piece.y}) scale(${piece.s})`}>
-          <g
-            className={`peep-piece${collect[piece.field] ? ' is-in' : ''}`}
-            style={{
-              '--i': i,
-              '--tx': `${(MOUTH.x - piece.x) / piece.s}px`,
-              '--ty': `${(MOUTH.y - piece.y) / piece.s}px`,
-              '--r': `${piece.r}deg`,
-            }}
-          >
-            <g className="peep-piece-float">
-              <PieceShape id={piece.id} />
+        {PIECES.map((piece, i) => {
+          const scrap = !piece.field && scraps[piece.id]
+          const cls = pieceClass(piece)
+          const order = cls.includes('is-last') ? k++ : 0
+          // a scrap that comes back is a new one: the next shape of the scraps
+          const shape = scrap ? SCRAPS[(SCRAPS.indexOf(piece.id) + scrap.gen) % SCRAPS.length] : piece.id
+          return (
+            <g key={piece.id} transform={`translate(${piece.x} ${piece.y}) scale(${piece.s})`}>
+              <g
+                key={scrap ? scrap.gen : 0}
+                className={`peep-piece${cls}`}
+                data-scrap={scrap ? piece.id : undefined}
+                style={{
+                  '--i': i,
+                  '--k': order,
+                  '--side': piece.x < MOUTH.x ? -1 : 1,
+                  '--tx': `${(MOUTH.x - piece.x) / piece.s}px`,
+                  '--ty': `${(MOUTH.y - piece.y) / piece.s}px`,
+                  '--r': `${piece.r}deg`,
+                }}
+              >
+                <g className="peep-piece-float">
+                  <PieceShape id={shape} />
+                </g>
+              </g>
             </g>
-          </g>
-        </g>
-      ))}
+          )
+        })}
       </g>
-      <g key={`front-${inside}`} className={`peep-folder${gulp}`}>
+      <FolderPart inside={inside} gulps={gulps}>
         <path className="peep-ink is-yellow" d="M38 164 H162 L156 222 H44 Z" />
         <path className="peep-detail" d="M86 194 H114" />
-      </g>
+      </FolderPart>
       {/* Everything is in: the folder closes neatly, a small blue check on it */}
       <g className="peep-folder-lid" opacity="0">
         <path className="peep-ink is-yellow" d="M42 146 H158 L162 166 H38 Z" />
         <path className="peep-mark" d="M93 184 L98 189 L108 178" />
       </g>
-    </>
+    </g>
+  )
+}
+
+// The folder swallows with a small squash: once when a field's piece reaches it (outer group, after
+// the flight), once when a loose scrap goes in (inner group, right away). A new key restarts it.
+function FolderPart({ inside, gulps, children }) {
+  return (
+    <g key={`f-${inside}`} className={`peep-folder${inside ? ' is-gulping' : ''}`}>
+      <g key={`s-${gulps}`} className={`peep-folder${gulps ? ' is-gulping-now' : ''}`}>
+        {children}
+      </g>
+    </g>
   )
 }
 
@@ -852,7 +935,9 @@ export default function Peep({
   className = '',
 }) {
   const pen = `peep-pen-${useId().replace(/:/g, '')}`
-  const closed = pose === 'collect' && FIELDS.every((field) => collect[field])
+  const still = useMediaQuery('(prefers-reduced-motion: reduce)')
+  // Reduced motion: the pieces are already in the folder, and it is closed
+  const closed = pose === 'collect' && (still || FIELDS.every((field) => collect[field]))
   const view = legs === 'armchair' ? '0 -8 200 292' : legs ? '0 -8 200 322' : (POSES[pose]?.view ?? '0 -8 200 240')
   const classes = [
     'peep',

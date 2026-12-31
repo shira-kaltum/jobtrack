@@ -289,9 +289,6 @@
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(var(--r));
-  transition:
-    transform var(--peep-piece-in) var(--motion-ease),
-    opacity var(--peep-piece-in) var(--motion-ease);
 }
 
 .peep-piece-float {
@@ -305,10 +302,52 @@
   }
 }
 
-/* … and when its field is filled, the piece flies into the folder's mouth, straightening on the way */
-.peep-piece.is-in {
+/* … and when its field is filled, the piece flies into the folder's mouth, straightening on the way;
+   it stays in sight until it reaches the mouth, then it is swallowed (its final, hidden state is the
+   plain style, so with reduced motion it is simply inside) */
+.peep-piece.is-in,
+.peep-piece.is-going,
+.peep-piece.is-gone {
   opacity: 0;
-  transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(0.6);
+  transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(var(--peep-piece-end));
+}
+
+.peep-piece.is-in {
+  animation: peep-piece-in var(--peep-piece-in) var(--motion-ease) both;
+}
+
+/* a loose scrap drifts in slowly, by itself */
+.peep-piece.is-going {
+  animation: peep-piece-in var(--peep-wander) var(--motion-ease) both;
+}
+
+/* all the fields are filled: the scraps still out fly in one after another */
+.peep-piece.is-in.is-last {
+  animation-delay: calc(var(--peep-piece-in) * 0.5 + var(--k) * var(--peep-piece-stagger));
+}
+
+/* a new dirty scrap comes in from its side */
+.peep-piece.is-coming {
+  animation: peep-piece-come var(--peep-piece-come) var(--motion-ease) both;
+}
+
+@keyframes peep-piece-in {
+  from {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+
+  80% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(var(--peep-piece-mouth));
+  }
+}
+
+@keyframes peep-piece-come {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--side) * var(--peep-come-from))) rotate(calc(var(--r) * -1));
+  }
 }
 
 /* The folder swallows each piece with a small squash, as the piece reaches it */
@@ -319,7 +358,11 @@
 
 .peep-folder.is-gulping {
   animation: peep-gulp var(--peep-gulp) var(--motion-ease) both;
-  animation-delay: calc(var(--peep-piece-in) * 0.6);
+  animation-delay: calc(var(--peep-piece-in) * 0.8);
+}
+
+.peep-folder.is-gulping-now {
+  animation: peep-gulp var(--peep-gulp) var(--motion-ease) both;
 }
 
 @keyframes peep-gulp {
@@ -347,14 +390,15 @@
     transform var(--peep-piece-in) var(--motion-ease);
 }
 
+/* (after the last field's piece and the scraps after it) */
 .peep.is-closed .peep-folder-lid {
   opacity: 1;
   transform: none;
-  transition-delay: var(--peep-piece-in);
+  transition-delay: var(--peep-close-after);
 }
 
 .peep.is-closed .peep-pose.is-collect.is-on {
-  animation: peep-relief var(--peep-relief) var(--motion-ease) var(--peep-piece-in) both;
+  animation: peep-relief var(--peep-relief) var(--motion-ease) var(--peep-close-after) both;
 }
 
 @keyframes peep-relief {
