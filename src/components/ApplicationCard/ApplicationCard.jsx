@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import StageTag from '../StageTag/StageTag.jsx'
 import './ApplicationCard.css'
 
-// Six fixed logo colors. Each company always gets the same one, chosen from its name
-// by a simple string hash (the multiplier spreads the sample companies over all six colors).
+// Five fixed logo colors. Each company always gets the same one everywhere, chosen from its name
+// by a simple string hash (the multiplier gives the 5 open sample companies 5 different colors).
 const LOGO_TONES = ['blue', 'coral', 'lilac', 'pink', 'yellow']
 
 function logoTone(company = '') {
   let hash = 0
-  for (const char of company) hash = (hash * 124 + char.charCodeAt(0)) % 1000003
+  for (const char of company) hash = (hash * 111 + char.charCodeAt(0)) % 1000003
   return LOGO_TONES[hash % LOGO_TONES.length]
 }
 

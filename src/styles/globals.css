@@ -111,6 +111,7 @@
   --input-height: 52px;
   --touch-target: 44px;
   --border-width: 1px;
+  --sliding-line-base: 1px;        /* the sliding line under a filter / link: 1px, stretched with scaleX */
   --border-width-strong: 1.5px;
   --focus-width: 2px;
   --focus-ring: var(--focus-width) solid var(--color-primary);

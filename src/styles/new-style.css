@@ -160,7 +160,7 @@ body,
   position: absolute;
   top: calc(var(--underline-offset) / 2);
   left: 0;
-  width: 1px; /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
+  width: var(--sliding-line-base); /* stretched to the text's width with scaleX (useSlidingLine): only transform moves */
   height: var(--underline-width);
   background: var(--color-accent-text);
   opacity: 0;

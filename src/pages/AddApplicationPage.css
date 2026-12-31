@@ -251,6 +251,8 @@
 
 .wizard-heading {
   margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
   font-size: var(--font-size-heading);
   line-height: var(--line-height-tight);
   color: var(--color-text);
