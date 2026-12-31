@@ -498,6 +498,17 @@
   --how-number-size: 32px;         /* "איך זה עובד": the step's number in its blue circle */
   --how-title-nudge: 4px;          /* … the title starts level with the number */
   --how-bubble-width: 300px;       /* … the small pictures: the bubble and the card */
+  --how-number-grow: 1.15;         /* … the playing step's number grows a little */
+  --how-pale: 0.45;                /* … the steps not reached yet */
+  --how-letter: 35ms;              /* … step 1: one letter after another */
+  --how-scan: 900ms;               /* … step 2: the scan line passes over the message */
+  --how-scan-width: 24px;
+  --how-scan-opacity: 0.25;
+  --how-mark-gap: 300ms;           /* … the three words turn yellow one after another */
+  --how-pop-from: 0.9;             /* … step 3: the card pops in from a little smaller */
+  --how-line-gap: 200ms;           /* … its lines one after another */
+  --how-write: 400ms;              /* … the check is written */
+  --how-rest: 3500ms;              /* … the rest after all three, then it starts again */
   --landing-mess-col: 1.2fr;       /* the landing top: the mess scene's column (1024–1279px) … */
   --landing-mess-col-lg: 1.7fr;    /* … from 1280px, wider, so the pieces spread around her */
   /* Inside the app */

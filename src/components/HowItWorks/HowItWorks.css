@@ -34,7 +34,14 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-1);
+  width: 100%;
+  min-height: var(--touch-target);
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -50,6 +57,7 @@
   background: var(--color-accent);
   color: var(--color-text-inverse);
   font-size: var(--font-size-body);
+  transition: transform var(--motion-popup) var(--motion-ease);
 }
 
 .how-step-title > span:last-child {
@@ -76,11 +84,23 @@
 }
 
 .how-mark {
+  position: relative;
+  z-index: 0;
   padding: 0;
-  border-radius: var(--radius-small);
-  background: var(--color-yellow);
+  background: none;
   color: var(--color-text);
   font-weight: var(--font-weight-bold);
+}
+
+/* the yellow under the word (it grows in when the word is marked) */
+.how-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-small);
+  background: var(--color-yellow);
+  transform-origin: right center;
 }
 
 /* Step 3: the tidy card with a blue check */
@@ -108,6 +128,8 @@
 }
 
 .how-check {
+  position: relative;
+  overflow: hidden;
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -121,4 +143,128 @@
 .how-check .icon {
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
+}
+
+/* the cover over the check: it slides away to "write" it */
+.how-check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: translateX(101%);
+}
+
+/* ---------- Playing, in order ----------
+   Each step's final look is its plain look above; while a step plays, its parts start from
+   their first state (fill both). The steps not reached yet are pale, their pictures hidden. */
+.how-step-title,
+.how-picture {
+  transition: opacity var(--motion-popup) var(--motion-ease);
+}
+
+.how-step.is-waiting .how-step-title {
+  opacity: var(--how-pale);
+}
+
+.how-step.is-waiting .how-picture {
+  opacity: 0;
+}
+
+.how-step.is-playing .how-step-number {
+  transform: scale(var(--how-number-grow));
+}
+
+.how-step.is-playing .how-picture {
+  animation: how-in var(--motion-enter) var(--motion-ease) both;
+}
+
+/* Step 1: letter by letter */
+.how-step.is-playing .how-letter {
+  animation: how-in var(--motion-press) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-enter) + var(--i) * var(--how-letter));
+}
+
+/* Step 2: the scan line passes, then the three words are marked one after another */
+.how-bubble.is-marked {
+  position: relative;
+  overflow: hidden;
+}
+
+.how-step.is-playing .how-bubble.is-marked::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: var(--how-scan-width);
+  background: var(--color-accent);
+  opacity: var(--how-scan-opacity);
+  animation: how-scan var(--how-scan) var(--motion-ease) var(--motion-enter) both;
+}
+
+.how-step.is-playing .how-mark::before {
+  animation: how-mark var(--motion-popup) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-enter) + var(--how-scan) + (var(--k) - 1) * var(--how-mark-gap));
+}
+
+/* Step 3: the card pops in, its lines come in, the check is written */
+.how-step.is-playing .how-card {
+  animation: how-pop var(--motion-enter) var(--motion-ease) both;
+}
+
+.how-step.is-playing .how-card-line {
+  animation: how-in var(--motion-popup) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-enter) + var(--k) * var(--how-line-gap));
+}
+
+.how-step.is-playing .how-check::after {
+  animation: how-write var(--how-write) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-enter) + 2 * var(--how-line-gap));
+}
+
+/* The rest after all three: an animation that changes nothing, only its end matters */
+.how[data-resting] {
+  animation: how-rest var(--how-rest) linear;
+}
+
+@keyframes how-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes how-pop {
+  from {
+    opacity: 0;
+    transform: scale(var(--how-pop-from));
+  }
+}
+
+@keyframes how-scan {
+  to {
+    transform: translateX(calc(-1 * var(--how-bubble-width)));
+  }
+}
+
+@keyframes how-mark {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes how-write {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@keyframes how-rest {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .how-step:not(.is-playing) {
+    cursor: pointer;
+  }
 }
