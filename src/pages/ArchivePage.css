@@ -91,10 +91,9 @@ a.archive-item:hover {
   color: var(--color-text);
 }
 
+/* her own note, in full (it may wrap) */
 .archive-note {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .archive-meta {

@@ -57,8 +57,14 @@
   gap: var(--space-2);
 }
 
+/* the heading's "ב-10:00" and "ב-Wix" stay in one piece */
+.home-title-keep {
+  white-space: nowrap;
+}
+
 .home-search {
   flex: 1;
+  min-width: 0; /* at 320px the field gets narrower, the "+" stays on the screen */
   display: flex;
   align-items: center;
   gap: var(--space-1);

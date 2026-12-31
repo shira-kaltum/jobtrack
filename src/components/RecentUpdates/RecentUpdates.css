@@ -56,6 +56,14 @@
   color: var(--color-text);
 }
 
+/* Phone: the whole note, on as many lines as it needs (no "…") */
+@media (max-width: 1023px) {
+  .recent-note {
+    overflow: visible;
+    white-space: normal;
+  }
+}
+
 .recent-when {
   color: var(--color-text-muted);
 }

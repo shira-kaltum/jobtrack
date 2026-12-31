@@ -84,9 +84,10 @@
 }
 
 /* The three ways in: להדביק, להעלות קובץ, להקליט – the chosen one blue */
+/* each way gets its text's width plus an equal share of the rest, so "להעלות קובץ" stays on one
+   line down to 320px */
 .update-methods {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: var(--space-1);
   padding: var(--space-half);
   border: var(--border-width-selected) solid var(--color-ink);
@@ -94,7 +95,9 @@
 }
 
 .update-method {
+  flex: 1 0 auto;
   min-height: var(--touch-target);
+  white-space: nowrap;
   padding: 0 var(--space-1);
   border: 0;
   border-radius: var(--radius-pill);

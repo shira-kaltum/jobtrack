@@ -123,8 +123,12 @@ function PersonalTitle({ applications, now }) {
     const prefix = withPrefix('ב', today.company).slice(0, -today.company.length)
     return (
       <>
-        היום ב-{timeRange(today.nextEvent.at)} יש לך ראיון {prefix}
-        {mark(today.company)}
+        {/* "ב-10:00" and "ב-Wix" never break at their hyphen */}
+        היום <span className="home-title-keep">ב-{timeRange(today.nextEvent.at)}</span> יש לך ראיון{' '}
+        <span className="home-title-keep">
+          {prefix}
+          {mark(today.company)}
+        </span>
       </>
     )
   }
